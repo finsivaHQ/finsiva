@@ -48,6 +48,12 @@ export interface CountryFaqHub {
   filingIntro: string;
   auditRiskNotice: string;
   calculatorSuiteIntro: string;
+  relatedResources?: Array<{
+    title: string;
+    href: string;
+    description: string;
+    tag?: string;
+  }>;
 }
 
 export const countryFaqHubs: Record<string, CountryFaqHub> = {
@@ -916,107 +922,263 @@ export const countryFaqHubs: Record<string, CountryFaqHub> = {
     countryName: "Pakistan",
     flag: "🇵🇰",
     currency: "PKR (Rs)",
-    taxYear: "Tax Year 2025/2026",
+    taxYear: "Tax Year 2026/2027",
     officialTaxAuthority: "Federal Board of Revenue (FBR)",
     taxAuthorityUrl: "https://www.fbr.gov.pk",
     filingDeadline: "September 30 for salaried individuals, business individuals, and AOPs",
-    paymentDeadline: "Advance tax quarterly; balance due before e-filing via Iris CPR (Computerized Payment Receipt)",
-    metaTitle: "Pakistan Tax FAQs: FBR Slabs & Salary Tax",
-    metaDescription: "Pakistan Tax FAQ hub for Tax Year 2025/2026. Complete guide to FBR salary slabs (0%-35%), PKR 600k tax-free slab, Active Taxpayer List, and Iris filing.",
-    executiveSummary: "Pakistan's direct taxation is administered centrally by the Federal Board of Revenue (FBR) under the Income Tax Ordinance, 2001. Under the Finance Act 2024/2025, salaried individuals enjoy a tax-free threshold of PKR 600,000, with progressive slabs rising to 35% (plus a 10% super surcharge for high earners). Pakistan strictly enforces a dual-status system: Active Taxpayer List (ATL) filers receive 50% or higher reductions in advance withholding taxes compared to non-filers.",
-    residencyRuleSummary: "An individual is a tax resident in Pakistan under Section 82 of the Income Tax Ordinance if they are physically present in Pakistan for 183 days or more in the tax year (July 1 to June 30). Residents are taxed on worldwide income, while non-residents are taxed exclusively on Pakistan-sourced income. Foreign remittance transferred through formal banking channels by non-resident overseas Pakistanis is exempt under Section 111(4).",
-    taxBracketsIntro: "Under the Finance Act 2024/2025, salaried individuals (defined as individuals whose salary constitutes more than 75% of total taxable income) are taxed according to six progressive slabs.",
+    paymentDeadline: "Advance tax quarterly; balance due before e-filing via IRIS PSID / CPR",
+    metaTitle: "Pakistan Tax FAQs 2026-27: FBR Slabs & ATL Guide",
+    metaDescription: "Official 2026-27 Pakistan Tax FAQs: FBR salary slabs (1%-35%), Active Taxpayer List (ATL), IRIS filing, 18% GST, property tax (236C/236K) & vehicle token tax.",
+    executiveSummary: "Pakistan's direct and indirect federal taxes are administered by the Federal Board of Revenue (FBR) under the Income Tax Ordinance, 2001 and Sales Tax Act, 1990. Under the Finance Act 2026 (Tax Year 2026/2027), salaried income up to PKR 600,000 remains 0% tax-free across eight revised progressive slabs up to 35% (above PKR 7,000,000), the 9% high-earner surcharge and Section 7E deemed property tax were abolished, and FBR Active Taxpayer List (ATL) compliance governs lower withholding rates across banking, real estate, and motor vehicles.",
+    residencyRuleSummary: "An individual is a tax resident in Pakistan under Section 82 of the Income Tax Ordinance, 2001 if they are physically present in Pakistan for 183 days or more in a tax year (July 1 to June 30). Tax residents are taxed on worldwide income, whereas non-residents are taxed only on Pakistan-sourced income. Foreign remittances routed through formal banking channels by non-resident overseas Pakistanis remain exempt under Section 111(4).",
+    taxBracketsIntro: "Under the Finance Act 2026 (Tax Year 2026/2027), salaried individuals—whose employment salary exceeds 75% of total taxable income—follow eight progressive slabs with lower mid-tier rates (20% and 25%), a raised PKR 7.0M top threshold for the 35% bracket, and removal of the 9% high-earner surcharge:",
     taxBrackets: [
-      { bracket: "Up to PKR 600,000", rate: "0%", notes: "Completely tax-free slab for salaried individuals" },
-      { bracket: "PKR 600,001 – PKR 1,200,000", rate: "5%", notes: "5% of amount exceeding PKR 600,000" },
-      { bracket: "PKR 1,200,001 – PKR 2,200,000", rate: "15%", notes: "PKR 30,000 + 15% of excess over PKR 1.2M" },
-      { bracket: "PKR 2,200,001 – PKR 3,200,000", rate: "25%", notes: "PKR 180,000 + 25% of excess over PKR 2.2M" },
-      { bracket: "PKR 3,200,001 – PKR 4,100,000", rate: "30%", notes: "PKR 430,000 + 30% of excess over PKR 3.2M" },
-      { bracket: "Above PKR 4,100,000", rate: "35%", notes: "PKR 700,000 + 35% of excess over PKR 4.1M (+10% surcharge on high earners)" }
+      { bracket: "Up to PKR 600,000", rate: "0%", notes: "Tax-free basic exemption threshold (PKR 50,000/month)" },
+      { bracket: "PKR 600,001 – PKR 1,200,000", rate: "1%", notes: "1% of amount exceeding PKR 600,000 (max PKR 6,000/year)" },
+      { bracket: "PKR 1,200,001 – PKR 2,200,000", rate: "11%", notes: "PKR 6,000 + 11% of excess over PKR 1,200,000" },
+      { bracket: "PKR 2,200,001 – PKR 3,200,000", rate: "20%", notes: "PKR 116,000 + 20% of excess over PKR 2,200,000 (reduced from 23%)" },
+      { bracket: "PKR 3,200,001 – PKR 4,100,000", rate: "25%", notes: "PKR 316,000 + 25% of excess over PKR 3,200,000 (reduced from 30%)" },
+      { bracket: "PKR 4,100,001 – PKR 5,600,000", rate: "29%", notes: "PKR 541,000 + 29% of excess over PKR 4,100,000" },
+      { bracket: "PKR 5,600,001 – PKR 7,000,000", rate: "32%", notes: "PKR 976,000 + 32% of excess over PKR 5,600,000" },
+      { bracket: "Above PKR 7,000,000", rate: "35%", notes: "PKR 1,424,000 + 35% of excess over PKR 7,000,000 (9% surcharge removed)" }
     ],
     sections: [
       {
         slug: "income-tax",
-        name: "Salary Income Tax & FBR Progressive Slabs",
-        description: "Section 149 employer withholding, monthly salary tax calculation, and tax-free allowances.",
+        name: "Salary Income Tax & FBR Progressive Slabs (2026–27)",
+        description: "Finance Act 2026 salaried tax slabs, Section 149 monthly PAYE withholding, and Section 154A freelancer IT export rates.",
         calculator: {
           slug: "salary-tax-calculator",
           name: "Pakistan Salary Tax Calculator",
-          description: "Calculate monthly salary deductions under current FBR slabs and estimate take-home pay."
+          description: "Calculate monthly salary tax deductions under FBR progressive slabs and estimate annual take-home pay."
         },
         faqs: [
           {
-            question: "How is monthly salary tax calculated under FBR rules in Pakistan?",
-            answer: "Under Section 149 of the Income Tax Ordinance 2001, employers calculate monthly withholding tax by estimating the employee's total annual taxable income for the fiscal year (July 1 to June 30). Medical allowances up to 10% of basic pay are exempt if not reimbursed by the employer. The employer applies the progressive FBR salaried tax slabs to the net annual figure to determine total annual tax liability, and divides by 12 (or remaining months) to deduct equal monthly installments from your salary slip. If you earn PKR 100,000 per month (PKR 1.2M annually), your annual tax is PKR 30,000 (5% of PKR 600,000), making monthly withholding exactly PKR 2,500.",
+            question: "What are the updated FBR salary tax slabs in Pakistan for 2026–2027?",
+            answer: "Under the Finance Act 2026 (Tax Year 2026/2027), Pakistan revised its eight salaried income tax slabs to ease pressure on middle- and upper-middle-income earners while keeping the PKR 600,000 annual exemption intact. Mid-tier brackets were cut from 23% and 30% down to 20% and 25%, the entry threshold for the top 35% bracket moved up from PKR 4.1 million to PKR 7.0 million, and the 9% high-earner surcharge above PKR 10 million was eliminated. These salaried rates apply whenever employment salary accounts for more than 75% of your total taxable income.",
             keyPoints: [
-              "Tax-free annual threshold: PKR 600,000.",
-              "Medical allowance up to 10% of basic salary is exempt.",
-              "Employer divides annual calculated tax by 12 equal monthly tranches.",
-              "Withholding statements filed by employers via Iris monthly."
+              "Tax-free limit: PKR 600,000/year (0%).",
+              "PKR 600k–1.2M: 1% | PKR 1.2M–2.2M: 11% | PKR 2.2M–3.2M: 20%.",
+              "PKR 3.2M–4.1M: 25% | PKR 4.1M–5.6M: 29% | PKR 5.6M–7.0M: 32% | >7.0M: 35%.",
+              "9% surcharge previously applied above PKR 10 million has been removed."
             ]
           },
           {
-            question: "What are the legal benefits of being on the FBR Active Taxpayer List (ATL)?",
-            answer: "Being listed on the FBR Active Taxpayer List (ATL) provides massive financial advantages. Non-filers are penalized with double or triple withholding tax rates across everyday financial activities: Cash withdrawals from banks, vehicle registration and token tax (non-filers pay 100% to 200% higher rates), property purchase and sale withholding under Section 236K/236C (active filers pay 3%, while non-filers pay up to 10.5%), and dividend withholding tax (15% for filers vs 30% for non-filers). Being an active filer avoids punitive withholding and eliminates tax audit notices.",
+            question: "How is monthly salary tax calculated under Section 149 in Pakistan?",
+            answer: "Under Section 149 of the Income Tax Ordinance, 2001, employers calculate monthly withholding tax by projecting total taxable annual salary for the fiscal year (July 1 to June 30), subtracting statutory exemptions such as a cash medical allowance up to 10% of basic salary (where hospitalization reimbursement is not provided), applying the FBR progressive slabs, and dividing annual tax by 12. For example, an employee earning PKR 100,000 per month (PKR 1,200,000/year) falls in the 1% slab on the PKR 600,000 excess—paying PKR 6,000 per year or PKR 500 per month. An employee on PKR 250,000/month (PKR 3,000,000/year) owes PKR 276,000/year (PKR 23,000/month) under the 2026–27 slabs.",
             keyPoints: [
-              "Property purchase tax: 3% for filers vs up to 10.5% for non-filers.",
-              "Vehicle registration & token tax: 50% discount for ATL filers.",
-              "Dividend tax: 15% for filers vs 30% for non-filers.",
-              "Protection against FBR non-compliance notices."
+              "Salary tax uses projected July 1 – June 30 fiscal-year earnings.",
+              "Medical allowance up to 10% of basic salary is exempt (Second Schedule Clause 139).",
+              "Advance WHT paid on utilities, mobile loads, or vehicles can be adjusted in IRIS."
+            ]
+          },
+          {
+            question: "How are freelancers and IT software exports taxed under Section 154A?",
+            answer: "Export proceeds earned from computer software, IT services, and IT-enabled services (ITeS) qualify for a concessionary 0.25% final withholding tax under Section 154A, extended through Tax Year 2029 under the Finance Act 2026. To claim the 0.25% rate instead of the standard 1% export withholding rate, freelancers and tech firms must hold an active Pakistan Software Export Board (PSEB) registration and receive foreign currency remittances through authorized Pakistani banking channels backed by an Electronic Proceeds Realization Certificate (e-PRC) with the correct SBP purpose code.",
+            keyPoints: [
+              "0.25% final tax rate for PSEB-registered IT/ITeS exporters (extended to TY 2029).",
+              "1% final tax rate for export services without valid PSEB registration.",
+              "Annual FBR IRIS return filing is still mandatory to stay on the ATL."
             ]
           }
         ]
       },
       {
         slug: "sales-tax",
-        name: "Sales Tax on Goods & Provincial Service Tax",
-        description: "18% federal sales tax on goods, STRN registration, and provincial services tax (PRA/SRB).",
+        name: "Sales Tax (GST) & Provincial Services Tax",
+        description: "Federal 18% sales tax on goods under the Sales Tax Act 1990, STRN registration, and PRA/SRB/KPRA provincial rates.",
         calculator: {
           slug: "sales-tax-calculator",
           name: "Pakistan Sales Tax & GST Calculator",
-          description: "Calculate 18% federal sales tax inclusive and exclusive amounts and input tax credits."
+          description: "Calculate 18% federal sales tax inclusive and exclusive prices, GST breakdowns, and input tax adjustments."
         },
         faqs: [
           {
-            question: "What is the standard Sales Tax rate in Pakistan and who must register?",
-            answer: "The federal standard sales tax rate on taxable goods under the Sales Tax Act 1990 is 18%. Mandatory registration for a Sales Tax Registration Number (STRN) applies to all manufacturers, importers, wholesalers, distributors, and Tier-1 retailers. Services are taxed at the provincial level: Punjab Revenue Authority (PRA) charges 16%, Sindh Revenue Board (SRB) charges 13%–15%, and Khyber Pakhtunkhwa Revenue Authority (KPRA) charges 15%. Monthly sales tax returns must be filed electronically through Iris by the 18th of each month.",
+            question: "What is the standard Sales Tax / GST rate in Pakistan and how are services taxed?",
+            answer: "Pakistan's standard federal sales tax rate on taxable goods under the Sales Tax Act, 1990 is 18%, while certain essential items are zero-rated or exempt under the Fifth and Sixth Schedules. Supplies made to unregistered or non-ATL business buyers can attract additional Further Tax. Sales tax on services is collected separately by provincial revenue boards: the Punjab Revenue Authority (PRA, standard 16%), Sindh Revenue Board (SRB, generally 13%–15%), Khyber Pakhtunkhwa Revenue Authority (KPRA, 15%), and Balochistan Revenue Authority (BRA).",
             keyPoints: [
-              "Federal sales tax on goods: Standard 18%.",
-              "Provincial services tax: PRA 16%, SRB 13%-15%, KPRA 15%.",
-              "Monthly return filing deadline: 18th of each calendar month."
+              "Federal GST on most taxable goods: 18% standard rate.",
+              "Provincial service taxes: PRA 16% (Punjab), SRB 13%–15% (Sindh), KPRA 15% (KP).",
+              "Strict ATL compliance: provinces disallow input tax adjustments from non-ATL suppliers."
             ]
           },
           {
-            question: "How are IT freelancers and software export earnings taxed in Pakistan?",
-            answer: "Computer software, IT services, and IT-enabled services (ITeS) exported from Pakistan enjoy significant tax incentives. Under Section 154A of the Income Tax Ordinance, foreign proceeds remitted through banking channels (PRC/e-PRC) by freelancers or IT companies registered with the Pakistan Software Export Board (PSEB) are subject to a final concessionary withholding tax of 0.25% (or 1% if non-compliant with PSEB registration), provided that at least 80% of export proceeds are brought into Pakistan through formal banking channels.",
+            question: "Who must register for an FBR Sales Tax Registration Number (STRN) and when are returns due?",
+            answer: "Mandatory STRN registration via FBR IRIS applies to manufacturers, importers, wholesalers, distributors, commercial exporters, and Tier-1 retailers (such as chain stores, shopping mall outlets, or retailers exceeding prescribed electricity/floor-area thresholds). Registered businesses must file monthly sales tax returns electronically on the FBR IRIS portal by the 18th of each month (following Annexure-C invoice verification and tax payment by the 15th).",
             keyPoints: [
-              "PSEB-registered IT export earnings taxed at final 0.25%.",
-              "Unregistered IT exports taxed at 1%.",
-              "Foreign remittance must be channeled through official bank e-PRC."
+              "Apply for STRN electronically through FBR IRIS (iris.fbr.gov.pk).",
+              "Monthly payment challan (PSID) generally due by the 15th; monthly return due by the 18th.",
+              "POS Tier-1 integration is mandatory for qualifying retail businesses."
+            ]
+          }
+        ]
+      },
+      {
+        slug: "property-tax",
+        name: "Property Tax, CGT & Real Estate Withholding (236C / 236K)",
+        description: "Federal real estate withholding tax under Sections 236C and 236K, Section 37 Capital Gains Tax (CGT), and provincial UIPT.",
+        calculator: {
+          slug: "property-tax-calculator",
+          name: "Pakistan Property Tax Calculator",
+          description: "Estimate federal buyer/seller advance tax (236K/236C), Section 37 capital gains tax, and property charges."
+        },
+        faqs: [
+          {
+            question: "What are the property buyer (236K), seller (236C), and Section 7E rules in Pakistan?",
+            answer: "Under the Finance Act 2026, federal real estate withholding was simplified for compliant taxpayers: advance tax on property purchases under Section 236K moved to a flat 1.25% for Active Taxpayer List (ATL) buyers and eligible overseas Pakistanis (NICOP/POC holders), while non-filers face steep slab rates ranging from 10.5% to 18.5%. Advance tax on property sales under Section 236C moved to a flat 2.75% for ATL sellers, the transitional 'Late Filer' category was abolished, and Section 7E deemed income tax on immovable property (and its transfer clearance certificate requirement) was deleted.",
+            keyPoints: [
+              "Section 236K (Buyer WHT): flat 1.25% for ATL filers vs 10.5%–18.5% for non-filers.",
+              "Section 236C (Seller WHT): flat 2.75% for ATL filers.",
+              "Late Filer tier eliminated and Section 7E deemed property tax abolished."
+            ]
+          },
+          {
+            question: "How do Provincial Property Tax (UIPT) and Capital Gains Tax (CGT) work on property?",
+            answer: "Annual Urban Immovable Property Tax (UIPT) is a provincial levy charged on the assessed Annual Rental Value (ARV) of residential or commercial property within urban rating areas—administered by Provincial Excise and Taxation departments (with owner-occupied exemptions or small-plot thresholds varying by province). Separately, federal Capital Gains Tax (Section 37) applies when you sell property at a profit: for properties acquired on or after July 1, 2024, ATL filers pay a flat 15% CGT on the net gain regardless of holding period, whereas earlier acquisitions follow holding-period tapering schedules.",
+            keyPoints: [
+              "UIPT is a provincial recurring tax based on Annual Rental Value (ARV).",
+              "Section 37 CGT: flat 15% for ATL filers on properties bought on/after July 1, 2024.",
+              "236C/236K withholding paid at transfer is adjustable against your annual IRIS return."
+            ]
+          }
+        ]
+      },
+      {
+        slug: "vehicle-tax",
+        name: "Vehicle Token Tax & Motor Registration (Punjab, Sindh, KPK, ICT)",
+        description: "Annual motor vehicle token tax, provincial registration fees, ePay PSID payments, and ATL filer vs non-filer multipliers.",
+        calculator: {
+          slug: "vehicle-tax-calculator",
+          name: "Pakistan Vehicle & Token Tax Calculator",
+          description: "Calculate provincial motor vehicle token tax, transfer charges, and ATL filer vs non-filer withholding across Pakistan."
+        },
+        faqs: [
+          {
+            question: "How is vehicle token tax calculated in Punjab, Sindh, KPK, and Islamabad?",
+            answer: "Motor vehicle token tax is collected provincially by the Excise, Taxation and Narcotics Control departments in Punjab, Sindh, Khyber Pakhtunkhwa, Balochistan, and Islamabad Capital Territory (ICT), combined with federal advance income tax under Section 234. Rates depend on engine displacement (CC), engine type (EV vs ICE), vehicle age, province, and whether the owner is on the FBR Active Taxpayer List (ATL)—with Punjab transitioning several tiers toward invoice-value calculations and charging significantly higher rates for non-filers.",
+            keyPoints: [
+              "Small cars up to 1000cc typically qualify for one-time lifetime token tax in major provinces.",
+              "Above 1000cc: annual or lifetime schedules scale with CC tier or vehicle invoice value.",
+              "ATL status is verified live at registration/token payment; non-filers face 2x+ Section 234 WHT."
+            ]
+          },
+          {
+            question: "How do I pay Pakistan vehicle token tax online using ePay Punjab or Sindh e-Payment?",
+            answer: "You can pay vehicle token tax digitally without visiting an excise office by generating a 17-digit Payment Slip ID (PSID) through the official ePay Punjab portal/app, the Sindh e-Payment (GOS) portal, Islamabad City App, or Khyber Pakhtunkhwa Zama KPK portal. Enter your vehicle registration number (and chassis number where requested), verify filer status so lower ATL Section 234 rates apply automatically, and pay via 1Link / Raast / mobile banking apps or bank ATMs.",
+            keyPoints: [
+              "Generate a 17-digit PSID on ePay Punjab, GOS e-Payment Sindh, or ICT portals.",
+              "Pay instantly via 1Link bill payment in HBL, Meezan, JazzCash, Easypaisa, or SadaPay.",
+              "Retain the e-receipt / CPR to claim your Section 234 advance tax credit on FBR IRIS."
+            ]
+          }
+        ]
+      },
+      {
+        slug: "fbr-filing-atl",
+        name: "FBR Active Taxpayer List (ATL), IRIS Login & Non-Filer Rules",
+        description: "ATL benefits, Section 231AB 0.8% cash withdrawal tax for non-filers, CNIC/NTN registration, and Form 114/116 filing.",
+        calculator: {
+          slug: "business-income-tax-calculator",
+          name: "Pakistan Business & Freelancer Tax Calculator",
+          description: "Estimate non-salaried business, AOP, and self-employed income tax alongside ATL vs non-filer impact."
+        },
+        faqs: [
+          {
+            question: "What are the benefits of being on the FBR Active Taxpayer List (ATL) vs being a non-filer?",
+            answer: "Appearing on the FBR Active Taxpayer List (ATL) drastically lowers day-to-day withholding taxes across Pakistan. Non-filers are charged double or higher withholding tax rates on motor vehicle registration and token tax, bank cash withdrawals exceeding PKR 50,000 in a single day (subject to 0.8% advance tax under Section 231AB exclusively for non-filers), property purchases (10.5%–18.5% under 236K vs 1.25% flat for filers), dividends (30% vs 15%), and bank profits. Active filers also avoid FBR Section 114/182 penalty notices.",
+            keyPoints: [
+              "Cash withdrawals > PKR 50,000/day: 0% for ATL filers vs 0.8% WHT for non-filers (Sec. 231AB).",
+              "Property purchase (Sec. 236K): 1.25% flat for filers vs 10.5%–18.5% for non-filers.",
+              "Dividends & mutual fund distributions: 15% filer rate vs 30% non-filer rate."
+            ]
+          },
+          {
+            question: "Who must file an FBR income tax return on IRIS and what is the deadline?",
+            answer: "Under Section 114 of the Income Tax Ordinance, 2001, filing an annual return on the FBR IRIS portal (iris.fbr.gov.pk) is mandatory for every resident earning taxable income above PKR 600,000 per year, anyone who owns immovable property of prescribed size/location or a motor vehicle above 1000cc, anyone holding a National Tax Number (NTN), registered companies and AOPs, and anyone seeking ATL status. Returns for salaried individuals, sole proprietors, and AOPs cover July 1–June 30 and are normally due by September 30 alongside the mandatory Wealth Statement (Form 116).",
+            keyPoints: [
+              "Log in at iris.fbr.gov.pk using your 13-digit CNIC/NTN and password.",
+              "Submit Form 114 (Income Tax Return) + Form 116 (Wealth Statement) with your 4-digit PIN.",
+              "Check or verify ATL status via FBR IRIS ATL Verification or SMS 9966."
             ]
           }
         ]
       }
     ],
-    filingPortalName: "FBR Iris Portal",
+    filingPortalName: "FBR IRIS Portal",
     filingPortalUrl: "https://iris.fbr.gov.pk",
     filingProcessSteps: [
-      "Access FBR Iris portal (iris.fbr.gov.pk) and log in with CNIC/NTN and password.",
-      "Select 'Declaration' > '114(1) Return of Income (for persons earning salary/business)'.",
-      "Enter annual salary under Code 1000 and reconcile medical and exempt allowances.",
-      "Reconcile tax deducted by employer under Code 9201 using withholding certificates.",
-      "Complete the mandatory Wealth Statement (Section 116) detailing personal assets and liabilities.",
-      "Submit with your 4-digit PIN code before September 30."
+      "Access the official FBR IRIS portal (iris.fbr.gov.pk) and log in with your 13-digit CNIC/NTN and password.",
+      "Select 'Declaration' > 'Normal Return u/s 114(1)' for your relevant tax year (July 1 – June 30).",
+      "Enter annual salary or business revenue (reconciling exempt medical allowance up to 10% of basic pay if applicable).",
+      "Verify employer Section 149 tax and advance WHT (mobile bills, bank profit, vehicle token, property) via MIS / CPR tabs.",
+      "Complete your mandatory Wealth Statement (Form 116) reconciling net assets, inflows, and personal expenses.",
+      "Submit using your 4-digit IRIS PIN before September 30 and pay any balance tax via 17-digit PSID."
     ],
-    penaltySummary: "Section 182 imposes a late filing penalty of 0.1% of tax payable per day (minimum PKR 1,000, maximum 25% of tax). Non-filers are immediately dropped from the Active Taxpayer List (ATL).",
+    penaltySummary: "Under Section 182, late filing of an income tax return triggers an automatic penalty (minimum PKR 1,000 for salaried cases or PKR 10,000+ depending on income/tax payable, plus 0.1% per day up to statutory caps) and removes you from the Active Taxpayer List (ATL).",
     residencyBadges: [
-      "183-Day Presence Rule (ITO 2001)",
-      "Active Taxpayer List (ATL) Filing",
-      "Non-Resident Withholding Rates"
-],
-    filingIntro: "Pakistan income tax returns are submitted to the Federal Board of Revenue (FBR) through the Iris online portal (iris.fbr.gov.pk) alongside the mandatory wealth statement.",
-    auditRiskNotice: "Missing the September 30 deadline results in exclusion from the Active Taxpayer List (ATL), doubling withholding tax rates on banking, property, and vehicle transactions, alongside Section 182 penalties.",
-    calculatorSuiteIntro: "Determine monthly salary tax withholding under updated FBR slabs, compare filer versus non-filer rates, and estimate personal wealth tax impact.",
+      "183-Day Presence Rule (Sec. 82 ITO 2001)",
+      "Finance Act 2026 Slabs (TY 2026/27)",
+      "Active Taxpayer List (ATL) Compliance"
+    ],
+    filingIntro: "Pakistan income tax returns and Wealth Statements (Form 116) are filed electronically through FBR's official IRIS portal (iris.fbr.gov.pk) for the fiscal year ending June 30.",
+    auditRiskNotice: "Missing the September 30 deadline triggers immediate exclusion from the Active Taxpayer List (ATL), exposing taxpayers to 0.8% Section 231AB cash withdrawal tax (>PKR 50k/day) and 10.5%–18.5% non-filer property WHT alongside Section 182 late-filing penalties.",
+    calculatorSuiteIntro: "Compute FBR monthly salary withholding, 18% GST/sales tax, Section 236C/236K & CGT property taxes, and Punjab/Sindh/Islamabad vehicle token taxes.",
+    relatedResources: [
+      {
+        title: "FBR IRIS Portal Login & Definition Guide",
+        href: "/knowledge/glossary/iris-fbr/",
+        description: "What IRIS stands for in FBR, how to log in safely at iris.fbr.gov.pk, NTN/CNIC setup, PSID payments, and ATL recovery.",
+        tag: "Glossary Guide"
+      },
+      {
+        title: "Active Taxpayer List (ATL) Glossary",
+        href: "/knowledge/glossary/fbr-atl/",
+        description: "How ATL verification works (SMS 9966 & online), filer vs non-filer withholding tables, and restoration steps.",
+        tag: "Glossary Guide"
+      },
+      {
+        title: "Pakistan Income Tax Slabs 2026–27 Guide",
+        href: "/blogs/pakistan-fbr-tax-slabs/",
+        description: "Full salaried vs business/AOP slab breakdowns, payroll examples, and Finance Act amendments.",
+        tag: "Comprehensive Guide"
+      },
+      {
+        title: "Pakistan Sales Tax & GST Guide",
+        href: "/blogs/pakistan-sales-tax-guide/",
+        description: "18% federal sales tax, Fifth/Sixth Schedule exemptions, provincial service taxes (PRA/SRB), and STRN rules.",
+        tag: "Tax Guide"
+      },
+      {
+        title: "Pakistan Property Tax & CGT Guide",
+        href: "/blogs/pakistan-property-tax-guide/",
+        description: "Sections 236C/236K buyer-seller withholding, Section 37 Capital Gains Tax, and provincial UIPT.",
+        tag: "Tax Guide"
+      },
+      {
+        title: "Pakistan Vehicle & Token Tax Guide",
+        href: "/blogs/pakistan-vehicle-tax-guide/",
+        description: "Punjab, Sindh, KPK, and Islamabad token tax tables, ePay PSID instructions, and filer savings.",
+        tag: "Tax Guide"
+      },
+      {
+        title: "Freelancer & Section 154A IT Export Guide",
+        href: "/blogs/pakistan-freelancer-tax-guide/",
+        description: "PSEB registration, 0.25% final IT export tax rules, SBP purpose codes, and e-PRC compliance.",
+        tag: "Freelancer Guide"
+      },
+      {
+        title: "Pakistan Tax Filing & IRIS Guide",
+        href: "/blogs/pakistan-tax-filing-guide/",
+        description: "Step-by-step Form 114 return and Form 116 Wealth Statement walkthrough before September 30.",
+        tag: "Filing Guide"
+      },
+      {
+        title: "Pakistan 183-Day Tax Residency Rules",
+        href: "/knowledge/pakistan-tax-residency/",
+        description: "Section 82 residential status criteria for overseas Pakistanis, NICOP holders, and worldwide income.",
+        tag: "Residency Guide"
+      }
+    ]
 },
 
   "philippines": {

@@ -412,7 +412,7 @@ const faqSchema = {
             categorySlug: c.slug,
             categoryName: c.name
           }))
-        ).slice(0, 9).map(calc => (
+        ).slice(0, 12).map(calc => (
           <a
             href={`/countries/${hub.countrySlug}/${calc.categorySlug}/${calc.slug}/`}
             class="group p-5 rounded-2xl border border-hairline bg-canvas-soft hover:border-primary hover:shadow-md transition dark:bg-surface dark:border-overlay-lighter flex flex-col justify-between"
@@ -437,6 +437,48 @@ const faqSchema = {
       </div>
     </div>
   </section>
+
+  {hub.relatedResources && hub.relatedResources.length > 0 && (
+    <section id="related-guides" class="mb-14 scroll-mt-24">
+      <div class="p-6 sm:p-8 rounded-3xl border border-hairline bg-canvas shadow-sm dark:border-overlay-lighter dark:bg-surface">
+        <div class="mb-6">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink dark:text-on-primary flex items-center gap-2">
+            <span>📚</span> Related {hub.countryName} Tax Guides &amp; Glossary Terms
+          </h2>
+          <p class="mt-2 text-sm sm:text-base text-body dark:text-muted">
+            Explore statutory deep dives, official portal walkthroughs, and tax term definitions for {hub.countryName}.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {hub.relatedResources.map(res => (
+            <a
+              href={res.href}
+              class="group p-5 rounded-2xl border border-hairline bg-canvas-soft hover:border-primary hover:shadow-md transition dark:bg-surface dark:border-overlay-lighter flex flex-col justify-between"
+            >
+              <div>
+                {res.tag && (
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-primary dark:text-link mb-1">
+                    {res.tag}
+                  </div>
+                )}
+                <h3 class="font-bold text-base text-ink group-hover:text-primary transition-colors dark:text-on-primary">
+                  {res.title}
+                </h3>
+                <p class="mt-2 text-xs text-muted leading-relaxed line-clamp-2">
+                  {res.description}
+                </p>
+              </div>
+              <div class="mt-4 text-xs font-bold text-primary dark:text-link flex items-center gap-1">
+                <span>Read Guide</span>
+                <span>→</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <!-- AUTHOR & METHODOLOGY -->
   <AuthorBioCard />
