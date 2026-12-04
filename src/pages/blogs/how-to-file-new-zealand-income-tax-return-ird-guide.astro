@@ -1,12 +1,14 @@
 ---
 import BlogLayout from "../../layouts/BlogLayout.astro";
 
-const title = "How to File New Zealand Income Tax Return: IRD myIR, Dates, Deductions & PAYE vs Provisional Tax";
-const description = "Step-by-step guide to filing your IRD tax return in New Zealand. Covers myIR e-filing, filing deadlines, PAYE vs Provisional tax, tax credits, deductions, and top tax-saving hacks.";
+const title = "How to File an NZ IRD Tax Return (IR3 & myIR 2026)";
+const description = "File your New Zealand IRD income tax return (Form IR3) in myIR: July 7 & March 31 deadlines, IR3 vs auto-assessment, PAYE, $5k provisional tax, IETC & rebates.";
 const image = "https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=1200&q=80";
 const author = "Caleb Thorne, Senior Tax Advisory Lead";
 const authorBio = "Public accountant and tax technology advisor assisting freelancers, contractors, employees, and small businesses with IRD tax filings, myIR automation, and provisional tax strategy.";
 const canonical = "https://finsiva.com/blogs/how-to-file-new-zealand-income-tax-return-ird-guide/";
+const lastUpdated = "December 2026";
+const readTime = "14 min read";
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -14,18 +16,26 @@ const faqSchema = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "How do I file my income tax return in New Zealand?",
+      name: "What is an IR3 form in New Zealand and who needs to file it?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "<p>Most salaried employees have their tax calculated automatically by IRD via an end-of-year tax summary in their myIR portal. Individuals with additional income (freelancing, rental, business, or overseas income) file an individual tax return (Form IR3) online by logging into myIR at ird.govt.nz.</p>"
+        text: "An IR3 (Individual Income Tax Return) is the official Inland Revenue (IRD) form for New Zealand individuals who earn untaxed income alongside or outside standard PAYE salary—such as self-employed or contractor earnings, rental or Airbnb income, overseas income, or investments without full withholding. Pure PAYE salary earners normally receive an automatic income tax assessment instead of filing an IR3."
       }
     },
     {
       "@type": "Question",
-      name: "What is the tax filing deadline in New Zealand?",
+      name: "How do I file my IRD income tax return in myIR?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "<p>The New Zealand tax year ends on March 31. The standard individual tax return filing deadline is July 7. If you use a registered tax agent, your deadline is extended to March 31 of the following year under an extension of time (EOT).</p>"
+        text: "Log in to myIR at ird.govt.nz using your IRD number and password, verify your pre-populated salary, PAYE, bank interest, and KiwiSaver details, declare any sole-trader, freelance, rental, or overseas income on Form IR3, claim allowable business deductions, confirm your NZ bank account for refunds, and submit before July 7."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "What is the New Zealand tax return filing deadline?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "New Zealand's tax year runs from April 1 to March 31. If you file your own IR3 tax return, the standard IRD deadline is July 7. Taxpayers linked to a registered New Zealand tax agent typically receive an Extension of Time (EOT) until March 31 of the following year."
       }
     },
     {
@@ -33,23 +43,15 @@ const faqSchema = {
       name: "What is the difference between PAYE and Provisional Tax in NZ?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "<p>PAYE (Pay As You Earn) is deducted automatically from salary each payday. Provisional Tax applies to self-employed individuals, sole traders, contractors, and companies whose Residual Income Tax (RIT) exceeded $5,000 in the previous tax year, requiring them to pay tax in three installments across the current year.</p>"
+        text: "PAYE (Pay As You Earn) is deducted automatically by employers every payday along with the ACC Earners' Levy (1.75% for 2026/27 up to $156,641). Provisional Tax triggers for self-employed earners, contractors, and investors when Residual Income Tax (RIT) exceeds $5,000 in the prior tax year, requiring advance installments during the year."
       }
     },
     {
       "@type": "Question",
-      name: "What work-from-home deductions can remote workers claim in NZ?",
+      name: "What tax credits and deductions can NZ taxpayers claim?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "<p>Self-employed remote workers can claim a percentage of home expenses based on floor area (power, internet, heating, rates) or use the IRD telecommunication reimbursement rules ($5/week for internet). Employees reimbursed by employers receive non-taxable allowances under IRD guidelines.</p>"
-      }
-    },
-    {
-      "@type": "Question",
-      name: "What are the main IRD tax forms in New Zealand?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "<p>Key IRD tax forms include IR3 (Individual Income Tax Return), IR330 (Tax Code Declaration), IR526 (Donation Tax Credit Claim Form), and IR3NR (Non-Resident Individual Tax Return).</p>"
+        text: "Eligible taxpayers can claim the Independent Earner Tax Credit (IETC) of up to $520/year ($10/week) for incomes between $24,000 and $70,000, Working for Families Tax Credits (WFTC), and a 33.33% Donation Tax Credit (Form IR526) on approved NZ charity receipts. Self-employed workers can also deduct home-office floor-area expenses, equipment under $1,000, and accountant fees."
       }
     }
   ]
@@ -62,206 +64,203 @@ const faqSchema = {
   image={image}
   author={author}
   authorBio={authorBio}
-  lastUpdated="August 2026"
-  readTime="18 min read"
+  lastUpdated={lastUpdated}
+  readTime={readTime}
   canonical={canonical}
+  schema={faqSchema}
 >
-  <div class="mt-8 space-y-8 text-body dark:text-muted">
-    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <div class="prose prose-lg max-w-none dark:prose-invert">
+    <div class="my-6 rounded-2xl border border-primary/25 bg-primary/5 p-6 dark:border-primary/30 dark:bg-primary/10">
+      <p class="text-xs font-bold uppercase tracking-wider text-primary dark:text-link mb-2">
+        Quick Answer: Automatic Tax Assessment vs. Form IR3 in myIR
+      </p>
+      <p class="m-0 text-base text-ink dark:text-on-primary leading-relaxed">
+        The New Zealand tax year ends on <strong>March 31</strong>. If you only earn <strong>PAYE wages and NZ bank interest</strong>, Inland Revenue (IRD) usually issues an <strong>Automatic Income Tax Assessment</strong> in myIR between late May and July—no IR3 filing required. If you earn <strong>sole-trader, contractor, side-hustle, rental, or overseas income</strong>, you must file an <strong>IR3 tax return</strong> in <strong>myIR</strong> by <strong>July 7</strong> (or March 31 the next year with a registered tax agent).
+      </p>
+    </div>
 
-    <p class="text-lg leading-relaxed">
-      Filing your <strong>New Zealand income tax return with the Inland Revenue Department (IRD)</strong> has become faster and more automated thanks to IRD's online myIR platform. Whether you are a salaried employee receiving an automatic income assessment, a contractor managing provisional tax, or a remote freelancer looking for tax deductions, this guide covers deadlines, tax credits, IRD forms, and proven tax-saving strategies.
-    </p>
-
-    <div class="rounded-xl border border-hairline bg-canvas-soft p-6 dark:border-overlay-light dark:bg-surface">
-      <h2 class="text-xl font-semibold text-ink mb-3 dark:text-on-primary">Table of Contents</h2>
+    <div class="my-8 rounded-xl border border-hairline bg-canvas-soft p-6 dark:border-overlay-light dark:bg-surface not-prose">
+      <h2 class="text-xl font-semibold text-ink mb-3 dark:text-on-primary">On This Page</h2>
       <ul class="grid grid-cols-1 gap-2 sm:grid-cols-2 text-sm">
-        <li><a href="#key-dates" class="text-link hover:underline">1. NZ Tax Year & Important Filing Deadlines</a></li>
-        <li><a href="#how-to-file-myir" class="text-link hover:underline">2. Step-by-Step Guide to Filing via myIR</a></li>
-        <li><a href="#paye-vs-provisional" class="text-link hover:underline">3. PAYE vs. Provisional Tax System Structural Breakdown</a></li>
-        <li><a href="#allowable-deductions" class="text-link hover:underline">4. Allowable Deductions for Remote Workers & Freelancers</a></li>
-        <li><a href="#tax-credits-explained" class="text-link hover:underline">5. Tax Credits (IETC, WFTC, Donation Credits)</a></li>
-        <li><a href="#ird-forms-list" class="text-link hover:underline">6. Essential IRD Tax Forms (IR3, IR330, IR526)</a></li>
-        <li><a href="#tax-software-hacks" class="text-link hover:underline">7. Tax Software Options & Hacks to Reduce Tax legally</a></li>
+        <li><a href="#ir3-vs-auto" class="text-link hover:underline">1. What Is an IR3 Form vs Automatic Assessment?</a></li>
+        <li><a href="#key-dates" class="text-link hover:underline">2. NZ Tax Year &amp; IRD Filing Deadlines</a></li>
+        <li><a href="#how-to-file-myir" class="text-link hover:underline">3. Step-by-Step: Filing Your IRD Return in myIR</a></li>
+        <li><a href="#tax-brackets-2026" class="text-link hover:underline">4. NZ Income Tax Brackets &amp; ACC Levy (2026/27)</a></li>
+        <li><a href="#paye-vs-provisional" class="text-link hover:underline">5. PAYE vs. Provisional Tax ($5,000 RIT Rule)</a></li>
+        <li><a href="#deductions-credits" class="text-link hover:underline">6. Deductions, IETC ($24k–$70k), Donations &amp; KiwiSaver</a></li>
+        <li><a href="#ird-forms-list" class="text-link hover:underline">7. Essential IRD Tax Forms (IR3, IR330, IR526, IR3NR)</a></li>
         <li><a href="#faqs" class="text-link hover:underline">8. Frequently Asked Questions</a></li>
       </ul>
     </div>
 
-    <h2 id="key-dates" class="text-2xl font-semibold text-ink dark:text-on-primary">1. NZ Tax Year & Important Filing Deadlines</h2>
+    <h2 id="ir3-vs-auto" class="text-2xl font-semibold text-ink dark:text-on-primary mt-10 mb-4">1. What Is an IR3 Form vs. IRD Automatic Assessment?</h2>
     <p>
-      In New Zealand, official income tax rates and regulations are set by Parliament and administered by the <strong>Inland Revenue Department (Te Tari Taake - IRD)</strong>.
+      Many New Zealand searchers ask whether they need to submit a manual tax return to the <strong>Inland Revenue Department (Te Tari Taake – IRD)</strong>. Your filing requirement depends strictly on the type of income you received between <strong>April 1 and March 31</strong>:
     </p>
+    <ul class="list-disc pl-6 space-y-2">
+      <li><strong>No IR3 Needed (Automatic Assessment):</strong> Employees whose income came exclusively from PAYE salary/wages, KiwiSaver/PIE funds, or NZ bank interest with RWT deducted receive an automated end-of-year summary in <strong>myIR</strong>. Just verify your bank account and check if a refund or bill is due.</li>
+      <li><strong>Form IR3 Required:</strong> You must file an <strong>IR3 Individual Income Tax Return</strong> if you earned untaxed or schedular-tax income—including contracting, sole trading, Uber/Airbnb/freelance earnings, residential rental profit, overseas income/FIF, or over $200 of untaxed income.</li>
+      <li><strong>Non-Residents (Form IR3NR):</strong> If you are a non-resident for tax purposes earning NZ-sourced income (such as NZ rental property or NZ employment without full PAYE), file <strong>Form IR3NR</strong> instead of IR3.</li>
+    </ul>
 
+    <h2 id="key-dates" class="text-2xl font-semibold text-ink dark:text-on-primary mt-10 mb-4">2. New Zealand Tax Year &amp; Key IRD Deadlines</h2>
     <div class="overflow-x-auto my-4">
-      <table class="min-w-full border border-hairline text-left text-sm dark:border-overlay-lighter">
+      <table class="w-full border border-hairline text-left text-sm dark:border-overlay-lighter">
         <thead class="bg-canvas-soft font-semibold text-ink dark:bg-surface dark:text-on-primary">
           <tr>
-            <th class="border p-3">Key Event / Deadline</th>
-            <th class="border p-3">Date</th>
-            <th class="border p-3">Who Must Comply</th>
+            <th class="border border-hairline dark:border-overlay-lighter p-3">Key Event / Obligation</th>
+            <th class="border border-hairline dark:border-overlay-lighter p-3">Date</th>
+            <th class="border border-hairline dark:border-overlay-lighter p-3">Who Must Comply</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-hairline dark:divide-overlay-lighter">
-          <tr><td class="p-3 font-medium">Tax Year Start</td><td class="p-3">April 1</td><td class="p-3">All taxpayers</td></tr>
-          <tr><td class="p-3 font-medium">Tax Year End</td><td class="p-3 font-bold text-primary">March 31</td><td class="p-3">All taxpayers</td></tr>
-          <tr><td class="p-3 font-medium">Automatic Tax Summaries (PTS) Issued</td><td class="p-3">May 20 – June 30</td><td class="p-3">PAYE Employees</td></tr>
-          <tr><td class="p-3 font-medium">Standard IR3 Tax Filing Deadline</td><td class="p-3 font-bold text-red-600 dark:text-red-400">July 7</td><td class="p-3">Individuals filing self-assessed IR3</td></tr>
-          <tr><td class="p-3 font-medium">Extension of Time (EOT) Deadline</td><td class="p-3">March 31 (following year)</td><td class="p-3">Taxpayers using a registered Tax Agent</td></tr>
-          <tr><td class="p-3 font-medium">Terminal Tax Due Date</td><td class="p-3">February 7 / April 7</td><td class="p-3">Taxpayers with tax balance due</td></tr>
+          <tr><td class="p-3 font-medium">NZ Tax Year Period</td><td class="p-3 font-semibold">April 1 – March 31</td><td class="p-3">All individuals, contractors, and sole traders</td></tr>
+          <tr><td class="p-3 font-medium">Automatic Income Tax Assessments</td><td class="p-3">Late May – July</td><td class="p-3">PAYE salary &amp; wage earners in myIR</td></tr>
+          <tr><td class="p-3 font-medium">Standard IR3 Filing Deadline</td><td class="p-3 font-bold text-rose-600 dark:text-rose-400">July 7</td><td class="p-3">Self-filing individuals (no registered tax agent)</td></tr>
+          <tr><td class="p-3 font-medium">KiwiSaver Gov't Contribution Cutoff</td><td class="p-3">June 30 (year runs July 1–June 30)</td><td class="p-3">Eligible KiwiSaver members contributing ≥ $1,042.86</td></tr>
+          <tr><td class="p-3 font-medium">Tax Agent Extension (EOT)</td><td class="p-3">March 31 (following year)</td><td class="p-3">Taxpayers linked to an IRD-registered tax agent</td></tr>
+          <tr><td class="p-3 font-medium">Terminal Tax Payment Due</td><td class="p-3">February 7 (April 7 with agent)</td><td class="p-3">Taxpayers with remaining tax payable</td></tr>
         </tbody>
       </table>
     </div>
 
-    <p>Estimate your final tax liability using our free <a href="/countries/new-zealand/income-tax/income-tax-calculator/" class="text-link hover:underline">New Zealand Income Tax Calculator</a>.</p>
-
-    <h2 id="how-to-file-myir" class="text-2xl font-semibold text-ink dark:text-on-primary">2. Step-by-Step Guide to Filing via myIR</h2>
+    <h2 id="how-to-file-myir" class="text-2xl font-semibold text-ink dark:text-on-primary mt-10 mb-4">3. Step-by-Step: Filing Your IRD Return in myIR</h2>
     <p>
-      The IRD's online portal, <strong>myIR</strong>, streamlines the tax process. For most wage earners, filing is zero-effort because IRD issues an automatic income assessment.
+      Whether confirming an automatic assessment or filing Form IR3, all personal returns are submitted digitally through IRD's secure <strong>myIR</strong> portal:
     </p>
-
-    <div class="my-6 rounded-lg border border-hairline bg-canvas p-6 dark:border-overlay-lighter dark:bg-surface text-sm space-y-3">
-      <h3 class="text-base font-semibold text-ink dark:text-on-primary">Filing an IR3 Return Step-by-Step:</h3>
-      <ol class="list-decimal pl-5 space-y-2">
-        <li><strong>Log in to myIR:</strong> Access your account at <code>ird.govt.nz</code> using your IRD number and password.</li>
-        <li><strong>Review Income Details:</strong> IRD automatically pre-populates your salary, PAYE tax withheld, bank interest, and dividend figures reported by employers and financial institutions.</li>
-        <li><strong>Add Business / Rental Income:</strong> Enter self-employed turnover, sole-trader contractor earnings, Airbnb/rental income, or foreign investment earnings.</li>
-        <li><strong>Claim Allowable Deductions:</strong> Subtract eligible business expenses, WFH costs, or professional fees.</li>
-        <li><strong>Submit Return:</strong> Confirm bank details for automatic direct-credit tax refunds.</li>
+    <div class="my-6 rounded-xl border border-hairline bg-canvas-soft p-6 dark:border-overlay-lighter dark:bg-surface text-sm space-y-3">
+      <h3 class="text-base font-semibold text-ink dark:text-on-primary mt-0">How to Complete Your myIR / IR3 Return:</h3>
+      <ol class="list-decimal pl-5 space-y-2 m-0">
+        <li><strong>Sign in to myIR:</strong> Visit the official <code>ird.govt.nz</code> website and log in using your IRD user ID and password.</li>
+        <li><strong>Verify Pre-Populated Income:</strong> Check employer PAYE wages, schedular payments (WT tax), NZ bank interest, and dividends already loaded by IRD.</li>
+        <li><strong>Enter Non-PAYE Income (IR3):</strong> Declare sole-trader revenue, side-hustle earnings (Uber, Airbnb, freelance), net residential property rental, or foreign income.</li>
+        <li><strong>Claim Allowable Expenses &amp; Tax Credits:</strong> Deduct verified business/home-office expenses, apply for IETC if eligible, and upload charitable donation receipts under Form IR526 for your 33.33% credit.</li>
+        <li><strong>Review Result &amp; Confirm Bank Details:</strong> Check whether you receive a refund (paid directly to your NZ bank account) or owe terminal tax by February 7.</li>
       </ol>
     </div>
 
-    <h2 id="paye-vs-provisional" class="text-2xl font-semibold text-ink dark:text-on-primary">3. PAYE vs. Provisional Tax System Structural Breakdown</h2>
+    <h2 id="tax-brackets-2026" class="text-2xl font-semibold text-ink dark:text-on-primary mt-10 mb-4">4. Official New Zealand Income Tax Brackets &amp; ACC Levy (2026/27)</h2>
     <p>
-      Comparing Pay As You Earn (PAYE) and Provisional Tax highlights structural differences in New Zealand taxation:
+      New Zealand applies marginal tax rates across five income bands—meaning each rate applies only to the dollars earned within that band—plus the statutory <strong>ACC Earners' Levy</strong> (<strong>1.75%</strong> for 2026/27 up to maximum liable earnings of <strong>$156,641</strong>, capped at <strong>$2,741.22</strong>; up from 1.67% in 2025/26):
     </p>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
-      <div class="rounded-xl border border-hairline bg-canvas-soft p-5 dark:border-overlay-light dark:bg-surface text-sm">
-        <h4 class="font-bold text-ink dark:text-on-primary mb-2 text-base">PAYE System (Employees)</h4>
-        <ul class="list-disc pl-5 space-y-1">
-          <li>Deducted at source by employer every pay cycle.</li>
-          <li>Matches tax liability continuously throughout the year.</li>
-          <li>Minimal end-of-year filing requirement for single-job earners.</li>
-          <li>Includes ACC Earners' Levy automatically.</li>
+    <div class="overflow-x-auto my-4">
+      <table class="w-full border border-hairline text-left text-sm dark:border-overlay-lighter">
+        <thead class="bg-canvas-soft font-semibold text-ink dark:bg-surface dark:text-on-primary">
+          <tr>
+            <th class="border border-hairline dark:border-overlay-lighter p-3">Taxable Income Band (NZD)</th>
+            <th class="border border-hairline dark:border-overlay-lighter p-3">Income Tax Rate</th>
+            <th class="border border-hairline dark:border-overlay-lighter p-3">Tax Notes</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-hairline dark:divide-overlay-lighter">
+          <tr><td class="p-3 font-medium">$0 – $15,600</td><td class="p-3 font-bold text-emerald-600 dark:text-emerald-400">10.5%</td><td class="p-3">Max $1,638 tax on first $15,600</td></tr>
+          <tr><td class="p-3 font-medium">$15,601 – $53,500</td><td class="p-3 font-bold text-primary dark:text-link">17.5%</td><td class="p-3">Main middle-income PAYE band</td></tr>
+          <tr><td class="p-3 font-medium">$53,501 – $78,100</td><td class="p-3 font-bold text-primary dark:text-link">30.0%</td><td class="p-3">Applies to income between $53.5k and $78.1k</td></tr>
+          <tr><td class="p-3 font-medium">$78,101 – $180,000</td><td class="p-3 font-bold text-amber-600 dark:text-amber-400">33.0%</td><td class="p-3">Senior salaried and contractor band</td></tr>
+          <tr><td class="p-3 font-medium">Over $180,000</td><td class="p-3 font-bold text-rose-600 dark:text-rose-400">39.0%</td><td class="p-3">Top marginal individual rate</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Want to model exact PAYE, ACC Earners' Levy, and net pay for 2026/27? Run your salary through our <a href="/countries/new-zealand/income-tax/income-tax-calculator/" class="text-link hover:underline font-semibold">New Zealand Income Tax Calculator</a>.
+    </p>
+
+    <h2 id="paye-vs-provisional" class="text-2xl font-semibold text-ink dark:text-on-primary mt-10 mb-4">5. PAYE vs. Provisional Tax ($5,000 RIT Threshold)</h2>
+    <p>
+      Comparing PAYE and Provisional Tax helps contractors and dual-income earners avoid unexpected Year 2 tax bills:
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6 not-prose">
+      <div class="rounded-xl border border-hairline bg-canvas-soft p-5 dark:border-overlay-lighter dark:bg-surface text-sm">
+        <h3 class="font-bold text-ink dark:text-on-primary mb-2 text-base">PAYE System (Wage &amp; Salary Earners)</h3>
+        <ul class="list-disc pl-5 space-y-1.5 text-body dark:text-muted">
+          <li>Deducted at source by your employer each pay cycle using your IR330 tax code (e.g., M, M SL, S, SH).</li>
+          <li>Includes the 1.75% ACC Earners' Levy (2026/27) and any student loan deductions automatically.</li>
+          <li>Minimal end-of-year action needed unless you also earn side income.</li>
         </ul>
       </div>
-      <div class="rounded-xl border border-hairline bg-canvas-soft p-5 dark:border-overlay-light dark:bg-surface text-sm">
-        <h4 class="font-bold text-ink dark:text-on-primary mb-2 text-base">Provisional Tax (Business / Freelancers)</h4>
-        <ul class="list-disc pl-5 space-y-1">
-          <li>Triggers if Residual Income Tax (RIT) exceeds <strong>$5,000</strong>.</li>
-          <li>Paid in advance across 3 installments (Aug 28, Jan 28, May 7).</li>
-          <li>Requires cash flow planning and estimation methods (Standard, Estimation, AIM).</li>
-          <li>Subject to Use-of-Money Interest (UOMI) if underpaid.</li>
+      <div class="rounded-xl border border-hairline bg-canvas-soft p-5 dark:border-overlay-lighter dark:bg-surface text-sm">
+        <h3 class="font-bold text-ink dark:text-on-primary mb-2 text-base">Provisional Tax (Sole Traders &amp; Business)</h3>
+        <ul class="list-disc pl-5 space-y-1.5 text-body dark:text-muted">
+          <li>Triggers if your prior year's <strong>Residual Income Tax (RIT) exceeded $5,000</strong>.</li>
+          <li>Paid across 3 installments (typically August 28, January 28, May 7 for March 31 balance dates).</li>
+          <li>Can be calculated via Standard (prior year + 5%), Estimation, Ratio, or AIM (accounting software) methods.</li>
         </ul>
       </div>
     </div>
 
-    <h2 id="allowable-deductions" class="text-2xl font-semibold text-ink dark:text-on-primary">4. Allowable Deductions for Remote Workers & Freelancers</h2>
+    <h2 id="deductions-credits" class="text-2xl font-semibold text-ink dark:text-on-primary mt-10 mb-4">6. Deductions, IETC ($24k–$70k), Donations &amp; KiwiSaver Updates</h2>
     <p>
-      If you are self-employed, a sole trader, or an independent contractor in NZ, you can deduct expenses incurred in generating taxable income:
+      Make sure you use current thresholds when reviewing deductions and government credits in myIR:
     </p>
-    <ul class="list-disc pl-6 space-y-2">
-      <li><strong>Home Office / WFH Expenses:</strong> Deduct a proportion of rent, power, heating, and internet calculated by office floor space ratio (e.g. 15% of dedicated home space).</li>
-      <li><strong>Work Tools & Equipment:</strong> Laptops, monitors, office chairs, and software subscriptions under $1,000 can be claimed immediately; items over $1,000 are depreciated.</li>
-      <li><strong>Professional Expenses:</strong> Accounting fees, legal advice, professional body memberships, and income protection insurance.</li>
+    <ul class="list-disc pl-6 space-y-3">
+      <li><strong>Independent Earner Tax Credit (IETC):</strong> Provides up to <strong>$10 per week ($520/year)</strong> for individuals earning between <strong>$24,000 and $70,000</strong> (phasing out smoothly between $66,001 and $70,000), provided you do not receive Working for Families, NZ Super, or an income-tested benefit.</li>
+      <li><strong>Donation Tax Credit (Form IR526):</strong> Upload receipts directly in myIR to claim a <strong>33.33% tax credit</strong> on cash donations of $5 or more made to IRD-approved New Zealand charities and schools.</li>
+      <li><strong>KiwiSaver Government Contribution:</strong> The annual government contribution pays 25 cents per $1 contributed between July 1 and June 30, up to a maximum of <strong>$260.72</strong> when you contribute at least <strong>$1,042.86</strong> of your own funds. Default employee/employer KiwiSaver rates also stepped up to <strong>3.5%</strong> (with a temporary 3% option where eligible).</li>
+      <li><strong>Self-Employed Deductions:</strong> Sole traders and contractors can deduct business-use vehicle costs (IRD kilometre rate or logbook), dedicated home-office expenses (proportion of power, internet, rent/rates by floor area), software subscriptions, and immediate write-offs for low-value business assets under $1,000.</li>
     </ul>
 
-    <h2 id="tax-credits-explained" class="text-2xl font-semibold text-ink dark:text-on-primary">5. Tax Credits (IETC, WFTC, Donation Credits)</h2>
-    <p>
-      New Zealand offers valuable tax credits that directly reduce your final tax bill:
-    </p>
-    <ul class="list-disc pl-6 space-y-2">
-      <li><strong>Independent Earner Tax Credit (IETC):</strong> A tax credit of <strong>$10 per week ($520 per year)</strong> for individuals earning between $24,000 and $48,000 who do not receive Working for Families or government benefits.</li>
-      <li><strong>Working for Families Tax Credits (WFTC):</strong> Income-tested financial assistance for families with dependent children, including the Family Tax Credit and In-Work Tax Credit.</li>
-      <li><strong>Donation Tax Credit (Form IR526):</strong> Claim a <strong>33.33% tax refund</strong> on donations over $5 made to approved NZ charities and schools.</li>
-    </ul>
-
-    <h2 id="ird-forms-list" class="text-2xl font-semibold text-ink dark:text-on-primary">6. Essential IRD Tax Forms (IR3, IR330, IR526)</h2>
-    <div class="overflow-x-auto">
-      <table class="min-w-full border border-hairline text-left text-sm dark:border-overlay-lighter">
+    <h2 id="ird-forms-list" class="text-2xl font-semibold text-ink dark:text-on-primary mt-10 mb-4">7. Essential IRD Tax Forms Summary</h2>
+    <div class="overflow-x-auto my-4">
+      <table class="w-full border border-hairline text-left text-sm dark:border-overlay-lighter">
         <thead class="bg-canvas-soft font-semibold text-ink dark:bg-surface dark:text-on-primary">
           <tr>
-            <th class="border p-3">Form Code</th>
-            <th class="border p-3">Form Name</th>
-            <th class="border p-3">Purpose & Who Should Use It</th>
+            <th class="border border-hairline dark:border-overlay-lighter p-3">Form Code</th>
+            <th class="border border-hairline dark:border-overlay-lighter p-3">Form Name</th>
+            <th class="border border-hairline dark:border-overlay-lighter p-3">Who Must Use It</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-hairline dark:divide-overlay-lighter">
-          <tr><td class="p-3 font-mono font-semibold">IR3</td><td class="p-3">Individual Income Tax Return</td><td class="p-3">For individuals earning business, freelance, rental, or overseas income.</td></tr>
-          <tr><td class="p-3 font-mono font-semibold">IR330</td><td class="p-3">Tax Code Declaration</td><td class="p-3">Completed by employees to notify employers of their correct tax code.</td></tr>
-          <tr><td class="p-3 font-mono font-semibold">IR526</td><td class="p-3">Tax Credit Claim Form</td><td class="p-3">Claim 33.33% refund on charitable donations.</td></tr>
-          <tr><td class="p-3 font-mono font-semibold">IR3NR</td><td class="p-3">Non-Resident Tax Return</td><td class="p-3">Filed by non-residents earning NZ-sourced income.</td></tr>
+          <tr><td class="p-3 font-mono font-semibold">IR3</td><td class="p-3">Individual Income Tax Return</td><td class="p-3">Self-employed, sole traders, contractors, rental owners, or anyone with untaxed/overseas income.</td></tr>
+          <tr><td class="p-3 font-mono font-semibold">IR330</td><td class="p-3">Tax Code Declaration</td><td class="p-3">Employees declaring primary/secondary tax codes (M, ME, S, SH, etc.) to an employer.</td></tr>
+          <tr><td class="p-3 font-mono font-semibold">IR330C</td><td class="p-3">Tax Rate Notification (Schedular)</td><td class="p-3">Independent contractors choosing a tailored or standard schedular withholding rate (WT).</td></tr>
+          <tr><td class="p-3 font-mono font-semibold">IR526</td><td class="p-3">Tax Credit Claim Form</td><td class="p-3">Claiming the 33.33% refund on eligible charitable or school donations.</td></tr>
+          <tr><td class="p-3 font-mono font-semibold">IR3NR</td><td class="p-3">Non-Resident Individual Return</td><td class="p-3">Non-resident taxpayers earning taxable NZ-sourced income.</td></tr>
         </tbody>
       </table>
     </div>
 
-    <h2 id="tax-software-hacks" class="text-2xl font-semibold text-ink dark:text-on-primary">7. Tax Software Options & Hacks to Reduce Tax legally</h2>
-    <h3 class="text-xl font-semibold text-ink dark:text-on-primary">Best Tax Software for NZ Residents:</h3>
-    <ul class="list-disc pl-6 space-y-2">
-      <li><strong>Hnry:</strong> Automated tax agent service designed specifically for sole traders and contractors; automatically calculates, deducts, and pays PAYE, GST, and provisional tax.</li>
-      <li><strong>Xero / MYOB:</strong> Industry standard cloud accounting software for small businesses and self-employed individuals.</li>
-      <li><strong>myIR (Direct):</strong> Free, official IRD portal for submitting annual returns.</li>
-    </ul>
-
-    <h3 class="text-xl font-semibold text-ink dark:text-on-primary">Top Hacks to Save Income Tax in NZ:</h3>
-    <ol class="list-decimal pl-6 space-y-2">
-      <li><strong>Maximize Donation Tax Credits:</strong> Keep all donation receipts to claim a 33.33% cash refund.</li>
-      <li><strong>Claim Home Office Costs:</strong> Ensure all eligible home space and utility proportions are accounted for if working self-employed.</li>
-      <li><strong>Structure KiwiSaver Contributions:</strong> Ensure you contribute at least $1,042.86 annually to receive the government contribution of $521.43.</li>
-    </ol>
-
-    <h2 id="faqs" class="text-2xl font-semibold text-ink dark:text-on-primary">8. Frequently Asked Questions</h2>
-    <div class="space-y-4">
+    <h2 id="faqs" class="text-2xl font-semibold text-ink dark:text-on-primary mt-12 mb-6">8. Frequently Asked Questions</h2>
+    <div class="space-y-6">
       <div>
-        <h3 class="text-lg font-semibold text-ink dark:text-on-primary">How do I file my income tax return in New Zealand?</h3>
-        <p>Log in to myIR at ird.govt.nz, review your pre-populated income, enter additional income or deductions, and submit.</p>
+        <h3 class="text-lg font-semibold text-ink dark:text-on-primary">What is an IR3 form in New Zealand and who needs to file it?</h3>
+        <p class="text-body mt-2">An IR3 (Individual Income Tax Return) is the official IRD form for individuals earning income outside standard PAYE salary—such as contracting, freelancing, rental property profit, or overseas income. Regular PAYE employees normally receive an Automatic Income Tax Assessment in myIR instead.</p>
       </div>
       <div>
-        <h3 class="text-lg font-semibold text-ink dark:text-on-primary">What is the tax filing deadline in New Zealand?</h3>
-        <p>The deadline is July 7 following the end of the tax year on March 31 (or March 31 next year if using a tax agent).</p>
+        <h3 class="text-lg font-semibold text-ink dark:text-on-primary">How do I file my IRD income tax return in myIR?</h3>
+        <p class="text-body mt-2">Log in to myIR at ird.govt.nz, review pre-populated salary, PAYE, and bank interest figures, declare any extra business, rental, or foreign income on Form IR3, claim eligible expenses or credits, and submit before July 7.</p>
       </div>
       <div>
-        <h3 class="text-lg font-semibold text-ink dark:text-on-primary">What is the difference between PAYE and Provisional Tax?</h3>
-        <p>PAYE is withheld weekly/monthly by employers. Provisional tax is paid in 3 installments by business owners/contractors earning >$5,000 RIT.</p>
+        <h3 class="text-lg font-semibold text-ink dark:text-on-primary">What is the New Zealand tax return filing deadline?</h3>
+        <p class="text-body mt-2">New Zealand's tax year ends on March 31. The standard self-filing IR3 deadline is July 7, while taxpayers linked to a registered NZ tax agent generally get an Extension of Time until March 31 of the following year.</p>
+      </div>
+      <div>
+        <h3 class="text-lg font-semibold text-ink dark:text-on-primary">What is the difference between PAYE and Provisional Tax in NZ?</h3>
+        <p class="text-body mt-2">PAYE is deducted automatically by employers from every paycheck alongside the 1.75% ACC Earners' Levy (2026/27). Provisional Tax applies if your prior year's Residual Income Tax (RIT) exceeded $5,000, splitting current-year tax payments into three installments.</p>
+      </div>
+      <div>
+        <h3 class="text-lg font-semibold text-ink dark:text-on-primary">What tax credits and deductions can NZ taxpayers claim?</h3>
+        <p class="text-body mt-2">Eligible earners can claim the Independent Earner Tax Credit ($24,000–$70,000 income band, up to $520/year), Working for Families Tax Credits, and a 33.33% Donation Tax Credit via Form IR526, while sole traders can deduct business expenses and home-office floor-area costs.</p>
       </div>
     </div>
 
-    <div class="mt-12 rounded-xl border border-hairline bg-canvas-soft p-6 dark:border-overlay-light dark:bg-surface">
-      <h3 class="text-xl font-semibold text-ink mb-3 dark:text-on-primary">Explore Related New Zealand Tax Guides & Calculators</h3>
-      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 text-sm">
-        <a href="/countries/new-zealand/income-tax/income-tax-calculator/" class="text-link hover:underline font-medium">NZ Income Tax Calculator</a>
-        <a href="/blogs/new-zealand-income-tax-rates-brackets-2025-2026/" class="text-link hover:underline font-medium">NZ Tax Rates & Brackets Guide</a>
-        <a href="/blogs/new-zealand-income-tax-for-expats-foreigners-non-residents/" class="text-link hover:underline font-medium">Is NZ a Tax Haven? Guide</a>
-        <a href="/blogs/new-zealand-income-tax-for-expats-foreigners-non-residents/" class="text-link hover:underline font-medium">NZ Expat & Foreigner Tax Guide</a>
-        <a href="/blogs/new-zealand-tax-treaties-us-australia-uk-canada-comparison/" class="text-link hover:underline font-medium">NZ Tax Treaties & Comparison</a>
-        <a href="/blogs/nz-corporate-business-family-trust-tax-guide/" class="text-link hover:underline font-medium">Income Tax Act 2007 & Rental Tax</a>
-        <a href="/countries/new-zealand/" class="text-link hover:underline font-medium">Finsiva New Zealand Hub</a>
-      </div>
-    </div>
-  </div>
-
-    <!-- Related Interactive Calculators Section -->
-    <div class="my-10 rounded-2xl border border-hairline bg-canvas-soft p-6 sm:p-8 dark:border-overlay-lighter dark:bg-surface">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-        <div>
-          <span class="text-xs font-bold text-primary uppercase tracking-wider mb-1 block">Instant Tax Calculations</span>
-          <h3 class="text-xl font-bold text-ink dark:text-on-primary">Need Exact Figures? Use Related Calculators</h3>
-          <p class="text-sm text-muted mt-1">Don't rely on estimates. Use our free, updated interactive tax calculators configured for New Zealand:</p>
-        </div>
+    <!-- Related Interactive Calculators & NZ Guides -->
+    <div class="my-10 rounded-2xl border border-hairline bg-canvas-soft p-6 sm:p-8 dark:border-overlay-lighter dark:bg-surface not-prose">
+      <div class="mb-6">
+        <span class="text-xs font-bold text-primary uppercase tracking-wider mb-1 block">New Zealand Tax Calculators &amp; Guides</span>
+        <h3 class="text-xl font-bold text-ink dark:text-on-primary mt-0">Calculate Your NZ Tax &amp; Explore Related Guides</h3>
+        <p class="text-sm text-muted mt-1 mb-0">Estimate PAYE, ACC levy, GST, and contractor take-home pay before submitting your IR3 return:</p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
         <a href="/countries/new-zealand/income-tax/income-tax-calculator/" class="group rounded-xl border border-hairline bg-canvas p-5 transition-all hover:border-primary hover:shadow-md dark:border-overlay-lighter dark:bg-surface flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between text-xs font-semibold text-primary mb-1.5">
-              <span class="flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
-                Interactive Calculator
-              </span>
+              <span>Interactive Calculator</span>
               <span class="text-muted text-[11px] font-normal">New Zealand</span>
             </div>
             <h4 class="font-bold text-ink dark:text-on-primary group-hover:text-primary transition-colors text-base">NZ Income Tax Calculator</h4>
-            <p class="text-xs text-muted mt-1.5 leading-relaxed">Calculate PAYE, ACC earner levy, and net take-home pay for myIR filing.</p>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">Calculate PAYE, ACC earners' levy, and net take-home pay for myIR reconciliation.</p>
           </div>
           <div class="mt-4 pt-3 border-t border-hairline dark:border-overlay-lighter flex items-center justify-between text-xs font-semibold text-primary">
             <span>Calculate Now</span>
@@ -271,14 +270,11 @@ const faqSchema = {
         <a href="/countries/new-zealand/gst/gst-calculator/" class="group rounded-xl border border-hairline bg-canvas p-5 transition-all hover:border-primary hover:shadow-md dark:border-overlay-lighter dark:bg-surface flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between text-xs font-semibold text-primary mb-1.5">
-              <span class="flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-primary inline-block"></span>
-                Interactive Calculator
-              </span>
+              <span>Interactive Calculator</span>
               <span class="text-muted text-[11px] font-normal">New Zealand</span>
             </div>
-            <h4 class="font-bold text-ink dark:text-on-primary group-hover:text-primary transition-colors text-base">NZ GST Calculator</h4>
-            <p class="text-xs text-muted mt-1.5 leading-relaxed">Calculate 15% GST for sole trader and contractor return reconciliation.</p>
+            <h4 class="font-bold text-ink dark:text-on-primary group-hover:text-primary transition-colors text-base">NZ GST Calculator (15%)</h4>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">Compute 15% GST-inclusive and exclusive amounts for sole-trader and contractor returns.</p>
           </div>
           <div class="mt-4 pt-3 border-t border-hairline dark:border-overlay-lighter flex items-center justify-between text-xs font-semibold text-primary">
             <span>Calculate Now</span>
@@ -287,13 +283,14 @@ const faqSchema = {
         </a>
       </div>
 
-      <div class="mt-6 pt-4 border-t border-hairline dark:border-overlay-lighter flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-muted">
-        <span>Looking for other New Zealand tax categories or allowances?</span>
-        <a href="/countries/new-zealand/" class="font-semibold text-primary hover:underline flex items-center gap-1">
-          Explore all New Zealand Tax Tools & Guides &rarr;
-        </a>
+      <div class="pt-4 border-t border-hairline dark:border-overlay-lighter grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+        <a href="/blogs/new-zealand-income-tax-rates-brackets-2025-2026/" class="text-link hover:underline font-medium">NZ Tax Rates &amp; Brackets Guide &rarr;</a>
+        <a href="/blogs/nz-secondary-income-uber-side-hustle-tax-guide/" class="text-link hover:underline font-medium">Side-Hustle, Uber &amp; Contractor Tax &rarr;</a>
+        <a href="/blogs/new-zealand-income-tax-for-expats-foreigners-non-residents/" class="text-link hover:underline font-medium">NZ Expat &amp; Non-Resident Tax Guide &rarr;</a>
+        <a href="/blogs/nz-corporate-business-family-trust-tax-guide/" class="text-link hover:underline font-medium">NZ Business, Trust &amp; Rental Tax &rarr;</a>
+        <a href="/blogs/new-zealand-tax-treaties-us-australia-uk-canada-comparison/" class="text-link hover:underline font-medium">NZ Double Tax Treaties Guide &rarr;</a>
+        <a href="/countries/new-zealand/faqs/" class="text-link hover:underline font-medium">New Zealand Tax FAQs Hub &rarr;</a>
       </div>
     </div>
-
-
+  </div>
 </BlogLayout>
