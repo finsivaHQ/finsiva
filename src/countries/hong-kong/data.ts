@@ -66,7 +66,7 @@ const taxCategories: TaxCategory[] = [
     description: "Tax on property transactions and certain legal documents in Hong Kong.",
     overview: "Stamp duty is payable on property transactions and certain documents. Scale 2 rates apply: flat HK$100 for properties up to HK$4M, then progressive rates up to 4.25%.",
     calculators: [
-      { slug: "hk-property-stamp-duty-calculator", name: "HK Property Stamp Duty Calculator", description: "Calculate Hong Kong property stamp duty including AVD and BSD.", isPopular: true },
+      { slug: "hk-property-stamp-duty-calculator", name: "Hong Kong Property Stamp Duty Calculator", description: "Calculate Hong Kong property stamp duty under IRD Scale 2 AVD (HK$100 up to HK$4M, 0% BSD/SSD, marginal relief, and 2026 luxury rates).", isPopular: true },
       { slug: "stamp-duty-calculator", name: "Stamp Duty Calculator", description: "Estimate stamp duty for Hong Kong property purchases." },
       { slug: "rental-stamp-duty-calculator", name: "Rental Stamp Duty Calculator", description: "Calculate stamp duty on rental agreements and leases in Hong Kong." },
       { slug: "first-registration-tax-calculator", name: "First Registration Tax Calculator", description: "Calculate first registration tax for Hong Kong vehicles." }
@@ -200,7 +200,7 @@ export const hongKong: Country = {
     { slug: "salaries-tax-calculator", name: "Salaries Tax Calculator", category: "salaries-tax" },
     { slug: "hk-net-salary-calculator", name: "HK Net Salary Calculator", category: "salaries-tax" },
     { slug: "profits-tax-calculator", name: "Profits Tax Calculator", category: "profits-tax" },
-    { slug: "hk-property-stamp-duty-calculator", name: "HK Property Stamp Duty Calculator", category: "stamp-duty" },
+    { slug: "hk-property-stamp-duty-calculator", name: "Hong Kong Property Stamp Duty Calculator", category: "stamp-duty" },
     { slug: "property-tax-calculator", name: "Property Tax Calculator", category: "property-tax" }
   ],
   salaryCalculators: [

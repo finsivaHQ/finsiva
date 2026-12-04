@@ -117,12 +117,12 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "description": "Accurate HK profits tax computation for corporations (8.25%/16.5%) and unincorporated firms (7.5%/15%) under Inland Revenue Ordinance."
   },
   "hong-kong-stamp-duty-hk-property-stamp-duty-calculator": {
-    "title": "Hong Kong Property Stamp Duty Calculator: Scale 2 AVD Rates 2026",
-    "description": "Calculate residential and commercial property stamp duty in Hong Kong. Scale 2 Ad Valorem Stamp Duty (AVD) rates from HK$100 to 4.25% after cooling measure cancellation."
+    "title": "Hong Kong Property Stamp Duty Calculator 2026 (IRD Scale 2)",
+    "description": "Calculate Hong Kong property stamp duty (IRD Scale 2 AVD) for 2025/2026: HK$100 up to HK$4M, 0% BSD/SSD, marginal relief, and 6.5% luxury rates over HK$100M."
   },
   "hong-kong-stamp-duty-stamp-duty-calculator": {
-    "title": "Hong Kong Stamp Duty Calculator 2026 | Scale 2 AVD Property Rates",
-    "description": "Calculate Hong Kong residential property stamp duty (AVD Scale 2) across all consideration bands from HK$100 flat to 4.25% top tier."
+    "title": "Hong Kong General & Stock Stamp Duty Calculator (Cap. 117)",
+    "description": "Calculate general Hong Kong Cap. 117 stamp duty and 0.10% stock transfer contract notes, plus links to residential property and lease calculators."
   },
   "hong-kong-stamp-duty-rental-stamp-duty-calculator": {
     "title": "Hong Kong Rental Stamp Duty Calculator 2026: Tenancy Lease Rates",

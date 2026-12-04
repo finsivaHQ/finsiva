@@ -2426,22 +2426,23 @@ export const taxRules: TaxRule[] = [
     countrySlug: "hong-kong",
     categorySlug: "stamp-duty",
     calculatorSlug: "hk-property-stamp-duty-calculator",
-    name: "HK Property Stamp Duty Calculator",
-    description: "Calculate Hong Kong property stamp duty including AVD and BSD.",
+    name: "Hong Kong Property Stamp Duty Calculator",
+    description: "Calculate Hong Kong property stamp duty under IRD Scale 2 AVD (HK$100 up to HK$4M, 0% BSD/SSD, and 2026 luxury rates).",
     inputs: [
       { id: "propertyPrice", label: "Property Price (HKD)", type: "number", required: true, placeholder: "Enter property price", validation: { min: 0, step: 1000 } },
       { id: "buyerType", label: "Buyer Type", type: "select", required: true, defaultValue: "citizen", options: [ { value: "citizen", label: "Hong Kong Citizen / PR" }, { value: "non_pr", label: "Non-PR Individual" }, { value: "company", label: "Company" } ] },
       { id: "propertyType", label: "Property Type", type: "select", required: true, defaultValue: "residential", options: [ { value: "residential", label: "Residential" }, { value: "commercial", label: "Commercial" } ] }
     ],
     outputs: [
-      { id: "stampDuty", label: "Stamp Duty", format: "currency", description: "BSD / AVD" },
+      { id: "stampDuty", label: "Stamp Duty", format: "currency", description: "Scale 2 AVD (0% BSD/SSD)" },
+      { id: "effectiveRate", label: "Effective Rate", format: "percentage", description: "Duty as % of property price" },
       { id: "totalCost", label: "Total Cost", format: "currency", description: "Property price + stamp duty" }
     ],
     formulas: [
-      { id: "hk_stamp_prop", name: "Property Stamp Duty", formula: "Scale 2: Flat $100 up to $4M, 1.5% $4-4.5M, 2.25% $4.5-6M, 3% $6-9M, 3.75% $9-20M, 4.25% above $20M", description: "Residential property rates" }
+      { id: "hk_stamp_prop", name: "Property Stamp Duty (IRD Scale 2 AVD)", formula: "Flat HK$100 up to HK$4M; 1.5%–4.25% up to HK$100M; 6.5% residential above HK$100M (marginal relief applies)", description: "Cap. 117 Scale 2 rates for residential and commercial properties (0% BSD/SSD)" }
     ],
     examples: [
-      { title: "HK$5,000,000 Residential, Citizen, 2025/26", inputs: { propertyPrice: 5000000, buyerType: "citizen", propertyType: "residential" }, outputs: { stampDuty: 87500, totalCost: 5087500 }, explanation: "Scale 2: $100 + 1.5%x$500k + 2.25%x$500k + 3%x$500k = $87,500." }
+      { title: "HK$5,000,000 Residential Property (Scale 2 AVD, 2026)", inputs: { propertyPrice: 5000000, buyerType: "citizen", propertyType: "residential" }, outputs: { stampDuty: 112500, effectiveRate: 2.25, totalCost: 5112500 }, explanation: "Under IRD Scale 2 AVD, HK$5,000,000 sits in the HK$4,935,481–HK$6,000,000 band at 2.25% = HK$112,500 stamp duty." }
     ]
   },
   // Hong Kong - Rental Stamp Duty Calculator

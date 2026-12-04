@@ -1826,11 +1826,12 @@ const calcWebAppSchema = {
 
       function calcHKStampDuty() {
         var price = getInput('propertyPrice') || 0;
+        var propType = getInput('propertyType') || 'residential';
         var duty = 0;
-        if (price <= 3000000) {
+        if (price <= 4000000) {
           duty = 100;
-        } else if (price <= 3528240) {
-          duty = 100 + (price - 3000000) * 0.10;
+        } else if (price <= 4323780) {
+          duty = 100 + (price - 4000000) * 0.20;
         } else if (price <= 4500000) {
           duty = price * 0.015;
         } else if (price <= 4935480) {
@@ -1841,14 +1842,18 @@ const calcWebAppSchema = {
           duty = 135000 + (price - 6000000) * 0.10;
         } else if (price <= 9000000) {
           duty = price * 0.03;
-        } else if (price <= 10076920) {
+        } else if (price <= 10080000) {
           duty = 270000 + (price - 9000000) * 0.10;
         } else if (price <= 20000000) {
           duty = price * 0.0375;
         } else if (price <= 21739120) {
           duty = 750000 + (price - 20000000) * 0.10;
-        } else {
+        } else if (price <= 100000000 || propType !== 'residential') {
           duty = price * 0.0425;
+        } else if (price <= 109574470) {
+          duty = 4250000 + (price - 100000000) * 0.30;
+        } else {
+          duty = price * 0.065;
         }
         var rate = price > 0 ? (duty / price * 100) : 0;
         setOutput('stampDuty', duty, 'currency');
