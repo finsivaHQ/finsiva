@@ -48,12 +48,14 @@ const itemListSchema = category.calculators && category.calculators.length > 0 ?
     "url": `https://finsiva.com/countries/${country.slug}/${category.slug}/${calc.slug}/`
   }))
 } : undefined;
+const seoTaxYear = /\b202[4-9]\b/.test(country.taxYear) ? country.taxYear : "2026";
+const catH1 = category.name.toLowerCase().includes(country.name.toLowerCase()) ? category.name : `${country.name} ${category.name}`;
 ---
 
 <CountryLayout
   schema={faqSchema}
   itemListSchema={itemListSchema}
-  title={`${country.name} ${category.name} ${country.taxYear}`}
+  title={`${country.name} ${category.name} ${seoTaxYear}`}
   description={`Comprehensive guide to ${country.name} ${category.name} for ${country.taxYear}. ${category.description}`}
   canonical={`https://finsiva.com/countries/${country.slug}/${category.slug}/`}
   breadcrumbs={[
@@ -64,7 +66,7 @@ const itemListSchema = category.calculators && category.calculators.length > 0 ?
 >
   <div class="mb-8 text-center flex flex-col items-center">
     <h1 class="text-3xl sm:text-4xl font-extrabold text-ink dark:text-on-primary tracking-tight text-center">
-      <span data-i18n="category.name">{category.name}</span>
+      <span>{catH1}</span>
     </h1>
     <p class="mt-2 text-base sm:text-lg text-body dark:text-muted text-center max-w-3xl">
       <span data-i18n="category.description">{category.description}</span>

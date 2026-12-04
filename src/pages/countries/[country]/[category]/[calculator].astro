@@ -407,7 +407,26 @@ const isThinContent = !rule && !content;
 
 const customSeo = calculatorSeoMap[ruleId];
 
-const pageTitle = customSeo?.title || `${country.name} ${calculator.name} ${country.taxYear}: Slabs, Rates & Net Calculation`;
+const seoTaxYear = /\b202[4-9]\b/.test(country.taxYear) ? country.taxYear : "2026";
+const countryAliases: Record<string, string[]> = {
+  "united-states": ["united states", "u.s.", "us ", "federal", "irs", "fica"],
+  "united-kingdom": ["united kingdom", "uk ", "hmrc", "paye", "ev "],
+  "hong-kong": ["hong kong", "hk ", "hk$", "mpf", "frt"],
+  "singapore": ["singapore", "sg ", "iras", "cpf"],
+  "india": ["india", "cbdt", "tds"],
+  "malaysia": ["malaysia", "lhdn", "sst", "pcb"],
+  "indonesia": ["indonesia", "pph", "ppn"],
+  "pakistan": ["pakistan", "fbr", "sindh", "islamabad", "pta"],
+  "philippines": ["philippines", "bir", "train"],
+  "new-zealand": ["new zealand", "nz "]
+};
+const hasCountryContext = (name: string) => {
+  const lower = name.toLowerCase();
+  return (countryAliases[country.slug] || [country.name.toLowerCase()]).some(a => lower.includes(a));
+};
+const calcH1 = hasCountryContext(calculator.name) ? calculator.name : `${country.name} ${calculator.name}`;
+
+const pageTitle = customSeo?.title || `${country.name} ${calculator.name} ${seoTaxYear}: Slabs, Rates & Net Calculation`;
 const pageDescription = customSeo?.description || `Calculate your ${country.name} ${calculator.name.toLowerCase()} for the ${country.taxYear} tax year. ${calculator.description}`;
 const calcCanonical = `https://finsiva.com/countries/${country.slug}/${category.slug}/${calculator.slug}/`;
 
@@ -460,7 +479,7 @@ const calcWebAppSchema = {
     <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
     <div class="absolute left-0 right-0 top-0 -z-10 m-auto h-[310px] w-[310px] rounded-full bg-primary/20 opacity-50 blur-[100px] dark:bg-primary/10"></div>
     <div class="relative z-10 max-w-3xl mx-auto text-center flex flex-col items-center">
-      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-ink dark:text-on-primary text-center" data-i18n={calculator.name}>{calculator.name}</h1>
+      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-ink dark:text-on-primary text-center" data-i18n={calcH1}>{calcH1}</h1>
       <p class="mt-4 text-lg text-body dark:text-muted text-center max-w-2xl" data-i18n={calculator.description}>{calculator.description}</p>
     </div>
   </div>

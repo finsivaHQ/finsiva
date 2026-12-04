@@ -14,7 +14,6 @@ export default defineConfig({
     lastmod: new Date(),
     filter: (page) => {
       if (page.includes('/405') || page.includes('/404')) return false;
-      if (page.endsWith('/malaysia') || page.endsWith('/malaysia/')) return false;
       const isNoIndex = noIndexPages.some(noIndexPage => page.includes(noIndexPage));
       if (isNoIndex) return false;
       return true;
