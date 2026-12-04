@@ -2,6 +2,7 @@ export interface RichCalculatorSection {
   title: string;
   html?: string;
   text?: string;
+  steps?: string[];
 }
 
 export interface RichFAQItem {

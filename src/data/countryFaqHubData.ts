@@ -314,7 +314,9 @@ export const countryFaqHubs: Record<string, CountryFaqHub> = {
         ]
       },
       {
-        
+        slug: "property-and-cgt",
+        name: "Landlord Section 24 & Capital Gains Tax",
+        description: "UK buy-to-let mortgage interest restrictions, Capital Gains Tax allowances, and 60-day residential property reporting.",
         faqs: [
           {
             question: "What is Section 24 mortgage interest relief restriction for landlords?",

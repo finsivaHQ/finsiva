@@ -4,8 +4,8 @@ const taxCategories: TaxCategory[] = [
   {
     slug: "income-tax",
     name: "Income Tax",
-    description: "Individual and corporate income tax in the UK.",
-    overview: "Personal allowance up to £12,570. Basic rate 20%, higher rate 40%, additional rate 45%.",
+    description: "Individual income tax, PAYE tax codes, Scottish vs. England bands, and Self Assessment in the United Kingdom.",
+    overview: "UK Income Tax is administered by HM Revenue & Customs (HMRC) across the April 6 to April 5 tax year. In England, Wales, and Northern Ireland, earners receive a £12,570 tax-free Personal Allowance before paying 20% Basic Rate (£12,571–£50,270), 40% Higher Rate (£50,271–£125,140), and 45% Additional Rate (over £125,140), whereas Scotland applies a six-band progressive schedule (19% Starter Rate up to 48% Top Rate). Income above £100,000 triggers a £1 allowance reduction for every £2 earned—creating an effective 60% marginal tax band between £100,000 and £125,140. Salaried employees pay tax automatically via PAYE, while sole traders, company directors, and landlords file annual Self Assessment returns.",
     calculators: [
       { slug: "income-tax-calculator", name: "Income Tax Calculator", description: "Calculate your UK income tax." }
     ],
@@ -13,11 +13,15 @@ const taxCategories: TaxCategory[] = [
       { slug: "tax-residency-guide", title: "Tax Residency Guide", description: "Understanding UK tax residency and domicile rules.", url: "/knowledge/tax-residency-explained/" },
       { slug: "uk-income-tax-rates-brackets-guide", title: "UK Income Tax Rates & Brackets Guide", description: "Complete breakdown of UK tax bands, personal allowance, and PAYE tax calculation.", url: "/blogs/uk-income-tax-rates-brackets-salary-take-home-guide/" },
       { slug: "uk-expat-foreign-income-tax-guide", title: "UK Expat & Foreign Income Tax Guide", description: "Tax rules for US expats, foreign income, double tax treaties, and non-residents.", url: "/blogs/uk-expat-tax-guide-foreigners-non-residents-us-expats/" },
-      { slug: "uk-capital-gains-rental-property-tax-guide", title: "UK Capital Gains & Rental Property Guide", description: "Tax rules for property sales, buy-to-let mortgage relief, and rental income.", url: "/blogs/uk-capital-gains-tax-rental-income-property-guide/" },
+      { slug: "uk-capital-gains-rental-property-tax-guide", title: "UK Capital Gains & Rental Property Guide", description: "Tax rules for property sales, buy-to-let mortgage relief, and rental income.", url: "/blogs/uk-capital-gains-tax-rental-property-guide/" },
       { slug: "uk-self-assessment-freelancer-dividend-tax-guide", title: "UK Self Assessment & Freelancer Guide", description: "Tax guide for sole traders, freelancers, company directors, and dividend tax.", url: "/blogs/uk-self-assessment-sole-trader-dividend-corporate-tax-guide/" }
     ],
     faqs: [
-      { question: "What is the personal allowance?", answer: "£12,570 for 2024/25 - income below this is tax-free." }
+      { question: "What is the UK Personal Allowance for 2025/2026?", answer: "The standard UK Personal Allowance is £12,570 (frozen through April 2028), meaning the first £12,570 of taxable income is taxed at 0%. It tapers by £1 for every £2 earned above £100,000 and reaches £0 at £125,140." },
+      { question: "Why is income between £100,000 and £125,140 taxed at an effective 60% rate?", answer: "On income between £100,000 and £125,140, you pay 40% Higher Rate Income Tax plus lose £1 of your £12,570 tax-free Personal Allowance for every £2 earned (adding another 20% effective tax). Workplace pension salary sacrifice or SIPP contributions can reduce adjusted net income back below £100,000." },
+      { question: "Do Scotland and England have different UK income tax bands?", answer: "Yes. England, Wales, and Northern Ireland use three main bands (20%, 40%, 45%). Scotland sets devolved non-savings income tax rates across six bands (19% Starter, 20% Basic, 21% Intermediate, 42% Higher, 45% Advanced, and 48% Top above £125,140)." },
+      { question: "What is the difference between PAYE and UK Self Assessment?", answer: "PAYE (Pay As You Earn) deducts Income Tax and National Insurance automatically from employee payslips using HMRC tax codes (such as 1257L). Self Assessment (SA100) is required for self-employed sole traders earning over £1,000, company directors with untaxed dividends, landlords, and taxpayers with untaxed foreign or investment income." },
+      { question: "How are UK dividend income and savings interest taxed above the Personal Allowance?", answer: "Dividends benefit from a £500 tax-free Dividend Allowance before facing 8.75% (Basic), 33.75% (Higher), or 39.35% (Additional) dividend rates. Savings interest also gets a £1,000 Personal Savings Allowance for Basic Rate taxpayers (£500 for Higher Rate taxpayers, £0 for Additional Rate)." }
     ]
   },
   {
