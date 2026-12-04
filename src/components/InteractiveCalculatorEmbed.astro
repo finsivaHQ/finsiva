@@ -91,6 +91,7 @@ const currency = getCurrency(currencyCode);
                 id={`${input.id}-${instanceId}`}
                 data-input-key={input.id}
                 autocomplete="off"
+                value={input.defaultValue !== undefined ? String(input.defaultValue) : undefined}
                 placeholder={input.placeholder}
                 class="w-full rounded-lg border border-hairline bg-canvas-soft p-2.5 text-sm text-ink focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary dark:border-overlay-lighter dark:bg-surface dark:text-on-primary"
               />
@@ -302,6 +303,105 @@ const currency = getCurrency(currencyCode);
         setOutputVal('incomeTax', tax, 'currency');
         setOutputVal('effectiveRate', effectiveRate, 'percentage');
         setOutputVal('takeHomePay', Math.max(0, income - tax), 'currency');
+      } else if (ruleId === 'singapore-gst-gst-calculator') {
+        const amount = getInputVal('amount') || 0;
+        const rate = parseFloat(getInputVal('gstRate')) || 0;
+        const calcType = getInputVal('calculationType') || 'exclusive';
+        let gstAmount = 0, totalAmount = 0, netAmount = 0;
+
+        if (calcType === 'inclusive') {
+          gstAmount = amount - (amount / (1 + rate));
+          netAmount = amount / (1 + rate);
+          totalAmount = amount;
+        } else {
+          gstAmount = amount * rate;
+          netAmount = amount;
+          totalAmount = amount * (1 + rate);
+        }
+
+        setOutputVal('gstAmount', gstAmount, 'currency');
+        setOutputVal('totalAmount', totalAmount, 'currency');
+        setOutputVal('netAmount', netAmount, 'currency');
+      } else if (ruleId === 'hong-kong-salaries-tax-salaries-tax-calculator') {
+        const income = getInputVal('annualIncome') || 0;
+        const mpfRaw = parseFloat(getInputVal('mpfContributions'));
+        const mpf = Math.min(isNaN(mpfRaw) ? (income * 0.05) : mpfRaw, 18000);
+        const marital = getInputVal('maritalStatus') || 'single';
+        const children = parseInt(getInputVal('dependentChildren')) || 0;
+        const allowance = marital === 'married' ? 264000 : 132000;
+        const childAllowance = Math.min(Math.max(children, 0), 9) * 130000;
+        const allowances = allowance + childAllowance;
+        const net = Math.max(0, income - mpf - allowances);
+
+        const brackets = [[50000, 0.02], [100000, 0.06], [150000, 0.10], [200000, 0.14], [Infinity, 0.17]];
+        let prev = 0, progressive = 0;
+        for (const [lim, r] of brackets) {
+          if (net <= prev) break;
+          progressive += (Math.min(net, lim) - prev) * r;
+          prev = lim;
+        }
+        const netBeforeAllowances = Math.max(0, income - mpf);
+        const standard = netBeforeAllowances <= 5000000
+          ? netBeforeAllowances * 0.15
+          : (5000000 * 0.15 + (netBeforeAllowances - 5000000) * 0.16);
+        const tax = Math.min(progressive, standard);
+        const effRate = income > 0 ? (tax / income) * 100 : 0;
+
+        setOutputVal('totalIncome', income, 'currency');
+        setOutputVal('allowances', allowances, 'currency');
+        setOutputVal('netChargeableIncome', net, 'currency');
+        setOutputVal('salariesTax', tax, 'currency');
+        setOutputVal('effectiveRate', effRate, 'percentage');
+        setOutputVal('takeHomePay', Math.max(0, income - tax), 'currency');
+      } else if (ruleId === 'indonesia-income-tax-income-tax-calculator') {
+        const income = getInputVal('annualIncome') || 0;
+        const ptkp = 54000000;
+        const taxableIncome = Math.max(0, income - ptkp);
+        const brackets = [[60000000, 0.05], [250000000, 0.15], [500000000, 0.25], [5000000000, 0.30], [Infinity, 0.35]];
+        let prev = 0, tax = 0;
+        for (const [lim, r] of brackets) {
+          if (taxableIncome <= prev) break;
+          tax += (Math.min(taxableIncome, lim) - prev) * r;
+          prev = lim;
+        }
+        const effRate = income > 0 ? (tax / income) * 100 : 0;
+
+        setOutputVal('incomeTax', tax, 'currency');
+        setOutputVal('effectiveRate', effRate, 'percentage');
+      } else if (ruleId === 'pakistan-income-tax-income-tax-calculator') {
+        const income = getInputVal('annualIncome') || 0;
+        const brackets = [[600000, 0.00], [1200000, 0.01], [2200000, 0.11], [3200000, 0.20], [4100000, 0.25], [5600000, 0.29], [7000000, 0.32], [Infinity, 0.35]];
+        let prev = 0, tax = 0;
+        for (const [lim, r] of brackets) {
+          if (income <= prev) break;
+          tax += (Math.min(income, lim) - prev) * r;
+          prev = lim;
+        }
+        const effRate = income > 0 ? (tax / income) * 100 : 0;
+
+        setOutputVal('taxableIncome', income, 'currency');
+        setOutputVal('incomeTax', tax, 'currency');
+        setOutputVal('effectiveRate', effRate, 'percentage');
+      } else if (ruleId === 'pakistan-vehicle-tax-vehicle-tax-calculator') {
+        const cc = getInputVal('engineCapacity') || 0;
+        const province = getInputVal('province') || 'punjab';
+        const vtype = getInputVal('vehicleType') || 'car';
+        let tax = 0;
+        if (vtype === 'motorcycle') {
+          tax = 1500;
+        } else if (vtype === 'truck') {
+          tax = cc <= 2000 ? 5500 : cc <= 4000 ? 9500 : 15000;
+        } else {
+          if (cc < 1000) tax = 1200;
+          else if (cc <= 1300) tax = province === 'sindh' ? 3000 : province === 'kpk' ? 2200 : 2500;
+          else if (cc <= 1500) tax = province === 'sindh' ? 5500 : province === 'kpk' ? 4000 : 4500;
+          else if (cc <= 1600) tax = province === 'sindh' ? 7000 : province === 'kpk' ? 5500 : 6000;
+          else if (cc <= 1800) tax = province === 'sindh' ? 9500 : province === 'kpk' ? 7500 : 8500;
+          else if (cc <= 2000) tax = province === 'sindh' ? 16000 : province === 'kpk' ? 12000 : 14000;
+          else if (cc <= 2500) tax = province === 'sindh' ? 25000 : province === 'kpk' ? 18000 : 22000;
+          else tax = province === 'sindh' ? 40000 : province === 'kpk' ? 30000 : 35000;
+        }
+        setOutputVal('vehicleTax', tax, 'currency');
       } else {
         const amount = getInputVal('amount') || getInputVal('annualIncome') || 0;
         setOutputVal('totalAmount', amount, 'currency');
