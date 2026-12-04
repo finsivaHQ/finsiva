@@ -262,6 +262,46 @@ const currency = getCurrency(currencyCode);
         setOutputVal('vatAmount', vatAmount, 'currency');
         setOutputVal('totalAmount', totalAmount, 'currency');
         setOutputVal('netAmount', netAmount, 'currency');
+      } else if (ruleId === 'singapore-income-tax-income-tax-calculator') {
+        const income = getInputVal('annualIncome') || 0;
+        const resident = getInputVal('residentStatus') !== 'non_resident';
+        const donations = parseFloat(getInputVal('donations')) || 0;
+        const taxableIncome = (resident && donations > 0) ? Math.max(0, income - donations * 2.5) : income;
+
+        function sgProgressiveTax(amt) {
+          const tiers = [
+            [20000, 0],
+            [30000, 0.02],
+            [40000, 0.035],
+            [80000, 0.07],
+            [120000, 0.115],
+            [160000, 0.15],
+            [200000, 0.18],
+            [240000, 0.19],
+            [280000, 0.195],
+            [320000, 0.20],
+            [500000, 0.22],
+            [1000000, 0.23],
+            [Infinity, 0.24]
+          ];
+          let prev = 0;
+          let total = 0;
+          for (const [limit, rate] of tiers) {
+            if (amt <= prev) break;
+            total += (Math.min(amt, limit) - prev) * rate;
+            prev = limit;
+          }
+          return total;
+        }
+
+        const tax = resident
+          ? sgProgressiveTax(taxableIncome)
+          : Math.max(taxableIncome * 0.15, sgProgressiveTax(taxableIncome));
+        const effectiveRate = income > 0 ? (tax / income) * 100 : 0;
+
+        setOutputVal('incomeTax', tax, 'currency');
+        setOutputVal('effectiveRate', effectiveRate, 'percentage');
+        setOutputVal('takeHomePay', Math.max(0, income - tax), 'currency');
       } else {
         const amount = getInputVal('amount') || getInputVal('annualIncome') || 0;
         setOutputVal('totalAmount', amount, 'currency');
