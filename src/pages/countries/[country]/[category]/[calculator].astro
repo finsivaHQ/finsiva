@@ -475,22 +475,12 @@ const calcWebAppSchema = {
   {calcFaqSchema && (
     <script type="application/ld+json" set:html={JSON.stringify(calcFaqSchema)} slot="head" />
   )}
-  <div class="relative overflow-hidden rounded-2xl bg-canvas p-8 sm:p-12 mb-8 border border-hairline shadow-sm dark:bg-surface dark:border-overlay-lighter">
-    <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-    <div class="absolute left-0 right-0 top-0 -z-10 m-auto h-[310px] w-[310px] rounded-full bg-primary/20 opacity-50 blur-[100px] dark:bg-primary/10"></div>
-    <div class="relative z-10 max-w-3xl mx-auto text-center flex flex-col items-center">
-      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-ink dark:text-on-primary text-center" data-i18n={calcH1}>{calcH1}</h1>
-      <p class="mt-4 text-lg text-body dark:text-muted text-center max-w-2xl" data-i18n={calculator.description}>{calculator.description}</p>
-    </div>
-  </div>
+  <header class="mt-2 mb-5 text-center max-w-3xl mx-auto">
+    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-ink dark:text-on-primary text-center" data-i18n={calcH1}>{calcH1}</h1>
+    <p class="mt-1.5 text-sm sm:text-base text-body dark:text-muted text-center max-w-2xl mx-auto" data-i18n={calculator.description}>{calculator.description}</p>
+  </header>
 
-  <div class="mb-6 flex flex-wrap items-center justify-center gap-3 text-sm text-muted dark:text-muted">
-    <span class="tag tag-primary">{country.name}</span>
-    <span class="tag">{category.name}</span>
-    <span class="tag">Tax Period: {country.taxYear || "2025/26"}</span>
-  </div>
-
-  <div class="mx-auto max-w-7xl mt-6">
+  <div class="mx-auto max-w-7xl mt-4">
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
     <div class="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-24">
       <div class="rounded-2xl border border-hairline bg-canvas p-6 shadow-sm dark:border-overlay-lighter dark:bg-surface/50 backdrop-blur-sm">
@@ -685,7 +675,13 @@ const calcWebAppSchema = {
   </div>
 </div>
 
-  <section id="calc-overview" class="mt-12" aria-labelledby="overview-heading">
+  <div class="mt-8 mb-4 flex flex-wrap items-center justify-center gap-3 text-sm text-muted dark:text-muted">
+    <span class="tag tag-primary">{country.name}</span>
+    <span class="tag">{category.name}</span>
+    <span class="tag">Tax Period: {country.taxYear || "2025/26"}</span>
+  </div>
+
+  <section id="calc-overview" class="mt-8" aria-labelledby="overview-heading">
     <h2 id="overview-heading" class="text-2xl font-semibold text-ink mb-6 dark:text-on-primary" set:html={mergedContent.overview.title}></h2>
     <div class="rounded-xl border border-hairline bg-canvas p-6 dark:border-overlay-lighter dark:bg-surface">
       <div class="prose max-w-none text-body dark:text-muted space-y-4 dark:prose-invert dark:text-body" set:html={mergedContent.overview.html}></div>
