@@ -25,10 +25,13 @@ const glossaryCollection = defineCollection({
   loader: glob({ base: "./src/content/glossary", pattern: "**/*.md" }),
   schema: z.object({
     term: z.string(),
+    seoTitle: z.string().optional(),
+    seoDescription: z.string().optional(),
     pronunciation: z.string().optional(),
     category: z.string(),
     definition: z.string(),
     examples: z.array(z.string()).optional().default([]),
+    faqs: z.array(z.object({ question: z.string(), answer: z.string() })).optional().default([]),
     relatedGuides: z.array(z.string()).optional().default([]),
     relatedCalculators: z.array(z.string()).optional().default([]),
     relatedGlossary: z.array(z.string()).optional().default([]),
