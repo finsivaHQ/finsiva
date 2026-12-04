@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg_imagesguidesunitedstates" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1736"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <pattern id="grid_imagesguidesunitedstates" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg_imagesguidesunitedstates)"/>
+  <rect width="1200" height="630" fill="url(#grid_imagesguidesunitedstates)"/>
+  <rect x="28" y="28" width="1144" height="574" rx="22" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="64" y="58" width="212" height="32" rx="16" fill="#f87171" fill-opacity="0.16" stroke="#f87171" stroke-opacity="0.45"/>
+  <text x="82" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#f87171" letter-spacing="1.6">US IRS TAX GUIDE</text>
+  <text x="1136" y="79" text-anchor="end" font-family="sans-serif" font-size="14" font-weight="700" fill="#dbeafe">finsiva.com</text>
+  <text x="64" y="135" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="38" font-weight="800" fill="#ffffff">Self-Employment vs S-Corp Payroll Strategy</text>
+  <text x="64" y="187" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" fill="#dbeafe">Compare 15.3% SE tax on 92.35% earnings vs W-2 reasonable compensation.</text>
+  
+  
+    <rect x="64" y="268" width="516" height="228" rx="16" fill="#13224a" stroke="#f87171" stroke-width="2"/>
+    <text x="92" y="308" font-family="sans-serif" font-size="14" font-weight="700" fill="#f87171" letter-spacing="1.5">KEY PILLAR 01</text>
+    <text x="92" y="352" font-family="sans-serif" font-size="30" font-weight="800" fill="#ffffff">15.3% SE</text>
+    <text x="92" y="394" font-family="sans-serif" font-size="17" fill="#dbeafe">92.35% Net Earnings Base</text>
+    <rect x="620" y="268" width="516" height="228" rx="16" fill="#13224a" stroke="#3b82f6" stroke-width="2"/>
+    <text x="648" y="308" font-family="sans-serif" font-size="14" font-weight="700" fill="#3b82f6" letter-spacing="1.5">KEY PILLAR 02</text>
+    <text x="648" y="352" font-family="sans-serif" font-size="30" font-weight="800" fill="#ffffff">50% Deduct</text>
+    <text x="648" y="394" font-family="sans-serif" font-size="17" fill="#dbeafe">50% Above-the-Line SE Deduction</text>
+    <circle cx="600" cy="382" r="24" fill="#0b1736" stroke="#f87171" stroke-width="2"/>
+    <text x="600" y="388" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" fill="#ffffff">VS</text>
+  <rect x="64" y="556" width="1072" height="30" rx="8" fill="#000000" fill-opacity="0.22"/>
+  <text x="82" y="576" font-family="sans-serif" font-size="13" fill="#dbeafe">Finsiva Statutory Research • Verified Tax Rules &amp; Rates • Updated 2026</text>
+</svg>

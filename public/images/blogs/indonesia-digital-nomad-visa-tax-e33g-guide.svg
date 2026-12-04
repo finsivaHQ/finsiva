@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg_blogindonesiadigitalnoma" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c1f1c"/>
+      <stop offset="100%" stop-color="#132a24"/>
+    </linearGradient>
+    <pattern id="grid_blogindonesiadigitalnoma" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg_blogindonesiadigitalnoma)"/>
+  <rect width="1200" height="630" fill="url(#grid_blogindonesiadigitalnoma)"/>
+  <rect x="28" y="28" width="1144" height="574" rx="22" fill="none" stroke="#24473e" stroke-width="2"/>
+  <rect x="64" y="58" width="223" height="32" rx="16" fill="#fb7185" fill-opacity="0.16" stroke="#fb7185" stroke-opacity="0.45"/>
+  <text x="82" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#fb7185" letter-spacing="1.6">INDONESIA DJP TAX</text>
+  <text x="1136" y="79" text-anchor="end" font-family="sans-serif" font-size="14" font-weight="700" fill="#cbd5e1">finsiva.com</text>
+  <text x="64" y="135" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="38" font-weight="800" fill="#ffffff">Indonesia Digital Nomad Tax: E33G Visa &amp;</text>
+  <text x="64" y="183" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="38" font-weight="800" fill="#ffffff">Remote Worker Guide</text>
+  <text x="64" y="235" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" fill="#cbd5e1">Complete 2026 tax guide for Bali digital nomads and E33G Remote Worker Visa</text>
+  <text x="64" y="261" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" fill="#cbd5e1">holders. 183-day rule, foreign client tax exemption, and DJP filing.</text>
+  
+  
+    <rect x="64" y="311" width="340" height="224" rx="16" fill="#102822" stroke="#24473e" stroke-width="2"/>
+    <rect x="64" y="311" width="340" height="6" rx="3" fill="#fb7185"/>
+    <text x="88" y="359" font-family="sans-serif" font-size="14" font-weight="700" fill="#fb7185" letter-spacing="1.2">STATUTORY FOCUS</text>
+    <text x="88" y="403" font-family="sans-serif" font-size="28" font-weight="800" fill="#ffffff">5%</text>
+    <text x="88" y="443" font-family="sans-serif" font-size="16" fill="#cbd5e1">Quick Executive Summary:</text>
+    <text x="88" y="467" font-family="sans-serif" font-size="16" fill="#cbd5e1">E33G Digital Nomad Ta...</text>
+    <rect x="430" y="311" width="340" height="224" rx="16" fill="#102822" stroke="#24473e" stroke-width="2"/>
+    <rect x="430" y="311" width="340" height="6" rx="3" fill="#10b981"/>
+    <text x="454" y="359" font-family="sans-serif" font-size="14" font-weight="700" fill="#10b981" letter-spacing="1.2">STATUTORY FOCUS</text>
+    <text x="454" y="403" font-family="sans-serif" font-size="28" font-weight="800" fill="#ffffff">35%</text>
+    <text x="454" y="443" font-family="sans-serif" font-size="16" fill="#cbd5e1">Do E33G Remote Worker</text>
+    <text x="454" y="467" font-family="sans-serif" font-size="16" fill="#cbd5e1">Visa Holders Pay Inco...</text>
+    <rect x="796" y="311" width="340" height="224" rx="16" fill="#102822" stroke="#24473e" stroke-width="2"/>
+    <rect x="796" y="311" width="340" height="6" rx="3" fill="#22c55e"/>
+    <text x="820" y="359" font-family="sans-serif" font-size="14" font-weight="700" fill="#22c55e" letter-spacing="1.2">STATUTORY FOCUS</text>
+    <text x="820" y="403" font-family="sans-serif" font-size="28" font-weight="800" fill="#ffffff">$60,000</text>
+    <text x="820" y="443" font-family="sans-serif" font-size="16" fill="#cbd5e1">What Triggers Indonesian</text>
+    <text x="820" y="467" font-family="sans-serif" font-size="16" fill="#cbd5e1">Tax Residency for</text>
+  <rect x="64" y="556" width="1072" height="30" rx="8" fill="#000000" fill-opacity="0.22"/>
+  <text x="82" y="576" font-family="sans-serif" font-size="13" fill="#cbd5e1">Finsiva Statutory Research • Verified Tax Rules &amp; Rates • Updated 2026</text>
+</svg>

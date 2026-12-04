@@ -14,7 +14,7 @@ const taxCategories: TaxCategory[] = [
         slug: "income-tax-guide",
         title: "Complete Singapore Income Tax Guide",
         description: "Comprehensive guide to personal income tax brackets, rates, filing rules, and exemptions in Singapore.",
-        image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200&q=80",
+        image: "/images/guides/singapore/income-tax-guide.svg",
         sections: [
           {
             title: "Singapore Personal Income Tax Structure",
@@ -59,7 +59,7 @@ const taxCategories: TaxCategory[] = [
         slug: "tax-residency-guide",
         title: "Singapore Tax Residency Guide",
         description: "Determine your tax residency status, understand the 183-day rule, 60-day rule, and non-resident tax rates.",
-        image: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=1200&q=80",
+        image: "/images/guides/singapore/tax-residency-guide.svg",
         sections: [
           {
             title: "The Quantitative 183-Day Rule",
@@ -96,7 +96,7 @@ const taxCategories: TaxCategory[] = [
         slug: "corporate-tax-guide",
         title: "Singapore Corporate Income Tax Guide",
         description: "Complete overview of Singapore's 17% corporate tax rate, startup tax exemptions, CIT rebates, and ECI filing.",
-        image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=80",
+        image: "/images/guides/singapore/corporate-tax-guide.svg",
         sections: [
           {
             title: "Single-Tier Corporate Tax System",
@@ -160,7 +160,7 @@ const taxCategories: TaxCategory[] = [
         slug: "stamp-duty-guide",
         title: "Singapore Property Stamp Duty Guide",
         description: "Comprehensive guide to Buyer's Stamp Duty (BSD) and Additional Buyer's Stamp Duty (ABSD) tiers.", url: "/countries/singapore/stamp-duty/stamp-duty-calculator/",
-        image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=1200&q=80"
+        image: "/images/guides/singapore/stamp-duty-guide.svg"
       }
     ],
     faqs: [

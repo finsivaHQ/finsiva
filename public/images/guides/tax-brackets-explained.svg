@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg_mdxtaxbracketsexplained" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <pattern id="grid_mdxtaxbracketsexplained" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg_mdxtaxbracketsexplained)"/>
+  <rect width="1200" height="630" fill="url(#grid_mdxtaxbracketsexplained)"/>
+  <rect x="28" y="28" width="1144" height="574" rx="22" fill="none" stroke="#334155" stroke-width="2"/>
+  <rect x="64" y="58" width="278" height="32" rx="16" fill="#60a5fa" fill-opacity="0.16" stroke="#60a5fa" stroke-opacity="0.45"/>
+  <text x="82" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#60a5fa" letter-spacing="1.6">KNOWLEDGE CENTER GUIDE</text>
+  <text x="1136" y="79" text-anchor="end" font-family="sans-serif" font-size="14" font-weight="700" fill="#cbd5e1">finsiva.com</text>
+  <text x="64" y="135" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="38" font-weight="800" fill="#ffffff">Tax Brackets Explained</text>
+  <text x="64" y="187" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" fill="#cbd5e1">A clear, practical guide to understanding tax brackets — how they work, how to</text>
+  <text x="64" y="213" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" fill="#cbd5e1">find yours, and common mistakes to avoid.</text>
+  
+  
+    <rect x="64" y="268" width="1072" height="74" rx="14" fill="#172133" stroke="#334155" stroke-width="1.5"/>
+    <text x="88" y="296" font-family="sans-serif" font-size="16" font-weight="700" fill="#ffffff">How Tax Brackets Work</text>
+    <rect x="88" y="308" width="580" height="14" rx="7" fill="#090d16"/>
+    <rect x="88" y="308" width="203" height="14" rx="7" fill="#60a5fa"/>
+    <text x="1108" y="314" text-anchor="end" font-family="sans-serif" font-size="22" font-weight="800" fill="#60a5fa">$90,000</text>
+    <rect x="64" y="352" width="1072" height="74" rx="14" fill="#172133" stroke="#334155" stroke-width="1.5"/>
+    <text x="88" y="380" font-family="sans-serif" font-size="16" font-weight="700" fill="#ffffff">Real-World Example</text>
+    <rect x="88" y="392" width="580" height="14" rx="7" fill="#090d16"/>
+    <rect x="88" y="392" width="359" height="14" rx="7" fill="#14b8a6"/>
+    <text x="1108" y="398" text-anchor="end" font-family="sans-serif" font-size="22" font-weight="800" fill="#14b8a6">10%</text>
+    <rect x="64" y="436" width="1072" height="74" rx="14" fill="#172133" stroke="#334155" stroke-width="1.5"/>
+    <text x="88" y="464" font-family="sans-serif" font-size="16" font-weight="700" fill="#ffffff">Bracket Creep and Inflation</text>
+    <rect x="88" y="476" width="580" height="14" rx="7" fill="#090d16"/>
+    <rect x="88" y="476" width="510" height="14" rx="7" fill="#22c55e"/>
+    <text x="1108" y="482" text-anchor="end" font-family="sans-serif" font-size="22" font-weight="800" fill="#22c55e">$11,600,</text>
+  <rect x="64" y="556" width="1072" height="30" rx="8" fill="#000000" fill-opacity="0.22"/>
+  <text x="82" y="576" font-family="sans-serif" font-size="13" fill="#cbd5e1">Finsiva Statutory Research • Verified Tax Rules &amp; Rates • Updated 2026</text>
+</svg>

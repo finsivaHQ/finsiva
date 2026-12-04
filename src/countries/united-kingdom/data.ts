@@ -68,7 +68,7 @@ const taxCategories: TaxCategory[] = [
         title: "UK Electric Vehicle Tax Guide",
         description: "Complete guide to UK electric vehicle road tax (VED), BiK rates, £40k luxury car surcharge, and tax relief rules.",
         url: "/blogs/uk-electric-vehicle-tax-guide/",
-        image: "https://images.unsplash.com/photo-1563720223185-11003d516935?w=1200&q=80",
+        image: "/images/guides/united-kingdom/ev-tax-guide.svg",
         sections: [
           {
             title: "1 April 2025 Road Tax Changes",

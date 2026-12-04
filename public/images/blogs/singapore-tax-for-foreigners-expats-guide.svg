@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg_blogsingaporetaxforforei" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#1c2541"/>
+    </linearGradient>
+    <pattern id="grid_blogsingaporetaxforforei" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg_blogsingaporetaxforforei)"/>
+  <rect width="1200" height="630" fill="url(#grid_blogsingaporetaxforforei)"/>
+  <rect x="28" y="28" width="1144" height="574" rx="22" fill="none" stroke="#334155" stroke-width="2"/>
+  <rect x="64" y="58" width="245" height="32" rx="16" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="82" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#38bdf8" letter-spacing="1.6">SINGAPORE TAX GUIDE</text>
+  <text x="1136" y="79" text-anchor="end" font-family="sans-serif" font-size="14" font-weight="700" fill="#cbd5e1">finsiva.com</text>
+  <text x="64" y="135" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="38" font-weight="800" fill="#ffffff">Singapore Tax Guide for EP Holders &amp; Expats</text>
+  <text x="64" y="183" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="38" font-weight="800" fill="#ffffff">(2026)</text>
+  <text x="64" y="235" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" fill="#cbd5e1">Calculate Singapore income tax for Employment Pass (EP) holders &amp; expats in</text>
+  <text x="64" y="261" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" fill="#cbd5e1">2026: 183-day residency, 0%-24% IRAS slabs, 15% non-resident rule, SRS &amp; IR21.</text>
+  
+  
+    <rect x="64" y="311" width="516" height="228" rx="16" fill="#131e3a" stroke="#38bdf8" stroke-width="2"/>
+    <text x="92" y="351" font-family="sans-serif" font-size="14" font-weight="700" fill="#38bdf8" letter-spacing="1.5">KEY PILLAR 01</text>
+    <text x="92" y="395" font-family="sans-serif" font-size="30" font-weight="800" fill="#ffffff">0%</text>
+    <text x="92" y="437" font-family="sans-serif" font-size="17" fill="#cbd5e1">Tax Residency Rules: How IRAS</text>
+    <text x="92" y="461" font-family="sans-serif" font-size="17" fill="#cbd5e1">Classifies EP Holders &amp;</text>
+    <rect x="620" y="311" width="516" height="228" rx="16" fill="#131e3a" stroke="#ef4444" stroke-width="2"/>
+    <text x="648" y="351" font-family="sans-serif" font-size="14" font-weight="700" fill="#ef4444" letter-spacing="1.5">KEY PILLAR 02</text>
+    <text x="648" y="395" font-family="sans-serif" font-size="30" font-weight="800" fill="#ffffff">24%</text>
+    <text x="648" y="437" font-family="sans-serif" font-size="17" fill="#cbd5e1">Official IRAS Resident Tax Rates</text>
+    <text x="648" y="461" font-family="sans-serif" font-size="17" fill="#cbd5e1">(YA 2024 – YA 2026+)</text>
+    <circle cx="600" cy="425" r="24" fill="#0b132b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="600" y="431" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" fill="#ffffff">VS</text>
+  <rect x="64" y="556" width="1072" height="30" rx="8" fill="#000000" fill-opacity="0.22"/>
+  <text x="82" y="576" font-family="sans-serif" font-size="13" fill="#cbd5e1">Finsiva Statutory Research • Verified Tax Rules &amp; Rates • Updated 2026</text>
+</svg>

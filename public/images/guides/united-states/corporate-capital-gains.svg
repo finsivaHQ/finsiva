@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg_imagesguidesunitedstates" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1736"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <pattern id="grid_imagesguidesunitedstates" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg_imagesguidesunitedstates)"/>
+  <rect width="1200" height="630" fill="url(#grid_imagesguidesunitedstates)"/>
+  <rect x="28" y="28" width="1144" height="574" rx="22" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="64" y="58" width="212" height="32" rx="16" fill="#f87171" fill-opacity="0.16" stroke="#f87171" stroke-opacity="0.45"/>
+  <text x="82" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#f87171" letter-spacing="1.6">US IRS TAX GUIDE</text>
+  <text x="1136" y="79" text-anchor="end" font-family="sans-serif" font-size="14" font-weight="700" fill="#dbeafe">finsiva.com</text>
+  <text x="64" y="135" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="38" font-weight="800" fill="#ffffff">Corporate Capital Gains &amp; Section 1231 Guide</text>
+  <text x="64" y="187" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" fill="#dbeafe">How C-Corps report capital asset sales at 21% with 3-yr carrybacks / 5-yr</text>
+  <text x="64" y="213" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" fill="#dbeafe">carryforwards.</text>
+  
+  
+    <rect x="64" y="268" width="1072" height="74" rx="14" fill="#13224a" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="88" y="296" font-family="sans-serif" font-size="16" font-weight="700" fill="#ffffff">No Preferential LTCG Rate for C-Corps</text>
+    <rect x="88" y="308" width="580" height="14" rx="7" fill="#090d16"/>
+    <rect x="88" y="308" width="203" height="14" rx="7" fill="#f87171"/>
+    <text x="1108" y="314" text-anchor="end" font-family="sans-serif" font-size="22" font-weight="800" fill="#f87171">21% Rate</text>
+    <rect x="64" y="352" width="1072" height="74" rx="14" fill="#13224a" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="88" y="380" font-family="sans-serif" font-size="16" font-weight="700" fill="#ffffff">Section 1231 Business Property Rules</text>
+    <rect x="88" y="392" width="580" height="14" rx="7" fill="#090d16"/>
+    <rect x="88" y="392" width="359" height="14" rx="7" fill="#3b82f6"/>
+    <text x="1108" y="398" text-anchor="end" font-family="sans-serif" font-size="22" font-weight="800" fill="#3b82f6">Sec. 1231</text>
+    <rect x="64" y="436" width="1072" height="74" rx="14" fill="#13224a" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="88" y="464" font-family="sans-serif" font-size="16" font-weight="700" fill="#ffffff">3-Yr Carryback / 5-Yr Carryforward</text>
+    <rect x="88" y="476" width="580" height="14" rx="7" fill="#090d16"/>
+    <rect x="88" y="476" width="510" height="14" rx="7" fill="#22c55e"/>
+    <text x="1108" y="482" text-anchor="end" font-family="sans-serif" font-size="22" font-weight="800" fill="#22c55e">Sched. D</text>
+  <rect x="64" y="556" width="1072" height="30" rx="8" fill="#000000" fill-opacity="0.22"/>
+  <text x="82" y="576" font-family="sans-serif" font-size="13" fill="#dbeafe">Finsiva Statutory Research • Verified Tax Rules &amp; Rates • Updated 2026</text>
+</svg>

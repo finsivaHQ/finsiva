@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg_blogindonesiakitastaxobl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c1f1c"/>
+      <stop offset="100%" stop-color="#132a24"/>
+    </linearGradient>
+    <pattern id="grid_blogindonesiakitastaxobl" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg_blogindonesiakitastaxobl)"/>
+  <rect width="1200" height="630" fill="url(#grid_blogindonesiakitastaxobl)"/>
+  <rect x="28" y="28" width="1144" height="574" rx="22" fill="none" stroke="#24473e" stroke-width="2"/>
+  <rect x="64" y="58" width="223" height="32" rx="16" fill="#fb7185" fill-opacity="0.16" stroke="#fb7185" stroke-opacity="0.45"/>
+  <text x="82" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#fb7185" letter-spacing="1.6">INDONESIA DJP TAX</text>
+  <text x="1136" y="79" text-anchor="end" font-family="sans-serif" font-size="14" font-weight="700" fill="#cbd5e1">finsiva.com</text>
+  <text x="64" y="135" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="38" font-weight="800" fill="#ffffff">Indonesia KITAS Tax: NPWP, PPh 21 &amp; Expat</text>
+  <text x="64" y="183" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="38" font-weight="800" fill="#ffffff">Rules</text>
+  <text x="64" y="235" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" fill="#cbd5e1">Comprehensive 2026 tax guide for Indonesian KITAS holders: Working (E23) vs</text>
+  <text x="64" y="261" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" fill="#cbd5e1">Investor (E28A), NPWP registration, TER monthly withholding, and Form 1770 S.</text>
+  
+  
+    <rect x="64" y="311" width="516" height="228" rx="16" fill="#102822" stroke="#fb7185" stroke-width="2"/>
+    <text x="92" y="351" font-family="sans-serif" font-size="14" font-weight="700" fill="#fb7185" letter-spacing="1.5">KEY PILLAR 01</text>
+    <text x="92" y="395" font-family="sans-serif" font-size="30" font-weight="800" fill="#ffffff">10%</text>
+    <text x="92" y="437" font-family="sans-serif" font-size="17" fill="#cbd5e1">Quick Executive Summary: KITAS</text>
+    <text x="92" y="461" font-family="sans-serif" font-size="17" fill="#cbd5e1">Tax Compliance</text>
+    <rect x="620" y="311" width="516" height="228" rx="16" fill="#102822" stroke="#10b981" stroke-width="2"/>
+    <text x="648" y="351" font-family="sans-serif" font-size="14" font-weight="700" fill="#10b981" letter-spacing="1.5">KEY PILLAR 02</text>
+    <text x="648" y="395" font-family="sans-serif" font-size="30" font-weight="800" fill="#ffffff">IDR 10</text>
+    <text x="648" y="437" font-family="sans-serif" font-size="17" fill="#cbd5e1">Are KITAS Holders Legally</text>
+    <text x="648" y="461" font-family="sans-serif" font-size="17" fill="#cbd5e1">Required to Have an NPWP in</text>
+    <circle cx="600" cy="425" r="24" fill="#0c1f1c" stroke="#fb7185" stroke-width="2"/>
+    <text x="600" y="431" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" fill="#ffffff">VS</text>
+  <rect x="64" y="556" width="1072" height="30" rx="8" fill="#000000" fill-opacity="0.22"/>
+  <text x="82" y="576" font-family="sans-serif" font-size="13" fill="#cbd5e1">Finsiva Statutory Research • Verified Tax Rules &amp; Rates • Updated 2026</text>
+</svg>

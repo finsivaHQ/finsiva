@@ -14,7 +14,7 @@ const taxCategories: TaxCategory[] = [
         slug: "income-tax-guide",
         title: "Complete Indonesia Income Tax Guide",
         description: "Comprehensive guide to Indonesian progressive personal income tax brackets, PTKP thresholds, PPh 21 withholding, and DJP e-Filing.",
-        image: "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=1200&q=80",
+        image: "/images/guides/indonesia/income-tax-guide.svg",
         sections: [
           {
             title: "Indonesian Personal Income Tax Structure",
@@ -42,7 +42,7 @@ const taxCategories: TaxCategory[] = [
         title: "Indonesia Tax Residency Guide",
         description: "Understand the 183-day quantitative test, KITAS/KITAP rules, non-resident 20% PPh 26 tax, and tax treaties.",
         url: "/blogs/indonesia-tax-for-expats-foreigners-bali-guide/",
-        image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=1200&q=80"
+        image: "/images/guides/indonesia/tax-residency-guide.svg"
       },
       {
         slug: "digital-nomad-e33g-tax-guide",
@@ -82,7 +82,7 @@ const taxCategories: TaxCategory[] = [
         slug: "vat-guide",
         title: "Indonesia VAT (PPN) Compliance Guide",
         description: "Understanding compulsory IDR 4.8B VAT registration threshold, e-Faktur invoicing, and 11% consumption tax.", url: "/countries/indonesia/vat/vat-calculator/",
-        image: "https://images.unsplash.com/photo-1554224154-22dec7ec8818?w=1200&q=80"
+        image: "/images/guides/indonesia/payroll-pph21-guide.svg"
       }
     ],
     faqs: [

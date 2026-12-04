@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg_countrynewzealand" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#091526"/>
+      <stop offset="100%" stop-color="#112233"/>
+    </linearGradient>
+    <pattern id="grid_countrynewzealand" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg_countrynewzealand)"/>
+  <rect width="1200" height="630" fill="url(#grid_countrynewzealand)"/>
+  <rect x="28" y="28" width="1144" height="574" rx="22" fill="none" stroke="#1e3a5f" stroke-width="2"/>
+  <rect x="64" y="58" width="201" height="32" rx="16" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-opacity="0.45"/>
+  <text x="82" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#38bdf8" letter-spacing="1.6">NEW ZEALAND IRD</text>
+  <text x="1136" y="79" text-anchor="end" font-family="sans-serif" font-size="14" font-weight="700" fill="#cbd5e1">finsiva.com</text>
+  <text x="64" y="135" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="38" font-weight="800" fill="#ffffff">New Zealand IRD Tax Overview</text>
+  <text x="64" y="187" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" fill="#cbd5e1">PAYE brackets (10.5%–39%), 15% GST, ACC levy (1.75%) &amp; IR3 myIR filing.</text>
+  
+  
+    <rect x="64" y="268" width="720" height="230" rx="16" fill="#102030" stroke="#1e3a5f" stroke-width="2"/>
+    <text x="92" y="310" font-family="sans-serif" font-size="15" font-weight="700" fill="#38bdf8" letter-spacing="1.2">KEY HIGHLIGHTS</text>
+    <circle cx="102" cy="343" r="6" fill="#2dd4bf"/>
+    <text x="122" y="348" font-family="sans-serif" font-size="18" font-weight="600" fill="#f8fafc">10.5%–39% Marginal PAYE Brackets</text>
+    <circle cx="102" cy="389" r="6" fill="#38bdf8"/>
+    <text x="122" y="394" font-family="sans-serif" font-size="18" font-weight="600" fill="#f8fafc">1.75% ACC Levy &amp; Provisional Tax $5k</text>
+    <circle cx="102" cy="435" r="6" fill="#22c55e"/>
+    <text x="122" y="440" font-family="sans-serif" font-size="18" font-weight="600" fill="#f8fafc">15% GST &amp; Non-Resident Rules</text>
+    <rect x="810" y="268" width="326" height="230" rx="16" fill="#102030" stroke="#38bdf8" stroke-width="2"/>
+    <circle cx="973" cy="354" r="46" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-width="2.5"/>
+    <path d="M973 324 L1000 338 V362 C1000 380 973 390 973 390 C973 390 946 380 946 362 V338 Z" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+    <text x="973" y="438" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="800" fill="#ffffff">10.5%–39%</text>
+    <text x="973" y="466" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#cbd5e1">Finsiva Verified Reference</text>
+  <rect x="64" y="556" width="1072" height="30" rx="8" fill="#000000" fill-opacity="0.22"/>
+  <text x="82" y="576" font-family="sans-serif" font-size="13" fill="#cbd5e1">Finsiva Statutory Research • Verified Tax Rules &amp; Rates • Updated 2026</text>
+</svg>

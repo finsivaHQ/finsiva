@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg_blogmalaysiapcbtaxdeduct" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <pattern id="grid_blogmalaysiapcbtaxdeduct" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.03" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg_blogmalaysiapcbtaxdeduct)"/>
+  <rect width="1200" height="630" fill="url(#grid_blogmalaysiapcbtaxdeduct)"/>
+  <rect x="28" y="28" width="1144" height="574" rx="22" fill="none" stroke="#3b4274" stroke-width="2"/>
+  <rect x="64" y="58" width="245" height="32" rx="16" fill="#60a5fa" fill-opacity="0.16" stroke="#60a5fa" stroke-opacity="0.45"/>
+  <text x="82" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" fill="#60a5fa" letter-spacing="1.6">MALAYSIA LHDN GUIDE</text>
+  <text x="1136" y="79" text-anchor="end" font-family="sans-serif" font-size="14" font-weight="700" fill="#cbd5e1">finsiva.com</text>
+  <text x="64" y="135" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="38" font-weight="800" fill="#ffffff">Malaysia PCB Tax Calculation: Monthly</text>
+  <text x="64" y="183" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="38" font-weight="800" fill="#ffffff">Potongan Cukai Guide</text>
+  <text x="64" y="235" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" fill="#cbd5e1">Learn how Malaysia monthly PCB (Potongan Cukai Berjadual) is calculated.</text>
+  <text x="64" y="261" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" fill="#cbd5e1">Discover Form TP1 mid-year tax reliefs and avoid overpaying income tax via</text>
+  
+  
+    <rect x="64" y="311" width="336" height="220" rx="16" fill="#17203d" stroke="#3b4274" stroke-width="2"/>
+    <rect x="86" y="333" width="92" height="26" rx="13" fill="#60a5fa" fill-opacity="0.18"/>
+    <text x="132" y="351" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="#60a5fa">STEP 01</text>
+    <text x="86" y="397" font-family="sans-serif" font-size="26" font-weight="800" fill="#ffffff">100%</text>
+    <text x="86" y="435" font-family="sans-serif" font-size="16" fill="#cbd5e1">How is Monthly PCB</text>
+    <text x="86" y="459" font-family="sans-serif" font-size="16" fill="#cbd5e1">(Potongan Cukai</text>
+    <line x1="404" y1="421" x2="428" y2="421" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/>
+    <rect x="432" y="311" width="336" height="220" rx="16" fill="#17203d" stroke="#3b4274" stroke-width="2"/>
+    <rect x="454" y="333" width="92" height="26" rx="13" fill="#eab308" fill-opacity="0.18"/>
+    <text x="500" y="351" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="#eab308">STEP 02</text>
+    <text x="454" y="397" font-family="sans-serif" font-size="26" font-weight="800" fill="#ffffff">RM 4,000</text>
+    <text x="454" y="435" font-family="sans-serif" font-size="16" fill="#cbd5e1">Why is Your Monthly PCB</text>
+    <text x="454" y="459" font-family="sans-serif" font-size="16" fill="#cbd5e1">Higher Than Your Actu...</text>
+    <line x1="772" y1="421" x2="796" y2="421" stroke="#eab308" stroke-width="3" stroke-linecap="round"/>
+    <rect x="800" y="311" width="336" height="220" rx="16" fill="#17203d" stroke="#3b4274" stroke-width="2"/>
+    <rect x="822" y="333" width="92" height="26" rx="13" fill="#22c55e" fill-opacity="0.18"/>
+    <text x="868" y="351" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="800" fill="#22c55e">STEP 03</text>
+    <text x="822" y="397" font-family="sans-serif" font-size="26" font-weight="800" fill="#ffffff">RM 9,000</text>
+    <text x="822" y="435" font-family="sans-serif" font-size="16" fill="#cbd5e1">How to Reduce Monthly</text>
+    <text x="822" y="459" font-family="sans-serif" font-size="16" fill="#cbd5e1">PCB Deductions Using</text>
+  <rect x="64" y="556" width="1072" height="30" rx="8" fill="#000000" fill-opacity="0.22"/>
+  <text x="82" y="576" font-family="sans-serif" font-size="13" fill="#cbd5e1">Finsiva Statutory Research • Verified Tax Rules &amp; Rates • Updated 2026</text>
+</svg>
