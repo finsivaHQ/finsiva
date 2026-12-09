@@ -1,112 +1,91 @@
 ---
-const currentPath = Astro.url.pathname;
+import { languages, shortLangLabelMap, toStorageLangCode, type UiLocale } from "../i18n/ui";
+import { getLangFromUrl, isLocalizedCorePath, stripLocalePrefix, useTranslatedPath, useTranslations } from "../i18n/utils";
+
+const currentLang = getLangFromUrl(Astro.url);
+const t = useTranslations(currentLang);
+const translatePath = useTranslatedPath(currentLang);
+
+const currentPath = stripLocalePrefix(Astro.url.pathname);
 const isHome = currentPath === "/";
-const isCountries = currentPath.startsWith("/countries") || currentPath.startsWith("/countries/");
-const isAbout = currentPath === "/about";
-const isBlog = currentPath.startsWith("/blogs");
-const isContact = currentPath === "/contact";
-const isPrivacy = currentPath === "/privacy";
-const isTerms = currentPath === "/terms";
-const isEditorial = currentPath === "/editorial-policy";
-const isKnowledge = currentPath.startsWith("/knowledge") || currentPath.startsWith("/knowledge/");
+const isCountries = currentPath.startsWith("/countries");
 const isTools = currentPath.startsWith("/tools");
-const is404 = currentPath === "/404";
+const isSettings = currentPath.startsWith("/settings");
+
+const quickCountries = [
+  { slug: "hong-kong", flag: "🇭🇰", key: "countries.hong_kong", fallback: "Hong Kong", tags: "Salaries, Tax" },
+  { slug: "united-states", flag: "🇺🇸", key: "countries.united_states", fallback: "United States", tags: "Federal, State" },
+  { slug: "india", flag: "🇮🇳", key: "countries.india", fallback: "India", tags: "GST, Income" },
+  { slug: "singapore", flag: "🇸🇬", key: "countries.singapore", fallback: "Singapore", tags: "Income, GST" },
+  { slug: "united-kingdom", flag: "🇬🇧", key: "countries.united_kingdom", fallback: "United Kingdom", tags: "PAYE, VAT" },
+  { slug: "malaysia", flag: "🇲🇾", key: "countries.malaysia", fallback: "Malaysia", tags: "Income, SST" },
+  { slug: "pakistan", flag: "🇵🇰", key: "countries.pakistan", fallback: "Pakistan", tags: "FBR, Sales" },
+  { slug: "philippines", flag: "🇵🇭", key: "countries.philippines", fallback: "Philippines", tags: "BIR, VAT" },
+  { slug: "indonesia", flag: "🇮🇩", key: "countries.indonesia", fallback: "Indonesia", tags: "PPh, VAT" },
+  { slug: "new-zealand", flag: "🇳🇿", key: "countries.new_zealand", fallback: "New Zealand", tags: "PAYE, GST" },
+];
+
+const canUseLocalizedUrls = isLocalizedCorePath(currentPath);
 ---
 
 <header class="sticky top-0 z-50 border-b border-hairline/80 bg-surface/95 backdrop-blur-md shadow-sm dark:border-overlay-light dark:bg-canvas/95">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="flex h-16 items-center justify-between">
       <div class="flex items-center gap-4">
-        <a href="/" class="flex md:hidden items-center gap-2 font-bold text-ink dark:text-on-primary" aria-label="Finsiva Home">
-          <img
-            src="/logo.png"
-            alt="Finsiva logo"
-            class="h-8 w-8 object-contain"
-            loading="lazy" />
+        <a href={translatePath("/")} class="flex md:hidden items-center gap-2 font-bold text-ink dark:text-on-primary" aria-label="Finsiva Home">
+          <img src="/logo.png" alt="Finsiva logo" class="h-8 w-8 object-contain" loading="lazy" />
           <span class="text-base font-extrabold tracking-tight text-ink dark:text-on-primary" translate="no">Finsiva</span>
           <span class="inline-flex items-center gap-1 rounded-full border border-hairline bg-canvas-soft px-2 py-0.5 text-[10px] font-bold text-muted dark:border-overlay-light dark:bg-surface dark:text-muted">
             <span class="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true"></span>
-            Local
+            <span>{t("common.local")}</span>
           </span>
         </a>
-        <nav class="hidden md:flex items-center gap-1" aria-label="Main navigation">
-          <a href="/" class={`nav-link rounded-pill px-3.5 py-2 text-sm font-bold tracking-wide transition ${isHome ? "nav-link-active" : "text-ink dark:text-on-primary"}`} aria-current={isHome ? "page" : undefined}><span data-i18n="common.home">Home</span></a>
+        <nav class="hidden md:flex items-center gap-1" aria-label={t("nav.main_navigation")}>
+          <a href={translatePath("/")} class={`nav-link rounded-pill px-3.5 py-2 text-sm font-bold tracking-wide transition ${isHome ? "nav-link-active" : "text-ink dark:text-on-primary"}`} aria-current={isHome ? "page" : undefined}>
+            <span>{t("common.home")}</span>
+          </a>
           <div class="relative group">
-            <a href="/countries/" id="country-picker-btn" class={`nav-link rounded-pill px-3.5 py-2 text-sm font-bold tracking-wide transition inline-flex items-center gap-1 ${isCountries ? "nav-link-active" : "text-ink dark:text-on-primary"}`} aria-current={isCountries ? "page" : undefined} aria-expanded="false" aria-haspopup="true">
-              <span data-i18n="common.countries">Countries</span>
+            <a href={translatePath("/countries/")} id="country-picker-btn" class={`nav-link rounded-pill px-3.5 py-2 text-sm font-bold tracking-wide transition inline-flex items-center gap-1 ${isCountries ? "nav-link-active" : "text-ink dark:text-on-primary"}`} aria-current={isCountries ? "page" : undefined} aria-expanded="false" aria-haspopup="true">
+              <span>{t("common.countries")}</span>
               <svg class="h-3 w-3 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </a>
 
             <!-- Quick Country Selector Dropdown -->
             <div id="country-picker-menu" class="hidden group-hover:block absolute left-0 z-50 mt-1 w-64 origin-top-left rounded-xl border border-hairline bg-canvas/95 backdrop-blur-md p-2 shadow-xl dark:border-overlay-lighter dark:bg-surface/95 transition-all duration-200">
-              <div class="px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-muted dark:text-muted mb-1">Quick Select Country</div>
+              <div class="px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-muted dark:text-muted mb-1">{t("header.quick_select_country")}</div>
               <div class="grid grid-cols-1 gap-0.5 max-h-72 overflow-y-auto">
-                <a href="/countries/hong-kong/" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-sm text-ink hover:bg-canvas-soft dark:text-on-primary dark:hover:bg-overlay-light transition-colors">
-                  <span class="flex items-center gap-2"><span>🇭🇰</span> <span class="font-medium">Hong Kong</span></span>
-                  <span class="text-xs text-muted">Salaries, Tax</span>
-                </a>
-                <a href="/countries/united-states/" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-sm text-ink hover:bg-canvas-soft dark:text-on-primary dark:hover:bg-overlay-light transition-colors">
-                  <span class="flex items-center gap-2"><span>🇺🇸</span> <span class="font-medium">United States</span></span>
-                  <span class="text-xs text-muted">Federal, State</span>
-                </a>
-                <a href="/countries/india/" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-sm text-ink hover:bg-canvas-soft dark:text-on-primary dark:hover:bg-overlay-light transition-colors">
-                  <span class="flex items-center gap-2"><span>🇮🇳</span> <span class="font-medium">India</span></span>
-                  <span class="text-xs text-muted">GST, Income</span>
-                </a>
-                <a href="/countries/singapore/" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-sm text-ink hover:bg-canvas-soft dark:text-on-primary dark:hover:bg-overlay-light transition-colors">
-                  <span class="flex items-center gap-2"><span>🇸🇬</span> <span class="font-medium">Singapore</span></span>
-                  <span class="text-xs text-muted">Income, GST</span>
-                </a>
-                <a href="/countries/united-kingdom/" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-sm text-ink hover:bg-canvas-soft dark:text-on-primary dark:hover:bg-overlay-light transition-colors">
-                  <span class="flex items-center gap-2"><span>🇬🇧</span> <span class="font-medium">United Kingdom</span></span>
-                  <span class="text-xs text-muted">PAYE, VAT</span>
-                </a>
-                <a href="/countries/malaysia/" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-sm text-ink hover:bg-canvas-soft dark:text-on-primary dark:hover:bg-overlay-light transition-colors">
-                  <span class="flex items-center gap-2"><span>🇲🇾</span> <span class="font-medium">Malaysia</span></span>
-                  <span class="text-xs text-muted">Income, SST</span>
-                </a>
-                <a href="/countries/pakistan/" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-sm text-ink hover:bg-canvas-soft dark:text-on-primary dark:hover:bg-overlay-light transition-colors">
-                  <span class="flex items-center gap-2"><span>🇵🇰</span> <span class="font-medium">Pakistan</span></span>
-                  <span class="text-xs text-muted">FBR, Sales</span>
-                </a>
-                <a href="/countries/philippines/" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-sm text-ink hover:bg-canvas-soft dark:text-on-primary dark:hover:bg-overlay-light transition-colors">
-                  <span class="flex items-center gap-2"><span>🇵🇭</span> <span class="font-medium">Philippines</span></span>
-                  <span class="text-xs text-muted">BIR, VAT</span>
-                </a>
-                <a href="/countries/indonesia/" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-sm text-ink hover:bg-canvas-soft dark:text-on-primary dark:hover:bg-overlay-light transition-colors">
-                  <span class="flex items-center gap-2"><span>🇮🇩</span> <span class="font-medium">Indonesia</span></span>
-                  <span class="text-xs text-muted">PPh, VAT</span>
-                </a>
-                <a href="/countries/new-zealand/" class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-sm text-ink hover:bg-canvas-soft dark:text-on-primary dark:hover:bg-overlay-light transition-colors">
-                  <span class="flex items-center gap-2"><span>🇳🇿</span> <span class="font-medium">New Zealand</span></span>
-                  <span class="text-xs text-muted">PAYE, GST</span>
-                </a>
+                {quickCountries.map((c) => (
+                  <a href={translatePath(`/countries/${c.slug}/`)} class="flex items-center justify-between px-2.5 py-1.5 rounded-lg text-sm text-ink hover:bg-canvas-soft dark:text-on-primary dark:hover:bg-overlay-light transition-colors">
+                    <span class="flex items-center gap-2"><span>{c.flag}</span> <span class="font-medium">{t(c.key) || c.fallback}</span></span>
+                    <span class="text-xs text-muted">{c.tags}</span>
+                  </a>
+                ))}
               </div>
               <div class="mt-1 pt-1 border-t border-hairline dark:border-overlay-light text-center">
-                <a href="/countries/" class="block py-1 text-xs font-semibold text-primary hover:underline">View All 10+ Countries →</a>
+                <a href={translatePath("/countries/")} class="block py-1 text-xs font-semibold text-primary hover:underline">{t("header.view_all_countries")}</a>
               </div>
             </div>
           </div>
 
           <a
-            href="/tools/"
+            href={translatePath("/tools/")}
             class={`nav-link rounded-pill px-3.5 py-2 text-sm font-bold tracking-wide transition ${isTools ? "nav-link-active" : "text-ink dark:text-on-primary"}`}
             aria-current={isTools ? "page" : undefined}
           >
-            <span>Tools</span>
+            <span>{t("common.tools")}</span>
           </a>
         </nav>
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2">
-        <button id="search-trigger" class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm text-muted bg-canvas-soft/80 hover:bg-canvas-soft border border-hairline hover:border-brand-amber transition-all duration-150 shadow-xs cursor-pointer" aria-label="Open search (Cmd+K)" data-i18n-title="common.search">
+        <button id="search-trigger" class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm text-muted bg-canvas-soft/80 hover:bg-canvas-soft border border-hairline hover:border-brand-amber transition-all duration-150 shadow-xs cursor-pointer" aria-label={t("common.search")} title={t("common.search")}>
           <svg id="search-icon-open" class="h-4 w-4 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
           <svg id="search-icon-close" class="h-4 w-4 hidden text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-          <span class="hidden lg:inline text-muted" data-i18n="common.search">Search tools &amp; countries...</span>
+          <span class="hidden lg:inline text-muted">{t("common.search")}</span>
           <kbd class="hidden lg:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-medium text-muted bg-surface dark:bg-surface border border-hairline dark:border-overlay-light rounded"><span class="text-xs">⌘</span>K</kbd>
         </button>
 
-        <!-- Interactive Local Privacy Status Pill (jellykit.site) -->
+        <!-- Interactive Local Privacy Status Pill -->
         <div class="relative">
           <button
             type="button"
@@ -114,32 +93,32 @@ const is404 = currentPath === "/404";
             class="inline-flex items-center gap-1.5 rounded-full border border-mint-200 bg-mint-100 px-2.5 py-1.5 text-xs font-bold text-primary-dark hover:border-brand-amber transition cursor-pointer dark:border-primary/30 dark:bg-primary/20 dark:text-link"
             aria-expanded="false"
             aria-haspopup="true"
-            title="100% browser-local execution"
+            title={t("header.local_title")}
           >
             <span class="h-2 w-2 rounded-full bg-success" aria-hidden="true"></span>
-            <span>Local</span>
+            <span>{t("common.local")}</span>
           </button>
           <div
             id="local-privacy-popover"
             class="hidden absolute right-0 z-50 mt-2 w-72 rounded-xl border border-hairline bg-surface p-4 shadow-xl dark:border-overlay-lighter dark:bg-surface"
             role="region"
-            aria-label="Local browser privacy summary"
+            aria-label={t("header.local_title")}
           >
             <div class="flex items-center justify-between mb-1.5">
-              <span class="text-xs font-bold uppercase tracking-wider text-primary">100% Browser-Local</span>
-              <span class="text-[11px] font-semibold text-success">Zero Uploads</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-primary">{t("header.local_title")}</span>
+              <span class="text-[11px] font-semibold text-success">{t("header.zero_uploads")}</span>
             </div>
             <p class="text-xs text-body dark:text-muted leading-relaxed">
-              Every Finsiva calculator runs inside JavaScript on your device. No financial numbers, settings, or pins ever leave your browser.
+              {t("header.local_desc")}
             </p>
             <div class="mt-3 pt-2.5 border-t border-hairline dark:border-overlay-light flex items-center justify-between text-xs font-bold">
-              <a href="/privacy/" class="text-link hover:underline">Privacy details</a>
-              <a href="/settings/" class="text-link hover:underline">Manage local data &rarr;</a>
+              <a href={translatePath("/privacy/")} class="text-link hover:underline">{t("header.privacy_details")}</a>
+              <a href={translatePath("/settings/")} class="text-link hover:underline">{t("header.manage_local_data")}</a>
             </div>
           </div>
         </div>
 
-        <!-- Language Switcher ("Language : EN" like jellykit.site) -->
+        <!-- Astro i18n Language Switcher (Localized URLs with Hreflang parity) -->
         <div class="relative">
           <button
             type="button"
@@ -147,114 +126,129 @@ const is404 = currentPath === "/404";
             class="inline-flex items-center gap-1 rounded-full border border-hairline bg-canvas-soft/80 px-2.5 py-1.5 text-xs font-bold text-ink hover:border-brand-amber transition cursor-pointer dark:border-overlay-light dark:bg-surface dark:text-on-primary"
             aria-expanded="false"
             aria-haspopup="true"
-            aria-label="Select language"
+            aria-label={t("common.select_language")}
           >
-            <span class="hidden sm:inline text-muted font-medium">Language :</span>
-            <span id="lang-label">EN</span>
+            <span class="hidden sm:inline text-muted font-medium">{t("header.language_prefix")}</span>
+            <span id="lang-label">{shortLangLabelMap[currentLang]}</span>
             <svg id="lang-chevron" class="h-3 w-3 text-muted transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </button>
           <div
             id="lang-menu"
             class="hidden absolute right-0 z-50 mt-2 w-56 rounded-xl border border-hairline bg-surface p-2 shadow-xl dark:border-overlay-lighter dark:bg-surface"
             role="menu"
-            aria-label="Language options"
+            aria-label={t("common.select_language")}
           >
             <div class="px-1.5 pb-1.5">
-              <input type="search" id="lang-search" placeholder="Filter language..." class="form-input !py-1.5 !px-2.5 text-xs" />
+              <input type="search" id="lang-search" placeholder={t("header.filter_language")} class="form-input !py-1.5 !px-2.5 text-xs" />
             </div>
             <div class="max-h-60 overflow-y-auto space-y-0.5 text-xs">
-              <button type="button" data-lang="en" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-canvas-soft font-semibold text-ink dark:text-on-primary dark:hover:bg-canvas/60 cursor-pointer">English (EN)</button>
-              <button type="button" data-lang="hi" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-canvas-soft font-semibold text-ink dark:text-on-primary dark:hover:bg-canvas/60 cursor-pointer">हिन्दी (HI)</button>
-              <button type="button" data-lang="es" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-canvas-soft font-semibold text-ink dark:text-on-primary dark:hover:bg-canvas/60 cursor-pointer">Español (ES)</button>
-              <button type="button" data-lang="fr" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-canvas-soft font-semibold text-ink dark:text-on-primary dark:hover:bg-canvas/60 cursor-pointer">Français (FR)</button>
-              <button type="button" data-lang="de" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-canvas-soft font-semibold text-ink dark:text-on-primary dark:hover:bg-canvas/60 cursor-pointer">Deutsch (DE)</button>
-              <button type="button" data-lang="zh" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-canvas-soft font-semibold text-ink dark:text-on-primary dark:hover:bg-canvas/60 cursor-pointer">简体中文 (ZH)</button>
-              <button type="button" data-lang="zh-TW" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-canvas-soft font-semibold text-ink dark:text-on-primary dark:hover:bg-canvas/60 cursor-pointer">繁體中文 (ZH-TW)</button>
-              <button type="button" data-lang="ja" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-canvas-soft font-semibold text-ink dark:text-on-primary dark:hover:bg-canvas/60 cursor-pointer">日本語 (JA)</button>
-              <button type="button" data-lang="ar" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-canvas-soft font-semibold text-ink dark:text-on-primary dark:hover:bg-canvas/60 cursor-pointer">العربية (AR)</button>
-              <button type="button" data-lang="pt" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-canvas-soft font-semibold text-ink dark:text-on-primary dark:hover:bg-canvas/60 cursor-pointer">Português (PT)</button>
-              <button type="button" data-lang="ru" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-canvas-soft font-semibold text-ink dark:text-on-primary dark:hover:bg-canvas/60 cursor-pointer">Русский (RU)</button>
+              {(Object.entries(languages) as Array<[UiLocale, string]>).map(([locCode, label]) => {
+                const targetUrl = translatePath(currentPath, locCode);
+                const isSelected = locCode === currentLang;
+                return (
+                  <a
+                    href={targetUrl}
+                    role="menuitemradio"
+                    aria-checked={String(isSelected)}
+                    data-lang={toStorageLangCode(locCode)}
+                    data-locale-url={canUseLocalizedUrls ? targetUrl : ""}
+                    data-is-localized-route={String(canUseLocalizedUrls)}
+                    class={`lang-switch-option flex items-center justify-between w-full text-left px-2.5 py-1.5 rounded-lg font-semibold cursor-pointer transition ${
+                      isSelected
+                        ? "bg-mint-100 text-primary-dark dark:bg-primary/20 dark:text-link"
+                        : "text-ink hover:bg-canvas-soft dark:text-on-primary dark:hover:bg-canvas/60"
+                    }`}
+                  >
+                    <span>{label}</span>
+                    {isSelected && <span aria-hidden="true">✓</span>}
+                  </a>
+                );
+              })}
             </div>
           </div>
         </div>
 
-        <!-- Settings Menu Popover (Replaces old 3-lines hamburger menu!) -->
+        <!-- Settings Menu Popover -->
         <div class="relative">
           <button
             type="button"
             id="settings-menu-btn"
             class={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-2 text-xs font-bold transition cursor-pointer ${
-              currentPath.startsWith("/settings")
+              isSettings
                 ? "border-primary-dark bg-brand-amber text-brand-amber-ink"
                 : "border-hairline bg-canvas-soft/80 text-ink hover:border-brand-amber dark:border-overlay-light dark:bg-surface dark:text-on-primary"
             }`}
             aria-expanded="false"
             aria-haspopup="true"
-            aria-label="Open Settings menu"
-            title="Settings"
+            aria-label={t("common.settings")}
+            title={t("common.settings")}
           >
             <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
-            <span class="hidden sm:inline">Settings</span>
+            <span class="hidden sm:inline">{t("common.settings")}</span>
           </button>
 
           <div
             id="settings-menu-popover"
             class="hidden absolute right-0 z-50 mt-2 w-72 rounded-xl border border-hairline bg-surface p-4 shadow-xl dark:border-overlay-lighter dark:bg-surface"
             role="menu"
-            aria-label="Quick settings"
+            aria-label={t("common.settings")}
           >
             <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-hairline dark:border-overlay-light">
-              <span class="text-xs font-bold uppercase tracking-wider text-ink dark:text-on-primary">Settings</span>
-              <span class="text-[10px] font-semibold text-muted">Saved in browser</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-ink dark:text-on-primary">{t("common.settings")}</span>
+              <span class="text-[10px] font-semibold text-muted">{t("header.settings_saved")}</span>
             </div>
 
             <!-- Theme selector (Light / Dark / System) -->
             <div class="mb-3">
-              <div class="text-[11px] font-bold text-muted mb-1.5">Theme</div>
-              <div class="grid grid-cols-3 gap-1.5" role="group" aria-label="Theme preference">
-                <button type="button" data-quick-theme="light" class="quick-theme-btn rounded-lg border border-hairline bg-canvas px-2 py-1.5 text-xs font-semibold text-ink hover:border-brand-amber cursor-pointer dark:border-overlay-light dark:bg-canvas dark:text-on-primary">Light</button>
-                <button type="button" data-quick-theme="dark" class="quick-theme-btn rounded-lg border border-hairline bg-canvas px-2 py-1.5 text-xs font-semibold text-ink hover:border-brand-amber cursor-pointer dark:border-overlay-light dark:bg-canvas dark:text-on-primary">Dark</button>
-                <button type="button" data-quick-theme="system" class="quick-theme-btn rounded-lg border border-hairline bg-canvas px-2 py-1.5 text-xs font-semibold text-ink hover:border-brand-amber cursor-pointer dark:border-overlay-light dark:bg-canvas dark:text-on-primary">System</button>
+              <div class="text-[11px] font-bold text-muted mb-1.5">{t("header.theme")}</div>
+              <div class="grid grid-cols-3 gap-1.5" role="group" aria-label={t("header.theme")}>
+                <button type="button" data-quick-theme="light" class="quick-theme-btn rounded-lg border border-hairline bg-canvas px-2 py-1.5 text-xs font-semibold text-ink hover:border-brand-amber cursor-pointer dark:border-overlay-light dark:bg-canvas dark:text-on-primary">{t("header.theme_light")}</button>
+                <button type="button" data-quick-theme="dark" class="quick-theme-btn rounded-lg border border-hairline bg-canvas px-2 py-1.5 text-xs font-semibold text-ink hover:border-brand-amber cursor-pointer dark:border-overlay-light dark:bg-canvas dark:text-on-primary">{t("header.theme_dark")}</button>
+                <button type="button" data-quick-theme="system" class="quick-theme-btn rounded-lg border border-hairline bg-canvas px-2 py-1.5 text-xs font-semibold text-ink hover:border-brand-amber cursor-pointer dark:border-overlay-light dark:bg-canvas dark:text-on-primary">{t("header.theme_system")}</button>
               </div>
             </div>
 
             <!-- Track Recent Tools toggle -->
             <div class="flex items-center justify-between py-2 border-t border-hairline/70 dark:border-overlay-light">
               <div>
-                <div class="text-xs font-semibold text-ink dark:text-on-primary">Recent tools</div>
-                <div class="text-[11px] text-muted">Save history locally</div>
+                <div class="text-xs font-semibold text-ink dark:text-on-primary">{t("header.recent_tools")}</div>
+                <div class="text-[11px] text-muted">{t("header.save_history")}</div>
               </div>
               <button
                 type="button"
                 id="quick-recent-toggle"
+                data-on-label={t("header.on")}
+                data-off-label={t("header.off")}
                 class="rounded-full border border-hairline bg-canvas-soft px-3 py-1 text-[11px] font-bold text-ink cursor-pointer dark:border-overlay-light dark:bg-canvas dark:text-on-primary"
                 aria-pressed="true"
               >
-                On
+                {t("header.on")}
               </button>
             </div>
 
             <!-- Sidebar compact toggle -->
             <div class="hidden md:flex items-center justify-between py-2 border-t border-hairline/70 dark:border-overlay-light">
               <div>
-                <div class="text-xs font-semibold text-ink dark:text-on-primary">Sidebar</div>
-                <div class="text-[11px] text-muted">Workspace rail width</div>
+                <div class="text-xs font-semibold text-ink dark:text-on-primary">{t("header.sidebar")}</div>
+                <div class="text-[11px] text-muted">{t("header.rail_width")}</div>
               </div>
               <button
                 type="button"
                 id="quick-sidebar-toggle"
+                data-expanded-label={t("header.expanded")}
+                data-hidden-label={t("header.hidden")}
                 class="rounded-full border border-hairline bg-canvas-soft px-3 py-1 text-[11px] font-bold text-ink cursor-pointer dark:border-overlay-light dark:bg-canvas dark:text-on-primary"
               >
-                Expanded
+                {t("header.expanded")}
               </button>
             </div>
 
             <div class="mt-3 pt-2.5 border-t border-hairline dark:border-overlay-light flex items-center justify-between gap-2">
-              <a href="/settings/" class="text-xs font-bold text-link hover:underline">All Settings &rarr;</a>
-              <a href="/contact/" class="text-xs font-semibold text-muted hover:text-ink dark:hover:text-on-primary">Contact</a>
+              <a href={translatePath("/settings/")} class="text-xs font-bold text-link hover:underline">{t("header.all_settings")}</a>
+              <a href={translatePath("/contact/")} class="text-xs font-semibold text-muted hover:text-ink dark:hover:text-on-primary">{t("common.contact")}</a>
             </div>
           </div>
         </div>
@@ -269,7 +263,7 @@ const is404 = currentPath === "/404";
       var langBtn = document.getElementById('lang-btn');
       var langMenu = document.getElementById('lang-menu');
       var langSearch = document.getElementById('lang-search');
-      var langButtons = langMenu ? langMenu.querySelectorAll('button[data-lang]') : [];
+      var langOptions = langMenu ? langMenu.querySelectorAll('.lang-switch-option') : [];
       var langLabel = langBtn ? langBtn.querySelector('#lang-label') : null;
       var langChevron = document.getElementById('lang-chevron');
 
@@ -280,12 +274,6 @@ const is404 = currentPath === "/404";
       var quickThemeBtns = document.querySelectorAll('.quick-theme-btn');
       var quickRecentToggle = document.getElementById('quick-recent-toggle');
       var quickSidebarToggle = document.getElementById('quick-sidebar-toggle');
-
-      var labelMap = { en: 'EN', hi: 'HI', es: 'ES', fr: 'FR', de: 'DE', zh: 'ZH', ja: 'JA', ar: 'AR', pt: 'PT', ru: 'RU', 'zh-TW': 'ZH-TW' };
-      try {
-        var savedLang = localStorage.getItem('lang') || 'en';
-        if (langLabel) langLabel.textContent = labelMap[savedLang] || savedLang.toUpperCase();
-      } catch (e) {}
 
       function closeAllPopovers(except) {
         if (langMenu && except !== 'lang') {
@@ -322,14 +310,18 @@ const is404 = currentPath === "/404";
         });
 
         if (quickRecentToggle) {
-          quickRecentToggle.textContent = recentOn ? 'On' : 'Off';
+          var onTxt = quickRecentToggle.getAttribute('data-on-label') || 'On';
+          var offTxt = quickRecentToggle.getAttribute('data-off-label') || 'Off';
+          quickRecentToggle.textContent = recentOn ? onTxt : offTxt;
           quickRecentToggle.setAttribute('aria-pressed', String(recentOn));
           quickRecentToggle.classList.toggle('bg-brand-amber', recentOn);
           quickRecentToggle.classList.toggle('text-brand-amber-ink', recentOn);
         }
 
         if (quickSidebarToggle) {
-          quickSidebarToggle.textContent = sidebarMode === 'compact' ? 'Hidden' : 'Expanded';
+          var expTxt = quickSidebarToggle.getAttribute('data-expanded-label') || 'Expanded';
+          var hidTxt = quickSidebarToggle.getAttribute('data-hidden-label') || 'Hidden';
+          quickSidebarToggle.textContent = sidebarMode === 'compact' ? hidTxt : expTxt;
         }
       }
 
@@ -396,31 +388,31 @@ const is404 = currentPath === "/404";
           }
         });
 
-        langButtons.forEach(function(btn) {
-          btn.addEventListener('click', function(e) {
-            e.stopPropagation();
-            var lang = btn.getAttribute('data-lang');
-            try { localStorage.setItem('lang', lang); } catch (e) {}
-            if (langLabel) {
-              langLabel.textContent = labelMap[lang] || lang.toUpperCase();
-            }
+        langOptions.forEach(function(opt) {
+          opt.addEventListener('click', function(e) {
+            var lang = opt.getAttribute('data-lang') || 'en';
+            var isLocalizedRoute = opt.getAttribute('data-is-localized-route') === 'true';
+            var targetUrl = opt.getAttribute('data-locale-url') || opt.getAttribute('href');
+            try { localStorage.setItem('lang', lang); } catch (err) {}
+            if (langLabel) langLabel.textContent = lang.toUpperCase();
             closeAllPopovers();
-            var event = new CustomEvent('lang-change', { bubbles: true, detail: { lang: lang } });
-            document.documentElement.dispatchEvent(event);
-            try {
-              if (typeof setLang === 'function') setLang(lang);
-            } catch (e) {}
-            setTimeout(function() { window.location.reload(); }, 50);
+            if (isLocalizedRoute && targetUrl) {
+              e.preventDefault();
+              window.location.href = targetUrl + (window.location.hash || '');
+            } else {
+              e.preventDefault();
+              window.location.reload();
+            }
           });
         });
 
         if (langSearch) {
-          langSearch.setAttribute('aria-label', 'Search languages');
+          langSearch.setAttribute('aria-label', 'Filter languages');
           langSearch.addEventListener('input', function() {
             var q = langSearch.value.toLowerCase().trim();
-            langButtons.forEach(function(btn) {
-              var text = btn.textContent.toLowerCase();
-              btn.style.display = (!q || text.includes(q)) ? '' : 'none';
+            langOptions.forEach(function(opt) {
+              var text = (opt.textContent || '').toLowerCase();
+              opt.style.display = (!q || text.includes(q)) ? '' : 'none';
             });
           });
         }
@@ -440,7 +432,6 @@ const is404 = currentPath === "/404";
       function updateSearchIcon(open) {
         if (searchIconOpen) searchIconOpen.classList.toggle('hidden', open);
         if (searchIconClose) searchIconClose.classList.toggle('hidden', !open);
-        if (searchTrigger) searchTrigger.setAttribute('aria-label', open ? 'Close search' : 'Open search');
       }
 
       if (searchTrigger) {

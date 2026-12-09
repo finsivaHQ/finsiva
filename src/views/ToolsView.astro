@@ -1,0 +1,599 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { countries } from "../data/countries";
+import { getLangFromUrl, useTranslatedPath, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+
+interface ToolItem {
+  name: string;
+  rawName: string;
+  description: string;
+  href: string;
+  baseHref: string;
+  countrySlug: string;
+  countryName: string;
+  countryFlag: string;
+  categoryName: string;
+  themeGroupKey: string;
+  themeGroupLabel: string;
+}
+
+function classifyThemeKey(categoryName: string, slug: string): string {
+  const s = `${categoryName} ${slug}`.toLowerCase();
+  if (s.includes("retire") || s.includes("planning")) return "cat.retirement";
+  if (s.includes("gst") || s.includes("vat") || s.includes("sales") || s.includes("sst")) return "cat.gst_vat";
+  if (s.includes("salary") || s.includes("salaries") || s.includes("payroll") || s.includes("national-insurance")) return "cat.payroll";
+  if (s.includes("property") || s.includes("stamp") || s.includes("rental") || s.includes("vehicle")) return "cat.property";
+  if (s.includes("capital") || s.includes("corporate") || s.includes("profit") || s.includes("business")) return "cat.corporate";
+  return "cat.income_tax";
+}
+
+const catKeyLookup: Record<string, string> = {
+  "Income Tax": "categories.income_tax",
+  "Payroll Tax": "categories.payroll_tax",
+  "Corporate Tax": "categories.corporate_tax",
+  "Capital Gains Tax": "categories.capital_gains_tax",
+  "GST": "categories.gst",
+  "TDS": "categories.tds",
+  "Salaries Tax": "categories.salaries_tax",
+  "Profits Tax": "categories.profits_tax",
+  "Stamp Duty": "categories.stamp_duty",
+  "VAT": "categories.vat",
+  "SST": "categories.sst",
+  "Sales Tax": "categories.sales_tax",
+  "National Insurance": "categories.national_insurance",
+};
+
+const standaloneTools: ToolItem[] = [
+  {
+    name: t("Dave Ramsey Retirement Calculator"),
+    rawName: "Dave Ramsey Retirement Calculator",
+    description: t("dave.subtitle"),
+    href: translatePath("/dave-ramsey-retirement-calculator/"),
+    baseHref: "/dave-ramsey-retirement-calculator/",
+    countrySlug: "global",
+    countryName: t("tools.retirement_wealth"),
+    countryFlag: "📈",
+    categoryName: t("cat.retirement"),
+    themeGroupKey: "cat.retirement",
+    themeGroupLabel: t("cat.retirement"),
+  },
+];
+
+const countryTools: ToolItem[] = countries.flatMap((country) =>
+  country.taxCategories.flatMap((category) =>
+    category.calculators.map((calc) => {
+      const themeKey = classifyThemeKey(category.name, category.slug);
+      const cName = t(`countries.${country.slug.replace(/-/g, "_")}`) || country.name;
+      const bHref = `/countries/${country.slug}/${category.slug}/${calc.slug}/`;
+      return {
+        name: t(calc.name) || calc.name,
+        rawName: calc.name,
+        description: t(calc.description) || calc.description,
+        href: translatePath(bHref),
+        baseHref: bHref,
+        countrySlug: country.slug,
+        countryName: cName,
+        countryFlag: country.flag,
+        categoryName: t(catKeyLookup[category.name] || category.name) || category.name,
+        themeGroupKey: themeKey,
+        themeGroupLabel: t(themeKey),
+      };
+    })
+  )
+);
+
+const allTools: ToolItem[] = [...standaloneTools, ...countryTools];
+
+const groups = [
+  {
+    slug: "global",
+    name: t("tools.retirement_wealth"),
+    portalHref: translatePath("/dave-ramsey-retirement-calculator/"),
+    portalLabel: t("tools.open_calculator"),
+    tools: standaloneTools,
+  },
+  ...countries.map((country) => {
+    const cName = t(`countries.${country.slug.replace(/-/g, "_")}`) || country.name;
+    return {
+      slug: country.slug,
+      name: cName,
+      portalHref: translatePath(`/countries/${country.slug}/`),
+      portalLabel: `${cName} ${t("tools.portal_suffix")}`,
+      tools: countryTools.filter((item) => item.countrySlug === country.slug),
+    };
+  }),
+].filter((g) => g.tools.length > 0);
+
+const themeCategories = [
+  { key: "cat.income_tax", label: t("cat.income_tax") },
+  { key: "cat.payroll", label: t("cat.payroll") },
+  { key: "cat.gst_vat", label: t("cat.gst_vat") },
+  { key: "cat.property", label: t("cat.property") },
+  { key: "cat.corporate", label: t("cat.corporate") },
+  { key: "cat.retirement", label: t("cat.retirement") },
+];
+
+const countryFlagsText: Record<string, string> = {
+  "global": "📈",
+  "united-states": "🇺🇸",
+  "united-kingdom": "🇬🇧",
+  "india": "🇮🇳",
+  "singapore": "🇸🇬",
+  "hong-kong": "🇭🇰",
+  "malaysia": "🇲🇾",
+  "indonesia": "🇮🇩",
+  "pakistan": "🇵🇰",
+  "philippines": "🇵🇭",
+  "new-zealand": "🇳🇿",
+};
+
+const canonicalUrl = `https://finsiva.com${translatePath("/tools/")}`;
+const pageTitle = t("tools.page_title", { count: allTools.length });
+const pageDescription = t("tools.page_description", { count: allTools.length, countries: countries.length });
+
+const toolsSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": pageTitle,
+  "url": canonicalUrl,
+  "description": pageDescription,
+  "mainEntity": {
+    "@type": "ItemList",
+    "numberOfItems": allTools.length,
+    "itemListElement": allTools.map((tool, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "name": tool.countrySlug === "global" ? tool.name : `${tool.countryName} ${tool.name}`,
+      "url": `https://finsiva.com${tool.href}`,
+    })),
+  },
+};
+
+const showingStatusTemplate = t("tools.showing_count");
+---
+
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonical={canonicalUrl}
+  robots="index,follow"
+  schema={toolsSchema}
+  image="/og-image.svg"
+  imageAlt="Finsiva All Tax and Retirement Calculators Directory"
+>
+  <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <Breadcrumbs
+      items={[
+        { label: t("common.home"), href: translatePath("/") },
+        { label: t("common.tools") },
+      ]}
+    />
+
+    <header class="mt-4 mb-8 text-center flex flex-col items-center">
+      <div class="inline-flex items-center gap-2 rounded-full border border-mint-200 bg-mint-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-primary-dark dark:border-primary/30 dark:bg-primary/20 dark:text-link mb-3">
+        <span class="h-2 w-2 rounded-full bg-success" aria-hidden="true"></span>
+        <span>{t("tools.badge", { count: allTools.length })}</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-ink dark:text-on-primary text-center">
+        {t("tools.heading")}
+      </h1>
+      <p class="mt-3 max-w-2xl text-base sm:text-lg text-body dark:text-muted text-center">
+        {t("tools.subtitle")}
+      </p>
+    </header>
+
+    <!-- Local Pinned Tools Strip -->
+    <section id="pinned-tools-section" class="hidden mb-8 rounded-2xl border border-hairline bg-surface p-5 sm:p-6 dark:border-overlay-lighter dark:bg-surface shadow-xs" aria-labelledby="pinned-tools-heading">
+      <div class="flex items-center justify-between gap-3 mb-4">
+        <h2 id="pinned-tools-heading" class="text-sm font-bold uppercase tracking-wider text-ink dark:text-on-primary flex items-center gap-2">
+          <span aria-hidden="true">★</span>
+          <span>{t("tools.your_pinned")}</span>
+          <span class="rounded-full bg-mint-100 px-2 py-0.5 text-[11px] text-primary-dark dark:bg-primary/20 dark:text-link" id="pinned-count">0</span>
+        </h2>
+        <button type="button" id="clear-pins-btn" class="text-xs font-semibold text-muted hover:text-primary cursor-pointer">
+          {t("tools.clear_all")}
+        </button>
+      </div>
+      <div id="pinned-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- Search & Dual Filter Bar -->
+    <section class="mb-10 rounded-2xl border border-hairline bg-surface p-4 sm:p-6 dark:border-overlay-lighter dark:bg-surface shadow-xs" aria-label={t("tools.search_label")}>
+      <div class="max-w-2xl mx-auto mb-5">
+        <label for="tools-search" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">
+          {t("tools.search_label")}
+        </label>
+        <div class="relative">
+          <input
+            type="search"
+            id="tools-search"
+            placeholder={t("tools.search_placeholder")}
+            class="form-input !pl-10 w-full"
+            autocomplete="off"
+          />
+          <svg class="pointer-events-none absolute left-3 top-1/2 h-5 w-5 text-muted -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Tax Category Pills -->
+      <div class="mb-4">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-muted mb-2 text-center">{t("tools.filter_category")}</div>
+        <div class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-1" role="group" aria-label={t("tools.filter_category")}>
+          <button type="button" class="cat-filter-btn asli-pill asli-pill-active" data-cat="all" aria-pressed="true">
+            {t("tools.all_categories")}
+          </button>
+          {themeCategories.map((cat) => (
+            <button type="button" class="cat-filter-btn asli-pill" data-cat={cat.key} aria-pressed="false">
+              {cat.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Country Pills -->
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-muted mb-2 text-center">{t("tools.filter_jurisdiction")}</div>
+        <div class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-1" role="group" aria-label={t("tools.filter_jurisdiction")}>
+          <button
+            type="button"
+            class="tool-filter-btn asli-pill asli-pill-active"
+            data-filter="all"
+            aria-pressed="true"
+          >
+            {t("sidebar.all")} ({allTools.length})
+          </button>
+          {groups.map((group) => (
+            <button
+              type="button"
+              class="tool-filter-btn asli-pill"
+              data-filter={group.slug}
+              aria-pressed="false"
+            >
+              <span aria-hidden="true">{countryFlagsText[group.slug] || ""}</span> {group.name} ({group.tools.length})
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <p id="tools-status" role="status" aria-live="polite" class="mt-4 text-center text-xs font-semibold text-muted">
+        {t("tools.showing_all", { count: allTools.length })}
+      </p>
+    </section>
+
+    <!-- Grouped Calculators Grid -->
+    <div id="tools-groups-container" class="space-y-12">
+      {groups.map((group) => (
+        <section class="tool-group" data-group-slug={group.slug} aria-labelledby={`heading-${group.slug}`}>
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-hairline dark:border-overlay-light pb-3 mb-5">
+            <h2 id={`heading-${group.slug}`} class="text-xl sm:text-2xl font-bold text-ink dark:text-on-primary flex items-center gap-2">
+              <span aria-hidden="true">{countryFlagsText[group.slug] || ""}</span>
+              <span>{group.name}</span>
+              <span class="text-xs font-bold rounded-full bg-canvas-soft border border-hairline px-2.5 py-0.5 text-muted dark:bg-surface dark:border-overlay-light">
+                {group.tools.length}
+              </span>
+            </h2>
+            {group.slug !== "global" && (
+              <a href={group.portalHref} class="text-sm font-bold text-link hover:underline">
+                {group.portalLabel} &rarr;
+              </a>
+            )}
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {group.tools.map((tool) => (
+              <div
+                class="tool-card card group relative min-w-0 flex flex-col justify-between p-5"
+                data-country={tool.countrySlug}
+                data-theme-cat={tool.themeGroupKey}
+                data-href={tool.baseHref}
+                data-name={tool.rawName}
+                data-country-name={tool.countryName}
+                data-search={`${tool.name} ${tool.rawName} ${tool.description} ${tool.countryName} ${tool.categoryName} ${tool.themeGroupLabel}`.toLowerCase()}
+              >
+                <div class="min-w-0">
+                  <div class="flex items-start justify-between gap-3 mb-3">
+                    <div class="flex items-center gap-2.5">
+                      <span class="asli-icon-badge" aria-hidden="true">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                        </svg>
+                      </span>
+                      <div class="min-w-0">
+                        <span class="inline-block rounded-md bg-mint-100 px-2 py-0.5 text-[11px] font-bold text-primary-dark dark:bg-primary/20 dark:text-link">
+                          {tool.categoryName}
+                        </span>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      class="pin-tool-btn rounded-full border border-hairline bg-canvas-soft px-2 py-1 text-xs font-semibold text-muted hover:border-brand-amber hover:text-ink transition cursor-pointer shrink-0 dark:border-overlay-light dark:bg-canvas"
+                      data-pin-href={tool.baseHref}
+                      data-pin-name={tool.rawName}
+                      data-pin-country={tool.countryName}
+                      aria-label={`Pin ${tool.name}`}
+                      aria-pressed="false"
+                    >
+                      ☆
+                    </button>
+                  </div>
+
+                  <a href={tool.href} class="tool-launch-link block focus:outline-none">
+                    <h3 class="text-base font-bold text-ink group-hover:text-primary transition dark:text-on-primary">
+                      {tool.name}
+                    </h3>
+                    <p class="mt-1.5 text-sm text-body dark:text-muted leading-relaxed line-clamp-2">
+                      {tool.description}
+                    </p>
+                  </a>
+                </div>
+
+                <a
+                  href={tool.href}
+                  class="tool-launch-link mt-4 pt-3 border-t border-hairline/70 dark:border-overlay-light flex items-center justify-between text-xs font-bold text-link hover:underline"
+                >
+                  <span class="inline-flex items-center gap-1.5">
+                    <span class="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                    <span>{t("tools.runs_locally_open")}</span>
+                  </span>
+                  <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+                </a>
+              </div>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <div id="tools-empty-state" class="hidden rounded-2xl border border-hairline bg-surface p-10 text-center dark:border-overlay-lighter dark:bg-surface mt-8">
+      <h2 class="text-lg font-bold text-ink dark:text-on-primary">{t("tools.no_match_title")}</h2>
+      <p class="mt-1 text-sm text-muted">{t("tools.no_match_desc")}</p>
+      <button type="button" id="tools-reset-btn" class="mt-4 btn btn-primary">
+        {t("tools.show_all")}
+      </button>
+    </div>
+
+    <!-- Tool Directory FAQs -->
+    <section class="mt-16 pt-12 border-t border-hairline dark:border-overlay-light" aria-labelledby="tools-faq-heading">
+      <h2 id="tools-faq-heading" class="text-2xl font-bold text-ink dark:text-on-primary mb-6">{t("tools.about_title")}</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="card p-5 dark:border-overlay-lighter dark:bg-surface">
+          <h3 class="text-base font-bold text-ink dark:text-on-primary">{t("tools.about_1_t")}</h3>
+          <p class="mt-2 text-sm text-body dark:text-muted">{t("tools.about_1_d")}</p>
+        </div>
+        <div class="card p-5 dark:border-overlay-lighter dark:bg-surface">
+          <h3 class="text-base font-bold text-ink dark:text-on-primary">{t("tools.about_2_t")}</h3>
+          <p class="mt-2 text-sm text-body dark:text-muted">{t("tools.about_2_d")}</p>
+        </div>
+        <div class="card p-5 dark:border-overlay-lighter dark:bg-surface">
+          <h3 class="text-base font-bold text-ink dark:text-on-primary">{t("tools.about_3_t")}</h3>
+          <p class="mt-2 text-sm text-body dark:text-muted">{t("tools.about_3_d")}</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline define:vars={{ activeLocale: lang, showingStatusTemplate }}>
+    (function() {
+      var searchInput = document.getElementById('tools-search');
+      var filterBtns = document.querySelectorAll('.tool-filter-btn');
+      var catBtns = document.querySelectorAll('.cat-filter-btn');
+      var groups = document.querySelectorAll('.tool-group');
+      var statusEl = document.getElementById('tools-status');
+      var emptyEl = document.getElementById('tools-empty-state');
+      var resetBtn = document.getElementById('tools-reset-btn');
+      var pinnedSection = document.getElementById('pinned-tools-section');
+      var pinnedGrid = document.getElementById('pinned-tools-grid');
+      var pinnedCountEl = document.getElementById('pinned-count');
+      var clearPinsBtn = document.getElementById('clear-pins-btn');
+
+      var activeCountry = 'all';
+      var activeCat = 'all';
+      var FAV_KEY = 'finsiva_favorite_tools';
+      var RECENT_KEY = 'finsiva_recent_tools';
+
+      function getList(key) {
+        try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { return []; }
+      }
+
+      function saveList(key, arr) {
+        try { localStorage.setItem(key, JSON.stringify(arr)); } catch (e) {}
+      }
+
+      function localizeHref(rawHref) {
+        if (!rawHref || !activeLocale || activeLocale === 'en') return rawHref;
+        var clean = rawHref.replace(/^\/(hi|es|fr|de|zh-tw|zh|ja|ar|pt|ru)(?=\/|$)/i, '') || '/';
+        return clean === '/' ? '/' + activeLocale + '/' : '/' + activeLocale + (clean.startsWith('/') ? clean : '/' + clean);
+      }
+
+      function renderPinned() {
+        var favs = getList(FAV_KEY);
+        var pinBtns = document.querySelectorAll('.pin-tool-btn');
+        var favSet = new Set(favs.map(function(f) { return f.href.replace(/^\/(hi|es|fr|de|zh-tw|zh|ja|ar|pt|ru)(?=\/|$)/i, ''); }));
+
+        pinBtns.forEach(function(btn) {
+          var href = btn.getAttribute('data-pin-href') || '';
+          var pinned = favSet.has(href);
+          btn.setAttribute('aria-pressed', String(pinned));
+          btn.textContent = pinned ? '★' : '☆';
+          if (pinned) {
+            btn.classList.add('border-brand-amber', 'bg-mint-100', 'text-primary-dark');
+          } else {
+            btn.classList.remove('border-brand-amber', 'bg-mint-100', 'text-primary-dark');
+          }
+        });
+
+        if (!pinnedSection || !pinnedGrid || !pinnedCountEl) return;
+        if (favs.length === 0) {
+          pinnedSection.classList.add('hidden');
+          pinnedGrid.innerHTML = '';
+          return;
+        }
+
+        pinnedSection.classList.remove('hidden');
+        pinnedCountEl.textContent = String(favs.length);
+        pinnedGrid.innerHTML = '';
+        favs.forEach(function(item) {
+          var a = document.createElement('a');
+          a.href = localizeHref(item.href);
+          a.className = 'flex items-center justify-between rounded-xl border border-hairline bg-canvas px-4 py-3 text-sm font-semibold text-ink hover:border-brand-amber transition dark:border-overlay-light dark:bg-canvas dark:text-on-primary';
+          var spanTitle = document.createElement('span');
+          var tName = (window.finsivaT ? window.finsivaT(item.name) : item.name) || item.name;
+          spanTitle.textContent = tName + (item.country ? ' · ' + item.country : '');
+          var spanArrow = document.createElement('span');
+          spanArrow.className = 'text-primary font-bold ml-2';
+          spanArrow.textContent = '→';
+          a.appendChild(spanTitle);
+          a.appendChild(spanArrow);
+          pinnedGrid.appendChild(a);
+        });
+      }
+
+      document.querySelectorAll('.pin-tool-btn').forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var href = btn.getAttribute('data-pin-href') || '';
+          var name = btn.getAttribute('data-pin-name') || '';
+          var country = btn.getAttribute('data-pin-country') || '';
+          var favs = getList(FAV_KEY);
+          var exists = favs.some(function(f) { return f.href === href; });
+          if (exists) {
+            favs = favs.filter(function(f) { return f.href !== href; });
+          } else {
+            favs = [{ href: href, name: name, country: country }].concat(favs).slice(0, 12);
+          }
+          saveList(FAV_KEY, favs);
+          renderPinned();
+        });
+      });
+
+      if (clearPinsBtn) {
+        clearPinsBtn.addEventListener('click', function() {
+          saveList(FAV_KEY, []);
+          renderPinned();
+        });
+      }
+
+      document.querySelectorAll('.tool-launch-link').forEach(function(link) {
+        link.addEventListener('click', function() {
+          try { if (localStorage.getItem('finsiva_track_recent') === 'off') return; } catch (e) {}
+          var card = link.closest('.tool-card');
+          if (!card) return;
+          var href = card.getAttribute('data-href');
+          var name = card.getAttribute('data-name');
+          var country = card.getAttribute('data-country-name');
+          if (!href || !name) return;
+          var recent = getList(RECENT_KEY).filter(function(r) { return r.href !== href; });
+          recent.unshift({ href: href, name: name, country: country || '' });
+          saveList(RECENT_KEY, recent.slice(0, 6));
+        });
+      });
+
+      function applyFilters() {
+        var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        var visibleCount = 0;
+
+        groups.forEach(function(group) {
+          var groupSlug = group.getAttribute('data-group-slug');
+          var countryMatch = activeCountry === 'all' || groupSlug === activeCountry;
+          var cards = group.querySelectorAll('.tool-card');
+          var groupVisible = 0;
+
+          cards.forEach(function(card) {
+            var haystack = card.getAttribute('data-search') || '';
+            var themeCat = card.getAttribute('data-theme-cat') || '';
+            var catMatch = activeCat === 'all' || themeCat === activeCat;
+            var show = countryMatch && catMatch && (!q || haystack.indexOf(q) !== -1);
+            card.classList.toggle('hidden', !show);
+            if (show) {
+              groupVisible++;
+              visibleCount++;
+            }
+          });
+
+          group.classList.toggle('hidden', groupVisible === 0);
+        });
+
+        if (emptyEl) {
+          emptyEl.classList.toggle('hidden', visibleCount > 0);
+        }
+        if (statusEl) {
+          statusEl.textContent = showingStatusTemplate.replace('{count}', String(visibleCount));
+        }
+      }
+
+      filterBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          activeCountry = btn.getAttribute('data-filter') || 'all';
+          filterBtns.forEach(function(b) {
+            var isSelected = b === btn;
+            b.setAttribute('aria-pressed', String(isSelected));
+            b.classList.toggle('asli-pill-active', isSelected);
+          });
+          applyFilters();
+        });
+      });
+
+      catBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          activeCat = btn.getAttribute('data-cat') || 'all';
+          catBtns.forEach(function(b) {
+            var isSelected = b === btn;
+            b.setAttribute('aria-pressed', String(isSelected));
+            b.classList.toggle('asli-pill-active', isSelected);
+          });
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('input', applyFilters);
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function() {
+          if (searchInput) searchInput.value = '';
+          activeCountry = 'all';
+          activeCat = 'all';
+          filterBtns.forEach(function(b) {
+            var isAll = b.getAttribute('data-filter') === 'all';
+            b.setAttribute('aria-pressed', String(isAll));
+            b.classList.toggle('asli-pill-active', isAll);
+          });
+          catBtns.forEach(function(b) {
+            var isAll = b.getAttribute('data-cat') === 'all';
+            b.setAttribute('aria-pressed', String(isAll));
+            b.classList.toggle('asli-pill-active', isAll);
+          });
+          applyFilters();
+        });
+      }
+
+      renderPinned();
+
+      var hashMap = {
+        '#cat-income-tax': 'cat.income_tax',
+        '#cat-payroll': 'cat.payroll',
+        '#cat-gst-vat': 'cat.gst_vat',
+        '#cat-property': 'cat.property',
+        '#cat-corporate': 'cat.corporate',
+        '#cat-retirement': 'cat.retirement'
+      };
+      function syncFromHash() {
+        var mapped = hashMap[window.location.hash];
+        if (!mapped) return;
+        var targetBtn = document.querySelector('.cat-filter-btn[data-cat="' + mapped + '"]');
+        if (targetBtn) targetBtn.click();
+      }
+      syncFromHash();
+      window.addEventListener('hashchange', syncFromHash);
+    })();
+  </script>
+</Layout>

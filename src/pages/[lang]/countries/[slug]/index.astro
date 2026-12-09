@@ -1,0 +1,16 @@
+---
+import CountryHubView from "../../../../views/CountryHubView.astro";
+import { nonDefaultLangs } from "../../../../i18n/ui";
+import { countries } from "../../../../data/countries";
+
+export function getStaticPaths() {
+  return nonDefaultLangs.flatMap((lang) =>
+    countries.map((country) => ({
+      params: { lang, slug: country.slug },
+    }))
+  );
+}
+
+const { slug } = Astro.params;
+---
+<CountryHubView slug={slug} />

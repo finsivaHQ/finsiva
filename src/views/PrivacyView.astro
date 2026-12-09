@@ -1,0 +1,83 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getLangFromUrl, useTranslations, useTranslatedPath } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+const isEn = lang === "en";
+---
+
+<Layout
+  title={isEn ? "Privacy Policy - Finsiva" : `${t("privacy.title")} - Finsiva`}
+  description={isEn ? "Finsiva privacy policy outlining our commitment to protecting your data and privacy when using our tax calculators." : t("privacy.intro")}
+>
+  {isEn ? (
+  <div class="min-h-screen bg-canvas dark:bg-canvas">
+    <div class="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
+      <h1 class="text-4xl font-bold text-ink mb-8 dark:text-on-primary text-center">Our Human-First Privacy Policy</h1>
+      <img src="/images/pages/privacy-policy-security.svg" alt="Data protection and privacy visualization" class="mb-6 w-full rounded-lg object-cover max-h-80 sm:max-h-96" loading="lazy" />
+      <div class="prose max-w-none space-y-6 text-body dark:text-muted">
+        <p><strong>Last Updated:</strong> October 2026</p>
+
+        <h2 class="text-2xl font-semibold text-ink dark:text-on-primary">1. Let’s Talk About Privacy, Human to Human</h2>
+        <p>Let’s be honest: you probably didn't wake up today excited to read a privacy policy. Most of these documents are written by lawyers, for lawyers. They are filled with dense, impenetrable jargon that makes your eyes glaze over, usually designed to protect the company rather than the user. But here at Finsiva, we deal with sensitive topics—your money, your taxes, and your financial planning. We believe that when it comes to something as personal as your financial data, you deserve absolute clarity, not a wall of legalese.</p>
+        <p>This privacy policy is designed to be different. We want to explain exactly how we handle your information in plain, everyday English. We want you to understand our philosophy, our technology, and our commitment to you. Think of this document less as a legal contract and more as a handshake agreement between us. Our promise is simple: we respect your privacy, we don't want your personal data, and we only collect what is absolutely necessary to keep our website running smoothly and securely.</p>
+        <p>Taxes and finances are stressful enough. Worrying about whether a website is quietly hoarding your salary information or selling your data to advertisers shouldn't add to that stress. So, grab a cup of coffee, get comfortable, and let us explain exactly how we protect your privacy when you use Finsiva.</p>
+
+        <h2 class="text-2xl font-semibold text-ink dark:text-on-primary">2. Our Core Philosophy: Your Numbers Stay With You</h2>
+        <p>Imagine walking into a store, picking up a standard, solar-powered pocket calculator from the shelf, typing in a few numbers to check your budget, and then putting it back. That calculator doesn't remember who you are. It doesn't send your calculations to a corporate headquarters. It just does the math and clears the screen when you're done. That is exactly how Finsiva works.</p>
+        <p>Our tax calculators and financial tools are built using modern web technology that runs entirely <em>client-side</em>. In non-technical terms, this means the calculations happen directly inside your web browser (like Chrome, Safari, or Firefox), right on your computer or mobile device. When you type your annual salary, your tax deductions, or your investment goals into one of our forms, that information never leaves your device. It is never transmitted across the internet to our servers. We never see it, we never store it, and we certainly never share it.</p>
+        <p>Why do we do this? First, it makes our calculators lightning fast, because they don't have to wait for a server to respond. Second, and more importantly, it entirely eliminates the risk of a data breach. Hackers cannot steal what we do not have. We don't want the immense liability of storing the financial details of thousands of users, and you don't want your sensitive data sitting in a database somewhere. By processing everything locally on your device, everybody wins.</p>
+
+        <h2 class="text-2xl font-semibold text-ink dark:text-on-primary">3. The Information We Emphatically Do NOT Collect</h2>
+        <p>To be absolutely clear, here is a list of things we do not collect, store, or process:</p>
+        <ul>
+          <li><strong>Your Financial Inputs:</strong> Salaries, wages, tax bracket details, deduction amounts, investment returns, or any other numbers you plug into our calculators.</li>
+          <li><strong>Personally Identifiable Information (PII):</strong> Your name, physical address, phone number, Social Security Number, National Insurance Number, or any other government-issued ID.</li>
+          <li><strong>Banking Details:</strong> Bank account numbers, credit card information, or routing numbers. We do not process payments, so we have absolutely no reason to ask for this information.</li>
+          <li><strong>Cross-Site Tracking Data:</strong> We do not follow you around the internet. We do not know what other websites you visit, what you buy on Amazon, or what you watch on YouTube.</li>
+        </ul>
+        <p>If you ever receive an email claiming to be from Finsiva asking for your financial information, please ignore it and report it as phishing. We will never ask you for this data.</p>
+
+        <h2 class="text-2xl font-semibold text-ink dark:text-on-primary">4. Cookies &amp; Local Preferences</h2>
+        <p>At Finsiva, we store light browser preferences (theme and language choices) locally so you don't have to re-select them each visit. No advertising cookies or cross-site trackers are used.</p>
+
+        <h2 class="text-2xl font-semibold text-ink dark:text-on-primary">5. Let's Keep the Conversation Going</h2>
+        <p>You can reach out to our privacy team directly by emailing <a href="mailto:support@finsiva.com" class="text-link hover:underline dark:text-link">support@finsiva.com</a>. You can also learn more on our <a href={translatePath("/about/")} class="text-link hover:underline dark:text-link">About Us</a> page, or review our <a href="/editorial-policy/" class="text-link hover:underline dark:text-link">Editorial Policy</a> page.</p>
+      </div>
+    </div>
+  </div>
+  ) : (
+  <div class="min-h-screen bg-canvas dark:bg-canvas">
+    <div class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
+      <h1 class="text-3xl sm:text-4xl font-bold text-ink mb-6 dark:text-on-primary text-center">{t("privacy.title")}</h1>
+      <img src="/images/pages/privacy-policy-security.svg" alt={t("privacy.title")} class="mb-8 w-full rounded-lg object-cover max-h-72 shadow-sm" loading="lazy" />
+      <div class="space-y-6">
+        <div class="rounded-xl border border-hairline bg-surface p-6 dark:border-overlay-lighter">
+          <p class="text-base text-body dark:text-muted leading-relaxed">{t("privacy.intro")}</p>
+        </div>
+        <div class="rounded-xl border border-hairline bg-surface p-6 dark:border-overlay-lighter">
+          <h2 class="text-xl font-semibold text-ink dark:text-on-primary mb-2">{t("privacy.calculations_local")}</h2>
+          <p class="text-sm text-body dark:text-muted leading-relaxed">{t("privacy.calculations_local_detail")}</p>
+          <p class="mt-2 text-sm text-body dark:text-muted leading-relaxed">{t("header.local_desc")}</p>
+        </div>
+        <div class="rounded-xl border border-hairline bg-surface p-6 dark:border-overlay-lighter space-y-3">
+          <h2 class="text-xl font-semibold text-ink dark:text-on-primary">{t("about.privacy_first")}</h2>
+          <p class="text-sm text-body dark:text-muted">{t("privacy.no_personal_data")}</p>
+          <p class="text-sm text-body dark:text-muted">{t("privacy.cookies")}</p>
+          <p class="text-sm text-body dark:text-muted">{t("privacy.third_party")}</p>
+          <p class="text-sm text-body dark:text-muted">{t("privacy.changes")}</p>
+        </div>
+        <div class="rounded-xl border border-hairline bg-surface p-6 dark:border-overlay-lighter flex flex-wrap items-center justify-between gap-4">
+          <p class="text-sm text-body dark:text-muted">{t("privacy.contact_detail")}</p>
+          <div class="flex flex-wrap gap-3">
+            <a href={translatePath("/settings/")} class="rounded-lg bg-primary px-4 py-2 text-xs font-semibold text-white hover:bg-primary/90">{t("common.settings")}</a>
+            <a href={translatePath("/contact/")} class="rounded-lg border border-hairline px-4 py-2 text-xs font-semibold text-ink dark:text-on-primary dark:border-overlay-lighter">{t("common.contact_us")}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  )}
+</Layout>

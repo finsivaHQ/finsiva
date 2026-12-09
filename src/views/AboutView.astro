@@ -1,0 +1,259 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getLangFromUrl, useTranslations, useTranslatedPath } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+const isEn = lang === "en";
+---
+
+<Layout
+  title={isEn ? "About Us - Finsiva" : `${t("about.title")} - Finsiva`}
+  description={isEn ? "Learn about Finsiva's mission to provide comprehensive, accurate, and accessible international tax information and calculators." : t("about.subtitle")}
+>
+  {isEn ? (
+  <div class="min-h-screen">
+    <section class="border-t border-hairline dark:border-overlay-light">
+      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 text-center flex flex-col items-center">
+        <h1 class="text-4xl font-bold text-ink dark:text-on-primary text-center">About Finsiva: Making Taxes Human Again</h1>
+        <p class="mt-6 max-w-4xl text-xl text-body dark:text-muted leading-relaxed text-center">
+          Let’s be honest—nobody wakes up excited to do their taxes. For most of us, the very word "tax" brings a knot of anxiety to our stomachs. It feels like navigating a maze blindfolded, where one wrong turn could cost you thousands of dollars or land you in legal trouble. At Finsiva, we believe that managing your financial obligations shouldn't feel like a punishment. We’re here to take the fear out of filing, providing comprehensive, accurate, and truly accessible tax calculators and guides for individuals and businesses around the world.
+        </p>
+        <img src="/images/pages/about-finsiva-research.svg" alt="Team working together in a modern office" class="mt-10 mb-8 w-full rounded-2xl object-cover max-h-[500px] shadow-lg" loading="lazy" />
+      </div>
+    </section>
+
+    <!-- The Story Section -->
+    <section class="border-t border-hairline bg-canvas-soft dark:border-overlay-light dark:bg-canvas py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-semibold text-ink dark:text-on-primary mb-6">Our Story: Born from Frustration</h2>
+        <div class="prose prose-lg dark:prose-invert max-w-none text-body dark:text-muted">
+          <p>
+            The idea for Finsiva didn't start in a corporate boardroom. It started at a kitchen table at 2:00 AM, surrounded by receipts, complex government PDFs, and a looming deadline. Our founders—a mix of software engineers and freelance professionals—were trying to figure out a seemingly simple question: <em>"How much money do I actually get to keep this year?"</em>
+          </p>
+          <p>
+            What they found was a broken system. The available tools were either overly simplistic and dangerously inaccurate, or they were locked behind expensive subscriptions aimed at enterprise accountants. Worse, many "free" calculators required you to hand over your email address, phone number, and sensitive financial data just to see your results—effectively holding your own numbers hostage.
+          </p>
+          <p>
+            We realized that millions of people—freelancers in Mumbai, digital nomads in Bali, small business owners in London, and everyday employees in New York—were struggling with the exact same anxiety. The rules were changing constantly. Cross-border tax implications were dizzying. We knew there had to be a better way. So, we built Finsiva: a platform that treats you with respect, keeps your data private, and translates bureaucratic legalese into plain, actionable human language.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="border-t border-hairline dark:border-overlay-light py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-16 lg:grid-cols-2">
+          <div>
+            <h2 class="text-3xl font-semibold text-ink dark:text-on-primary mb-4">Our Mission</h2>
+            <p class="text-lg text-body leading-relaxed dark:text-muted">
+              Our mission is simple: to democratize financial knowledge. We are determined to make international tax information accessible, understandable, and actionable for everyone. We believe that understanding your tax liability is a fundamental right, not a privilege reserved for those who can afford expensive corporate CPAs. Whether you're a first-time freelancer trying to understand self-employment tax or an expatriate navigating dual-country compliance, we are here to provide the clarity you deserve.
+            </p>
+          </div>
+          <div>
+            <h2 class="text-3xl font-semibold text-ink dark:text-on-primary mb-4">Our Vision</h2>
+            <p class="text-lg text-body leading-relaxed dark:text-muted">
+              We envision a world where the anxiety of tax season is a thing of the past. A world where anyone can confidently understand and comply with their tax obligations in any country, regardless of their background, language, or technical expertise. We are building a future where global tax planning is transparent, tools are genuinely free, and financial empowerment is available to everyone with an internet connection.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scenarios -->
+    <section class="border-t border-hairline bg-canvas-soft dark:border-overlay-light dark:bg-canvas py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-semibold text-ink mb-8 dark:text-on-primary">Real People, Real Financial Clarity</h2>
+        <p class="text-lg text-body dark:text-muted mb-10 max-w-3xl">
+          Taxes aren't just numbers on a spreadsheet; they represent your hard work, your livelihood, and your family's future. Here are a few examples of how Finsiva's calculators bring peace of mind to real-world scenarios:
+        </p>
+
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-3">
+          <div class="bg-surface border border-hairline dark:border-overlay-lighter rounded-xl p-8 shadow-sm">
+            <h3 class="text-xl font-bold text-ink dark:text-on-primary mb-3">Sarah: The Digital Nomad</h3>
+            <p class="text-body dark:text-muted mb-4">
+              <strong>The Situation:</strong> Sarah is a US citizen working remotely as a graphic designer while living in Singapore. She was terrified of double taxation and didn't know how the Foreign Earned Income Exclusion (FEIE) applied to her freelance income.
+            </p>
+            <p class="text-body dark:text-muted">
+              <strong>How Finsiva Helped:</strong> Using our US Expat and Singapore tax calculators side-by-side, Sarah was able to instantly estimate her local tax liability in Singapore and understand exactly how much of her income was shielded from US taxes. She planned her quarterly estimated payments without spending $500 on a consultation.
+            </p>
+          </div>
+
+          <div class="bg-surface border border-hairline dark:border-overlay-lighter rounded-xl p-8 shadow-sm">
+            <h3 class="text-xl font-bold text-ink dark:text-on-primary mb-3">Rahul: The Growing Agency</h3>
+            <p class="text-body dark:text-muted mb-4">
+              <strong>The Situation:</strong> Rahul runs a growing marketing agency in Mumbai. He recently crossed the threshold requiring GST registration and started hiring contractors, meaning he had to navigate both GST compliance and TDS (Tax Deducted at Source) deductions.
+            </p>
+            <p class="text-body dark:text-muted">
+              <strong>How Finsiva Helped:</strong> Rahul used our Indian GST and TDS calculators to quickly figure out exactly how much to invoice his clients and how much to withhold from his contractors. The plain-English explanations next to the calculators helped him understand the <em>why</em> behind the rules, preventing costly compliance penalties.
+            </p>
+          </div>
+
+          <div class="bg-surface border border-hairline dark:border-overlay-lighter rounded-xl p-8 shadow-sm">
+            <h3 class="text-xl font-bold text-ink dark:text-on-primary mb-3">Emma: The First-Time Investor</h3>
+            <p class="text-body dark:text-muted mb-4">
+              <strong>The Situation:</strong> Emma, based in the UK, just sold her first rental property. She knew Capital Gains Tax (CGT) was involved, but the government websites were dense and confusing regarding deductions, allowances, and residential property rates.
+            </p>
+            <p class="text-body dark:text-muted">
+              <strong>How Finsiva Helped:</strong> Our UK Capital Gains calculator walked Emma through the process step-by-step. It automatically factored in her annual exempt amount and applied the correct residential surcharge, giving her a crystal-clear estimate of what she owed before she even contacted her accountant.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Finsiva -->
+    <section class="border-t border-hairline dark:border-overlay-light py-16">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-semibold text-ink mb-12 dark:text-on-primary text-center">Why Millions Trust Finsiva</h2>
+        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="p-6">
+            <div class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-4 text-2xl font-bold">1</div>
+            <h3 class="text-xl font-semibold text-ink dark:text-on-primary mb-2">Absolute Privacy (By Design)</h3>
+            <p class="text-body leading-relaxed dark:text-muted">
+              We believe your financial data is yours alone. Unlike other platforms, our calculators run entirely in your web browser. When you type in your salary or profits, that data never touches our servers. No tracking, no saving, no selling your data. When you close the tab, your numbers vanish.
+            </p>
+          </div>
+          <div class="p-6">
+            <div class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-4 text-2xl font-bold">2</div>
+            <h3 class="text-xl font-semibold text-ink dark:text-on-primary mb-2">Obsessive Accuracy</h3>
+            <p class="text-body leading-relaxed dark:text-muted">
+              Tax math leaves no room for "close enough." Our engineering and research teams trace every single tax bracket, deduction rule, and phase-out threshold directly back to primary government legislation. If the IRS, HMRC, or IRAS updates a rule, our algorithms are updated to match.
+            </p>
+          </div>
+          <div class="p-6">
+            <div class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-4 text-2xl font-bold">3</div>
+            <h3 class="text-xl font-semibold text-ink dark:text-on-primary mb-2">100% Free to Use</h3>
+            <p class="text-body leading-relaxed dark:text-muted">
+              No paywalls. No hidden "premium" tiers to see your final results. We built Finsiva to be a public utility for the internet age. Every calculator, guide, and article on our platform is completely free to access, ensuring that financial literacy isn't gated by your ability to pay.
+            </p>
+          </div>
+          <div class="p-6">
+            <div class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-4 text-2xl font-bold">4</div>
+            <h3 class="text-xl font-semibold text-ink dark:text-on-primary mb-2">Global & Growing</h3>
+            <p class="text-body leading-relaxed dark:text-muted">
+              We currently support deep, localized tax data for 10 countries across North America, Europe, Asia, and Oceania, and we are constantly expanding. Whether you're in Manila, London, or Los Angeles, we respect the nuances of your local tax regime.
+            </p>
+          </div>
+          <div class="p-6">
+            <div class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-4 text-2xl font-bold">5</div>
+            <h3 class="text-xl font-semibold text-ink dark:text-on-primary mb-2">Human-Centric Language</h3>
+            <p class="text-body leading-relaxed dark:text-muted">
+              Governments love acronyms and dense paragraphs. We love plain English. We translate complex statutory requirements into conversational, easy-to-digest guides. We don't just give you a number; we explain exactly how we arrived at it.
+            </p>
+          </div>
+          <div class="p-6">
+            <div class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-4 text-2xl font-bold">6</div>
+            <h3 class="text-xl font-semibold text-ink dark:text-on-primary mb-2">Rapid Updates</h3>
+            <p class="text-body leading-relaxed dark:text-muted">
+              Tax codes are living documents. When a government announces a new budget or emergency tax relief measure, our editorial board and development team work around the clock to implement the changes, ensuring you are never calculating with outdated rules.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="border-t border-hairline bg-primary/5 dark:border-overlay-light py-16 text-center">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-semibold text-ink dark:text-on-primary mb-6">Ready to take control of your taxes?</h2>
+        <p class="text-xl text-body dark:text-muted mb-8">
+          Stop guessing. Start planning. Explore our free calculators and let us help you find the clarity you've been looking for.
+        </p>
+        <a href={translatePath("/tools/")} class="inline-flex items-center justify-center px-8 py-4 text-lg font-medium rounded-lg text-white bg-primary hover:bg-primary-dark transition-colors shadow-md">
+          {t("home.explore_all_tools", { count: 67 })}
+        </a>
+      </div>
+    </section>
+  </div>
+  ) : (
+  <div class="min-h-screen">
+    <section class="border-b border-hairline dark:border-overlay-light py-14">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="text-3xl sm:text-5xl font-bold text-ink dark:text-on-primary">{t("about.title")}</h1>
+        <p class="mt-5 text-lg text-body dark:text-muted leading-relaxed">{t("about.subtitle")}</p>
+        <img src="/images/pages/about-finsiva-research.svg" alt={t("about.title")} class="mt-8 w-full rounded-2xl object-cover max-h-[380px] shadow-md" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="py-12 border-b border-hairline dark:border-overlay-light bg-canvas-soft dark:bg-canvas">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="rounded-xl border border-hairline bg-surface p-6 dark:border-overlay-lighter">
+          <h2 class="text-2xl font-semibold text-ink dark:text-on-primary mb-3">{t("about.our_mission")}</h2>
+          <p class="text-body dark:text-muted leading-relaxed">{t("about.mission_text")}</p>
+        </div>
+        <div class="rounded-xl border border-hairline bg-surface p-6 dark:border-overlay-lighter">
+          <h2 class="text-2xl font-semibold text-ink dark:text-on-primary mb-3">{t("about.our_vision")}</h2>
+          <p class="text-body dark:text-muted leading-relaxed">{t("about.vision_text")}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-12 border-b border-hairline dark:border-overlay-light">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl sm:text-3xl font-semibold text-ink dark:text-on-primary mb-8 text-center">{t("about.why_choose")}</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="rounded-xl border border-hairline bg-surface p-5 dark:border-overlay-lighter">
+            <h3 class="text-lg font-semibold text-ink dark:text-on-primary mb-2">{t("about.global_coverage")}</h3>
+            <p class="text-sm text-body dark:text-muted">{t("about.global_coverage_text")}</p>
+          </div>
+          <div class="rounded-xl border border-hairline bg-surface p-5 dark:border-overlay-lighter">
+            <h3 class="text-lg font-semibold text-ink dark:text-on-primary mb-2">{t("about.accurate_calculations")}</h3>
+            <p class="text-sm text-body dark:text-muted">{t("about.accurate_calculations_text")}</p>
+          </div>
+          <div class="rounded-xl border border-hairline bg-surface p-5 dark:border-overlay-lighter">
+            <h3 class="text-lg font-semibold text-ink dark:text-on-primary mb-2">{t("about.free_access")}</h3>
+            <p class="text-sm text-body dark:text-muted">{t("about.free_access_text")}</p>
+          </div>
+          <div class="rounded-xl border border-hairline bg-surface p-5 dark:border-overlay-lighter">
+            <h3 class="text-lg font-semibold text-ink dark:text-on-primary mb-2">{t("about.privacy_first")}</h3>
+            <p class="text-sm text-body dark:text-muted">{t("about.privacy_first_text")}</p>
+          </div>
+          <div class="rounded-xl border border-hairline bg-surface p-5 dark:border-overlay-lighter">
+            <h3 class="text-lg font-semibold text-ink dark:text-on-primary mb-2">{t("about.always_updated")}</h3>
+            <p class="text-sm text-body dark:text-muted">{t("about.always_updated_text")}</p>
+          </div>
+          <div class="rounded-xl border border-hairline bg-surface p-5 dark:border-overlay-lighter">
+            <h3 class="text-lg font-semibold text-ink dark:text-on-primary mb-2">{t("about.expert_reviewed")}</h3>
+            <p class="text-sm text-body dark:text-muted">{t("about.expert_reviewed_text")}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-12 border-b border-hairline dark:border-overlay-light bg-canvas-soft dark:bg-canvas">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+        <h2 class="text-2xl sm:text-3xl font-semibold text-ink dark:text-on-primary mb-8 text-center">{t("about.our_commitment")}</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="rounded-xl border border-hairline bg-surface p-5 dark:border-overlay-lighter">
+            <h3 class="text-lg font-semibold text-ink dark:text-on-primary mb-2">{t("about.accuracy_commitment")}</h3>
+            <p class="text-sm text-body dark:text-muted">{t("about.accuracy_text")}</p>
+          </div>
+          <div class="rounded-xl border border-hairline bg-surface p-5 dark:border-overlay-lighter">
+            <h3 class="text-lg font-semibold text-ink dark:text-on-primary mb-2">{t("about.accessibility_commitment")}</h3>
+            <p class="text-sm text-body dark:text-muted">{t("about.accessibility_text")}</p>
+          </div>
+          <div class="rounded-xl border border-hairline bg-surface p-5 dark:border-overlay-lighter">
+            <h3 class="text-lg font-semibold text-ink dark:text-on-primary mb-2">{t("about.privacy_commitment")}</h3>
+            <p class="text-sm text-body dark:text-muted">{t("about.privacy_text")}</p>
+          </div>
+          <div class="rounded-xl border border-hairline bg-surface p-5 dark:border-overlay-lighter">
+            <h3 class="text-lg font-semibold text-ink dark:text-on-primary mb-2">{t("about.transparency_commitment")}</h3>
+            <p class="text-sm text-body dark:text-muted">{t("about.transparency_text")}</p>
+          </div>
+        </div>
+        <div class="mt-10 text-center flex flex-wrap justify-center gap-4">
+          <a href={translatePath("/tools/")} class="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold rounded-lg text-white bg-primary hover:bg-primary-dark transition-colors shadow-sm">
+            {t("about.explore_tax_info")} →
+          </a>
+          <a href={translatePath("/contact/")} class="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold rounded-lg border border-hairline bg-surface text-ink hover:border-primary transition-colors dark:border-overlay-lighter dark:text-on-primary">
+            {t("about.contact_us")}
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+  )}
+</Layout>

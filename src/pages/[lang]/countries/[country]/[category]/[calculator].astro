@@ -1,0 +1,37 @@
+---
+import CalculatorView from "../../../../../views/CalculatorView.astro";
+import { nonDefaultLangs } from "../../../../../i18n/ui";
+import { getCountryBySlug } from "../../../../../data/countries";
+
+export function getStaticPaths() {
+  const paths: { params: { lang: string; country: string; category: string; calculator: string } }[] = [];
+  const allCountries = [
+    "united-states", "india", "hong-kong", "singapore", "indonesia",
+    "malaysia", "new-zealand", "pakistan", "philippines", "united-kingdom",
+  ];
+
+  nonDefaultLangs.forEach((lang) => {
+    allCountries.forEach((countrySlug) => {
+      const country = getCountryBySlug(countrySlug);
+      if (!country) return;
+      country.taxCategories.forEach((category) => {
+        category.calculators.forEach((calc) => {
+          paths.push({
+            params: {
+              lang,
+              country: countrySlug,
+              category: category.slug,
+              calculator: calc.slug,
+            },
+          });
+        });
+      });
+    });
+  });
+
+  return paths;
+}
+
+const { country, category, calculator } = Astro.params;
+---
+<CalculatorView countrySlug={country} categorySlug={category} calculatorSlug={calculator} />

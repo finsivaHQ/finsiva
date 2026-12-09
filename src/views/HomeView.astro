@@ -1,0 +1,592 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { countries } from "../data/countries";
+import { getBaseUrl } from "../utils/routing";
+import { getLangFromUrl, useTranslatedPath, useTranslations } from "../i18n/utils";
+
+const baseUrl = getBaseUrl();
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+
+interface HomeTool {
+  name: string;
+  description: string;
+  href: string;
+  countryName: string;
+  categoryName: string;
+  themeGroup: string;
+}
+
+function classifyThemeGroup(categoryName: string, slug: string): string {
+  const s = `${categoryName} ${slug}`.toLowerCase();
+  if (s.includes("retire") || s.includes("planning")) return "cat.retirement";
+  if (s.includes("gst") || s.includes("vat") || s.includes("sales") || s.includes("sst")) return "cat.gst_vat";
+  if (s.includes("salary") || s.includes("salaries") || s.includes("payroll") || s.includes("national-insurance")) return "cat.payroll";
+  if (s.includes("property") || s.includes("stamp") || s.includes("rental") || s.includes("vehicle")) return "cat.property";
+  if (s.includes("capital") || s.includes("corporate") || s.includes("profit") || s.includes("business")) return "cat.corporate";
+  return "cat.income_tax";
+}
+
+function localizeCountry(cSlug: string, fallbackName: string): string {
+  return t(`countries.${cSlug.replace(/-/g, "_")}`) || fallbackName;
+}
+
+const catKeyLookup: Record<string, string> = {
+  "Income Tax": "categories.income_tax",
+  "Payroll Tax": "categories.payroll_tax",
+  "Corporate Tax": "categories.corporate_tax",
+  "Capital Gains Tax": "categories.capital_gains_tax",
+  "GST": "categories.gst",
+  "TDS": "categories.tds",
+  "Salaries Tax": "categories.salaries_tax",
+  "Profits Tax": "categories.profits_tax",
+  "Stamp Duty": "categories.stamp_duty",
+  "VAT": "categories.vat",
+  "SST": "categories.sst",
+  "Sales Tax": "categories.sales_tax",
+  "National Insurance": "categories.national_insurance",
+};
+
+const allCountryTools: HomeTool[] = countries.flatMap((country) =>
+  country.taxCategories.flatMap((category) =>
+    category.calculators.map((calc) => ({
+      name: t(calc.name) || calc.name,
+      description: t(calc.description) || calc.description,
+      href: translatePath(`/countries/${country.slug}/${category.slug}/${calc.slug}/`),
+      countryName: localizeCountry(country.slug, country.name),
+      categoryName: t(catKeyLookup[category.name] || category.name) || category.name,
+      themeGroup: classifyThemeGroup(category.name, category.slug),
+    }))
+  )
+);
+
+const daveRamseyTool: HomeTool = {
+  name: t("Dave Ramsey Retirement Calculator"),
+  description: t("dave.subtitle"),
+  href: translatePath("/dave-ramsey-retirement-calculator/"),
+  countryName: t("tools.retirement_wealth"),
+  categoryName: t("cat.retirement"),
+  themeGroup: "cat.retirement",
+};
+
+const allTools: HomeTool[] = [daveRamseyTool, ...allCountryTools];
+const totalCalculators = allTools.length;
+
+const categoryDirectories = [
+  {
+    id: "income-tax",
+    title: t("home.dir_income_tax"),
+    shortName: t("home.short_income"),
+    hashHref: translatePath("/tools/#cat-income-tax"),
+    themeKey: "cat.income_tax",
+  },
+  {
+    id: "payroll",
+    title: t("home.dir_payroll"),
+    shortName: t("home.short_payroll"),
+    hashHref: translatePath("/tools/#cat-payroll"),
+    themeKey: "cat.payroll",
+  },
+  {
+    id: "gst-vat",
+    title: t("home.dir_gst"),
+    shortName: t("home.short_gst"),
+    hashHref: translatePath("/tools/#cat-gst-vat"),
+    themeKey: "cat.gst_vat",
+  },
+  {
+    id: "property",
+    title: t("home.dir_property"),
+    shortName: t("home.short_property"),
+    hashHref: translatePath("/tools/#cat-property"),
+    themeKey: "cat.property",
+  },
+  {
+    id: "corporate",
+    title: t("home.dir_corporate"),
+    shortName: t("home.short_corporate"),
+    hashHref: translatePath("/tools/#cat-corporate"),
+    themeKey: "cat.corporate",
+  },
+  {
+    id: "retirement",
+    title: t("home.dir_retirement"),
+    shortName: t("home.short_retirement"),
+    hashHref: translatePath("/tools/#cat-retirement"),
+    themeKey: "cat.retirement",
+  },
+].map((dir) => {
+  const matching = allTools.filter((item) => item.themeGroup === dir.themeKey);
+  return {
+    ...dir,
+    count: matching.length,
+    previewTools: matching.slice(0, 3),
+  };
+});
+
+const mostUsedTools = [
+  { num: "01", name: t("Dave Ramsey Retirement Calculator"), tag: t("home.short_retirement"), href: translatePath("/dave-ramsey-retirement-calculator/") },
+  { num: "02", name: t("home.dir_income_tax"), tag: t("home.short_income"), href: translatePath("/tools/#cat-income-tax") },
+  { num: "03", name: t("home.dir_payroll"), tag: t("home.short_payroll"), href: translatePath("/tools/#cat-payroll") },
+  { num: "04", name: t("home.dir_gst"), tag: t("home.short_gst"), href: translatePath("/tools/#cat-gst-vat") },
+  { num: "05", name: t("home.dir_property"), tag: t("home.short_property"), href: translatePath("/tools/#cat-property") },
+  { num: "06", name: t("home.dir_corporate"), tag: t("home.short_corporate"), href: translatePath("/tools/#cat-corporate") },
+];
+
+const commonTasks = [
+  { label: t("home.task_net_salary"), href: translatePath("/tools/#cat-payroll") },
+  { label: t("home.task_income_tax"), href: translatePath("/tools/#cat-income-tax") },
+  { label: t("home.task_gst_vat"), href: translatePath("/tools/#cat-gst-vat") },
+  { label: t("home.task_stamp_duty"), href: translatePath("/tools/#cat-property") },
+  { label: t("home.task_capital_gains"), href: translatePath("/tools/#cat-corporate") },
+  { label: t("home.task_retirement"), href: translatePath("/dave-ramsey-retirement-calculator/") },
+];
+
+const universalGuides = [
+  { title: t("common.knowledge"), tag: "Hub", href: translatePath("/knowledge/") },
+  { title: "What Is Income Tax?", tag: "Guide", href: translatePath("/knowledge/what-is-income-tax/") },
+  { title: "Tax Brackets Explained", tag: "Guide", href: translatePath("/knowledge/tax-brackets-explained/") },
+  { title: t("home.knowledge_glossary"), tag: "Glossary", href: translatePath("/knowledge/#glossary") },
+];
+
+const homepageSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": t("common.home"), "item": `${baseUrl}${translatePath("/")}` },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": t("home.faq_q1"),
+          "acceptedAnswer": { "@type": "Answer", "text": t("home.faq_a1") },
+        },
+        {
+          "@type": "Question",
+          "name": t("home.faq_q2", { count: totalCalculators }),
+          "acceptedAnswer": { "@type": "Answer", "text": t("home.faq_a2") },
+        },
+        {
+          "@type": "Question",
+          "name": t("home.faq_q3"),
+          "acceptedAnswer": { "@type": "Answer", "text": t("home.faq_a3") },
+        },
+        {
+          "@type": "Question",
+          "name": t("home.faq_q4"),
+          "acceptedAnswer": { "@type": "Answer", "text": t("home.faq_a4") },
+        },
+      ],
+    },
+  ],
+};
+
+const toolsHref = translatePath("/tools/");
+const recentEmptyHtml = `<p class="text-sm text-muted">${t("home.recent_empty")} (<a href="${toolsHref}" class="text-link font-semibold hover:underline">${t("common.tools")}</a>)</p>`;
+const favEmptyHtml = `<p class="text-sm text-muted">${t("home.fav_empty")} (<a href="${toolsHref}" class="text-link font-semibold hover:underline">${t("common.tools")}</a>)</p>`;
+---
+
+<Layout
+  title={t("home.page_title")}
+  description={t("home.page_description", { count: totalCalculators, countries: countries.length })}
+  canonical={baseUrl}
+  robots="index,follow"
+  schema={homepageSchema}
+  image="/og-image.svg"
+  imageAlt="Finsiva client-side workspace for tax and finance calculators"
+>
+  <article id="main-content" class="bg-canvas dark:bg-canvas">
+    <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 space-y-12">
+
+      <!-- 1. 2-COLUMN WORKSPACE HERO -->
+      <section class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-8">
+        <div class="flex flex-col justify-between rounded-2xl border border-hairline bg-surface p-6 sm:p-8 dark:border-overlay-lighter dark:bg-surface shadow-xs">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-primary mb-3">
+              <span class="h-2 w-2 rounded-full bg-success" aria-hidden="true"></span>
+              <span>{t("home.badge")}</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight text-ink dark:text-on-primary leading-[1.12]">
+              {t("home.hero_title")}
+            </h1>
+            <p class="mt-4 text-sm sm:text-base text-body dark:text-muted leading-relaxed">
+              {t("home.hero_subtitle")}
+            </p>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-hairline/80 dark:border-overlay-light flex flex-wrap items-center gap-3">
+            <a
+              href={translatePath("/tools/")}
+              class="inline-flex items-center gap-2 rounded-full bg-brand-amber border border-primary-dark/30 px-5 py-2.5 text-sm font-bold text-brand-amber-ink shadow-xs hover:opacity-95 transition"
+            >
+              <span>{t("home.browse_tools", { count: totalCalculators })}</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a
+              href={translatePath("/knowledge/")}
+              class="inline-flex items-center gap-2 rounded-full border border-hairline bg-canvas-soft px-4 py-2.5 text-xs font-bold text-ink hover:border-brand-amber transition dark:border-overlay-light dark:bg-canvas dark:text-on-primary"
+            >
+              {t("home.knowledge_glossary")}
+            </a>
+            <a
+              href={translatePath("/countries/")}
+              class="inline-flex items-center gap-2 rounded-full border border-hairline bg-canvas-soft px-4 py-2.5 text-xs font-bold text-ink hover:border-brand-amber transition dark:border-overlay-light dark:bg-canvas dark:text-on-primary"
+            >
+              {t("home.countries_count", { count: countries.length })}
+            </a>
+          </div>
+        </div>
+
+        <div class="rounded-2xl border border-mint-200 bg-mint-50 p-6 sm:p-7 flex flex-col justify-between dark:border-primary/30 dark:bg-surface shadow-xs">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-primary-dark dark:text-link">{t("home.quick_launcher")}</span>
+              <span class="rounded-full bg-surface border border-hairline px-2.5 py-0.5 text-[11px] font-semibold text-muted dark:bg-canvas dark:border-overlay-light">{t("home.offline_ready")}</span>
+            </div>
+            <p class="text-sm text-body dark:text-muted mb-4">
+              {t("home.launcher_desc", { count: totalCalculators })}
+            </p>
+
+            <button
+              type="button"
+              id="hero-search-trigger"
+              class="w-full flex items-center justify-between gap-3 rounded-xl border border-hairline bg-surface px-4 py-3 text-sm text-muted hover:border-brand-amber hover:text-ink transition cursor-pointer dark:border-overlay-light dark:bg-canvas"
+            >
+              <span class="flex items-center gap-2.5 truncate">
+                <svg class="h-4 w-4 text-primary shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <span class="truncate">{t("home.launcher_search")}</span>
+              </span>
+              <kbd class="rounded border border-hairline bg-canvas-soft px-1.5 py-0.5 text-[11px] font-mono dark:border-overlay-light dark:bg-surface">⌘K</kbd>
+            </button>
+          </div>
+
+          <div class="mt-5 grid grid-cols-2 gap-2.5">
+            <a href={translatePath("/tools/#cat-income-tax")} class="rounded-xl border border-hairline bg-surface px-3 py-2.5 text-xs font-bold text-ink hover:border-brand-amber transition flex items-center justify-between dark:border-overlay-light dark:bg-canvas dark:text-on-primary">
+              <span>{t("home.short_income")}</span><span class="text-primary">&rarr;</span>
+            </a>
+            <a href={translatePath("/tools/#cat-payroll")} class="rounded-xl border border-hairline bg-surface px-3 py-2.5 text-xs font-bold text-ink hover:border-brand-amber transition flex items-center justify-between dark:border-overlay-light dark:bg-canvas dark:text-on-primary">
+              <span>{t("home.short_payroll")}</span><span class="text-primary">&rarr;</span>
+            </a>
+            <a href={translatePath("/tools/#cat-gst-vat")} class="rounded-xl border border-hairline bg-surface px-3 py-2.5 text-xs font-bold text-ink hover:border-brand-amber transition flex items-center justify-between dark:border-overlay-light dark:bg-canvas dark:text-on-primary">
+              <span>{t("home.short_gst")}</span><span class="text-primary">&rarr;</span>
+            </a>
+            <a href={translatePath("/dave-ramsey-retirement-calculator/")} class="rounded-xl border border-hairline bg-surface px-3 py-2.5 text-xs font-bold text-ink hover:border-brand-amber transition flex items-center justify-between dark:border-overlay-light dark:bg-canvas dark:text-on-primary">
+              <span>{t("home.retirement_15")}</span><span class="text-primary">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. QUICK ACTIONS -->
+      <section aria-labelledby="quick-actions-heading">
+        <div class="mb-3 flex items-center justify-between">
+          <h2 id="quick-actions-heading" class="text-lg font-bold text-ink dark:text-on-primary">{t("home.quick_actions")}</h2>
+          <a href={translatePath("/tools/")} class="text-xs font-bold text-link hover:underline">{t("home.all_count_tools", { count: totalCalculators })}</a>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <a href={translatePath("/tools/")} class="card p-4 flex items-center gap-3 dark:border-overlay-lighter dark:bg-surface">
+            <span class="asli-icon-badge" aria-hidden="true">🧮</span>
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-ink dark:text-on-primary truncate">{t("home.all_calculators")}</div>
+              <div class="text-xs text-muted truncate">{t("home.count_tools", { count: totalCalculators })}</div>
+            </div>
+          </a>
+          <a href={translatePath("/dave-ramsey-retirement-calculator/")} class="card p-4 flex items-center gap-3 dark:border-overlay-lighter dark:bg-surface">
+            <span class="asli-icon-badge" aria-hidden="true">📈</span>
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-ink dark:text-on-primary truncate">{t("home.retirement_rule")}</div>
+              <div class="text-xs text-muted truncate">{t("home.baby_step_4")}</div>
+            </div>
+          </a>
+          <a href={translatePath("/knowledge/")} class="card p-4 flex items-center gap-3 dark:border-overlay-lighter dark:bg-surface">
+            <span class="asli-icon-badge" aria-hidden="true">📚</span>
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-ink dark:text-on-primary truncate">{t("home.knowledge_glossary")}</div>
+              <div class="text-xs text-muted truncate">{t("home.unified_hub")}</div>
+            </div>
+          </a>
+          <a href={translatePath("/countries/")} class="card p-4 flex items-center gap-3 dark:border-overlay-lighter dark:bg-surface">
+            <span class="asli-icon-badge" aria-hidden="true">🌍</span>
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-ink dark:text-on-primary truncate">{t("home.country_hubs")}</div>
+              <div class="text-xs text-muted truncate">{t("home.jurisdictions_count", { count: countries.length })}</div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 3. RECENT & YOUR TOOLS -->
+      <section class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        <div id="recent-workspace" class="scroll-mt-20">
+          <div class="mb-3 flex items-center justify-between">
+            <h2 class="text-lg font-bold text-ink dark:text-on-primary">{t("home.recent_tools")}</h2>
+            <button type="button" id="clear-recent-btn" class="hidden text-xs font-semibold text-muted hover:text-primary cursor-pointer">{t("home.clear")}</button>
+          </div>
+          <div id="recent-list-container" class="rounded-2xl border border-hairline bg-surface p-5 dark:border-overlay-lighter dark:bg-surface">
+            <p class="text-sm text-muted">{t("home.recent_empty")}</p>
+          </div>
+        </div>
+
+        <div id="your-tools-workspace" class="scroll-mt-20">
+          <div class="mb-3 flex items-center justify-between">
+            <h2 class="text-lg font-bold text-ink dark:text-on-primary">{t("home.your_tools")}</h2>
+            <a href={translatePath("/tools/")} class="text-xs font-bold text-link hover:underline">{t("home.manage_pins")}</a>
+          </div>
+          <div id="fav-list-container" class="rounded-2xl border border-hairline bg-surface p-5 dark:border-overlay-lighter dark:bg-surface">
+            <p class="text-sm text-muted">{t("home.fav_empty")}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. MOST USED -->
+      <section class="grid grid-cols-1 gap-6 lg:grid-cols-[260px_minmax(0,1fr)] pt-4 border-t border-hairline dark:border-overlay-light" aria-labelledby="most-used-heading">
+        <div>
+          <h2 id="most-used-heading" class="text-2xl font-bold text-ink dark:text-on-primary">{t("home.most_used")}</h2>
+          <p class="mt-2 text-sm text-body dark:text-muted leading-relaxed">
+            {t("home.most_used_desc")}
+          </p>
+          <a href={translatePath("/tools/")} class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-link hover:underline">
+            {t("home.explore_all_tools", { count: totalCalculators })}
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {mostUsedTools.map((item) => (
+            <a href={item.href} class="card group p-4 flex items-center justify-between gap-3 dark:border-overlay-lighter dark:bg-surface">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <span class="font-mono text-sm font-extrabold text-primary tabular-nums">{item.num}</span>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-ink dark:text-on-primary group-hover:text-primary transition truncate">{item.name}</div>
+                  <div class="text-xs text-muted">{item.tag}</div>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-primary shrink-0">&rarr;</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- 5. COMMON TASKS -->
+      <section class="pt-4 border-t border-hairline dark:border-overlay-light" aria-labelledby="common-tasks-heading">
+        <h2 id="common-tasks-heading" class="text-lg font-bold text-ink dark:text-on-primary mb-3">{t("home.common_tasks")}</h2>
+        <div class="flex flex-wrap gap-2">
+          {commonTasks.map((task) => (
+            <a href={task.href} class="asli-pill">
+              <span>{task.label}</span>
+              <span class="text-primary" aria-hidden="true">&rarr;</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- 6. BROWSE ALL TOOLS BY CATEGORY -->
+      <section class="pt-6 border-t border-hairline dark:border-overlay-light space-y-10" aria-labelledby="browse-tools-heading">
+        <div>
+          <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+            <div>
+              <h2 id="browse-tools-heading" class="text-2xl font-bold text-ink dark:text-on-primary">
+                {t("home.browse_count_tools", { count: totalCalculators })}
+              </h2>
+              <p class="text-sm text-muted mt-1">{t("home.browse_subtitle")}</p>
+            </div>
+            <a href={translatePath("/tools/")} class="text-sm font-bold text-link hover:underline">{t("home.open_full_directory")}</a>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            {categoryDirectories.map((cat) => (
+              <a href={`#home-cat-${cat.id}`} class="card p-3.5 text-center dark:border-overlay-lighter dark:bg-surface">
+                <div class="text-lg font-extrabold text-primary tabular-nums">{cat.count}</div>
+                <div class="text-xs font-bold text-ink dark:text-on-primary mt-0.5 truncate">{cat.shortName}</div>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {categoryDirectories.map((dir) => (
+          <section id={`home-cat-${dir.id}`} class="scroll-mt-20">
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <h2 class="text-xl font-bold text-ink dark:text-on-primary">{dir.title}</h2>
+              <a href={dir.hashHref} class="text-xs font-bold text-link hover:underline">
+                {dir.count} {dir.count === 1 ? t("home.tool_singular") : t("home.tool_plural")} &rarr;
+              </a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {dir.previewTools.map((tool) => (
+                <a href={tool.href} class="card group p-5 flex flex-col justify-between dark:border-overlay-lighter dark:bg-surface">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                      <span class="rounded-md bg-mint-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary-dark dark:bg-primary/20 dark:text-link">
+                        {tool.categoryName}
+                      </span>
+                      <span class="text-[11px] font-semibold text-muted">{tool.countryName}</span>
+                    </div>
+                    <h3 class="text-sm font-bold text-ink dark:text-on-primary group-hover:text-primary transition">
+                      {tool.name}
+                    </h3>
+                    <p class="mt-1.5 text-xs text-body dark:text-muted line-clamp-2 leading-relaxed">
+                      {tool.description}
+                    </p>
+                  </div>
+                  <div class="mt-4 pt-2.5 border-t border-hairline/70 dark:border-overlay-light flex items-center justify-between text-xs font-bold text-link">
+                    <span>{t("home.open")}</span>
+                    <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </section>
+        ))}
+      </section>
+
+      <!-- 7. UNIVERSAL KNOWLEDGE STRIP -->
+      <section class="pt-6 border-t border-hairline dark:border-overlay-light" aria-labelledby="universal-hub-heading">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h2 id="universal-hub-heading" class="text-lg font-bold text-ink dark:text-on-primary">{t("home.knowledge_country_hubs")}</h2>
+          <a href={translatePath("/knowledge/")} class="text-xs font-bold text-link hover:underline">{t("home.unified_knowledge_hub")}</a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+          {universalGuides.map((g) => (
+            <a href={g.href} class="card p-4 flex items-center justify-between dark:border-overlay-lighter dark:bg-surface">
+              <div class="min-w-0">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-primary">{g.tag}</span>
+                <div class="text-sm font-bold text-ink dark:text-on-primary truncate">{g.title}</div>
+              </div>
+              <span class="text-xs font-bold text-primary">&rarr;</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- 8. YOUR DATA STAYS LOCAL -->
+      <section class="rounded-2xl border border-hairline bg-surface p-6 sm:p-8 dark:border-overlay-lighter dark:bg-surface grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5">
+          <h2 class="text-2xl font-bold text-ink dark:text-on-primary">{t("home.local_title")}</h2>
+          <p class="mt-2 text-sm text-body dark:text-muted leading-relaxed">
+            {t("home.local_desc")}
+          </p>
+          <a href={translatePath("/privacy/")} class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-link hover:underline">
+            {t("home.how_it_works")}
+          </a>
+        </div>
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="rounded-xl border border-hairline bg-canvas p-4 dark:border-overlay-light dark:bg-canvas">
+            <h3 class="text-sm font-bold text-ink dark:text-on-primary">{t("header.zero_uploads")}</h3>
+            <p class="mt-1 text-xs text-muted">{t("home.zero_uploads_desc")}</p>
+          </div>
+          <div class="rounded-xl border border-hairline bg-canvas p-4 dark:border-overlay-light dark:bg-canvas">
+            <h3 class="text-sm font-bold text-ink dark:text-on-primary">{t("home.instant_output")}</h3>
+            <p class="mt-1 text-xs text-muted">{t("home.instant_output_desc")}</p>
+          </div>
+          <div class="rounded-xl border border-hairline bg-canvas p-4 dark:border-overlay-light dark:bg-canvas">
+            <h3 class="text-sm font-bold text-ink dark:text-on-primary">{t("home.local_pins")}</h3>
+            <p class="mt-1 text-xs text-muted">{t("home.local_pins_desc")}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. FREQUENTLY ASKED QUESTIONS -->
+      <section class="pt-4 border-t border-hairline dark:border-overlay-light" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" class="text-2xl font-bold text-ink dark:text-on-primary mb-5">{t("home.faq_heading")}</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <details class="group card p-4 dark:border-overlay-lighter dark:bg-surface">
+            <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-bold text-ink dark:text-on-primary">
+              <span>{t("home.faq_q1")}</span>
+              <span class="text-muted transition-transform group-open:rotate-180">▾</span>
+            </summary>
+            <p class="mt-2.5 text-xs text-body dark:text-muted leading-relaxed">{t("home.faq_a1")}</p>
+          </details>
+          <details class="group card p-4 dark:border-overlay-lighter dark:bg-surface">
+            <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-bold text-ink dark:text-on-primary">
+              <span>{t("home.faq_q2", { count: totalCalculators })}</span>
+              <span class="text-muted transition-transform group-open:rotate-180">▾</span>
+            </summary>
+            <p class="mt-2.5 text-xs text-body dark:text-muted leading-relaxed">{t("home.faq_a2")}</p>
+          </details>
+          <details class="group card p-4 dark:border-overlay-lighter dark:bg-surface">
+            <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-bold text-ink dark:text-on-primary">
+              <span>{t("home.faq_q3")}</span>
+              <span class="text-muted transition-transform group-open:rotate-180">▾</span>
+            </summary>
+            <p class="mt-2.5 text-xs text-body dark:text-muted leading-relaxed">{t("home.faq_a3")}</p>
+          </details>
+          <details class="group card p-4 dark:border-overlay-lighter dark:bg-surface">
+            <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-bold text-ink dark:text-on-primary">
+              <span>{t("home.faq_q4")}</span>
+              <span class="text-muted transition-transform group-open:rotate-180">▾</span>
+            </summary>
+            <p class="mt-2.5 text-xs text-body dark:text-muted leading-relaxed">{t("home.faq_a4")}</p>
+          </details>
+        </div>
+      </section>
+
+    </div>
+  </article>
+
+  <script is:inline define:vars={{ recentEmptyHtml, favEmptyHtml, activeLocale: lang }}>
+    (function() {
+      var heroSearch = document.getElementById('hero-search-trigger');
+      if (heroSearch) {
+        heroSearch.addEventListener('click', function() {
+          var t = document.getElementById('search-trigger');
+          if (t) t.click();
+        });
+      }
+
+      function readList(key) {
+        try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { return []; }
+      }
+
+      function localizeHref(rawHref) {
+        if (!rawHref || !activeLocale || activeLocale === 'en') return rawHref;
+        var clean = rawHref.replace(/^\/(hi|es|fr|de|zh-tw|zh|ja|ar|pt|ru)(?=\/|$)/i, '') || '/';
+        return clean === '/' ? '/' + activeLocale + '/' : '/' + activeLocale + (clean.startsWith('/') ? clean : '/' + clean);
+      }
+
+      function renderStrip(containerId, items, emptyHtml) {
+        var el = document.getElementById(containerId);
+        if (!el) return;
+        if (!items || items.length === 0) {
+          el.innerHTML = emptyHtml;
+          return;
+        }
+        el.innerHTML = '';
+        var grid = document.createElement('div');
+        grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2.5';
+        items.slice(0, 4).forEach(function(item) {
+          var a = document.createElement('a');
+          a.href = localizeHref(item.href);
+          a.className = 'flex items-center justify-between rounded-xl border border-hairline bg-canvas px-3.5 py-2.5 text-xs font-bold text-ink hover:border-brand-amber transition dark:border-overlay-light dark:bg-canvas dark:text-on-primary';
+          var span = document.createElement('span');
+          span.className = 'truncate';
+          span.textContent = (window.finsivaT ? window.finsivaT(item.name) : item.name) || item.name;
+          var arrow = document.createElement('span');
+          arrow.className = 'text-primary ml-2 shrink-0';
+          arrow.textContent = '→';
+          a.appendChild(span);
+          a.appendChild(arrow);
+          grid.appendChild(a);
+        });
+        el.appendChild(grid);
+      }
+
+      var recents = readList('finsiva_recent_tools');
+      var clearBtn = document.getElementById('clear-recent-btn');
+      if (recents.length > 0 && clearBtn) {
+        clearBtn.classList.remove('hidden');
+        clearBtn.addEventListener('click', function() {
+          try { localStorage.removeItem('finsiva_recent_tools'); } catch (e) {}
+          location.reload();
+        });
+      }
+
+      renderStrip('recent-list-container', recents, recentEmptyHtml);
+      renderStrip('fav-list-container', readList('finsiva_favorite_tools'), favEmptyHtml);
+    })();
+  </script>
+</Layout>

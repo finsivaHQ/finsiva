@@ -1,6 +1,7 @@
 ---
 import Layout from "./Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { getLangFromUrl, useTranslatedPath } from "../i18n/utils";
 
 interface Props {
   title: string;
@@ -18,21 +19,28 @@ interface Props {
 
 const { title, description, breadcrumbs, canonical, schema, image, imageAlt, keywords, robots, howToSchema, itemListSchema } = Astro.props;
 
+const lang = getLangFromUrl(Astro.url);
+const translatePath = useTranslatedPath(lang);
 const siteUrl = "https://finsiva.com";
 
-const breadcrumbSchema = breadcrumbs && breadcrumbs.length > 0 ? {
+const localizedBreadcrumbs = breadcrumbs?.map((b) => ({
+  label: b.label,
+  href: b.href ? translatePath(b.href) : undefined,
+}));
+
+const breadcrumbSchema = localizedBreadcrumbs && localizedBreadcrumbs.length > 0 ? {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "itemListElement": breadcrumbs.map((b, idx) => {
+  "itemListElement": localizedBreadcrumbs.map((b, idx) => {
     const item: Record<string, unknown> = {
       "@type": "ListItem",
       "position": idx + 1,
       "name": b.label,
     };
     if (b.href) {
-      const cleanHref = b.href === '/' ? '' : b.href.replace(/\/+$/, '');
+      const cleanHref = b.href === "/" ? "" : b.href.replace(/\/+$/, "");
       const fullUrl = b.href.startsWith("http") ? b.href : `${siteUrl}${cleanHref.startsWith("/") ? "" : "/"}${cleanHref}`;
-      item["item"] = fullUrl.endsWith('/') ? fullUrl : `${fullUrl}/`;
+      item["item"] = fullUrl.endsWith("/") ? fullUrl : `${fullUrl}/`;
     }
     return item;
   })
@@ -57,7 +65,7 @@ const breadcrumbSchema = breadcrumbs && breadcrumbs.length > 0 ? {
   <div class="min-h-screen bg-canvas dark:bg-canvas">
     <div class="min-h-screen">
       <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        {breadcrumbs && breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
+        {localizedBreadcrumbs && localizedBreadcrumbs.length > 0 && <Breadcrumbs items={localizedBreadcrumbs} />}
         <slot />
       </div>
     </div>

@@ -1,0 +1,169 @@
+---
+import CountryLayout from "../layouts/CountryLayout.astro";
+import CountryCard from "../components/CountryCard.astro";
+import { countries } from "../data/countries";
+import { getBaseUrl } from "../utils/routing";
+import { getLangFromUrl, useTranslatedPath, useTranslations } from "../i18n/utils";
+
+const baseUrl = getBaseUrl();
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+---
+
+<CountryLayout
+  title={t("countries.page_title")}
+  description={t("countries.description")}
+  canonical={`${baseUrl}${translatePath("/countries/")}`}
+  breadcrumbs={[{ label: t("common.countries") }]}
+>
+
+   <section class="relative overflow-hidden rounded-2xl border border-hairline dark:border-overlay-lighter bg-surface dark:bg-surface/30 px-6 py-12 sm:px-10 sm:py-16 mb-8" aria-labelledby="countries-heading">
+  <!-- Subtle Grid Pattern -->
+  <div class="absolute inset-0 bg-[linear-gradient(to_right,#8080801a_1px,transparent_1px),linear-gradient(to_bottom,#8080801a_1px,transparent_1px)] bg-[size:32px_32px] [mask-image:radial-gradient(ellipse_80%_80%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+  
+  <!-- Ambient Glowing Orbs -->
+  <div class="pointer-events-none absolute inset-0 flex justify-center" aria-hidden="true">
+    <div class="absolute top-[-20%] left-[15%] h-[300px] w-[300px] rounded-full bg-primary/20 blur-[100px]"></div>
+    <div class="absolute top-[10%] right-[15%] h-[250px] w-[250px] rounded-full bg-indigo-500/20 blur-[100px]"></div>
+  </div>
+
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+    <span class="inline-block rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary dark:text-primary-light mb-6 shadow-sm backdrop-blur-md">{t("about.global_coverage")}</span>
+    <h1 id="countries-heading" class="text-4xl font-extrabold tracking-tight text-ink dark:text-on-primary sm:text-5xl lg:text-6xl mb-6">
+      <span>{t("countries.heading")}</span>
+    </h1>
+    <p class="text-lg text-body dark:text-muted leading-relaxed max-w-2xl mx-auto">
+      {t("countries.comprehensive_tax_info", { count: countries.length })}
+    </p>
+  </div>
+</section>
+
+<!-- Search and Grid moved to the top -->
+<div class="mb-8">
+     <div class="relative">
+         <input
+           type="text"
+           id="country-search"
+           placeholder={t("common.search_placeholder_countries")}
+           aria-label={t("common.search_placeholder_countries")}
+           class="form-input !pl-10"
+         />
+         <svg class="absolute left-3 top-1/2 h-5 w-5 text-muted -translate-y-1/2 dark:text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+         </svg>
+       </div>
+       <p class="mt-3 text-sm text-body dark:text-muted">{t("countries.description")}</p>
+   </div>
+
+   <div class="mb-8">
+       <h2 class="text-2xl font-semibold text-ink mb-4 dark:text-on-primary">{t("home.all_countries")}</h2>
+     <CountryCard
+       countries={countries.map(c => ({
+         slug: c.slug,
+         name: c.name,
+         flag: c.flag,
+         continent: c.continent,
+         overview: c.overview
+       }))}
+       searchQuery=""
+       selectedContinent=""
+     />
+   </div>
+
+   <div class="mb-12">
+     <h2 class="text-2xl font-semibold text-ink mb-4 dark:text-on-primary">{t("home.how_it_works")}</h2>
+     <p class="text-body leading-relaxed dark:text-muted">
+       {t("home.hero_subtitle")}
+     </p>
+     <p class="mt-4 text-body leading-relaxed dark:text-muted">
+       {t("privacy.calculations_local_detail")}
+     </p>
+     <p class="mt-4 text-body leading-relaxed dark:text-muted">
+       <a href={translatePath("/knowledge/")} class="text-link hover:underline dark:text-link">{t("common.knowledge")}</a> · <a href={translatePath("/tools/")} class="text-link hover:underline dark:text-link">{t("common.tools")}</a> · <a href={translatePath("/contact/")} class="text-link hover:underline dark:text-link">{t("common.contact")}</a>
+     </p>
+   </div>
+
+   <div class="mb-12">
+     <h2 class="text-2xl font-semibold text-ink mb-4 dark:text-on-primary">{t("home.featured_countries")}</h2>
+     <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+       <div class="rounded-lg border border-hairline bg-canvas p-6 dark:border-overlay-lighter dark:bg-surface">
+         <h3 class="font-semibold text-ink dark:text-on-primary">{t("countries.united_states")}</h3>
+         <p class="mt-2 text-sm text-body leading-relaxed dark:text-muted">{t("categories.income_tax")} · {t("categories.payroll_tax")} · {t("categories.capital_gains_tax")}</p>
+         <a href={translatePath("/countries/united-states/")} class="mt-3 inline-flex items-center gap-2 text-sm font-medium text-link hover:underline dark:text-link">{t("countries.view_taxes")} →</a>
+       </div>
+       <div class="rounded-lg border border-hairline bg-canvas p-6 dark:border-overlay-lighter dark:bg-surface">
+         <h3 class="font-semibold text-ink dark:text-on-primary">{t("countries.india")}</h3>
+         <p class="mt-2 text-sm text-body leading-relaxed dark:text-muted">{t("categories.income_tax")} · {t("categories.gst")} · {t("categories.tds")}</p>
+         <a href={translatePath("/countries/india/")} class="mt-3 inline-flex items-center gap-2 text-sm font-medium text-link hover:underline dark:text-link">{t("countries.view_taxes")} →</a>
+       </div>
+       <div class="rounded-lg border border-hairline bg-canvas p-6 dark:border-overlay-lighter dark:bg-surface">
+         <h3 class="font-semibold text-ink dark:text-on-primary">{t("countries.united_kingdom")}</h3>
+         <p class="mt-2 text-sm text-body leading-relaxed dark:text-muted">{t("categories.income_tax")} · {t("categories.national_insurance")} · {t("categories.vat")}</p>
+         <a href={translatePath("/countries/united-kingdom/")} class="mt-3 inline-flex items-center gap-2 text-sm font-medium text-link hover:underline dark:text-link">{t("countries.view_taxes")} →</a>
+       </div>
+       <div class="rounded-lg border border-hairline bg-canvas p-6 dark:border-overlay-lighter dark:bg-surface">
+         <h3 class="font-semibold text-ink dark:text-on-primary">{t("countries.singapore")}</h3>
+         <p class="mt-2 text-sm text-body leading-relaxed dark:text-muted">{t("categories.income_tax")} · {t("categories.gst")} · {t("categories.corporate_tax")}</p>
+         <a href={translatePath("/countries/singapore/")} class="mt-3 inline-flex items-center gap-2 text-sm font-medium text-link hover:underline dark:text-link">{t("countries.view_taxes")} →</a>
+       </div>
+       <div class="rounded-lg border border-hairline bg-canvas p-6 dark:border-overlay-lighter dark:bg-surface">
+         <h3 class="font-semibold text-ink dark:text-on-primary">{t("countries.hong_kong")}</h3>
+         <p class="mt-2 text-sm text-body leading-relaxed dark:text-muted">{t("categories.salaries_tax")} · {t("categories.profits_tax")} · {t("categories.stamp_duty")}</p>
+         <a href={translatePath("/countries/hong-kong/")} class="mt-3 inline-flex items-center gap-2 text-sm font-medium text-link hover:underline dark:text-link">{t("countries.view_taxes")} →</a>
+       </div>
+       <div class="rounded-lg border border-hairline bg-canvas p-6 dark:border-overlay-lighter dark:bg-surface">
+         <h3 class="font-semibold text-ink dark:text-on-primary">{t("countries.malaysia")}</h3>
+         <p class="mt-2 text-sm text-body leading-relaxed dark:text-muted">{t("categories.income_tax")} · {t("categories.sst")} · {t("categories.corporate_tax")}</p>
+         <a href={translatePath("/countries/malaysia/")} class="mt-3 inline-flex items-center gap-2 text-sm font-medium text-link hover:underline dark:text-link">{t("countries.view_taxes")} →</a>
+       </div>
+     </div>
+   </div>
+
+  <script is:inline>
+    (function() {
+      var searchInput = document.getElementById('country-search');
+      var countryData = [];
+      
+      document.querySelectorAll('a.card.group').forEach(function(el) {
+        var name = el.querySelector('h3')?.textContent || '';
+        var continent = el.querySelector('.text-muted')?.textContent || '';
+        var slugEl = el.getAttribute('href');
+        countryData.push({
+          name: name,
+          continent: continent,
+          element: el
+        });
+      });
+
+      function filterCountries(query) {
+        var q = query.toLowerCase().trim();
+        countryData.forEach(function(data) {
+          var match = !q || 
+            data.name.toLowerCase().includes(q) || 
+            data.continent.toLowerCase().includes(q);
+          data.element.style.display = match ? '' : 'none';
+        });
+      }
+
+      if (searchInput) {
+        searchInput.addEventListener('input', function(e) {
+          filterCountries(e.target.value);
+        });
+      }
+    })();
+  </script>
+<div class="mt-16 pt-12 border-t border-hairline dark:border-overlay-lighter">
+  <div class="mb-12">
+     <h2 class="text-2xl font-semibold text-ink mb-4 dark:text-on-primary">{t("home.local_title")}</h2>
+     <p class="text-body leading-relaxed dark:text-muted">
+       {t("home.local_desc")}
+     </p>
+     <p class="mt-4 text-body leading-relaxed dark:text-muted">
+       {t("about.accuracy_text")} {t("about.privacy_text")}
+     </p>
+   </div>
+</div>
+
+
+</CountryLayout>

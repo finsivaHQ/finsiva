@@ -1,0 +1,280 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import { languages, type UiLocale } from "../i18n/ui";
+import { getLangFromUrl, useTranslatedPath, useTranslations } from "../i18n/utils";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+const canonicalUrl = `https://finsiva.com${translatePath("/settings/")}`;
+
+const langUrls: Record<string, string> = {};
+for (const l of Object.keys(languages) as UiLocale[]) {
+  langUrls[l === "zh-tw" ? "zh-TW" : l] = translatePath("/settings/", l);
+}
+---
+
+<Layout
+  title={t("settings.title")}
+  description={t("settings.description")}
+  canonical={canonicalUrl}
+  robots="noindex, follow"
+  image="/og-image.svg"
+  imageAlt="Finsiva Browser Settings and Local Data Controls"
+>
+  <div class="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8 space-y-6">
+    <Breadcrumbs items={[{ label: t("common.home"), href: translatePath("/") }, { label: t("common.settings") }]} />
+
+    <header class="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-hairline dark:border-overlay-light">
+      <div>
+        <div class="inline-flex items-center gap-1.5 rounded-full border border-mint-200 bg-mint-100 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-primary-dark dark:border-primary/30 dark:bg-primary/20 dark:text-link mb-2">
+          <span class="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true"></span>
+          <span>{t("settings.badge")}</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink dark:text-on-primary">{t("settings.heading")}</h1>
+        <p class="mt-2 text-sm sm:text-base text-body dark:text-muted">
+          {t("settings.subtitle")}
+        </p>
+      </div>
+      <a href={translatePath("/tools/")} class="asli-pill">{t("settings.browse_tools")}</a>
+    </header>
+
+    <!-- 1. Theme -->
+    <section class="card p-6 dark:border-overlay-lighter dark:bg-surface" aria-labelledby="settings-theme-heading">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 id="settings-theme-heading" class="text-lg font-bold text-ink dark:text-on-primary">{t("header.theme")}</h2>
+          <p class="text-sm text-muted mt-0.5">{t("settings.theme_desc")}</p>
+        </div>
+        <div class="flex items-center gap-2" role="group" aria-label={t("header.theme")}>
+          <button type="button" data-theme-opt="light" class="theme-opt-btn asli-pill">{t("header.theme_light")}</button>
+          <button type="button" data-theme-opt="dark" class="theme-opt-btn asli-pill">{t("header.theme_dark")}</button>
+          <button type="button" data-theme-opt="system" class="theme-opt-btn asli-pill">{t("header.theme_system")}</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Language -->
+    <section class="card p-6 dark:border-overlay-lighter dark:bg-surface" aria-labelledby="settings-lang-heading">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 id="settings-lang-heading" class="text-lg font-bold text-ink dark:text-on-primary">{t("settings.lang_heading")}</h2>
+          <p class="text-sm text-muted mt-0.5">{t("settings.lang_desc")}</p>
+        </div>
+        <div>
+          <label for="settings-lang-select" class="sr-only">{t("settings.lang_heading")}</label>
+          <select id="settings-lang-select" class="form-input !w-auto min-w-[180px] text-sm font-semibold">
+            {(Object.entries(languages) as Array<[UiLocale, string]>).map(([locCode, label]) => {
+              const val = locCode === "zh-tw" ? "zh-TW" : locCode;
+              return (
+                <option value={val} selected={locCode === lang}>{label}</option>
+              );
+            })}
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Recent Calculators -->
+    <section class="card p-6 dark:border-overlay-lighter dark:bg-surface" aria-labelledby="settings-recent-heading">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 id="settings-recent-heading" class="text-lg font-bold text-ink dark:text-on-primary">{t("settings.recent_heading")}</h2>
+          <p class="text-sm text-muted mt-0.5">
+            {t("settings.recent_desc")} <span id="settings-recent-count" class="font-bold text-ink dark:text-on-primary">0</span> {t("settings.items")}
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="settings-recent-toggle" data-on={t("header.on")} data-off={t("header.off")} class="asli-pill" aria-pressed="true">{t("header.on")}</button>
+          <button type="button" id="settings-clear-recent" class="asli-pill">{t("settings.clear_history")}</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Pinned Favorite Tools -->
+    <section class="card p-6 dark:border-overlay-lighter dark:bg-surface" aria-labelledby="settings-fav-heading">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 id="settings-fav-heading" class="text-lg font-bold text-ink dark:text-on-primary">{t("settings.fav_heading")}</h2>
+          <p class="text-sm text-muted mt-0.5">
+            {t("settings.fav_desc")} <span id="settings-fav-count" class="font-bold text-ink dark:text-on-primary">0</span> {t("settings.tools_word")}
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href={translatePath("/tools/")} class="asli-pill">{t("settings.manage_pins")}</a>
+          <button type="button" id="settings-clear-favs" class="asli-pill">{t("settings.clear_pinned")}</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Sidebar Mode -->
+    <section class="card p-6 dark:border-overlay-lighter dark:bg-surface" aria-labelledby="settings-sidebar-heading">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 id="settings-sidebar-heading" class="text-lg font-bold text-ink dark:text-on-primary">{t("header.sidebar")}</h2>
+          <p class="text-sm text-muted mt-0.5">{t("settings.sidebar_desc")}</p>
+        </div>
+        <div class="flex items-center gap-2" role="group" aria-label={t("header.sidebar")}>
+          <button type="button" data-sidebar-opt="expanded" class="sidebar-opt-btn asli-pill">{t("header.expanded")}</button>
+          <button type="button" data-sidebar-opt="compact" class="sidebar-opt-btn asli-pill">{t("header.hidden")}</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Local Data & Privacy -->
+    <section class="card p-6 border-danger/30 dark:border-danger/40 dark:bg-surface" aria-labelledby="settings-data-heading">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 id="settings-data-heading" class="text-lg font-bold text-ink dark:text-on-primary">{t("settings.data_heading")}</h2>
+          <p class="text-sm text-muted mt-0.5">{t("settings.data_desc")}</p>
+          <a href={translatePath("/privacy/")} class="mt-2 inline-flex items-center gap-1 text-xs font-bold text-link hover:underline">
+            {t("settings.data_how")}
+          </a>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="settings-erase-all"
+            class="rounded-full border border-danger/40 bg-danger/10 px-4 py-2 text-xs font-bold text-danger hover:bg-danger hover:text-white transition cursor-pointer"
+          >
+            {t("settings.erase_all")}
+          </button>
+        </div>
+      </div>
+      <p id="settings-status-msg" role="status" aria-live="polite" class="hidden mt-4 text-xs font-bold text-success"></p>
+    </section>
+  </div>
+
+  <script is:inline define:vars={{ langUrls }}>
+    (function() {
+      var themeBtns = document.querySelectorAll('.theme-opt-btn');
+      var sidebarBtns = document.querySelectorAll('.sidebar-opt-btn');
+      var langSelect = document.getElementById('settings-lang-select');
+      var recentToggle = document.getElementById('settings-recent-toggle');
+      var clearRecentBtn = document.getElementById('settings-clear-recent');
+      var clearFavsBtn = document.getElementById('settings-clear-favs');
+      var eraseAllBtn = document.getElementById('settings-erase-all');
+      var recentCountEl = document.getElementById('settings-recent-count');
+      var favCountEl = document.getElementById('settings-fav-count');
+      var statusMsg = document.getElementById('settings-status-msg');
+      var eraseArmed = false;
+
+      function notify(msg) {
+        if (!statusMsg) return;
+        statusMsg.textContent = msg;
+        statusMsg.classList.remove('hidden');
+      }
+
+      function readArr(k) {
+        try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) { return []; }
+      }
+
+      function syncUI() {
+        var theme = 'light';
+        var trackRecent = 'on';
+        var sidebarMode = 'expanded';
+        try {
+          theme = localStorage.getItem('theme') || 'light';
+          trackRecent = localStorage.getItem('finsiva_track_recent') || 'on';
+          sidebarMode = localStorage.getItem('finsiva_sidebar_mode') || 'expanded';
+        } catch (e) {}
+
+        themeBtns.forEach(function(b) {
+          var active = b.getAttribute('data-theme-opt') === theme;
+          b.classList.toggle('asli-pill-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+
+        sidebarBtns.forEach(function(b) {
+          var active = b.getAttribute('data-sidebar-opt') === sidebarMode;
+          b.classList.toggle('asli-pill-active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+
+        if (recentToggle) {
+          var isOn = trackRecent !== 'off';
+          recentToggle.textContent = isOn ? (recentToggle.getAttribute('data-on') || 'On') : (recentToggle.getAttribute('data-off') || 'Off');
+          recentToggle.setAttribute('aria-pressed', String(isOn));
+          recentToggle.classList.toggle('asli-pill-active', isOn);
+        }
+
+        if (recentCountEl) recentCountEl.textContent = String(readArr('finsiva_recent_tools').length);
+        if (favCountEl) favCountEl.textContent = String(readArr('finsiva_favorite_tools').length);
+      }
+
+      themeBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var val = btn.getAttribute('data-theme-opt') || 'light';
+          try { localStorage.setItem('theme', val); } catch (e) {}
+          window.dispatchEvent(new Event('finsiva:settings-changed'));
+          syncUI();
+          notify('Saved: ' + val);
+        });
+      });
+
+      sidebarBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var val = btn.getAttribute('data-sidebar-opt') || 'expanded';
+          try { localStorage.setItem('finsiva_sidebar_mode', val); } catch (e) {}
+          window.dispatchEvent(new Event('finsiva:settings-changed'));
+          syncUI();
+          notify('Saved: ' + val);
+        });
+      });
+
+      if (langSelect) {
+        langSelect.addEventListener('change', function() {
+          var chosen = langSelect.value;
+          try { localStorage.setItem('lang', chosen); } catch (e) {}
+          var nextUrl = langUrls[chosen] || '/settings/';
+          window.location.href = nextUrl;
+        });
+      }
+
+      if (recentToggle) {
+        recentToggle.addEventListener('click', function() {
+          var cur = 'on';
+          try { cur = localStorage.getItem('finsiva_track_recent') || 'on'; } catch (e) {}
+          var next = cur === 'off' ? 'on' : 'off';
+          try { localStorage.setItem('finsiva_track_recent', next); } catch (e) {}
+          window.dispatchEvent(new Event('finsiva:settings-changed'));
+          syncUI();
+        });
+      }
+
+      if (clearRecentBtn) {
+        clearRecentBtn.addEventListener('click', function() {
+          try { localStorage.removeItem('finsiva_recent_tools'); } catch (e) {}
+          syncUI();
+        });
+      }
+
+      if (clearFavsBtn) {
+        clearFavsBtn.addEventListener('click', function() {
+          try { localStorage.removeItem('finsiva_favorite_tools'); } catch (e) {}
+          syncUI();
+        });
+      }
+
+      if (eraseAllBtn) {
+        eraseAllBtn.addEventListener('click', function() {
+          if (!eraseArmed) {
+            eraseArmed = true;
+            eraseAllBtn.textContent = '? Confirm';
+            setTimeout(function() { eraseArmed = false; }, 3500);
+            return;
+          }
+          try {
+            ['theme', 'lang', 'finsiva_recent_tools', 'finsiva_favorite_tools', 'finsiva_track_recent', 'finsiva_sidebar_mode'].forEach(function(k) {
+              localStorage.removeItem(k);
+            });
+          } catch (e) {}
+          window.location.href = '/settings/';
+        });
+      }
+
+      syncUI();
+    })();
+  </script>
+</Layout>

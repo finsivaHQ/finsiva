@@ -3,6 +3,7 @@ import { buildSearchItems } from "../utils/search";
 import { taxRules } from "../config/taxRules";
 import { countries } from "../countries/index";
 import { getCollection } from "astro:content";
+import { getLangFromUrl, useTranslatedPath, useTranslations } from "../i18n/utils";
 
 const guides = await getCollection("guides");
 const glossaryItems = await getCollection("glossary");
@@ -25,12 +26,21 @@ function mapGlossary() {
   });
 }
 
-const searchItems = buildSearchItems(
+const currentLang = getLangFromUrl(Astro.url);
+const t = useTranslations(currentLang);
+const translatePath = useTranslatedPath(currentLang);
+
+const rawSearchItems = buildSearchItems(
   taxRules,
   mapCountries(),
   mapGuides(),
   mapGlossary()
 );
+const searchItems = rawSearchItems.map((item) => ({
+  ...item,
+  url: translatePath(item.url),
+  title: t(item.title) || item.title,
+}));
 ---
 
 <script type="application/json" id="search-data" set:html={JSON.stringify(searchItems)} />
@@ -40,7 +50,7 @@ const searchItems = buildSearchItems(
   class="hidden"
   role="dialog"
   aria-modal="true"
-  aria-label="Search"
+  aria-label={t("common.search_short")}
 >
   <div
     id="search-backdrop"
@@ -72,7 +82,7 @@ const searchItems = buildSearchItems(
           id="search-input"
           type="text"
           class="flex-1 bg-transparent border-none outline-none text-ink dark:text-on-primary placeholder:text-muted text-base"
-          placeholder="Search calculators, countries, guides..."
+          placeholder={t("common.search_modal_placeholder")}
           autocomplete="off"
           aria-label="Search"
           aria-autocomplete="list"
@@ -88,7 +98,7 @@ const searchItems = buildSearchItems(
           id="search-close-btn"
           type="button"
           class="p-1 -mr-1 text-muted hover:text-ink dark:hover:text-on-primary rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent flex-shrink-0"
-          aria-label="Close search"
+          aria-label={t("common.close_search")}
         >
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -113,11 +123,10 @@ const searchItems = buildSearchItems(
             />
           </svg>
           <p class="mt-3 text-sm text-muted">
-            Start typing to search across calculators, countries, guides, and
-            glossary
+            {t("common.search_hint")}
           </p>
           <div class="mt-4 flex flex-wrap justify-center items-center gap-2">
-            <span class="text-xs text-muted font-medium">Popular:</span>
+            <span class="text-xs text-muted font-medium">{t("common.popular")}</span>
             <button
               type="button"
               class="search-suggestion inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-full bg-mint-50 dark:bg-surface text-primary dark:text-emerald-400 border border-mint-200 dark:border-hairline hover:bg-mint-100 dark:hover:bg-overlay-light transition-colors cursor-pointer"
