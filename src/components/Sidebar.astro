@@ -194,13 +194,30 @@ const categoryShortcuts = [
       <a href="/about/" class="rounded-md px-2 py-1 hover:bg-surface hover:text-ink dark:hover:bg-canvas/60 dark:hover:text-on-primary transition">About</a>
       <a href="/contact/" class="rounded-md px-2 py-1 hover:bg-surface hover:text-ink dark:hover:bg-canvas/60 dark:hover:text-on-primary transition">Contact</a>
       <a href="/privacy/" class="rounded-md px-2 py-1 hover:bg-surface hover:text-ink dark:hover:bg-canvas/60 dark:hover:text-on-primary transition">Privacy</a>
-      <a href="/terms/" class="rounded-md px-2 py-1 hover:bg-surface hover:text-ink dark:hover:bg-canvas/60 dark:hover:text-on-primary transition">Terms</a>
+      <a
+        href="/settings/"
+        class={`rounded-md px-2 py-1 transition ${currentPath.startsWith("/settings") ? "bg-brand-amber text-brand-amber-ink font-bold" : "hover:bg-surface hover:text-ink dark:hover:bg-canvas/60 dark:hover:text-on-primary"}`}
+      >
+        Settings
+      </a>
     </div>
   </div>
 </aside>
 
 <script is:inline>
   (function() {
+    var aside = document.getElementById('workspace-sidebar');
+    function applySidebarMode() {
+      try {
+        var mode = localStorage.getItem('finsiva_sidebar_mode');
+        if (aside) {
+          aside.classList.toggle('md:hidden', mode === 'compact');
+        }
+      } catch (e) {}
+    }
+    applySidebarMode();
+    window.addEventListener('finsiva:settings-changed', applySidebarMode);
+
     var btn = document.getElementById('sidebar-search-trigger');
     if (btn) {
       btn.addEventListener('click', function() {
