@@ -475,205 +475,287 @@ const calcWebAppSchema = {
   {calcFaqSchema && (
     <script type="application/ld+json" set:html={JSON.stringify(calcFaqSchema)} slot="head" />
   )}
-  <header class="mt-2 mb-5 text-center max-w-3xl mx-auto">
-    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-ink dark:text-on-primary text-center" data-i18n={calcH1}>{calcH1}</h1>
-    <p class="mt-1.5 text-sm sm:text-base text-body dark:text-muted text-center max-w-2xl mx-auto" data-i18n={calculator.description}>{calculator.description}</p>
-  </header>
 
-  <div class="mx-auto max-w-7xl mt-4">
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-    <div class="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-24">
-      <div class="rounded-2xl border border-hairline bg-canvas p-6 shadow-sm dark:border-overlay-lighter dark:bg-surface/50 backdrop-blur-sm">
-        <h2 class="text-xl font-bold text-ink mb-6 flex items-center gap-2 dark:text-on-primary" data-i18n="calculator.input_heading">
-          <svg class="h-5 w-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
-          Calculator Input
-        </h2>
-      
-      {rule ? (
-        <form id="calc-form" class="space-y-6" onsubmit="event.preventDefault()" data-rule-id={rule.id} data-country-currency={country.currency}>
-          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-1">
-            {rule.inputs.map((input) => (
-              <div>
-                <label for={input.id} class="block text-sm font-medium text-ink mb-2 dark:text-on-primary">
-                  <span data-i18n={input.label}>{input.label}</span>
-                  {input.required && <span class="text-danger ml-1">*</span>}
-                </label>
-                
-                {input.type === "select" ? (
-                  <select
-                    id={input.id}
-                    class="form-select"
-                  >
-                    {input.options?.map((opt) => (
-                      <option value={opt.value} selected={opt.value === input.defaultValue} data-i18n={opt.label}>{opt.label}</option>
-                    ))}
-                  </select>
-                ) : (
-                  <input
-                    type={input.type}
-                    id={input.id}
-                    autocomplete="off"
-                    placeholder={input.placeholder}
-                    data-i18n-placeholder={input.placeholder}
-                    class="form-input"
-                  />
-                )}
-                
-                {input.helpText && (
-                  <p class="mt-1 text-sm text-muted dark:text-muted" data-i18n={input.helpText}>{input.helpText}</p>
-                )}
-              </div>
-            ))}
-          </div>
-
-          <div class="flex gap-4">
-            <button
-              type="button"
-              id="calc-btn"
-              class="btn btn-primary"
-              data-i18n="calculator.calculate"
-            >
-              Calculate
-            </button>
-            <button
-              type="button"
-              id="reset-btn"
-              class="btn btn-secondary"
-              data-i18n="calculator.reset"
-            >
-              Reset
-            </button>
-          </div>
-        </form>
-      ) : (
-        <form id="calc-form" class="space-y-6" onsubmit="event.preventDefault()">
-          <p class="text-body dark:text-muted" data-i18n="calculator.no_inputs">No calculator inputs are configured for this page. Please select a different calculator.</p>
-        </form>
-      )}
-      
-      <div id="calc-error" class="mt-4 hidden" role="alert">
-         <p class="text-sm text-danger mt-4" data-i18n="calculator.error">Please enter valid values for all required fields</p>
+  {/* Compact Workbench Header Bar (Jellykit top strip + AsliTools crisp card chrome) */}
+  <header class="mt-2 mb-5 rounded-2xl border border-hairline bg-surface p-4 sm:p-5 dark:border-overlay-lighter dark:bg-surface shadow-xs">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+          <span class="rounded-full bg-mint-100 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-primary-dark dark:bg-primary/20 dark:text-link">
+            {country.name} &middot; {category.name}
+          </span>
+          <span class="rounded-full border border-hairline bg-canvas-soft px-2.5 py-0.5 text-[11px] font-semibold text-muted dark:border-overlay-light dark:bg-canvas">
+            Tax Year: {country.taxYear || "2026"}
+          </span>
+          <span class="inline-flex items-center gap-1 rounded-full border border-mint-200 bg-mint-50 px-2.5 py-0.5 text-[11px] font-bold text-primary-dark dark:border-primary/30 dark:bg-primary/20 dark:text-link">
+            <span class="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true"></span>
+            Local
+          </span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink dark:text-on-primary" data-i18n={calcH1}>{calcH1}</h1>
+        <p class="mt-1 text-sm text-body dark:text-muted max-w-2xl" data-i18n={calculator.description}>{calculator.description}</p>
       </div>
-      
+
+      <div class="flex flex-wrap items-center gap-2 shrink-0 print:hidden">
+        <button
+          type="button"
+          id="tool-pin-btn"
+          class="asli-pill"
+          data-pin-href={calcCanonical.replace("https://finsiva.com", "")}
+          data-pin-name={calcH1}
+          data-pin-country={country.name}
+          aria-pressed="false"
+        >
+          <span id="tool-pin-icon" aria-hidden="true">☆</span>
+          <span id="tool-pin-label">Pin tool</span>
+        </button>
+        <button type="button" id="wb-copy-btn" class="asli-pill">Copy</button>
+        <button type="button" id="wb-print-btn" class="asli-pill" onclick="window.print()">Print / PDF</button>
       </div>
     </div>
-    
-    <!-- Results Column -->
-    <div class="lg:col-span-7 xl:col-span-8">
-      <div id="result-wrapper" class="min-h-[400px]" aria-live="polite" aria-atomic="true">
-        <div id="calc-announcement" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
-        <div id="result-empty" class="empty-state flex flex-col justify-center min-h-[400px] rounded-2xl border-2 border-dashed border-hairline bg-canvas-soft/50 py-16 px-6 dark:border-overlay-lighter dark:bg-surface/30">
-          <div class="empty-state-icon mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 dark:bg-on-primary/10">
-            <svg class="h-6 w-6 text-primary dark:text-link" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m-6 4h6m-6 4h4M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+  </header>
+
+  <div class="mx-auto max-w-7xl">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      {/* LEFT WORKBENCH PANE: Inputs & Steppers (aslitools.com pattern) */}
+      <div class="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-20">
+        <div class="rounded-2xl border border-hairline bg-surface p-5 sm:p-6 shadow-xs dark:border-overlay-lighter dark:bg-surface">
+          <div class="flex items-center justify-between gap-2 border-b border-hairline pb-3.5 mb-5 dark:border-overlay-light">
+            <h2 class="text-base font-bold text-ink flex items-center gap-2 dark:text-on-primary" data-i18n="calculator.input_heading">
+              <svg class="h-4 w-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+              <span>Calculator Inputs</span>
+            </h2>
+            <span class="text-[11px] font-semibold text-success">Live Auto-Calc</span>
           </div>
-          <p class="empty-state-title text-lg font-medium text-ink dark:text-on-primary">Your calculation results will appear here.</p>
-          <p class="empty-state-description mt-1 text-sm text-muted dark:text-muted">Enter your details above and click Calculate to see your estimated tax.</p>
+
+          {rule ? (
+            <form id="calc-form" class="space-y-4" onsubmit="event.preventDefault()" data-rule-id={rule.id} data-country-currency={country.currency}>
+              <div class="grid grid-cols-1 gap-4">
+                {rule.inputs.map((input) => {
+                  const starterVal = rule.examples?.[0]?.inputs?.[input.id];
+                  return (
+                    <div>
+                      <label for={input.id} class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5 dark:text-muted">
+                        <span data-i18n={input.label}>{input.label}</span>
+                        {input.required && <span class="text-danger ml-1">*</span>}
+                      </label>
+
+                      {input.type === "select" ? (
+                        <select
+                          id={input.id}
+                          class="form-select font-semibold"
+                          data-default-val={starterVal !== undefined ? String(starterVal) : String(input.defaultValue || "")}
+                        >
+                          {input.options?.map((opt) => (
+                            <option
+                              value={opt.value}
+                              selected={starterVal !== undefined ? String(opt.value) === String(starterVal) : opt.value === input.defaultValue}
+                              data-i18n={opt.label}
+                            >
+                              {opt.label}
+                            </option>
+                          ))}
+                        </select>
+                      ) : input.type === "number" ? (
+                        <div class="flex items-stretch rounded-lg border border-hairline bg-canvas dark:border-overlay-light dark:bg-canvas overflow-hidden focus-within:border-primary focus-within:ring-2 focus-within:ring-brand-amber/25">
+                          <button
+                            type="button"
+                            class="stepper-btn px-3 text-base font-bold text-muted hover:bg-canvas-soft hover:text-ink dark:hover:bg-surface dark:hover:text-on-primary transition cursor-pointer select-none border-e border-hairline dark:border-overlay-light"
+                            data-step-target={input.id}
+                            data-step-dir="-1"
+                            aria-label={`Decrease ${input.label}`}
+                          >
+                            −
+                          </button>
+                          <input
+                            type="number"
+                            id={input.id}
+                            value={starterVal !== undefined ? String(starterVal) : ""}
+                            data-default-val={starterVal !== undefined ? String(starterVal) : ""}
+                            autocomplete="off"
+                            placeholder={input.placeholder}
+                            data-i18n-placeholder={input.placeholder}
+                            class="w-full bg-transparent px-3 py-2 text-sm font-bold tabular-nums text-ink focus:outline-none dark:text-on-primary text-center"
+                          />
+                          <button
+                            type="button"
+                            class="stepper-btn px-3 text-base font-bold text-muted hover:bg-canvas-soft hover:text-ink dark:hover:bg-surface dark:hover:text-on-primary transition cursor-pointer select-none border-s border-hairline dark:border-overlay-light"
+                            data-step-target={input.id}
+                            data-step-dir="1"
+                            aria-label={`Increase ${input.label}`}
+                          >
+                            +
+                          </button>
+                        </div>
+                      ) : (
+                        <input
+                          type={input.type}
+                          id={input.id}
+                          value={starterVal !== undefined ? String(starterVal) : ""}
+                          data-default-val={starterVal !== undefined ? String(starterVal) : ""}
+                          autocomplete="off"
+                          placeholder={input.placeholder}
+                          data-i18n-placeholder={input.placeholder}
+                          class="form-input font-semibold"
+                        />
+                      )}
+
+                      {input.helpText && (
+                        <p class="mt-1 text-[11px] text-muted dark:text-muted leading-snug" data-i18n={input.helpText}>{input.helpText}</p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              <div class="pt-2 flex gap-2.5">
+                <button
+                  type="button"
+                  id="calc-btn"
+                  class="flex-1 rounded-full bg-brand-amber border border-primary-dark/30 px-4 py-2.5 text-sm font-bold text-brand-amber-ink shadow-xs hover:opacity-95 transition cursor-pointer"
+                  data-i18n="calculator.calculate"
+                >
+                  Calculate
+                </button>
+                <button
+                  type="button"
+                  id="reset-btn"
+                  class="rounded-full border border-hairline bg-canvas px-4 py-2.5 text-sm font-bold text-ink hover:border-brand-amber transition cursor-pointer dark:border-overlay-light dark:bg-canvas dark:text-on-primary"
+                  data-i18n="calculator.reset"
+                >
+                  Reset
+                </button>
+              </div>
+            </form>
+          ) : (
+            <form id="calc-form" class="space-y-4" onsubmit="event.preventDefault()">
+              <p class="text-body dark:text-muted" data-i18n="calculator.no_inputs">No calculator inputs are configured for this page.</p>
+            </form>
+          )}
+
+          <div id="calc-error" class="mt-4 hidden" role="alert">
+            <p class="text-xs font-semibold text-danger rounded-lg bg-danger/10 px-3 py-2" data-i18n="calculator.error">Please enter valid values for all required fields.</p>
+          </div>
         </div>
+      </div>
 
-        <div id="result" class="hidden" role="region" aria-label="Calculation results">
-          <div class="no-print mb-4">
-            <h3 class="text-xl font-semibold text-ink dark:text-on-primary" data-i18n="results.title">Results</h3>
-          </div>
-          
-          <PayFrequencyToggle />
+      {/* RIGHT WORKBENCH PANE: Unified Live Results & Analytics (aslitools + jellykit) */}
+      <div class="lg:col-span-7 xl:col-span-8">
+        <div id="result-wrapper" class="rounded-2xl border border-hairline bg-surface shadow-xs overflow-hidden dark:border-overlay-lighter dark:bg-surface" aria-live="polite" aria-atomic="true">
+          <div id="calc-announcement" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
 
-          <!-- Dynamic Visual Breakdown Bar -->
-          <div id="visual-breakdown-card" class="my-4 rounded-2xl border border-hairline bg-canvas p-5 shadow-sm dark:border-overlay-lighter dark:bg-surface">
-            <div class="flex items-center justify-between text-xs font-semibold mb-2">
-              <span class="text-ink dark:text-on-primary flex items-center gap-1.5">
-                <span>📊</span> Visual Breakdown: Net Retained vs Tax Obligation
-              </span>
-              <span id="visual-tax-percentage" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-primary/10 text-primary">0% Tax</span>
+          {/* Empty state shown ONLY if user manually clears inputs to invalid values */}
+          <div id="result-empty" class="hidden empty-state flex flex-col justify-center min-h-[320px] py-12 px-6">
+            <div class="empty-state-icon mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-mint-100 dark:bg-primary/20">
+              <svg class="h-5 w-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m-6 4h6m-6 4h4M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
             </div>
-
-            <div class="h-4 w-full rounded-full bg-canvas-soft dark:bg-canvas overflow-hidden flex border border-hairline dark:border-overlay-light">
-              <div id="visual-bar-net" class="bg-emerald-500 transition-all duration-300" style="width: 100%;" title="Net Retained / Base"></div>
-              <div id="visual-bar-tax" class="bg-primary transition-all duration-300" style="width: 0%;" title="Tax Obligation"></div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-4 mt-3 text-xs">
-              <div class="flex items-center gap-2">
-                <span class="h-2.5 w-2.5 rounded-full bg-emerald-500 flex-shrink-0"></span>
-                <span class="text-muted">Net / Retained:</span>
-                <span id="visual-net-text" class="font-bold text-ink dark:text-on-primary">-</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="h-2.5 w-2.5 rounded-full bg-primary flex-shrink-0"></span>
-                <span class="text-muted">Total Tax / Fee:</span>
-                <span id="visual-tax-text" class="font-bold text-primary">-</span>
-              </div>
-            </div>
+            <p class="empty-state-title text-base font-bold text-ink dark:text-on-primary">Enter values on the left to compute results</p>
+            <p class="empty-state-description mt-1 text-xs text-muted">Results update automatically in real time inside your browser.</p>
           </div>
 
-
-          <div class="rounded-2xl border border-hairline bg-canvas p-6 shadow-sm dark:border-overlay-lighter dark:bg-surface">
-             {rule ? (
-               <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                 {rule.outputs.map((output) => {
-                   const isHighlighted = ['incomeTax', 'totalTax', 'federalTax', 'capitalGainsTax', 'takeHomePay', 'afterTaxIncome', 'afterTaxGain', 'cess', 'totalDeductions', 'stampDuty', 'propertyTax', 'salariesTax', 'profitsTax', 'totalFICA', 'socialSecurity', 'medicare'].includes(output.id);
-                   return (
-                     <div class={"rounded-lg border p-4 " + (isHighlighted ? "border-primary/30 bg-primary/5 dark:border-primary/20 dark:bg-primary/5" : "border-hairline bg-canvas dark:border-overlay-lighter dark:bg-surface")}>
-                       <p class={"text-sm font-medium text-muted dark:text-muted"} data-i18n={output.label}>{output.label}</p>
-                       <p class={"mt-2 font-bold overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden " + (isHighlighted ? "text-2xl text-primary dark:text-on-primary" : "text-xl text-ink dark:text-on-primary")} id={"result-" + output.id}>
-                         {output.format === "currency" ? formatCurrency(0, country.currency) : output.format === "percentage" ? "0%" : "0"}
-                       </p>
-                       <p class="text-xs text-muted mt-1 dark:text-muted" data-i18n={output.description}>{output.description}</p>
-                     </div>
-                   );
-                 })}
-               </div>
-             ) : (
-               <p class="text-3xl font-bold text-primary dark:text-on-primary" id="result-value">
-                 {formatCurrency(0, country.currency)}
-               </p>
-             )}
-
-             <div id="premium-dashboard-wrapper" class="hidden">
-               <div id="premium-dashboard-container"></div>
-             </div>
-
-              <p class="text-sm text-muted mt-4 dark:text-muted" data-i18n="calculator.estimate_disclaimer">
-                This is an estimate. Consult a tax professional for accurate calculations.
-              </p>
-              
-              <TaxReportExport calculatorTitle={calculator.name} currency={country.currency} />
+          <div id="result" class="p-5 sm:p-6" role="region" aria-label="Calculation results">
+            <div class="no-print flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-hairline dark:border-overlay-light">
+              <div>
+                <h2 class="text-lg font-bold text-ink dark:text-on-primary" data-i18n="results.title">Live Tax Results</h2>
+                <p class="text-xs text-muted">Updates automatically as you adjust inputs</p>
+              </div>
+              <PayFrequencyToggle />
             </div>
 
+            {/* Proportional Breakdown Bar */}
+            <div id="visual-breakdown-card" class="mb-5 rounded-xl border border-hairline bg-canvas p-4 dark:border-overlay-light dark:bg-canvas">
+              <div class="flex items-center justify-between text-xs font-bold mb-2">
+                <span class="text-ink dark:text-on-primary">Net Retained vs Tax Ratio</span>
+                <span id="visual-tax-percentage" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-mint-100 text-primary-dark dark:bg-primary/20 dark:text-link">0% Tax</span>
+              </div>
 
-           <div class="mt-10">
-             <details class="group rounded-xl border border-hairline bg-canvas-soft p-6 transition hover:border-primary focus-within:border-primary dark:border-overlay-lighter dark:bg-surface dark:hover:border-primary">
-               <summary class="flex cursor-pointer list-none items-center justify-between text-left" aria-expanded="false" aria-controls="advanced-tools-content" onclick="this.setAttribute('aria-expanded', this.parentElement.hasAttribute('open') ? 'false' : 'true')">
-                 <div class="flex items-center gap-3">
-                   <svg class="h-5 w-5 text-primary dark:text-link" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                   <h3 class="text-lg font-semibold text-ink dark:text-on-primary">Advanced Tools & Analysis</h3>
-                 </div>
-                 <svg class="h-5 w-5 shrink-0 text-ink transition-transform duration-200 group-open:rotate-180 dark:text-on-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-               </summary>
-               <div id="advanced-tools-content" class="mt-8 space-y-8">
-           <TaxSavingsWidget countrySlug={country.slug} currency={country.currency} />
+              <div class="h-3.5 w-full rounded-full bg-canvas-soft dark:bg-surface overflow-hidden flex border border-hairline dark:border-overlay-light">
+                <div id="visual-bar-net" class="bg-emerald-600 transition-all duration-300" style="width: 100%;" title="Net Retained / Base"></div>
+                <div id="visual-bar-tax" class="bg-brand-amber transition-all duration-300" style="width: 0%;" title="Tax Obligation"></div>
+              </div>
 
-           <TaxBracketVisualizer currency={country.currency} />
+              <div class="grid grid-cols-2 gap-4 mt-2.5 text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="h-2.5 w-2.5 rounded-full bg-emerald-600 shrink-0" aria-hidden="true"></span>
+                  <span class="text-muted">Net / Retained:</span>
+                  <span id="visual-net-text" class="font-bold tabular-nums text-ink dark:text-on-primary">-</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="h-2.5 w-2.5 rounded-full bg-brand-amber shrink-0" aria-hidden="true"></span>
+                  <span class="text-muted">Tax / Levy:</span>
+                  <span id="visual-tax-text" class="font-bold tabular-nums text-primary">-</span>
+                </div>
+              </div>
+            </div>
 
-           <TaxCalendarWidget countrySlug={country.slug} />
+            {/* Primary Unified Statutory Outputs Grid */}
+            <div>
+              {rule ? (
+                <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                  {rule.outputs.map((output) => {
+                    const isHighlighted = ['incomeTax', 'totalTax', 'federalTax', 'capitalGainsTax', 'takeHomePay', 'afterTaxIncome', 'afterTaxGain', 'cess', 'totalDeductions', 'stampDuty', 'propertyTax', 'salariesTax', 'profitsTax', 'totalFICA', 'socialSecurity', 'medicare'].includes(output.id);
+                    return (
+                      <div class={"rounded-xl border p-4 transition " + (isHighlighted ? "border-brand-amber/40 bg-mint-50 dark:border-primary/30 dark:bg-primary/10" : "border-hairline bg-canvas dark:border-overlay-light dark:bg-canvas")}>
+                        <p class="text-xs font-bold uppercase tracking-wider text-muted" data-i18n={output.label}>{output.label}</p>
+                        <p class={"mt-1.5 font-extrabold tabular-nums overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden " + (isHighlighted ? "text-2xl text-primary dark:text-link" : "text-xl text-ink dark:text-on-primary")} id={"result-" + output.id}>
+                          {output.format === "currency" ? formatCurrency(0, country.currency) : output.format === "percentage" ? "0%" : "0"}
+                        </p>
+                        <p class="text-[11px] text-muted mt-1" data-i18n={output.description}>{output.description}</p>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <p class="text-3xl font-extrabold tabular-nums text-primary dark:text-link" id="result-value">
+                  {formatCurrency(0, country.currency)}
+                </p>
+              )}
 
-           <TaxRefundEstimator currency={country.currency} />
+              {/* Supplemental Flow, Donut Chart, Insights & Export Toolbar */}
+              <div id="premium-dashboard-wrapper" class="hidden">
+                <div id="premium-dashboard-container"></div>
+              </div>
 
-           <TaxResidencyQuiz countryName={country.name} />
+              <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+                <span data-i18n="calculator.estimate_disclaimer">Estimate based on statutory rules. Verify filings with official authorities.</span>
+                <TaxReportExport calculatorTitle={calculator.name} currency={country.currency} />
+              </div>
+            </div>
 
-           <GlobalPurchasingPower currency={country.currency} />
+            <div class="mt-6">
+              <details class="group rounded-xl border border-hairline bg-canvas p-5 transition hover:border-brand-amber focus-within:border-brand-amber dark:border-overlay-light dark:bg-canvas">
+                <summary class="flex cursor-pointer list-none items-center justify-between text-left" aria-expanded="false" aria-controls="advanced-tools-content" onclick="this.setAttribute('aria-expanded', this.parentElement.hasAttribute('open') ? 'false' : 'true')">
+                  <div class="flex items-center gap-2.5">
+                    <svg class="h-4 w-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    <h3 class="text-sm font-bold text-ink dark:text-on-primary">Advanced Tools &amp; Visualizations</h3>
+                  </div>
+                  <svg class="h-4 w-4 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </summary>
+                <div id="advanced-tools-content" class="mt-6 space-y-6">
+                  <TaxSavingsWidget countrySlug={country.slug} currency={country.currency} />
+                  <TaxBracketVisualizer currency={country.currency} />
+                  <TaxCalendarWidget countrySlug={country.slug} />
+                  <TaxRefundEstimator currency={country.currency} />
+                  <TaxResidencyQuiz countryName={country.name} />
+                  <GlobalPurchasingPower currency={country.currency} />
+                  <TaxComparisonModal currency={country.currency} />
+                </div>
+              </details>
+            </div>
+          </div>
 
-           <TaxComparisonModal currency={country.currency} />
-
-               </div>
-             </details>
-           </div>
-           
-          
+          {/* Jellykit Workspace Status Footer Strip */}
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-hairline bg-canvas-soft px-5 py-2 text-[11px] font-medium text-muted dark:border-overlay-light dark:bg-canvas">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true"></span>
+              Ready &middot; Client-side calculation
+            </span>
+            <span>Runs in this browser &middot; nothing uploaded</span>
+          </div>
         </div>
       </div>
     </div>
   </div>
-</div>
 
   <div class="mt-8 mb-4 flex flex-wrap items-center justify-center gap-3 text-sm text-muted dark:text-muted">
     <span class="tag tag-primary">{country.name}</span>
@@ -819,14 +901,14 @@ const calcWebAppSchema = {
         if (errorDiv) errorDiv.classList.add('hidden');
       }
 
-      function showResults() {
+      function showResults(shouldScroll) {
         if (resultDiv) resultDiv.classList.remove('hidden');
         if (resultEmpty) resultEmpty.style.display = 'none';
         if (errorDiv) errorDiv.classList.add('hidden');
-        updatePremiumDashboard();
+        updatePremiumDashboard(shouldScroll);
       }
 
-      function updatePremiumDashboard() {
+      function updatePremiumDashboard(shouldScroll) {
         var wrapper = document.getElementById('premium-dashboard-wrapper');
         var container = document.getElementById('premium-dashboard-container');
         if (!wrapper || !container) return;
@@ -924,46 +1006,23 @@ const calcWebAppSchema = {
 
         var html = '<div class="premium-result-section">' +
           '<div id="premium-dashboard-inner" class="premium-dashboard">' +
-            '<div class="premium-dashboard-header">' +
-              '<h2 class="premium-dashboard-title">Results Dashboard</h2>' +
-              '<p class="premium-dashboard-subtitle">Your estimated tax breakdown at a glance</p>' +
-            '</div>' +
-            '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">' +
-              '<div class="premium-card premium-card--highlight">' +
-                '<div class="premium-card-icon"><svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>' +
-                '<div class="premium-card-content overflow-hidden"><span class="premium-card-label">Gross Income</span><span class="premium-card-value block w-full overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">' + (grossText || 'N/A') + '</span></div>' +
-              '</div>' +
-              '<div class="premium-card premium-card--tax">' +
-                '<div class="premium-card-icon"><svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg></div>' +
-                '<div class="premium-card-content overflow-hidden"><span class="premium-card-label">Total Tax</span><span class="premium-card-value block w-full overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">' + (taxText || 'N/A') + '</span></div>' +
-              '</div>' +
-              '<div class="premium-card premium-card--success">' +
-                '<div class="premium-card-icon"><svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg></div>' +
-                '<div class="premium-card-content overflow-hidden"><span class="premium-card-label">Net Income</span><span class="premium-card-value block w-full overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">' + (netText || 'N/A') + '</span></div>' +
-              '</div>' +
-              '<div class="premium-card premium-card--rate">' +
-                '<div class="premium-card-icon"><svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg></div>' +
-                '<div class="premium-card-content overflow-hidden"><span class="premium-card-label">Effective Tax Rate</span><span class="premium-card-value block w-full overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">' + (effectiveText || 'N/A') + '</span></div>' +
-              '</div>' +
-            '</div>' +
             (net > 0 ? '<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">' +
               '<div class="premium-frequency-card"><span class="premium-frequency-label">Monthly Take-home</span><span class="premium-frequency-value block w-full overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">' + sym + monthly.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '</span></div>' +
               '<div class="premium-frequency-card"><span class="premium-frequency-label">Weekly Take-home</span><span class="premium-frequency-value block w-full overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">' + sym + weekly.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '</span></div>' +
               '<div class="premium-frequency-card"><span class="premium-frequency-label">Daily Take-home</span><span class="premium-frequency-value block w-full overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">' + sym + daily.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + '</span></div>' +
             '</div>' : '') +
             (gross > 0 || taxableText ? '<div class="tax-breakdown">' +
-              '<h3 class="tax-breakdown-title">Tax Breakdown Flow</h3>' +
+              '<h3 class="tax-breakdown-title">Calculation Flow</h3>' +
               '<div class="tax-breakdown-flow">' +
-                (grossText ? '<div class="tax-breakdown-step"><span class="block max-w-[150px] sm:max-w-[200px] overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">' + grossText + '</span><span class="text-xs text-muted ml-1 whitespace-nowrap">Gross Income</span></div>' : '') +
+                (grossText ? '<div class="tax-breakdown-step"><span class="block max-w-[150px] sm:max-w-[200px] overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">' + grossText + '</span><span class="text-xs text-muted ml-1 whitespace-nowrap">Gross</span></div>' : '') +
                 '<span class="tax-breakdown-arrow" aria-hidden="true">→</span>' +
-                (taxableText ? '<div class="tax-breakdown-step"><span class="block max-w-[150px] sm:max-w-[200px] overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">' + taxableText + '</span><span class="text-xs text-muted ml-1 whitespace-nowrap">Taxable Income</span></div>' : '') +
+                (taxableText ? '<div class="tax-breakdown-step"><span class="block max-w-[150px] sm:max-w-[200px] overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">' + taxableText + '</span><span class="text-xs text-muted ml-1 whitespace-nowrap">Taxable</span></div>' : '') +
                 '<span class="tax-breakdown-arrow" aria-hidden="true">→</span>' +
                 (taxText ? '<div class="tax-breakdown-step tax-breakdown-step--highlight"><span class="block max-w-[150px] sm:max-w-[200px] overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">' + taxText + '</span><span class="text-xs text-muted ml-1 whitespace-nowrap">Tax</span></div>' : '') +
                 '<span class="tax-breakdown-arrow" aria-hidden="true">→</span>' +
-                (netText ? '<div class="tax-breakdown-step tax-breakdown-step--highlight"><span class="block max-w-[150px] sm:max-w-[200px] overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">' + netText + '</span><span class="text-xs text-muted ml-1 whitespace-nowrap">Net Income</span></div>' : '') +
+                (netText ? '<div class="tax-breakdown-step tax-breakdown-step--highlight"><span class="block max-w-[150px] sm:max-w-[200px] overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">' + netText + '</span><span class="text-xs text-muted ml-1 whitespace-nowrap">Net</span></div>' : '') +
               '</div>' +
             '</div>' : '') +
-            (additionalCards ? '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">' + additionalCards + '</div>' : '') +
           '</div>' +
         '</div>';
 
@@ -1021,7 +1080,7 @@ const calcWebAppSchema = {
         var premiumShareBtn = document.getElementById('premium-share-btn');
         if (premiumShareBtn) premiumShareBtn.addEventListener('click', sharePremiumResult);
 
-        if (resultWrapper) {
+        if (shouldScroll && resultWrapper) {
           var isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           resultWrapper.scrollIntoView({ behavior: isReducedMotion ? 'auto' : 'smooth', block: 'start' });
         }
@@ -1062,15 +1121,15 @@ const calcWebAppSchema = {
         var centerCircle = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="var(--color-canvas, #ffffff)" />';
 
         return '<svg viewBox="0 0 ' + size + ' ' + size + '" class="chart-donut" aria-hidden="true">' +
-          (taxPath ? '<path d="' + taxPath + '" fill="#EF4444" />' : '') +
-          (netPath ? '<path d="' + netPath + '" fill="#22C55E" />' : '') +
+          (taxPath ? '<path d="' + taxPath + '" fill="#d97706" />' : '') +
+          (netPath ? '<path d="' + netPath + '" fill="#15803d" />' : '') +
           centerCircle +
           '<text x="' + cx + '" y="' + (cy - 8) + '" text-anchor="middle" class="chart-center-text chart-center-label">Total</text>' +
           '<text x="' + cx + '" y="' + (cy + 14) + '" text-anchor="middle" class="chart-center-text chart-center-value">' + sym + total.toLocaleString('en-US', {maximumFractionDigits: 0}) + '</text>' +
         '</svg>' +
         '<div class="chart-legend" role="list">' +
-          '<div class="chart-legend-item" role="listitem"><span class="chart-legend-color" style="background-color: #EF4444" aria-hidden="true"></span><span class="chart-legend-label">Tax</span><span class="chart-legend-value">' + sym + tax.toLocaleString('en-US', {maximumFractionDigits: 0}) + ' (' + taxPct.toFixed(1) + '%)</span></div>' +
-          '<div class="chart-legend-item" role="listitem"><span class="chart-legend-color" style="background-color: #22C55E" aria-hidden="true"></span><span class="chart-legend-label">Take-home</span><span class="chart-legend-value">' + sym + net.toLocaleString('en-US', {maximumFractionDigits: 0}) + ' (' + netPct.toFixed(1) + '%)</span></div>' +
+          '<div class="chart-legend-item" role="listitem"><span class="chart-legend-color" style="background-color: #d97706" aria-hidden="true"></span><span class="chart-legend-label">Tax</span><span class="chart-legend-value">' + sym + tax.toLocaleString('en-US', {maximumFractionDigits: 0}) + ' (' + taxPct.toFixed(1) + '%)</span></div>' +
+          '<div class="chart-legend-item" role="listitem"><span class="chart-legend-color" style="background-color: #15803d" aria-hidden="true"></span><span class="chart-legend-label">Take-home</span><span class="chart-legend-value">' + sym + net.toLocaleString('en-US', {maximumFractionDigits: 0}) + ' (' + netPct.toFixed(1) + '%)</span></div>' +
         '</div>';
       }
 
@@ -1172,9 +1231,7 @@ const calcWebAppSchema = {
       }
 
       function copyPremiumResult() {
-        var dashboard = document.getElementById('premium-dashboard-inner');
-        if (!dashboard) return;
-        var text = dashboard.innerText;
+        var text = resultDiv ? resultDiv.innerText : '';
         if (!text) return;
         navigator.clipboard.writeText(text).then(function() {
           var btns = document.querySelectorAll('.result-action-btn--copy');
@@ -1187,8 +1244,7 @@ const calcWebAppSchema = {
       }
 
       function sharePremiumResult() {
-        var dashboard = document.getElementById('premium-dashboard-inner');
-        var text = dashboard ? dashboard.innerText : '';
+        var text = resultDiv ? resultDiv.innerText : '';
         var title = document.title || 'Finsiva Tax Calculator Result';
         var url = window.location.href;
         if (navigator.share) {
@@ -2271,7 +2327,7 @@ const calcWebAppSchema = {
         setOutput('daysRemaining', remaining, 'number');
       }
 
-      function calculate() {
+      function calculate(shouldScroll) {
         if (!form) return;
 
         var inputs = form.querySelectorAll('input[required], select[required]');
@@ -2358,8 +2414,8 @@ const calcWebAppSchema = {
           else if (ruleId === 'pakistan-vehicle-tax-islamabad-vehicle-tax-calculator') calcPKIslamabadVehicleTax();
           else { hideError(); return; }
 
-          showResults();
-          if (resultWrapper) {
+          showResults(Boolean(shouldScroll));
+          if (shouldScroll && resultWrapper) {
             var isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             resultWrapper.scrollIntoView({ behavior: isReducedMotion ? 'auto' : 'smooth', block: 'start' });
           }
@@ -2369,14 +2425,12 @@ const calcWebAppSchema = {
       }
 
       function reset() {
-        form.reset();
-        if (resultDiv) resultDiv.classList.add('hidden');
-        if (resultEmpty) resultEmpty.style.display = 'flex';
-        if (errorDiv) errorDiv.classList.add('hidden');
-        var premiumWrapper = document.getElementById('premium-dashboard-wrapper');
-        if (premiumWrapper) premiumWrapper.classList.add('hidden');
-        var copyBtn = document.getElementById('copy-result-text-btn');
-        if (copyBtn) copyBtn.style.display = 'none';
+        if (!form) return;
+        form.querySelectorAll('input, select').forEach(function(el) {
+          var def = el.getAttribute('data-default-val');
+          if (def !== null) el.value = def;
+        });
+        calculate(false);
       }
 
       function copyResult() {
@@ -2417,8 +2471,86 @@ const calcWebAppSchema = {
         }
       }
 
-      if (calcBtn) calcBtn.addEventListener('click', calculate);
+      if (calcBtn) calcBtn.addEventListener('click', function() { calculate(true); });
       if (resetBtn) resetBtn.addEventListener('click', reset);
+
+      if (form) {
+        form.querySelectorAll('input, select').forEach(function(el) {
+          el.addEventListener('input', function() { calculate(false); });
+          el.addEventListener('change', function() { calculate(false); });
+        });
+      }
+
+      document.querySelectorAll('.stepper-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var id = btn.getAttribute('data-step-target');
+          var dir = parseFloat(btn.getAttribute('data-step-dir') || '1');
+          var input = id ? document.getElementById(id) : null;
+          if (!input) return;
+          var cur = parseFloat(input.value) || 0;
+          var abs = Math.abs(cur);
+          var step = abs >= 50000 ? 5000 : abs >= 5000 ? 1000 : abs >= 500 ? 100 : abs >= 50 ? 10 : 1;
+          var next = Math.max(0, cur + dir * step);
+          input.value = String(next);
+          calculate(false);
+        });
+      });
+
+      var wbCopyBtn = document.getElementById('wb-copy-btn');
+      if (wbCopyBtn) {
+        wbCopyBtn.addEventListener('click', function() {
+          if (!resultDiv) return;
+          navigator.clipboard && navigator.clipboard.writeText(resultDiv.innerText).then(function() {
+            wbCopyBtn.textContent = 'Copied!';
+            setTimeout(function() { wbCopyBtn.textContent = 'Copy'; }, 1800);
+          }).catch(function(){});
+        });
+      }
+
+      var pinBtn = document.getElementById('tool-pin-btn');
+      if (pinBtn) {
+        var pinHref = pinBtn.getAttribute('data-pin-href') || '';
+        var pinName = pinBtn.getAttribute('data-pin-name') || '';
+        var pinCountry = pinBtn.getAttribute('data-pin-country') || '';
+        var pinIcon = document.getElementById('tool-pin-icon');
+        var pinLabel = document.getElementById('tool-pin-label');
+        function syncPinUI() {
+          try {
+            var favs = JSON.parse(localStorage.getItem('finsiva_favorite_tools') || '[]');
+            var pinned = favs.some(function(f) { return f.href === pinHref; });
+            pinBtn.setAttribute('aria-pressed', String(pinned));
+            pinBtn.classList.toggle('asli-pill-active', pinned);
+            if (pinIcon) pinIcon.textContent = pinned ? '★' : '☆';
+            if (pinLabel) pinLabel.textContent = pinned ? 'Pinned' : 'Pin tool';
+          } catch (e) {}
+        }
+        pinBtn.addEventListener('click', function() {
+          try {
+            var favs = JSON.parse(localStorage.getItem('finsiva_favorite_tools') || '[]');
+            var exists = favs.some(function(f) { return f.href === pinHref; });
+            favs = exists
+              ? favs.filter(function(f) { return f.href !== pinHref; })
+              : [{ href: pinHref, name: pinName, country: pinCountry }].concat(favs).slice(0, 12);
+            localStorage.setItem('finsiva_favorite_tools', JSON.stringify(favs));
+            syncPinUI();
+          } catch (e) {}
+        });
+        syncPinUI();
+
+        try {
+          if (localStorage.getItem('finsiva_track_recent') !== 'off' && pinHref && pinName) {
+            var rec = JSON.parse(localStorage.getItem('finsiva_recent_tools') || '[]')
+              .filter(function(r) { return r.href !== pinHref; });
+            rec.unshift({ href: pinHref, name: pinName, country: pinCountry });
+            localStorage.setItem('finsiva_recent_tools', JSON.stringify(rec.slice(0, 6)));
+          }
+        } catch (e) {}
+      }
+
+      if (ruleId) {
+        calculate(false);
+      }
+
       var copyTextBtn = document.getElementById('copy-result-text-btn');
       if (copyTextBtn) copyTextBtn.addEventListener('click', copyResult);
       if (copyResultBtn) copyResultBtn.addEventListener('click', copyResult);

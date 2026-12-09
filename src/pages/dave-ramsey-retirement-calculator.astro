@@ -75,26 +75,55 @@ const webAppSchema = {
     <Breadcrumbs
       items={[
         { label: "Home", href: "/" },
-        { label: "Resources", href: "/knowledge/" },
+        { label: "Tools", href: "/tools/" },
         { label: "Dave Ramsey Retirement Calculator" }
       ]}
     />
 
-    <!-- Compact Header so Calculator Opens Immediately Above the Fold -->
-    <header class="mt-3 mb-5 text-center max-w-3xl mx-auto">
-      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-ink dark:text-on-primary text-center">
-        Dave Ramsey Retirement Calculator
-      </h1>
-      <p class="mt-1.5 text-sm sm:text-base text-body dark:text-muted text-center">
-        Model the 15% rule (Baby Step 4), compare 10%–12% returns vs. realistic 7%, and test 8% vs. 4% safe withdrawal rates.
-      </p>
+    {/* Compact Workbench Header Bar (Jellykit top strip + AsliTools crisp card chrome) */}
+    <header class="mt-3 mb-6 rounded-2xl border border-hairline bg-surface p-4 sm:p-5 dark:border-overlay-lighter dark:bg-surface shadow-xs">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="rounded-full bg-mint-100 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-primary-dark dark:bg-primary/20 dark:text-link">
+              Retirement Planning &middot; Baby Step 4
+            </span>
+            <span class="inline-flex items-center gap-1 rounded-full border border-mint-200 bg-mint-50 px-2.5 py-0.5 text-[11px] font-bold text-primary-dark dark:border-primary/30 dark:bg-primary/20 dark:text-link">
+              <span class="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true"></span>
+              Local
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink dark:text-on-primary">
+            Dave Ramsey Retirement Calculator
+          </h1>
+          <p class="mt-1 text-sm text-body dark:text-muted max-w-2xl">
+            Model the 15% investing rule, compare 10%–12% returns vs. realistic 7%, and test 8% vs. 4% safe withdrawal rates.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0 print:hidden">
+          <button
+            type="button"
+            id="dave-pin-btn"
+            class="asli-pill"
+            data-pin-href="/dave-ramsey-retirement-calculator/"
+            data-pin-name="Dave Ramsey Retirement Calculator"
+            data-pin-country="Global"
+            aria-pressed="false"
+          >
+            <span id="dave-pin-icon" aria-hidden="true">☆</span>
+            <span id="dave-pin-label">Pin tool</span>
+          </button>
+          <button type="button" onclick="window.print()" class="asli-pill">Print / PDF</button>
+        </div>
+      </div>
     </header>
 
     <!-- MAIN CALCULATOR INTERFACE (ABOVE THE FOLD) -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-16">
       
       <!-- LEFT: Inputs & Controls -->
-      <div class="lg:col-span-5 rounded-2xl border border-hairline bg-canvas p-6 shadow-sm dark:border-overlay-lighter dark:bg-surface/60 backdrop-blur-sm">
+      <div class="lg:col-span-5 rounded-2xl border border-hairline bg-surface p-6 shadow-xs dark:border-overlay-lighter dark:bg-surface">
         <div class="flex items-center justify-between border-b border-hairline dark:border-overlay-lighter pb-4 mb-6">
           <h2 class="text-lg font-bold text-ink dark:text-on-primary flex items-center gap-2">
             <svg class="h-5 w-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -388,7 +417,7 @@ const webAppSchema = {
         </div>
 
         <!-- Realistic Comparison Card: Dave's 8% vs The 4% Rule -->
-        <div class="rounded-2xl border border-hairline bg-canvas p-6 shadow-sm dark:border-overlay-lighter dark:bg-surface/50">
+        <div class="rounded-2xl border border-hairline bg-surface p-6 shadow-xs dark:border-overlay-lighter dark:bg-surface">
           <h3 class="text-base font-bold text-ink dark:text-on-primary mb-3 flex items-center gap-2">
             <span>⚖️</span> Reality Check: Dave Ramsey's 8% vs The 4% Rule
           </h3>
@@ -427,6 +456,15 @@ const webAppSchema = {
               <p class="text-[11px] text-muted mt-2">Tested to survive 95%+ of historical 30-year retirement windows, including 1929 and 2008.</p>
             </div>
           </div>
+        </div>
+
+        <!-- Realistic Comparison Card Footer Micro-Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-hairline bg-canvas-soft px-4 py-2 text-[11px] font-medium text-muted dark:border-overlay-light dark:bg-canvas">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true"></span>
+            Ready &middot; Client-side calculation
+          </span>
+          <span>Runs in this browser &middot; nothing uploaded</span>
         </div>
 
       </div>
@@ -573,6 +611,15 @@ const webAppSchema = {
             <svg class="h-3.5 w-3.5 transform group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
           </a>
         </div>
+        <!-- Realistic Comparison Card Footer Micro-Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-hairline bg-canvas-soft px-4 py-2 text-[11px] font-medium text-muted dark:border-overlay-light dark:bg-canvas">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true"></span>
+            Ready &middot; Client-side calculation
+          </span>
+          <span>Runs in this browser &middot; nothing uploaded</span>
+        </div>
+
       </div>
     </div>
 
@@ -1031,6 +1078,45 @@ const webAppSchema = {
 
       // Initial run
       calculate();
+
+      var dPinBtn = document.getElementById('dave-pin-btn');
+      if (dPinBtn) {
+        var dpHref = dPinBtn.getAttribute('data-pin-href') || '/dave-ramsey-retirement-calculator/';
+        var dpName = dPinBtn.getAttribute('data-pin-name') || 'Dave Ramsey Retirement Calculator';
+        var dpIcon = document.getElementById('dave-pin-icon');
+        var dpLabel = document.getElementById('dave-pin-label');
+        function syncDavePin() {
+          try {
+            var favs = JSON.parse(localStorage.getItem('finsiva_favorite_tools') || '[]');
+            var pinned = favs.some(function(f) { return f.href === dpHref; });
+            dPinBtn.setAttribute('aria-pressed', String(pinned));
+            dPinBtn.classList.toggle('asli-pill-active', pinned);
+            if (dpIcon) dpIcon.textContent = pinned ? '★' : '☆';
+            if (dpLabel) dpLabel.textContent = pinned ? 'Pinned' : 'Pin tool';
+          } catch (e) {}
+        }
+        dPinBtn.addEventListener('click', function() {
+          try {
+            var favs = JSON.parse(localStorage.getItem('finsiva_favorite_tools') || '[]');
+            var exists = favs.some(function(f) { return f.href === dpHref; });
+            favs = exists
+              ? favs.filter(function(f) { return f.href !== dpHref; })
+              : [{ href: dpHref, name: dpName, country: 'Global' }].concat(favs).slice(0, 12);
+            localStorage.setItem('finsiva_favorite_tools', JSON.stringify(favs));
+            syncDavePin();
+          } catch (e) {}
+        });
+        syncDavePin();
+
+        try {
+          if (localStorage.getItem('finsiva_track_recent') !== 'off') {
+            var rec = JSON.parse(localStorage.getItem('finsiva_recent_tools') || '[]')
+              .filter(function(r) { return r.href !== dpHref; });
+            rec.unshift({ href: dpHref, name: dpName, country: 'Global' });
+            localStorage.setItem('finsiva_recent_tools', JSON.stringify(rec.slice(0, 6)));
+          }
+        } catch (e) {}
+      }
     })();
   </script>
 </Layout>
