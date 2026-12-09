@@ -1,0 +1,212 @@
+---
+import { countries } from "../data/countries";
+
+const currentPath = Astro.url.pathname;
+const isHome = currentPath === "/";
+const isTools = currentPath.startsWith("/tools");
+const isKnowledge = currentPath.startsWith("/knowledge");
+const isCountriesIndex = currentPath === "/countries" || currentPath === "/countries/";
+
+const totalCountryTools = countries.reduce(
+  (sum, c) => sum + c.taxCategories.reduce((cs, cat) => cs + cat.calculators.length, 0),
+  0
+);
+const totalTools = totalCountryTools + 1;
+
+const flagEmoji: Record<string, string> = {
+  "united-states": "🇺🇸",
+  "united-kingdom": "🇬🇧",
+  "india": "🇮🇳",
+  "singapore": "🇸🇬",
+  "hong-kong": "🇭🇰",
+  "malaysia": "🇲🇾",
+  "indonesia": "🇮🇩",
+  "pakistan": "🇵🇰",
+  "philippines": "🇵🇭",
+  "new-zealand": "🇳🇿",
+};
+
+const categoryShortcuts = [
+  { label: "Income Tax", href: "/tools/#cat-income-tax", count: 19 },
+  { label: "Salary & Payroll", href: "/tools/#cat-payroll", count: 14 },
+  { label: "GST, VAT & Sales", href: "/tools/#cat-gst-vat", count: 10 },
+  { label: "Property & Duty", href: "/tools/#cat-property", count: 13 },
+  { label: "Business & Gains", href: "/tools/#cat-corporate", count: 10 },
+  { label: "Retirement 15%", href: "/dave-ramsey-retirement-calculator/", count: 1 },
+];
+---
+
+<aside
+  id="workspace-sidebar"
+  class="hidden md:flex md:flex-col md:sticky md:top-0 md:h-dvh md:w-60 xl:w-64 shrink-0 border-e border-hairline bg-canvas-soft/90 dark:border-overlay-light dark:bg-surface select-none"
+  aria-label="Workspace sidebar"
+>
+  <!-- Top Brand Row (matches header height) -->
+  <div class="flex h-16 shrink-0 items-center justify-between border-b border-hairline px-4 bg-surface/80 dark:border-overlay-light dark:bg-surface">
+    <a href="/" class="flex items-center gap-2.5 font-extrabold tracking-tight text-ink dark:text-on-primary">
+      <img src="/logo.png" alt="Finsiva logo" class="h-8 w-8 object-contain" loading="lazy" />
+      <span class="text-base" translate="no">Finsiva</span>
+    </a>
+    <span class="inline-flex items-center gap-1 rounded-full border border-mint-200 bg-mint-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary-dark dark:border-primary/30 dark:bg-primary/20 dark:text-link">
+      <span class="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true"></span>
+      Local
+    </span>
+  </div>
+
+  <!-- Search Trigger Box (jellykit.site sidebar search) -->
+  <div class="w-full shrink-0 px-3 pt-3 pb-2">
+    <button
+      type="button"
+      id="sidebar-search-trigger"
+      class="w-full flex items-center justify-between gap-2 rounded-lg border border-hairline bg-surface px-3 py-2 text-xs font-medium text-muted hover:border-brand-amber hover:text-ink transition cursor-pointer dark:border-overlay-light dark:bg-canvas dark:text-muted"
+      aria-label="Search tools and countries"
+    >
+      <span class="flex items-center gap-2 truncate">
+        <svg class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <span class="truncate">Search everything</span>
+      </span>
+      <kbd class="inline-flex items-center rounded border border-hairline bg-canvas-soft px-1.5 py-0.5 text-[10px] font-mono text-muted dark:border-overlay-light dark:bg-surface">⌘K</kbd>
+    </button>
+  </div>
+
+  <!-- Scrollable Navigation List -->
+  <nav class="flex-1 overflow-y-auto px-3 py-2 space-y-5" aria-label="Sidebar navigation">
+    <!-- Primary App Views -->
+    <div class="space-y-0.5">
+      <a
+        href="/"
+        class={`flex items-center justify-between rounded-lg px-2.5 py-2 text-[13px] font-semibold transition ${
+          isHome
+            ? "bg-brand-amber text-brand-amber-ink shadow-xs"
+            : "text-ink hover:bg-surface dark:text-on-primary dark:hover:bg-canvas/60"
+        }`}
+      >
+        <span class="flex items-center gap-2.5">
+          <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+          <span>Home</span>
+        </span>
+      </a>
+
+      <a
+        href="/tools/"
+        class={`flex items-center justify-between rounded-lg px-2.5 py-2 text-[13px] font-semibold transition ${
+          isTools
+            ? "bg-brand-amber text-brand-amber-ink shadow-xs"
+            : "text-ink hover:bg-surface dark:text-on-primary dark:hover:bg-canvas/60"
+        }`}
+      >
+        <span class="flex items-center gap-2.5">
+          <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+          <span>Tools</span>
+        </span>
+        <span class={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${isTools ? "bg-black/15 text-brand-amber-ink" : "bg-surface border border-hairline text-muted dark:bg-canvas dark:border-overlay-light"}`}>
+          {totalTools}
+        </span>
+      </a>
+
+      <a
+        href="/#recent-workspace"
+        class="flex items-center justify-between rounded-lg px-2.5 py-2 text-[13px] font-semibold text-ink hover:bg-surface dark:text-on-primary dark:hover:bg-canvas/60 transition"
+      >
+        <span class="flex items-center gap-2.5">
+          <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          <span>Recent</span>
+        </span>
+      </a>
+
+      <a
+        href="/#your-tools-workspace"
+        class="flex items-center justify-between rounded-lg px-2.5 py-2 text-[13px] font-semibold text-ink hover:bg-surface dark:text-on-primary dark:hover:bg-canvas/60 transition"
+      >
+        <span class="flex items-center gap-2.5">
+          <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" /></svg>
+          <span>Favorites</span>
+        </span>
+      </a>
+
+      <a
+        href="/knowledge/"
+        class={`flex items-center justify-between rounded-lg px-2.5 py-2 text-[13px] font-semibold transition ${
+          isKnowledge
+            ? "bg-brand-amber text-brand-amber-ink shadow-xs"
+            : "text-ink hover:bg-surface dark:text-on-primary dark:hover:bg-canvas/60"
+        }`}
+      >
+        <span class="flex items-center gap-2.5">
+          <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+          <span>Knowledge Hub</span>
+        </span>
+      </a>
+    </div>
+
+    <!-- Tool Categories with Item Counts -->
+    <div>
+      <div class="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-muted">Tool Categories</div>
+      <div class="space-y-0.5">
+        {categoryShortcuts.map((cat) => (
+          <a
+            href={cat.href}
+            class="flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-body hover:bg-surface hover:text-ink transition dark:text-muted dark:hover:bg-canvas/60 dark:hover:text-on-primary"
+          >
+            <span class="truncate">{cat.label}</span>
+            <span class="text-[11px] font-semibold text-muted tabular-nums">{cat.count}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Countries List with Tool Counts -->
+    <div>
+      <div class="flex items-center justify-between px-2.5 mb-1.5">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-muted">Country Hubs</span>
+        <a href="/countries/" class={`text-[10px] font-bold ${isCountriesIndex ? "text-primary underline" : "text-link hover:underline"}`}>All</a>
+      </div>
+      <div class="space-y-0.5">
+        {countries.map((c) => {
+          const isCountryActive = currentPath.startsWith(`/countries/${c.slug}/`);
+          const cTools = c.taxCategories.reduce((s, cat) => s + cat.calculators.length, 0);
+          return (
+            <a
+              href={`/countries/${c.slug}/`}
+              class={`flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] transition ${
+                isCountryActive
+                  ? "bg-mint-100 text-primary-dark font-bold dark:bg-primary/20 dark:text-link"
+                  : "font-medium text-body hover:bg-surface hover:text-ink dark:text-muted dark:hover:bg-canvas/60 dark:hover:text-on-primary"
+              }`}
+            >
+              <span class="flex items-center gap-2 truncate">
+                <span aria-hidden="true" class="text-xs">{flagEmoji[c.slug] || "🌐"}</span>
+                <span class="truncate">{c.name}</span>
+              </span>
+              <span class="text-[11px] font-semibold text-muted tabular-nums">{cTools}</span>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </nav>
+
+  <!-- Pinned Bottom Utility Links (matches Jellykit sidebar bottom dock) -->
+  <div class="shrink-0 border-t border-hairline px-3 py-2.5 dark:border-overlay-light bg-canvas-soft/90 dark:bg-surface">
+    <div class="grid grid-cols-2 gap-1 text-[11px] font-semibold text-muted">
+      <a href="/about/" class="rounded-md px-2 py-1 hover:bg-surface hover:text-ink dark:hover:bg-canvas/60 dark:hover:text-on-primary transition">About</a>
+      <a href="/contact/" class="rounded-md px-2 py-1 hover:bg-surface hover:text-ink dark:hover:bg-canvas/60 dark:hover:text-on-primary transition">Contact</a>
+      <a href="/privacy/" class="rounded-md px-2 py-1 hover:bg-surface hover:text-ink dark:hover:bg-canvas/60 dark:hover:text-on-primary transition">Privacy</a>
+      <a href="/terms/" class="rounded-md px-2 py-1 hover:bg-surface hover:text-ink dark:hover:bg-canvas/60 dark:hover:text-on-primary transition">Terms</a>
+    </div>
+  </div>
+</aside>
+
+<script is:inline>
+  (function() {
+    var btn = document.getElementById('sidebar-search-trigger');
+    if (btn) {
+      btn.addEventListener('click', function() {
+        var trigger = document.getElementById('search-trigger');
+        if (trigger) trigger.click();
+      });
+    }
+  })();
+</script>

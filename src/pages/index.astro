@@ -4,112 +4,126 @@ import { countries } from "../data/countries";
 import { getBaseUrl } from "../utils/routing";
 
 const baseUrl = getBaseUrl();
-const totalCalculators =
-  countries.reduce(
-    (sum, c) => sum + c.taxCategories.reduce((cs, cat) => cs + cat.calculators.length, 0),
-    0
-  ) + 1;
 
-const toolCategories = [
+interface HomeTool {
+  name: string;
+  description: string;
+  href: string;
+  countryName: string;
+  categoryName: string;
+  themeGroup: string;
+}
+
+function classifyThemeGroup(categoryName: string, slug: string): string {
+  const s = `${categoryName} ${slug}`.toLowerCase();
+  if (s.includes("retire") || s.includes("planning")) return "Retirement & Planning";
+  if (s.includes("gst") || s.includes("vat") || s.includes("sales") || s.includes("sst")) return "GST, VAT & Sales Tax";
+  if (s.includes("salary") || s.includes("salaries") || s.includes("payroll") || s.includes("national-insurance")) return "Salary & Payroll";
+  if (s.includes("property") || s.includes("stamp") || s.includes("rental") || s.includes("vehicle")) return "Property, Stamp Duty & Vehicle";
+  if (s.includes("capital") || s.includes("corporate") || s.includes("profit") || s.includes("business")) return "Corporate & Capital Gains";
+  return "Income Tax & Filing";
+}
+
+const allCountryTools: HomeTool[] = countries.flatMap((country) =>
+  country.taxCategories.flatMap((category) =>
+    category.calculators.map((calc) => ({
+      name: calc.name,
+      description: calc.description,
+      href: `/countries/${country.slug}/${category.slug}/${calc.slug}/`,
+      countryName: country.name,
+      categoryName: category.name,
+      themeGroup: classifyThemeGroup(category.name, category.slug),
+    }))
+  )
+);
+
+const daveRamseyTool: HomeTool = {
+  name: "Dave Ramsey Retirement Calculator",
+  description: "Model Baby Step 4's 15% rule, test 10%–12% vs. 7% returns, and compare 8% vs. 4% withdrawal strategies.",
+  href: "/dave-ramsey-retirement-calculator/",
+  countryName: "Global",
+  categoryName: "Retirement Planning",
+  themeGroup: "Retirement & Planning",
+};
+
+const allTools: HomeTool[] = [daveRamseyTool, ...allCountryTools];
+const totalCalculators = allTools.length;
+
+const categoryDirectories = [
   {
     id: "income-tax",
-    title: "Income Tax",
-    description: "Estimate progressive federal, territorial, or national income tax brackets and effective rates.",
-    href: "/tools/",
-    count: "20+ Tools",
-    icon: "M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z",
+    title: "Income tax tools",
+    shortName: "Income Tax",
+    hashHref: "/tools/#cat-income-tax",
+    themeKey: "Income Tax & Filing",
   },
   {
     id: "payroll",
-    title: "Salary & Payroll",
-    description: "Calculate net take-home salary, PAYE, FICA, Social Security, and employer payroll deductions.",
-    href: "/tools/",
-    count: "12+ Tools",
-    icon: "M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z",
+    title: "Salary & payroll tools",
+    shortName: "Salary & Payroll",
+    hashHref: "/tools/#cat-payroll",
+    themeKey: "Salary & Payroll",
   },
   {
     id: "gst-vat",
-    title: "GST, VAT & Sales Tax",
-    description: "Compute tax-inclusive and tax-exclusive invoice amounts across global VAT, GST, and SST rates.",
-    href: "/tools/",
-    count: "10+ Tools",
-    icon: "M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z",
+    title: "GST, VAT & sales tax tools",
+    shortName: "GST & VAT",
+    hashHref: "/tools/#cat-gst-vat",
+    themeKey: "GST, VAT & Sales Tax",
   },
   {
     id: "property",
-    title: "Property & Stamp Duty",
-    description: "Model real estate transfer stamp duties, rental income tax, and vehicle registration levies.",
-    href: "/tools/",
-    count: "10+ Tools",
-    icon: "M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6",
+    title: "Property & stamp duty tools",
+    shortName: "Property & Duty",
+    hashHref: "/tools/#cat-property",
+    themeKey: "Property, Stamp Duty & Vehicle",
   },
   {
-    id: "capital-gains",
-    title: "Corporate & Capital Gains",
-    description: "Calculate short-term vs long-term investment gains, corporate profit liabilities, and withholding.",
-    href: "/tools/",
-    count: "10+ Tools",
-    icon: "M13 7h8m0 0v8m0-8l-8 8-4-4-6 6",
+    id: "corporate",
+    title: "Corporate & capital gains tools",
+    shortName: "Corporate & Gains",
+    hashHref: "/tools/#cat-corporate",
+    themeKey: "Corporate & Capital Gains",
   },
   {
     id: "retirement",
-    title: "Retirement & Wealth",
-    description: "Project long-term nest eggs with the 15% investing rule and compare withdrawal rates.",
-    href: "/dave-ramsey-retirement-calculator/",
-    count: "Interactive",
-    icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z",
+    title: "Retirement & wealth tools",
+    shortName: "Retirement",
+    hashHref: "/tools/#cat-retirement",
+    themeKey: "Retirement & Planning",
   },
+].map((dir) => {
+  const matching = allTools.filter((t) => t.themeGroup === dir.themeKey);
+  return {
+    ...dir,
+    count: matching.length,
+    previewTools: matching.slice(0, 3),
+  };
+});
+
+const mostUsedTools = [
+  { num: "01", name: "Dave Ramsey Retirement Calculator", tag: "Retirement", href: "/dave-ramsey-retirement-calculator/" },
+  { num: "02", name: "Income Tax Tools", tag: "Income Tax", href: "/tools/#cat-income-tax" },
+  { num: "03", name: "Salary & Payroll Calculators", tag: "Payroll", href: "/tools/#cat-payroll" },
+  { num: "04", name: "GST, VAT & Sales Tax Estimators", tag: "Consumption Tax", href: "/tools/#cat-gst-vat" },
+  { num: "05", name: "Property & Stamp Duty Calculators", tag: "Real Estate", href: "/tools/#cat-property" },
+  { num: "06", name: "Corporate & Capital Gains Tools", tag: "Business & Gains", href: "/tools/#cat-corporate" },
 ];
 
-const universalResources = [
-  {
-    title: "Tax Knowledge Center",
-    description: "Unified directory of core tax guides, country portals, and universal glossary definitions.",
-    href: "/knowledge/",
-    badge: "Hub",
-  },
-  {
-    title: "What Is Income Tax?",
-    description: "Foundational walkthrough of chargeable income, slabs, allowances, and tax filing.",
-    href: "/knowledge/what-is-income-tax/",
-    badge: "Guide",
-  },
-  {
-    title: "Tax Brackets Explained",
-    description: "Learn how progressive marginal tax tiers apply only to income within each band.",
-    href: "/knowledge/tax-brackets-explained/",
-    badge: "Guide",
-  },
-  {
-    title: "Marginal vs Effective Rate",
-    description: "Understand the difference between your highest bracket and overall average tax rate.",
-    href: "/knowledge/marginal-vs-effective-tax-rate/",
-    badge: "Guide",
-  },
-  {
-    title: "GST vs VAT Explained",
-    description: "Compare invoice-credit Value Added Tax and Goods & Services Tax frameworks globally.",
-    href: "/knowledge/gst-vs-vat/",
-    badge: "Guide",
-  },
-  {
-    title: "Capital Gains Tax Basics",
-    description: "Cost basis, realized vs unrealized profits, and holding-period rules explained clearly.",
-    href: "/knowledge/capital-gains-tax-basics/",
-    badge: "Guide",
-  },
-  {
-    title: "Dave Ramsey Calculator",
-    description: "Calculate your retirement nest egg using the 15% rule (Baby Step 4) and compound growth.",
-    href: "/dave-ramsey-retirement-calculator/",
-    badge: "Tool",
-  },
-  {
-    title: "Universal Tax Glossary",
-    description: "Quick definitions for AGI, withholding, credits, deductions, and residency terms.",
-    href: "/knowledge/#glossary",
-    badge: "Glossary",
-  },
+const commonTasks = [
+  { label: "Calculate Net Salary", href: "/tools/#cat-payroll" },
+  { label: "Estimate Income Tax", href: "/tools/#cat-income-tax" },
+  { label: "Add or Extract GST / VAT", href: "/tools/#cat-gst-vat" },
+  { label: "Compute Property Stamp Duty", href: "/tools/#cat-property" },
+  { label: "Estimate Capital Gains Tax", href: "/tools/#cat-corporate" },
+  { label: "Plan 15% Retirement Nest Egg", href: "/dave-ramsey-retirement-calculator/" },
+];
+
+const universalGuides = [
+  { title: "Tax Knowledge Center", tag: "Hub", href: "/knowledge/" },
+  { title: "What Is Income Tax?", tag: "Guide", href: "/knowledge/what-is-income-tax/" },
+  { title: "Tax Brackets Explained", tag: "Guide", href: "/knowledge/tax-brackets-explained/" },
+  { title: "Universal Tax Glossary", tag: "Glossary", href: "/knowledge/#glossary" },
 ];
 
 const homepageSchema = {
@@ -126,408 +140,435 @@ const homepageSchema = {
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How does Finsiva keep my financial data private?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Every Finsiva calculator runs 100% locally in your web browser using JavaScript. Your income, deductions, and tax estimates are never sent to a remote server or saved in a database." },
+          "name": "How does Finsiva process my numbers without uploading data?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Every Finsiva calculator runs 100% locally in your browser using JavaScript. Your income, deductions, and property values never leave your device." },
         },
         {
           "@type": "Question",
-          "name": "Where can I find all tax calculators in one place?",
-          "acceptedAnswer": { "@type": "Answer", "text": `Visit the Tools directory (/tools/) to search and filter all ${totalCalculators} interactive tax and finance calculators by category or country, or pin favorites locally.` },
+          "name": "Where can I browse all calculators and pin my favorites?",
+          "acceptedAnswer": { "@type": "Answer", "text": `Open /tools/ to search and filter all ${totalCalculators} calculators by category or country and pin favorites locally in your browser.` },
         },
         {
           "@type": "Question",
           "name": "Where do country-specific guides, comparisons, and rules live?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Each supported jurisdiction has its own dedicated country page under /countries/, housing its local calculators, tax guides, terminology, FAQs, and bilateral country comparisons in one place." },
+          "acceptedAnswer": { "@type": "Answer", "text": "Every supported jurisdiction has its own dedicated hub under /countries/, housing its local calculators, country guides, terminology, FAQs, and bilateral comparisons in one place." },
         },
         {
           "@type": "Question",
-          "name": "Are Finsiva tax calculators free to use?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. All calculators, guides, and glossary resources on Finsiva are completely free with no paywalls, signups, or usage limits." },
-        },
-        {
-          "@type": "Question",
-          "name": "How often are tax brackets and statutory rates updated?",
-          "acceptedAnswer": { "@type": "Answer", "text": "We update our calculation engines whenever national revenue authorities publish new statutory brackets, thresholds, or allowances." },
+          "name": "Are Finsiva calculators free to use?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. All calculators, guides, and glossary terms on Finsiva are free with zero signups or paywalls." },
         },
       ],
-    },
-    {
-      "@type": "Article",
-      "headline": "Finsiva — Free Client-Side Tax & Finance Calculators",
-      "description": "Free, local-first tax and retirement calculators across 10 jurisdictions. Fast, transparent, and private.",
-      "url": baseUrl,
-      "mainEntityOfPage": { "@type": "WebPage", "@id": baseUrl },
-      "author": { "@type": "Organization", "name": "Finsiva" },
-      "publisher": { "@type": "Organization", "name": "Finsiva", "logo": { "@type": "ImageObject", "url": baseUrl + "/logo.png" } },
-      "datePublished": "2025-01-01",
-      "dateModified": "2026-12-09",
     },
   ],
 };
 ---
 
 <Layout
-  title="Finsiva | Free Tax & Finance Calculators — Instant, Local & Private"
-  description={`Access ${totalCalculators} free interactive tax and finance calculators across ${countries.length} countries. Runs 100% locally in your browser with zero data uploaded.`}
+  title="Finsiva | Everything Tax & Finance, Right in Your Browser"
+  description={`Access ${totalCalculators} browser-local tax & finance calculators across ${countries.length} countries. Private, instant, and zero server uploads.`}
   canonical={baseUrl}
   robots="index,follow"
   schema={homepageSchema}
   image="/og-image.svg"
-  imageAlt="Finsiva client-side tax and finance calculator workspace"
+  imageAlt="Finsiva client-side workspace for tax and finance calculators"
 >
-  <article id="main-content" class="min-h-screen bg-canvas dark:bg-canvas">
+  <article id="main-content" class="bg-canvas dark:bg-canvas">
+    <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 space-y-12">
 
-    <!-- 1. TOOL-FIRST PRIVACY HERO (jellykit.site structure + aslitools.com warm aesthetic) -->
-    <section class="border-b border-hairline bg-surface/80 dark:border-overlay-light dark:bg-surface/30 pt-14 pb-16 sm:pt-20 sm:pb-20">
-      <div class="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-        <div class="inline-flex items-center gap-2 rounded-full border border-mint-200 bg-mint-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-primary-dark dark:border-primary/30 dark:bg-primary/20 dark:text-link mb-5">
-          <span class="h-2 w-2 rounded-full bg-success" aria-hidden="true"></span>
-          <span>100% Runs in Your Browser &middot; Nothing Uploaded</span>
-        </div>
-
-        <h1 class="text-4xl font-extrabold tracking-tight text-ink dark:text-on-primary sm:text-5xl lg:text-6xl">
-          Tax &amp; Finance Tools,<br class="hidden sm:inline" />
-          <span class="text-primary">Instant &amp; Private.</span>
-        </h1>
-
-        <p class="mx-auto mt-5 max-w-2xl text-base sm:text-lg text-body dark:text-muted leading-relaxed">
-          Compute income tax, take-home salary, GST/VAT, property duties, and retirement projections locally on your device—no account, no server storage, no tracking.
-        </p>
-
-        <!-- Primary Action Bar -->
-        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
-          <a
-            href="/tools/"
-            class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-amber border border-primary-dark/30 px-7 py-3.5 text-sm font-bold text-brand-amber-ink shadow-sm hover:opacity-95 transition cursor-pointer"
-          >
-            <span>Browse All {totalCalculators} Tools</span>
-            <span aria-hidden="true">&rarr;</span>
-          </a>
-          <button
-            type="button"
-            id="hero-quick-search-btn"
-            class="inline-flex items-center justify-center gap-2 rounded-full border border-hairline bg-canvas px-6 py-3.5 text-sm font-bold text-ink hover:border-brand-amber transition cursor-pointer dark:border-overlay-light dark:bg-surface dark:text-on-primary"
-          >
-            <svg class="h-4 w-4 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-            <span>Search Tools (<kbd class="font-mono text-xs">⌘K</kbd>)</span>
-          </button>
-          <a
-            href="/knowledge/"
-            class="inline-flex items-center justify-center gap-2 rounded-full border border-hairline bg-canvas px-6 py-3.5 text-sm font-bold text-ink hover:border-brand-amber transition dark:border-overlay-light dark:bg-surface dark:text-on-primary"
-          >
-            <span>Knowledge &amp; Glossary</span>
-          </a>
-        </div>
-
-        <!-- Quick Actions Strip (jellykit.site pattern) -->
-        <div class="mt-10 flex flex-wrap items-center justify-center gap-2.5 text-xs">
-          <span class="font-bold uppercase tracking-wider text-muted mr-1">Quick Actions:</span>
-          <a href="/tools/" class="asli-pill">All Calculators ({totalCalculators})</a>
-          <a href="/dave-ramsey-retirement-calculator/" class="asli-pill">Retirement 15% Rule</a>
-          <a href="/countries/" class="asli-pill">{countries.length} Country Portals</a>
-          <a href="/knowledge/#glossary" class="asli-pill">Tax Glossary</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. YOUR PINNED & RECENTLY USED TOOLS (100% Client-Side localStorage, jellykit.site pattern) -->
-    <section id="home-your-tools" class="hidden py-10 border-b border-hairline bg-canvas-soft/60 dark:border-overlay-light dark:bg-surface/20" aria-labelledby="your-tools-heading">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-          <h2 id="your-tools-heading" class="text-lg font-bold text-ink dark:text-on-primary flex items-center gap-2">
-            <span>★</span>
-            <span>Your Pinned &amp; Recent Calculators</span>
-          </h2>
-          <a href="/tools/" class="text-xs font-bold text-link hover:underline">Manage Pins in Tools &rarr;</a>
-        </div>
-        <div id="home-your-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
-      </div>
-    </section>
-
-    <!-- 3. TOOL CATEGORIES DIRECTORY (aslitools.com card + icon grid) -->
-    <section class="py-14 border-b border-hairline dark:border-overlay-light" aria-labelledby="categories-dir-heading">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+      <!-- 1. JELLYKIT 2-COLUMN WORKSPACE HERO (aslitools.com colors & cards) -->
+      <section class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-8">
+        <!-- Left Intro Pane -->
+        <div class="flex flex-col justify-between rounded-2xl border border-hairline bg-surface p-6 sm:p-8 dark:border-overlay-lighter dark:bg-surface shadow-xs">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-primary">Client-Side Engines</span>
-            <h2 id="categories-dir-heading" class="text-2xl sm:text-3xl font-bold text-ink dark:text-on-primary mt-1">
-              Explore Tools by Category
-            </h2>
-            <p class="text-sm text-body dark:text-muted mt-1 max-w-2xl">
-              Launch fast, zero-upload financial and tax estimators organized by calculation workflow.
+            <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-primary mb-3">
+              <span class="h-2 w-2 rounded-full bg-success" aria-hidden="true"></span>
+              <span>Finsiva &middot; 100% Browser-Local</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight text-ink dark:text-on-primary leading-[1.12]">
+              Everything you need. Right in your browser.
+            </h1>
+            <p class="mt-4 text-sm sm:text-base text-body dark:text-muted leading-relaxed">
+              Run income tax, net salary, GST/VAT, stamp duty, capital gains, and retirement math locally on your device—no account, no database, zero uploads.
             </p>
           </div>
-          <a href="/tools/" class="text-sm font-bold text-link hover:underline">
-            View All {totalCalculators} Tools &rarr;
+
+          <div class="mt-6 pt-5 border-t border-hairline/80 dark:border-overlay-light flex flex-wrap items-center gap-3">
+            <a
+              href="/tools/"
+              class="inline-flex items-center gap-2 rounded-full bg-brand-amber border border-primary-dark/30 px-5 py-2.5 text-sm font-bold text-brand-amber-ink shadow-xs hover:opacity-95 transition"
+            >
+              <span>Browse {totalCalculators} Tools</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a
+              href="/knowledge/"
+              class="inline-flex items-center gap-2 rounded-full border border-hairline bg-canvas-soft px-4 py-2.5 text-xs font-bold text-ink hover:border-brand-amber transition dark:border-overlay-light dark:bg-canvas dark:text-on-primary"
+            >
+              Knowledge &amp; Glossary
+            </a>
+            <a
+              href="/countries/"
+              class="inline-flex items-center gap-2 rounded-full border border-hairline bg-canvas-soft px-4 py-2.5 text-xs font-bold text-ink hover:border-brand-amber transition dark:border-overlay-light dark:bg-canvas dark:text-on-primary"
+            >
+              {countries.length} Countries
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Interactive Workspace Card (Jellykit starter box pattern, warm amber surface) -->
+        <div class="rounded-2xl border border-mint-200 bg-mint-50 p-6 sm:p-7 flex flex-col justify-between dark:border-primary/30 dark:bg-surface shadow-xs">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-primary-dark dark:text-link">Quick Workspace Launcher</span>
+              <span class="rounded-full bg-surface border border-hairline px-2.5 py-0.5 text-[11px] font-semibold text-muted dark:bg-canvas dark:border-overlay-light">Offline Ready</span>
+            </div>
+            <p class="text-sm text-body dark:text-muted mb-4">
+              Jump straight to any calculator category or search across all {totalCalculators} browser tools instantly:
+            </p>
+
+            <button
+              type="button"
+              id="hero-search-trigger"
+              class="w-full flex items-center justify-between gap-3 rounded-xl border border-hairline bg-surface px-4 py-3 text-sm text-muted hover:border-brand-amber hover:text-ink transition cursor-pointer dark:border-overlay-light dark:bg-canvas"
+            >
+              <span class="flex items-center gap-2.5">
+                <svg class="h-4 w-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <span>Search calculators, GST, PAYE, retirement...</span>
+              </span>
+              <kbd class="rounded border border-hairline bg-canvas-soft px-1.5 py-0.5 text-[11px] font-mono dark:border-overlay-light dark:bg-surface">⌘K</kbd>
+            </button>
+          </div>
+
+          <div class="mt-5 grid grid-cols-2 gap-2.5">
+            <a href="/tools/#cat-income-tax" class="rounded-xl border border-hairline bg-surface px-3 py-2.5 text-xs font-bold text-ink hover:border-brand-amber transition flex items-center justify-between dark:border-overlay-light dark:bg-canvas dark:text-on-primary">
+              <span>Income Tax</span><span class="text-primary">&rarr;</span>
+            </a>
+            <a href="/tools/#cat-payroll" class="rounded-xl border border-hairline bg-surface px-3 py-2.5 text-xs font-bold text-ink hover:border-brand-amber transition flex items-center justify-between dark:border-overlay-light dark:bg-canvas dark:text-on-primary">
+              <span>Salary &amp; Payroll</span><span class="text-primary">&rarr;</span>
+            </a>
+            <a href="/tools/#cat-gst-vat" class="rounded-xl border border-hairline bg-surface px-3 py-2.5 text-xs font-bold text-ink hover:border-brand-amber transition flex items-center justify-between dark:border-overlay-light dark:bg-canvas dark:text-on-primary">
+              <span>GST &amp; VAT</span><span class="text-primary">&rarr;</span>
+            </a>
+            <a href="/dave-ramsey-retirement-calculator/" class="rounded-xl border border-hairline bg-surface px-3 py-2.5 text-xs font-bold text-ink hover:border-brand-amber transition flex items-center justify-between dark:border-overlay-light dark:bg-canvas dark:text-on-primary">
+              <span>15% Retirement</span><span class="text-primary">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. QUICK ACTIONS (Jellykit horizontal action row) -->
+      <section aria-labelledby="quick-actions-heading">
+        <div class="mb-3 flex items-center justify-between">
+          <h2 id="quick-actions-heading" class="text-lg font-bold text-ink dark:text-on-primary">Quick actions</h2>
+          <a href="/tools/" class="text-xs font-bold text-link hover:underline">All {totalCalculators} tools &rarr;</a>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <a href="/tools/" class="card p-4 flex items-center gap-3 dark:border-overlay-lighter dark:bg-surface">
+            <span class="asli-icon-badge" aria-hidden="true">🧮</span>
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-ink dark:text-on-primary truncate">All Calculators</div>
+              <div class="text-xs text-muted truncate">{totalCalculators} tools</div>
+            </div>
+          </a>
+          <a href="/dave-ramsey-retirement-calculator/" class="card p-4 flex items-center gap-3 dark:border-overlay-lighter dark:bg-surface">
+            <span class="asli-icon-badge" aria-hidden="true">📈</span>
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-ink dark:text-on-primary truncate">Retirement 15% Rule</div>
+              <div class="text-xs text-muted truncate">Baby Step 4</div>
+            </div>
+          </a>
+          <a href="/knowledge/" class="card p-4 flex items-center gap-3 dark:border-overlay-lighter dark:bg-surface">
+            <span class="asli-icon-badge" aria-hidden="true">📚</span>
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-ink dark:text-on-primary truncate">Knowledge &amp; Glossary</div>
+              <div class="text-xs text-muted truncate">Unified hub</div>
+            </div>
+          </a>
+          <a href="/countries/" class="card p-4 flex items-center gap-3 dark:border-overlay-lighter dark:bg-surface">
+            <span class="asli-icon-badge" aria-hidden="true">🌍</span>
+            <div class="min-w-0">
+              <div class="text-sm font-bold text-ink dark:text-on-primary truncate">Country Hubs</div>
+              <div class="text-xs text-muted truncate">{countries.length} jurisdictions</div>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 3. RECENT CALCULATIONS & YOUR TOOLS (2-column Jellykit shelf, ALWAYS visible) -->
+      <section class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        <!-- Recent Calculations -->
+        <div id="recent-workspace" class="scroll-mt-20">
+          <div class="mb-3 flex items-center justify-between">
+            <h2 class="text-lg font-bold text-ink dark:text-on-primary">Recent tools</h2>
+            <button type="button" id="clear-recent-btn" class="hidden text-xs font-semibold text-muted hover:text-primary cursor-pointer">Clear</button>
+          </div>
+          <div id="recent-list-container" class="rounded-2xl border border-hairline bg-surface p-5 dark:border-overlay-lighter dark:bg-surface">
+            <p class="text-sm text-muted">No recent calculators opened yet. Launch any tool in <a href="/tools/" class="text-link font-semibold hover:underline">Tools</a> and it appears here locally.</p>
+          </div>
+        </div>
+
+        <!-- Your Pinned Tools -->
+        <div id="your-tools-workspace" class="scroll-mt-20">
+          <div class="mb-3 flex items-center justify-between">
+            <h2 class="text-lg font-bold text-ink dark:text-on-primary">Your tools</h2>
+            <a href="/tools/" class="text-xs font-bold text-link hover:underline">Manage ★</a>
+          </div>
+          <div id="fav-list-container" class="rounded-2xl border border-hairline bg-surface p-5 dark:border-overlay-lighter dark:bg-surface">
+            <p class="text-sm text-muted">Star <span aria-hidden="true">☆</span> any calculator on <a href="/tools/" class="text-link font-semibold hover:underline">/tools/</a> to pin it here for instant access.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. MOST USED (Jellykit 2-column intro + numbered grid) -->
+      <section class="grid grid-cols-1 gap-6 lg:grid-cols-[260px_minmax(0,1fr)] pt-4 border-t border-hairline dark:border-overlay-light" aria-labelledby="most-used-heading">
+        <div>
+          <h2 id="most-used-heading" class="text-2xl font-bold text-ink dark:text-on-primary">Most used</h2>
+          <p class="mt-2 text-sm text-body dark:text-muted leading-relaxed">
+            Core calculator workflows opened daily—fast client-side engines with zero signups.
+          </p>
+          <a href="/tools/" class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-link hover:underline">
+            Explore all {totalCalculators} tools &rarr;
           </a>
         </div>
 
-        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {toolCategories.map((cat) => (
-            <a href={cat.href} class="card group p-6 flex flex-col justify-between dark:border-overlay-lighter dark:bg-surface">
-              <div>
-                <div class="flex items-start justify-between gap-3 mb-4">
-                  <span class="asli-icon-badge" aria-hidden="true">
-                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={cat.icon} />
-                    </svg>
-                  </span>
-                  <span class="rounded-full bg-canvas-soft border border-hairline px-2.5 py-0.5 text-[11px] font-bold text-muted dark:bg-canvas dark:border-overlay-light">
-                    {cat.count}
-                  </span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {mostUsedTools.map((item) => (
+            <a href={item.href} class="card group p-4 flex items-center justify-between gap-3 dark:border-overlay-lighter dark:bg-surface">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <span class="font-mono text-sm font-extrabold text-primary tabular-nums">{item.num}</span>
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-ink dark:text-on-primary group-hover:text-primary transition truncate">{item.name}</div>
+                  <div class="text-xs text-muted">{item.tag}</div>
                 </div>
-                <h3 class="text-lg font-bold text-ink dark:text-on-primary group-hover:text-primary transition">
-                  {cat.title}
-                </h3>
-                <p class="mt-2 text-sm text-body dark:text-muted leading-relaxed">
-                  {cat.description}
-                </p>
               </div>
-              <div class="mt-5 pt-3 border-t border-hairline/70 dark:border-overlay-light flex items-center justify-between text-xs font-bold text-link">
-                <span>Browse {cat.title} Tools</span>
-                <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
-              </div>
+              <span class="text-xs font-bold text-primary shrink-0">&rarr;</span>
             </a>
           ))}
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 4. PRIVACY & LOCAL EXECUTION GUARANTEE (jellykit.site structure) -->
-    <section class="py-14 bg-canvas-soft/60 border-b border-hairline dark:border-overlay-light dark:bg-surface/20" aria-labelledby="local-privacy-heading">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-5">
-            <span class="text-xs font-bold uppercase tracking-wider text-primary">Privacy Architecture</span>
-            <h2 id="local-privacy-heading" class="text-2xl sm:text-3xl font-bold text-ink dark:text-on-primary mt-1">
-              Every Calculation Runs Locally in Your Browser
-            </h2>
-            <p class="mt-3 text-sm sm:text-base text-body dark:text-muted leading-relaxed">
-              Just like offline desktop software, Finsiva executes static tax math directly on your CPU. Your income, deductions, and property values never cross a network connection.
-            </p>
-          </div>
-          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div class="card p-5 dark:border-overlay-lighter dark:bg-surface">
-              <div class="asli-icon-badge mb-3" aria-hidden="true">🔒</div>
-              <h3 class="text-sm font-bold text-ink dark:text-on-primary">Zero Server Uploads</h3>
-              <p class="mt-1.5 text-xs text-body dark:text-muted leading-relaxed">No database accounts, no form telemetry, and zero cloud transmission of financial inputs.</p>
-            </div>
-            <div class="card p-5 dark:border-overlay-lighter dark:bg-surface">
-              <div class="asli-icon-badge mb-3" aria-hidden="true">⚡</div>
-              <h3 class="text-sm font-bold text-ink dark:text-on-primary">Instant Results</h3>
-              <p class="mt-1.5 text-xs text-body dark:text-muted leading-relaxed">Real-time bracket math updates with zero network latency as you adjust assumptions.</p>
-            </div>
-            <div class="card p-5 dark:border-overlay-lighter dark:bg-surface">
-              <div class="asli-icon-badge mb-3" aria-hidden="true">★</div>
-              <h3 class="text-sm font-bold text-ink dark:text-on-primary">Saved Locally Only</h3>
-              <p class="mt-1.5 text-xs text-body dark:text-muted leading-relaxed">Pinned and recent calculators stay strictly inside your browser&apos;s own storage.</p>
-            </div>
-          </div>
+      <!-- 5. COMMON TASKS (Jellykit horizontal quick-task chips) -->
+      <section class="pt-4 border-t border-hairline dark:border-overlay-light" aria-labelledby="common-tasks-heading">
+        <h2 id="common-tasks-heading" class="text-lg font-bold text-ink dark:text-on-primary mb-3">Common tasks</h2>
+        <div class="flex flex-wrap gap-2">
+          {commonTasks.map((task) => (
+            <a href={task.href} class="asli-pill">
+              <span>{task.label}</span>
+              <span class="text-primary" aria-hidden="true">&rarr;</span>
+            </a>
+          ))}
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 5. COUNTRY HUB PORTALS DIRECTORY (NEUTRAL PORTALS ONLY — NO CROSS-COUNTRY DUPLICATES) -->
-    <section class="py-14 border-b border-hairline dark:border-overlay-light" aria-labelledby="jurisdictions-heading">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-primary">Country Hubs</span>
-            <h2 id="jurisdictions-heading" class="text-2xl sm:text-3xl font-bold text-ink dark:text-on-primary mt-1">
-              Dedicated Country Hubs
-            </h2>
-            <p class="text-sm text-body dark:text-muted mt-1 max-w-2xl">
-              Select a country hub to view all local calculators, country guides, bilateral comparisons, terminology, and FAQs in one place.
-            </p>
+      <!-- 6. BROWSE ALL TOOLS BY CATEGORY (Exact Jellykit summary bar + per-category sections) -->
+      <section class="pt-6 border-t border-hairline dark:border-overlay-light space-y-10" aria-labelledby="browse-tools-heading">
+        <div>
+          <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+            <div>
+              <h2 id="browse-tools-heading" class="text-2xl font-bold text-ink dark:text-on-primary">
+                Browse {totalCalculators} tools
+              </h2>
+              <p class="text-sm text-muted mt-1">All calculators organized by tax &amp; finance category.</p>
+            </div>
+            <a href="/tools/" class="text-sm font-bold text-link hover:underline">Open full directory &rarr;</a>
           </div>
-          <a href="/countries/" class="text-sm font-bold text-link hover:underline">
-            All {countries.length} Countries &rarr;
-          </a>
-        </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-          {countries.map((c) => {
-            const count = c.taxCategories.reduce((s, cat) => s + cat.calculators.length, 0);
-            return (
-              <a href={`/countries/${c.slug}/`} class="card group p-4 flex flex-col justify-between dark:border-overlay-lighter dark:bg-surface">
-                <div class="flex items-center justify-between mb-3">
-                  <img src={c.flag} alt={`${c.name} flag`} class="h-6 w-9 rounded object-cover border border-hairline" loading="lazy" />
-                  <span class="text-[11px] font-bold text-muted">{count} tools</span>
-                </div>
-                <h3 class="text-sm font-bold text-ink dark:text-on-primary group-hover:text-primary transition">{c.name}</h3>
+          <!-- Category Count Summary Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            {categoryDirectories.map((cat) => (
+              <a href={`#home-cat-${cat.id}`} class="card p-3.5 text-center dark:border-overlay-lighter dark:bg-surface">
+                <div class="text-lg font-extrabold text-primary tabular-nums">{cat.count}</div>
+                <div class="text-xs font-bold text-ink dark:text-on-primary mt-0.5 truncate">{cat.shortName}</div>
               </a>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. UNIVERSAL RESOURCES & KNOWLEDGE HUB (STRICTLY UNIVERSAL — NO COUNTRY DUPLICATES) -->
-    <section id="popular-resources" class="py-14 bg-canvas-soft/50 border-b border-hairline dark:border-overlay-light dark:bg-surface/20" aria-labelledby="resources-heading">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-primary">Tax Literacy</span>
-            <h2 id="resources-heading" class="text-2xl sm:text-3xl font-bold text-ink dark:text-on-primary mt-1">
-              Universal Tax Guides &amp; Glossary
-            </h2>
-            <p class="text-sm text-body dark:text-muted mt-1 max-w-2xl">
-              Foundational tax principles and definitions that apply globally—all unified inside our Knowledge Center.
-            </p>
+            ))}
           </div>
-          <a href="/knowledge/" class="text-sm font-bold text-link hover:underline">
-            Open Unified Knowledge Hub &rarr;
-          </a>
         </div>
 
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {universalResources.map((item) => (
-            <a href={item.href} class="card group p-5 flex flex-col justify-between dark:border-overlay-lighter dark:bg-surface">
-              <div>
-                <span class="inline-block rounded-md bg-mint-100 px-2 py-0.5 text-[11px] font-bold text-primary-dark dark:bg-primary/20 dark:text-link mb-2">
-                  {item.badge}
-                </span>
-                <h3 class="text-base font-bold text-ink dark:text-on-primary group-hover:text-primary transition">
-                  {item.title}
-                </h3>
-                <p class="mt-1.5 text-xs text-body dark:text-muted leading-relaxed">
-                  {item.description}
-                </p>
+        <!-- Per-Category Sections (Jellykit directory rhythm) -->
+        {categoryDirectories.map((dir) => (
+          <section id={`home-cat-${dir.id}`} class="scroll-mt-20">
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <h2 class="text-xl font-bold text-ink dark:text-on-primary">{dir.title}</h2>
+              <a href={dir.hashHref} class="text-xs font-bold text-link hover:underline">
+                {dir.count} {dir.count === 1 ? "tool" : "tools"} &rarr;
+              </a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {dir.previewTools.map((tool) => (
+                <a href={tool.href} class="card group p-5 flex flex-col justify-between dark:border-overlay-lighter dark:bg-surface">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2.5">
+                      <span class="rounded-md bg-mint-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary-dark dark:bg-primary/20 dark:text-link">
+                        {tool.categoryName}
+                      </span>
+                      <span class="text-[11px] font-semibold text-muted">{tool.countryName}</span>
+                    </div>
+                    <h3 class="text-sm font-bold text-ink dark:text-on-primary group-hover:text-primary transition">
+                      {tool.name}
+                    </h3>
+                    <p class="mt-1.5 text-xs text-body dark:text-muted line-clamp-2 leading-relaxed">
+                      {tool.description}
+                    </p>
+                  </div>
+                  <div class="mt-4 pt-2.5 border-t border-hairline/70 dark:border-overlay-light flex items-center justify-between text-xs font-bold text-link">
+                    <span>Open</span>
+                    <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </section>
+        ))}
+      </section>
+
+      <!-- 7. UNIVERSAL KNOWLEDGE & COUNTRY PORTALS STRIP (Strictly zero country guides leaked) -->
+      <section class="pt-6 border-t border-hairline dark:border-overlay-light" aria-labelledby="universal-hub-heading">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h2 id="universal-hub-heading" class="text-lg font-bold text-ink dark:text-on-primary">Knowledge Center &amp; Country Hubs</h2>
+          <a href="/knowledge/" class="text-xs font-bold text-link hover:underline">Unified Knowledge Hub &rarr;</a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+          {universalGuides.map((g) => (
+            <a href={g.href} class="card p-4 flex items-center justify-between dark:border-overlay-lighter dark:bg-surface">
+              <div class="min-w-0">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-primary">{g.tag}</span>
+                <div class="text-sm font-bold text-ink dark:text-on-primary truncate">{g.title}</div>
               </div>
-              <span class="mt-3 text-xs font-bold text-link group-hover:underline">Explore &rarr;</span>
+              <span class="text-xs font-bold text-primary">&rarr;</span>
             </a>
           ))}
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- 7. FAQ ACCORDION -->
-    <section id="faq" class="py-14 border-b border-hairline dark:border-overlay-light" aria-labelledby="faq-heading">
-      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <h2 id="faq-heading" class="text-2xl sm:text-3xl font-bold text-ink dark:text-on-primary text-center mb-8">
-          Frequently Asked Questions
-        </h2>
-        <div class="space-y-3">
-          <details class="group card p-5 dark:border-overlay-lighter dark:bg-surface">
-            <summary class="flex cursor-pointer list-none items-center justify-between text-left font-bold text-ink dark:text-on-primary">
-              <span>How does Finsiva keep my financial data private?</span>
-              <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </summary>
-            <p class="mt-3 text-sm text-body dark:text-muted leading-relaxed">All Finsiva calculators execute 100% locally in your browser. We never send or store your income, deductions, or portfolio figures on remote servers.</p>
-          </details>
-          <details class="group card p-5 dark:border-overlay-lighter dark:bg-surface">
-            <summary class="flex cursor-pointer list-none items-center justify-between text-left font-bold text-ink dark:text-on-primary">
-              <span>Where can I browse every calculator on Finsiva?</span>
-              <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </summary>
-            <p class="mt-3 text-sm text-body dark:text-muted leading-relaxed">Open the <a href="/tools/" class="text-link hover:underline">Tools</a> directory in the header to filter all {totalCalculators} calculators by category or jurisdiction and pin your favorites locally.</p>
-          </details>
-          <details class="group card p-5 dark:border-overlay-lighter dark:bg-surface">
-            <summary class="flex cursor-pointer list-none items-center justify-between text-left font-bold text-ink dark:text-on-primary">
-              <span>Where are country guides and comparisons located?</span>
-              <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </summary>
-            <p class="mt-3 text-sm text-body dark:text-muted leading-relaxed">Every country hub under <a href="/countries/" class="text-link hover:underline">Countries</a> consolidates all local guides, regional FAQs, calculators, local glossary definitions, and bilateral comparisons specific to that jurisdiction.</p>
-          </details>
-          <details class="group card p-5 dark:border-overlay-lighter dark:bg-surface">
-            <summary class="flex cursor-pointer list-none items-center justify-between text-left font-bold text-ink dark:text-on-primary">
-              <span>Are Finsiva tools completely free without signup?</span>
-              <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </summary>
-            <p class="mt-3 text-sm text-body dark:text-muted leading-relaxed">Yes. Every calculator, tax guide, and glossary entry is 100% free with zero registration or paywalls.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. FINAL CTA -->
-    <section class="py-16" aria-labelledby="conclusion-heading">
-      <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-        <h2 id="conclusion-heading" class="text-3xl font-extrabold text-ink dark:text-on-primary mb-4">
-          Ready to run your numbers locally?
-        </h2>
-        <p class="text-base sm:text-lg text-body dark:text-muted mb-8">
-          Jump straight into all {totalCalculators} interactive tax &amp; retirement calculators or pick your country hub.
-        </p>
-        <div class="flex flex-wrap items-center justify-center gap-4">
-          <a href="/tools/" class="inline-flex items-center gap-2 rounded-full bg-brand-amber px-8 py-3.5 text-sm font-bold text-brand-amber-ink shadow-sm hover:opacity-95 transition">
-            Open All Tools &rarr;
-          </a>
-          <a href="/countries/" class="inline-flex items-center gap-2 rounded-full border border-hairline bg-surface px-8 py-3.5 text-sm font-bold text-ink hover:border-brand-amber transition dark:border-overlay-light dark:bg-surface dark:text-on-primary">
-            Explore Countries
+      <!-- 8. YOUR DATA STAYS LOCAL (Jellykit 2-column privacy section) -->
+      <section class="rounded-2xl border border-hairline bg-surface p-6 sm:p-8 dark:border-overlay-lighter dark:bg-surface grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5">
+          <h2 class="text-2xl font-bold text-ink dark:text-on-primary">Your numbers are processed locally.</h2>
+          <p class="mt-2 text-sm text-body dark:text-muted leading-relaxed">
+            Every calculation executes directly in browser JavaScript. Salary, investment, and property values never leave your device.
+          </p>
+          <a href="/privacy/" class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-link hover:underline">
+            How it works &rarr;
           </a>
         </div>
-      </div>
-    </section>
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="rounded-xl border border-hairline bg-canvas p-4 dark:border-overlay-light dark:bg-canvas">
+            <h3 class="text-sm font-bold text-ink dark:text-on-primary">Zero Uploads</h3>
+            <p class="mt-1 text-xs text-muted">Static client-side math only—no financial database.</p>
+          </div>
+          <div class="rounded-xl border border-hairline bg-canvas p-4 dark:border-overlay-light dark:bg-canvas">
+            <h3 class="text-sm font-bold text-ink dark:text-on-primary">Instant Output</h3>
+            <p class="mt-1 text-xs text-muted">Live bracket calculations as you type.</p>
+          </div>
+          <div class="rounded-xl border border-hairline bg-canvas p-4 dark:border-overlay-light dark:bg-canvas">
+            <h3 class="text-sm font-bold text-ink dark:text-on-primary">Local Pins</h3>
+            <p class="mt-1 text-xs text-muted">Recent &amp; favorite tools stay in your browser.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. FREQUENTLY ASKED QUESTIONS -->
+      <section class="pt-4 border-t border-hairline dark:border-overlay-light" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" class="text-2xl font-bold text-ink dark:text-on-primary mb-5">Frequently asked questions</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <details class="group card p-4 dark:border-overlay-lighter dark:bg-surface">
+            <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-bold text-ink dark:text-on-primary">
+              <span>How does Finsiva process my numbers without uploading data?</span>
+              <span class="text-muted transition-transform group-open:rotate-180">▾</span>
+            </summary>
+            <p class="mt-2.5 text-xs text-body dark:text-muted leading-relaxed">All calculations execute locally in browser JavaScript with zero remote storage.</p>
+          </details>
+          <details class="group card p-4 dark:border-overlay-lighter dark:bg-surface">
+            <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-bold text-ink dark:text-on-primary">
+              <span>Where can I filter all {totalCalculators} tools?</span>
+              <span class="text-muted transition-transform group-open:rotate-180">▾</span>
+            </summary>
+            <p class="mt-2.5 text-xs text-body dark:text-muted leading-relaxed">Open <a href="/tools/" class="text-link hover:underline">/tools/</a> or pick any category from the left sidebar.</p>
+          </details>
+          <details class="group card p-4 dark:border-overlay-lighter dark:bg-surface">
+            <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-bold text-ink dark:text-on-primary">
+              <span>Where are country guides &amp; comparisons kept?</span>
+              <span class="text-muted transition-transform group-open:rotate-180">▾</span>
+            </summary>
+            <p class="mt-2.5 text-xs text-body dark:text-muted leading-relaxed">Every jurisdiction has its own dedicated hub under <a href="/countries/" class="text-link hover:underline">/countries/</a> containing all country blogs, local glossary terms, FAQs, and bilateral comparisons.</p>
+          </details>
+          <details class="group card p-4 dark:border-overlay-lighter dark:bg-surface">
+            <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-bold text-ink dark:text-on-primary">
+              <span>Are all calculators free without signup?</span>
+              <span class="text-muted transition-transform group-open:rotate-180">▾</span>
+            </summary>
+            <p class="mt-2.5 text-xs text-body dark:text-muted leading-relaxed">Yes—all calculators and reference guides are free with no paywalls.</p>
+          </details>
+        </div>
+      </section>
+
+    </div>
   </article>
 
   <script is:inline>
     (function() {
-      var heroSearchBtn = document.getElementById('hero-quick-search-btn');
-      if (heroSearchBtn) {
-        heroSearchBtn.addEventListener('click', function() {
-          var trigger = document.getElementById('search-trigger');
-          if (trigger) trigger.click();
+      var heroSearch = document.getElementById('hero-search-trigger');
+      if (heroSearch) {
+        heroSearch.addEventListener('click', function() {
+          var t = document.getElementById('search-trigger');
+          if (t) t.click();
         });
       }
 
-      var section = document.getElementById('home-your-tools');
-      var grid = document.getElementById('home-your-tools-grid');
-      if (!section || !grid) return;
-
       function readList(key) {
-        try {
-          return JSON.parse(localStorage.getItem(key) || '[]');
-        } catch (e) {
-          return [];
-        }
+        try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { return []; }
       }
 
-      var favs = readList('finsiva_favorite_tools');
+      function renderStrip(containerId, items, emptyHtml) {
+        var el = document.getElementById(containerId);
+        if (!el) return;
+        if (!items || items.length === 0) {
+          el.innerHTML = emptyHtml;
+          return;
+        }
+        el.innerHTML = '';
+        var grid = document.createElement('div');
+        grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2.5';
+        items.slice(0, 4).forEach(function(item) {
+          var a = document.createElement('a');
+          a.href = item.href;
+          a.className = 'flex items-center justify-between rounded-xl border border-hairline bg-canvas px-3.5 py-2.5 text-xs font-bold text-ink hover:border-brand-amber transition dark:border-overlay-light dark:bg-canvas dark:text-on-primary';
+          var span = document.createElement('span');
+          span.className = 'truncate';
+          span.textContent = item.name;
+          var arrow = document.createElement('span');
+          arrow.className = 'text-primary ml-2 shrink-0';
+          arrow.textContent = '→';
+          a.appendChild(span);
+          a.appendChild(arrow);
+          grid.appendChild(a);
+        });
+        el.appendChild(grid);
+      }
+
       var recents = readList('finsiva_recent_tools');
-      var seen = new Set();
-      var combined = [];
+      var clearBtn = document.getElementById('clear-recent-btn');
+      if (recents.length > 0 && clearBtn) {
+        clearBtn.classList.remove('hidden');
+        clearBtn.addEventListener('click', function() {
+          try { localStorage.removeItem('finsiva_recent_tools'); } catch (e) {}
+          location.reload();
+        });
+      }
 
-      favs.forEach(function(item) {
-        if (item && item.href && !seen.has(item.href)) {
-          seen.add(item.href);
-          combined.push({ href: item.href, name: item.name, country: item.country, badge: '★ Pinned' });
-        }
-      });
-      recents.forEach(function(item) {
-        if (item && item.href && !seen.has(item.href)) {
-          seen.add(item.href);
-          combined.push({ href: item.href, name: item.name, country: item.country, badge: 'Recent' });
-        }
-      });
+      renderStrip(
+        'recent-list-container',
+        recents,
+        '<p class="text-sm text-muted">No recent calculators opened yet. Launch any tool in <a href="/tools/" class="text-link font-semibold hover:underline">Tools</a> and it appears here locally.</p>'
+      );
 
-      if (combined.length === 0) return;
-
-      section.classList.remove('hidden');
-      grid.innerHTML = '';
-      combined.slice(0, 8).forEach(function(item) {
-        var a = document.createElement('a');
-        a.href = item.href;
-        a.className = 'card p-4 flex items-center justify-between gap-2 dark:border-overlay-lighter dark:bg-surface';
-        var left = document.createElement('div');
-        left.className = 'min-w-0';
-        var tag = document.createElement('span');
-        tag.className = 'inline-block text-[10px] font-bold uppercase tracking-wider text-primary mb-1';
-        tag.textContent = item.badge + (item.country ? ' · ' + item.country : '');
-        var title = document.createElement('div');
-        title.className = 'text-sm font-bold text-ink dark:text-on-primary truncate';
-        title.textContent = item.name;
-        left.appendChild(tag);
-        left.appendChild(title);
-        var arrow = document.createElement('span');
-        arrow.className = 'text-xs font-bold text-primary shrink-0';
-        arrow.textContent = '→';
-        a.appendChild(left);
-        a.appendChild(arrow);
-        grid.appendChild(a);
-      });
+      var favs = readList('finsiva_favorite_tools');
+      renderStrip(
+        'fav-list-container',
+        favs,
+        '<p class="text-sm text-muted">Star <span aria-hidden="true">☆</span> any calculator on <a href="/tools/" class="text-link font-semibold hover:underline">/tools/</a> to pin it here for instant access.</p>'
+      );
     })();
   </script>
 </Layout>

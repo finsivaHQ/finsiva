@@ -537,6 +537,23 @@ const toolsSchema = {
       }
 
       renderPinned();
+
+      var hashMap = {
+        '#cat-income-tax': 'Income Tax & Filing',
+        '#cat-payroll': 'Salary & Payroll',
+        '#cat-gst-vat': 'GST, VAT & Sales Tax',
+        '#cat-property': 'Property, Stamp Duty & Vehicle',
+        '#cat-corporate': 'Corporate & Capital Gains',
+        '#cat-retirement': 'Retirement & Planning'
+      };
+      function syncFromHash() {
+        var mapped = hashMap[window.location.hash];
+        if (!mapped) return;
+        var targetBtn = document.querySelector('.cat-filter-btn[data-cat="' + mapped + '"]');
+        if (targetBtn) targetBtn.click();
+      }
+      syncFromHash();
+      window.addEventListener('hashchange', syncFromHash);
     })();
   </script>
 </Layout>
