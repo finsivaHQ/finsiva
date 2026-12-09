@@ -7,6 +7,20 @@ Disallow: /temp/
 Disallow: /build/
 Disallow: /cache/
 
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
 
 Sitemap: https://finsiva.com/sitemap.xml
 Sitemap: https://finsiva.com/sitemap-index.xml

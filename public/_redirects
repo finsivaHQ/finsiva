@@ -457,5 +457,10 @@
 /search /countries/ 301
 /search/ /countries/ 301
 
+/compare /countries/ 301
+/compare/ /countries/ 301
+/knowledge/glossary /knowledge/ 301
+/knowledge/glossary/ /knowledge/ 301
+
 /404 /404.html 200
 /404/ /404.html 200

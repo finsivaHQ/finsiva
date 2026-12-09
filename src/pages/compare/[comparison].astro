@@ -226,7 +226,7 @@ const faqSchema = {
         <ol class="flex items-center gap-2">
           <li><a href="/" class="text-link hover:underline dark:text-link">Home</a></li>
           <li><span class="text-muted">/</span></li>
-          <li><a href="/compare/" class="text-link hover:underline dark:text-link">Tax Comparisons</a></li>
+          <li><a href="/countries/" class="text-link hover:underline dark:text-link">Countries</a></li>
           <li><span class="text-muted">/</span></li>
           <li class="font-medium text-ink dark:text-on-primary" aria-current="page">{data.countryA.name} vs {data.countryB.name}</li>
         </ol>
@@ -286,31 +286,43 @@ const faqSchema = {
         ))}
       </div>
 
-      <!-- Interactive Calculators Links -->
+      <!-- Interactive Calculators & Country Hubs Links -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-12">
         <div class="rounded-2xl border border-primary/30 bg-primary/5 p-6 dark:border-primary/30 dark:bg-primary/5">
           <h3 class="text-lg font-bold text-ink dark:text-on-primary mb-3 flex items-center gap-2">
-            <span>{data.countryA.flag}</span> Calculate {data.countryA.name} Taxes
+            <span>{data.countryA.flag}</span> {data.countryA.name} Calculators &amp; Hub
           </h3>
           <div class="space-y-2">
             {data.calculatorsA.map((calc: any) => (
-              <a href={calc.url} class="block rounded-lg bg-canvas p-3 text-sm font-semibold text-primary hover:underline shadow-sm dark:bg-surface">
+              <a href={calc.url} class="block rounded-lg bg-surface border border-hairline p-3 text-sm font-semibold text-primary hover:underline shadow-sm dark:bg-surface dark:border-overlay-lighter">
                 {calc.name} →
               </a>
             ))}
+            <a
+              href={`/countries/${data.countryA.name.toLowerCase().replace(/\s+/g, '-')}/`}
+              class="block rounded-lg bg-canvas-soft border border-hairline p-3 text-sm font-bold text-ink hover:border-primary transition dark:bg-canvas dark:text-on-primary dark:border-overlay-lighter"
+            >
+              Explore All {data.countryA.name} Guides &amp; Tools →
+            </a>
           </div>
         </div>
 
         <div class="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-6 dark:border-emerald-500/30 dark:bg-surface">
           <h3 class="text-lg font-bold text-ink dark:text-on-primary mb-3 flex items-center gap-2">
-            <span>{data.countryB.flag}</span> Calculate {data.countryB.name} Taxes
+            <span>{data.countryB.flag}</span> {data.countryB.name} Calculators &amp; Hub
           </h3>
           <div class="space-y-2">
             {data.calculatorsB.map((calc: any) => (
-              <a href={calc.url} class="block rounded-lg bg-canvas p-3 text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline shadow-sm dark:bg-surface">
+              <a href={calc.url} class="block rounded-lg bg-surface border border-hairline p-3 text-sm font-semibold text-emerald-700 dark:text-emerald-400 hover:underline shadow-sm dark:bg-surface dark:border-overlay-lighter">
                 {calc.name} →
               </a>
             ))}
+            <a
+              href={`/countries/${data.countryB.name.toLowerCase().replace(/\s+/g, '-')}/`}
+              class="block rounded-lg bg-canvas-soft border border-hairline p-3 text-sm font-bold text-ink hover:border-primary transition dark:bg-canvas dark:text-on-primary dark:border-overlay-lighter"
+            >
+              Explore All {data.countryB.name} Guides &amp; Tools →
+            </a>
           </div>
         </div>
       </div>

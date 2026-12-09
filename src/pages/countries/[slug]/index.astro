@@ -1,6 +1,7 @@
 ---
 import CountryLayout from "../../../layouts/CountryLayout.astro";
 import { countries, getCountryBySlug } from "../../../data/countries";
+import { countryResourcesMap } from "../../../data/countryResources";
 import { getBaseUrl } from "../../../utils/routing";
 import CountryHero from "../../../components/country/CountryHero.astro";
 import CountryOverview from "../../../components/country/CountryOverview.astro";
@@ -38,6 +39,7 @@ const allCalculators = [
 ];
 
 const popularCalcs = country.popularCalculators || [];
+const countryResources = countryResourcesMap[country.slug] || { guides: [], glossary: [], comparisons: [], faqHub: `/countries/${country.slug}/faqs/` };
 
 const schema = {
   "@context": "https://schema.org",
@@ -346,362 +348,90 @@ const govOrgSchema = {
       <p class="text-body leading-relaxed dark:text-muted">Tax laws in {country.name} are updated regularly to reflect economic conditions, government policy changes, and international agreements. The {country.taxYear} tax year introduced several important adjustments to brackets, thresholds, and reliefs. We update our calculators and guides whenever official changes are published by {country.officialTaxAuthority}. Bookmark this page and check back throughout the year for the latest information.</p>
     </div>
 
-    <div class="mt-8 rounded-xl border border-hairline bg-canvas p-8 dark:border-overlay-lighter dark:bg-surface">
-      <h3 class="text-2xl font-semibold text-ink mb-4 dark:text-on-primary">Essential {country.name} Tax Guides & Resources</h3>
-      <p class="text-body leading-relaxed dark:text-muted">To deepen your understanding of {country.name} taxation, explore our curated collection of guides and tools. Whether you are preparing your annual return, planning investments, or comparing tax rules, these resources provide clear explanations and instant estimates.</p>
-      
-      {country.slug === 'hong-kong' && (
-        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <a href="/blogs/hong-kong-salaries-tax-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Hong Kong Salaries Tax Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Complete breakdown of progressive rates (2%-17%), standard rate (15%), and MPF rules.</p>
+    <div class="mt-8 space-y-8">
+      <!-- Dedicated Country Tax Guides & Articles (Strictly Scoped to {country.name}) -->
+      <div class="rounded-2xl border border-hairline bg-surface p-6 sm:p-8 dark:border-overlay-lighter dark:bg-surface shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="text-2xl font-bold text-ink dark:text-on-primary">{country.name} Tax Guides &amp; Resources</h3>
+            <p class="text-sm text-body dark:text-muted mt-1">
+              All country-specific guides, comparisons, glossary definitions, and FAQs dedicated exclusively to {country.name}.
+            </p>
+          </div>
+          <a
+            href={countryResources.faqHub}
+            class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-canvas-soft px-4 py-2 text-xs font-bold text-ink hover:border-primary transition dark:border-overlay-light dark:bg-canvas dark:text-on-primary"
+          >
+            <span>{country.name} FAQs Hub</span>
+            <span aria-hidden="true">&rarr;</span>
           </a>
-          <a href="/blogs/hong-kong-property-tax-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Hong Kong Property Tax Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Understand 15% standard rate on Net Assessable Value & statutory repair allowance.</p>
-          </a>
-          <a href="/blogs/hong-kong-property-tax-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Rental Income Tax Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Landlord tax rules, 20% repair allowance, and NAV calculations.</p>
-          </a>
-          <a href="/blogs/hong-kong-stamp-duty-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Hong Kong Stamp Duty Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Scale 2 AVD rates, BSD, SSD, and tenancy agreement lease stamping.</p>
-          </a>
-          <a href="/blogs/hong-kong-car-tax-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Hong Kong Car Tax Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">First Registration Tax (FRT) tier rates and EV concession schemes.</p>
-          </a>
-          <a href="/blogs/hong-kong-etax-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Hong Kong eTAX Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Online tax filing for Form BIR60, electronic assessments, and payment options.</p>
-          </a>
-          <a href="/blogs/hong-kong-vs-singapore-tax-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Hong Kong vs Singapore Tax Comparison</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Compare key personal tax rules and considerations in Hong Kong and Singapore.</p>
-          </a>
-          <a href="/blogs/hong-kong-mpf-tax-deduction-mandatory-voluntary/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Hong Kong MPF Tax Deduction Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Mandatory HK$ 18,000 cap &amp; HK$ 60,000 TVC voluntary contribution tax savings.</p>
-          </a>
-          <a href="/blogs/hong-kong-progressive-vs-standard-tax-rates/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">HK Progressive vs Two-Tier Standard Rate</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">When the 15%/16% standard cap saves more than 2%–17% progressive brackets.</p>
-          </a>
-          <a href="/countries/hong-kong/faqs/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Hong Kong Tax FAQs Hub</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">IRD provisional tax, allowances, Stamp Duty, and eTAX answers.</p>
-          </a>
+        </div>
+
+        {countryResources.guides.length > 0 && (
+          <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {countryResources.guides.map((item) => (
+              <a href={item.href} class="card group p-5 flex flex-col justify-between dark:border-overlay-lighter dark:bg-canvas">
+                <div>
+                  <h4 class="font-bold text-ink dark:text-on-primary text-base group-hover:text-primary transition">{item.title}</h4>
+                  {item.description && (
+                    <p class="text-xs text-muted mt-1.5 leading-relaxed line-clamp-2">{item.description}</p>
+                  )}
+                </div>
+                <span class="mt-3 text-xs font-semibold text-primary group-hover:underline">Read Guide &rarr;</span>
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <!-- Bilateral Tax Comparisons (Scoped to Relevant Pairings Only) -->
+      {countryResources.comparisons.length > 0 && (
+        <div class="rounded-2xl border border-hairline bg-surface p-6 sm:p-8 dark:border-overlay-lighter dark:bg-surface shadow-sm">
+          <h3 class="text-xl font-bold text-ink dark:text-on-primary mb-2">
+            Cross-Border Tax Comparisons for {country.name}
+          </h3>
+          <p class="text-sm text-body dark:text-muted mb-5">
+            Compare {country.name} tax rates, residency tests, and relief treaties side by side with key partner jurisdictions.
+          </p>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {countryResources.comparisons.map((cmp) => (
+              <a href={cmp.href} class="card group p-5 flex flex-col justify-between dark:border-overlay-lighter dark:bg-canvas">
+                <div>
+                  <span class="inline-block rounded-full bg-mint-100 text-primary-dark dark:bg-primary/20 dark:text-link px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider mb-2">
+                    {country.name} vs {cmp.partnerName}
+                  </span>
+                  <h4 class="font-bold text-ink dark:text-on-primary text-base group-hover:text-primary transition">{cmp.title}</h4>
+                  <p class="text-xs text-muted mt-1.5 leading-relaxed">{cmp.description}</p>
+                </div>
+                <span class="mt-3 text-xs font-semibold text-primary group-hover:underline">Compare Side-by-Side &rarr;</span>
+              </a>
+            ))}
+          </div>
         </div>
       )}
 
-      {country.slug === 'pakistan' && (
-        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <a href="/blogs/pakistan-fbr-tax-slabs/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Pakistan Income Tax Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Complete guide to FBR income tax slabs for individuals and businesses.</p>
-          </a>
-          <a href="/blogs/pakistan-fbr-tax-slabs/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Pakistan Salary Tax Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">How monthly salary tax is calculated under FBR active taxpayer rules.</p>
-          </a>
-          <a href="/blogs/pakistan-sales-tax-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Pakistan Sales Tax & GST Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Standard 18% sales tax rates, FBR Iris filing, and exemptions.</p>
-          </a>
-          <a href="/blogs/pakistan-vehicle-tax-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Pakistan Vehicle Tax Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Token tax rates across Punjab, Sindh, KPK, Islamabad & transfer fees.</p>
-          </a>
-          <a href="/blogs/pakistan-property-tax-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Pakistan Property Tax Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Provincial property tax rates, capital gains tax, and token charges.</p>
-          </a>
-          <a href="/blogs/pakistan-vehicle-tax-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Pakistan Token Tax Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Detailed token tax rates by engine capacity and filer status.</p>
-          </a>
-          <a href="/countries/pakistan/faqs/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Pakistan Tax FAQs Hub</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">FBR ATL status, Iris returns, withholding tax, and vehicle token answers.</p>
-          </a>
-        </div>
-      )}
-
-      {country.slug === 'malaysia' && (
-        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <a href="/countries/malaysia/income-tax/income-tax-calculator/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Malaysia Income Tax Calculator</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Calculate progressive individual tax (0%-30%), PCB monthly deductions, and take-home pay.</p>
-          </a>
-          <a href="/countries/malaysia/tax-reliefs/tax-reliefs-calculator/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Malaysia Tax Reliefs Calculator</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Estimate tax savings across 20+ LHDN reliefs (RM 9k personal, RM 4k EPF, medical & lifestyle).</p>
-          </a>
-          <a href="/countries/malaysia/sst/sst-calculator/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Malaysia SST Calculator</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Calculate 10% Sales Tax and 8% Service Tax for transactions in Malaysia.</p>
-          </a>
-          <a href="/countries/malaysia/rental-income/rental-income-calculator/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Rental Income Tax Calculator</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Compute net taxable rental income after allowable landlord property deductions.</p>
-          </a>
-          <a href="/countries/malaysia/business-income/business-income-calculator/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Business & SME Tax Calculator</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Estimate corporate tax under the 17% SME rate (first RM 600k) and 24% standard rate.</p>
-          </a>
-          <a href="/countries/malaysia/tax-filing/tax-filing-calculator/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Tax Filing Assistant (MyTax)</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Prepare for LHDN e-Filing Form BE/B returns and check refund statuses.</p>
-          </a>
-          <a href="/compare/malaysia-vs-indonesia/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Malaysia vs Indonesia Expat Tax Compare</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Compare 30% vs 35% brackets, FSI exemption, and DE Rantau vs E33G nomad rules.</p>
-          </a>
-          <a href="/countries/malaysia/faqs/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Malaysia Tax FAQs Hub</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">LHDN PCB withholding, personal reliefs, SST 8%/10%, and e-Filing answers.</p>
-          </a>
-        </div>
-      )}
-
-      {country.slug === 'indonesia' && (
-        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <a href="/countries/indonesia/income-tax/income-tax-calculator/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Indonesia Income Tax Calculator (PPh 21)</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Calculate progressive personal tax (5%-35%), PTKP non-taxable allowances, and DJP e-Filing.</p>
-          </a>
-          <a href="/blogs/indonesia-income-tax-rates-brackets-2026/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">PPh 21 Rates & Brackets Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Complete guide to DJP income tax brackets, TER withholding rates, and SPT Tahunan filing.</p>
-          </a>
-          <a href="/blogs/indonesia-tax-for-expats-foreigners-bali-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Bali Expat & Foreigner Tax Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">183-day residency rules, KITAS/KITAP rules, 20% PPh 26 non-resident tax, and Job Creation Law.</p>
-          </a>
-          <a href="/blogs/indonesia-corporate-tax-guide-2026/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Corporate Tax & SME Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">22% flat corporate tax, Article 31E 50% discount, and 0.5% final turnover tax for small businesses.</p>
-          </a>
-          <a href="/countries/indonesia/vat/vat-calculator/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Indonesia VAT (PPN 11%) Calculator</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Calculate 11% PPN consumption tax inclusive and exclusive amounts and e-Faktur invoicing.</p>
-          </a>
-          <a href="/blogs/indonesia-capital-gains-dividends-inheritance-tax-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Capital Gains & Dividend Tax Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Taxation of real estate gains, stock sales, dividend withholding, and inheritance rules.</p>
-          </a>
-          <a href="/blogs/indonesia-kitas-tax-obligations-npwp-pph21-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Indonesia KITAS, NPWP &amp; PPh 21 Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">NIK-NPWP matching, Coretax reporting, and work-permit tax obligations.</p>
-          </a>
-          <a href="/blogs/indonesia-digital-nomad-visa-tax-e33g-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Indonesia E33G Digital Nomad Tax Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Remote worker visa rules, 183-day residency threshold, and territorial exemptions.</p>
-          </a>
-          <a href="/compare/malaysia-vs-indonesia/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Malaysia vs Indonesia Expat Tax Compare</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Compare 30% vs 35% brackets, FSI exemption, and DE Rantau vs E33G nomad rules.</p>
-          </a>
-          <a href="/countries/indonesia/faqs/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Indonesia Tax FAQs Hub</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">DJP e-Filing, PTKP allowances, NPWP, and PPN 11% questions answered.</p>
-          </a>
-        </div>
-      )}
-
-      {country.slug === 'singapore' && (
-        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <a href="/countries/singapore/income-tax/income-tax-calculator/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Singapore Income Tax Calculator</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Calculate progressive personal tax (0%-24%), S$20k tax-free limit, and myTax Portal returns.</p>
-          </a>
-          <a href="/blogs/singapore-how-to-pay-file-income-tax-iras/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Singapore IRAS myTax Portal Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Learn how to file and pay Singapore personal income tax through myTax Portal.</p>
-          </a>
-          <a href="/countries/singapore/income-tax/income-tax-calculator/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Singapore Expat Tax Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Tax guidance for Employment Pass, S Pass, and Work Permit holders.</p>
-          </a>
-          <a href="/blogs/hong-kong-vs-singapore-tax-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Hong Kong vs Singapore Tax Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">In-depth comparison of salaries tax, corporate tax, SRS reliefs, and territorial rules.</p>
-          </a>
-          <a href="/blogs/singapore-tax-reliefs-deductions-rebates-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">IRAS Tax Reliefs & SRS Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Earned Income Relief, SRS contributions (S$15.3k limit), CPF relief, and S$80k cap.</p>
-          </a>
-          <a href="/blogs/singapore-corporate-tax-guide-2026/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Singapore Corporate Tax Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Single-tier 17% corporate tax, 75% startup tax exemption, CIT rebates, and ECI filing.</p>
-          </a>
-          <a href="/countries/singapore/gst/gst-calculator/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Singapore GST (9%) Calculator</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Calculate prevailing 9% Goods and Services Tax inclusive/exclusive amounts and S$1M registration.</p>
-          </a>
-          <a href="/blogs/singapore-tax-for-foreigners-expats-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Expat & Foreigner Tax Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">183-day residency rules, 60-day short-term employment exemption, and non-resident 15%/24% tax.</p>
-          </a>
-          <a href="/blogs/singapore-s-pass-work-permit-tax-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Singapore S Pass &amp; Work Permit Tax Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">15% flat vs resident rates, 183-day continuous stay, and IRAS tax clearance (IR21).</p>
-          </a>
-          <a href="/blogs/singapore-area-representative-tax-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Area Representative &amp; NOR Scheme Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Time-apportionment of employment income for regional executives based in Singapore.</p>
-          </a>
-          <a href="/countries/singapore/faqs/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Singapore Tax FAQs Hub</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">IRAS YA 2026 brackets, CPF reliefs, GST 9%, and myTax Portal answers.</p>
-          </a>
-        </div>
-      )}
-
-      {country.slug === 'united-states' && (
-        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <a href="/blogs/us-federal-income-tax-brackets-2026-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">US Federal Income Tax Brackets 2026 Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Complete IRS 2026 brackets, standard deductions, and filing status thresholds.</p>
-          </a>
-          <a href="/blogs/us-fica-payroll-tax-social-security-medicare-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">US FICA Payroll Tax &amp; Medicare Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Social Security 6.2% wage base limits, Medicare 1.45%, and Additional Medicare Tax.</p>
-          </a>
-          <a href="/blogs/us-self-employment-tax-1099-schedule-c-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">US 1099 Self-Employment Tax Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">15.3% SE tax math, Schedule C deductions, QBI 20%, and quarterly Form 1040-ES.</p>
-          </a>
-          <a href="/blogs/dave-ramsey-roth-ira-vs-401k-order/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Roth IRA vs 401(k) Contribution Order</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Match-beats-Roth-beats-Traditional framework and 2026 retirement contribution caps.</p>
-          </a>
-          <a href="/countries/united-states/payroll-tax/self-employment-tax/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">US Self-Employment Tax Guide &amp; Rules</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Calculate net Schedule SE earnings, half-SE deduction, and employer-equivalent split.</p>
-          </a>
-          <a href="/countries/united-states/faqs/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">United States Tax FAQs Hub</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Official answers on W-2, 1099, IRS extensions, refunds, and capital gains.</p>
-          </a>
-        </div>
-      )}
-
-      {country.slug === 'united-kingdom' && (
-        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <a href="/blogs/uk-income-tax-rates-brackets-salary-take-home-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">UK Income Tax Rates &amp; PAYE Salary Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">HMRC 20%/40%/45% bands, £12,570 personal allowance, and National Insurance take-home pay.</p>
-          </a>
-          <a href="/blogs/uk-self-assessment-sole-trader-dividend-corporate-tax-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">UK Self-Assessment, Dividend &amp; Corp Tax Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Sole trader SA100 deadlines, dividend allowance, and Ltd company tax rules.</p>
-          </a>
-          <a href="/blogs/uk-ev-company-car-tax-bik-rates-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">UK EV Company Car BiK Rates Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Benefit-in-Kind P11D calculations and 2%–5% electric company car tax percentages.</p>
-          </a>
-          <a href="/blogs/uk-electric-car-road-tax-ved-2025-2026-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">UK Electric Car Road Tax (VED) 2025/2026</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">DVLA £195 standard rate and £40,000 Expensive Car Supplement updates for EVs.</p>
-          </a>
-          <a href="/blogs/uk-salary-sacrifice-electric-car-tax-savings-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">UK EV Salary Sacrifice Tax Savings Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Save up to 40%–60% on an electric lease via pre-tax PAYE &amp; NI reductions.</p>
-          </a>
-          <a href="/countries/united-kingdom/faqs/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">United Kingdom Tax FAQs Hub</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">HMRC tax codes, PAYE, VAT registration, and National Insurance answers.</p>
-          </a>
-        </div>
-      )}
-
-      {country.slug === 'india' && (
-        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <a href="/blogs/india-new-vs-old-tax-regime-fy-2025-26-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">India New vs Old Tax Regime FY 2025-26</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">₹12L tax-free Section 87A rebate, ₹75k standard deduction, and breakeven table.</p>
-          </a>
-          <a href="/blogs/india-tds-rate-chart-194c-194j-194i-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">India TDS Rate Chart (194C, 194J, 194I)</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Updated TDS thresholds, 2%/10% professional deductions, and Form 26AS matching.</p>
-          </a>
-          <a href="/blogs/gst-complete-guide-india/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">India GST Complete Guide &amp; ITC Rules</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">CGST/SGST/IGST split, GSTR-1/3B filing, and Input Tax Credit reconciliation.</p>
-          </a>
-          <a href="/blogs/80c-deductions-complete-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Section 80C Deductions Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">PPF, ELSS, EPF, life insurance, and ₹1.5L Old Regime tax-saving strategies.</p>
-          </a>
-          <a href="/blogs/hra-calculation-guide-india/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">HRA Exemption Calculation Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Metro vs non-metro 50%/40% salary formula and landlord PAN requirements.</p>
-          </a>
-          <a href="/countries/india/faqs/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">India Tax FAQs Hub</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">ITR filing dates, CBDT slab rules, TDS refunds, and GST FAQs.</p>
-          </a>
-        </div>
-      )}
-
-      {country.slug === 'philippines' && (
-        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <a href="/blogs/philippines-income-tax-brackets-train-law-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Philippines TRAIN Law Income Tax Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">BIR progressive tax brackets, ₱250,000 tax-exempt floor, and 13th-month pay exclusion.</p>
-          </a>
-          <a href="/blogs/philippines-freelancer-tax-rate-8-percent-bir-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Philippines 8% Freelancer Tax Rate Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">8% flat income tax vs. graduated OSD rates for self-employed professionals &amp; VAs.</p>
-          </a>
-          <a href="/blogs/philippines-12-percent-vat-bir-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Philippines 12% VAT &amp; BIR Compliance</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">₱3M VAT registration threshold, 3% percentage tax, and BIR Form 2550Q/2551Q.</p>
-          </a>
-          <a href="/countries/philippines/faqs/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">Philippines Tax FAQs Hub</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">BIR TIN, eBIRForms deadlines, SSS/PhilHealth deductions, and TRAIN exemptions.</p>
-          </a>
-        </div>
-      )}
-
-      {country.slug === 'new-zealand' && (
-        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <a href="/blogs/new-zealand-income-tax-rates-brackets-2025-2026/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">New Zealand Income Tax Brackets 2025–2026</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">Updated IRD PAYE thresholds (10.5% to 39%), ACC earners' levy, and tax codes.</p>
-          </a>
-          <a href="/blogs/how-to-file-new-zealand-income-tax-return-ird-guide/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">How to File NZ Income Tax (myIR Guide)</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">IR3 filing requirements, automatic IRD assessments, and July 7 deadlines.</p>
-          </a>
-          <a href="/blogs/new-zealand-income-tax-for-expats-foreigners-non-residents/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">New Zealand Expat &amp; 4-Year Exemption Guide</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">183-day residency test, transitional tax exemption, and FIF foreign investment rules.</p>
-          </a>
-          <a href="/countries/new-zealand/faqs/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary text-base">New Zealand Tax FAQs Hub</h4>
-            <p class="text-xs text-muted mt-1 dark:text-muted">PAYE, 15% GST, ACC levies, KiwiSaver deductions, and provisional tax.</p>
-          </a>
-        </div>
-      )}
-
-      {!['hong-kong', 'pakistan', 'malaysia', 'indonesia', 'singapore', 'united-states', 'united-kingdom', 'india', 'philippines', 'new-zealand'].includes(country.slug) && (
-        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <a href={`/countries/${country.slug}/`} class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary">{country.name} Calculators</h4>
-            <p class="text-sm text-muted mt-2 dark:text-muted">All interactive tax estimators for {country.name} in one place.</p>
-          </a>
-          <a href="/knowledge/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary">Tax Knowledge Center</h4>
-            <p class="text-sm text-muted mt-2 dark:text-muted">Learn core tax concepts with expert-written guides and a searchable glossary.</p>
-          </a>
-          <a href="/blogs/" class="card hover:border-primary transition dark:border-overlay-lighter dark:bg-surface p-4 border border-hairline rounded-xl">
-            <h4 class="font-semibold text-ink dark:text-on-primary">Tax Blog</h4>
-            <p class="text-sm text-muted mt-2 dark:text-muted">Latest tips, updates, and country-specific tax strategies.</p>
-          </a>
+      <!-- Country-Specific Glossary Terms (Strictly Scoped to {country.name}) -->
+      {countryResources.glossary.length > 0 && (
+        <div class="rounded-2xl border border-hairline bg-surface p-6 sm:p-8 dark:border-overlay-lighter dark:bg-surface shadow-sm">
+          <h3 class="text-xl font-bold text-ink dark:text-on-primary mb-2">
+            {country.name} Tax Terminology &amp; Glossary
+          </h3>
+          <p class="text-sm text-body dark:text-muted mb-5">
+            Local statutes, filing portals, allowances, and tax terms specific to {country.name}.
+          </p>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {countryResources.glossary.map((term) => (
+              <a href={term.href} class="card group p-4 flex flex-col justify-between dark:border-overlay-lighter dark:bg-canvas">
+                <div>
+                  <h4 class="font-bold text-sm text-ink dark:text-on-primary group-hover:text-primary transition">{term.term}</h4>
+                  {term.description && (
+                    <p class="text-xs text-muted mt-1 line-clamp-2 leading-relaxed">{term.description}</p>
+                  )}
+                </div>
+                <span class="mt-2.5 text-xs font-semibold text-primary group-hover:underline">View Definition &rarr;</span>
+              </a>
+            ))}
+          </div>
         </div>
       )}
     </div>

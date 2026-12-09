@@ -4,712 +4,530 @@ import { countries } from "../data/countries";
 import { getBaseUrl } from "../utils/routing";
 
 const baseUrl = getBaseUrl();
+const totalCalculators =
+  countries.reduce(
+    (sum, c) => sum + c.taxCategories.reduce((cs, cat) => cs + cat.calculators.length, 0),
+    0
+  ) + 1;
+
+const toolCategories = [
+  {
+    id: "income-tax",
+    title: "Income Tax",
+    description: "Estimate progressive federal, territorial, or national income tax brackets and effective rates.",
+    href: "/tools/",
+    count: "20+ Tools",
+    icon: "M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z",
+  },
+  {
+    id: "payroll",
+    title: "Salary & Payroll",
+    description: "Calculate net take-home salary, PAYE, FICA, Social Security, and employer payroll deductions.",
+    href: "/tools/",
+    count: "12+ Tools",
+    icon: "M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z",
+  },
+  {
+    id: "gst-vat",
+    title: "GST, VAT & Sales Tax",
+    description: "Compute tax-inclusive and tax-exclusive invoice amounts across global VAT, GST, and SST rates.",
+    href: "/tools/",
+    count: "10+ Tools",
+    icon: "M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z",
+  },
+  {
+    id: "property",
+    title: "Property & Stamp Duty",
+    description: "Model real estate transfer stamp duties, rental income tax, and vehicle registration levies.",
+    href: "/tools/",
+    count: "10+ Tools",
+    icon: "M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6",
+  },
+  {
+    id: "capital-gains",
+    title: "Corporate & Capital Gains",
+    description: "Calculate short-term vs long-term investment gains, corporate profit liabilities, and withholding.",
+    href: "/tools/",
+    count: "10+ Tools",
+    icon: "M13 7h8m0 0v8m0-8l-8 8-4-4-6 6",
+  },
+  {
+    id: "retirement",
+    title: "Retirement & Wealth",
+    description: "Project long-term nest eggs with the 15% investing rule and compare withdrawal rates.",
+    href: "/dave-ramsey-retirement-calculator/",
+    count: "Interactive",
+    icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z",
+  },
+];
+
+const universalResources = [
+  {
+    title: "Tax Knowledge Center",
+    description: "Unified directory of core tax guides, country portals, and universal glossary definitions.",
+    href: "/knowledge/",
+    badge: "Hub",
+  },
+  {
+    title: "What Is Income Tax?",
+    description: "Foundational walkthrough of chargeable income, slabs, allowances, and tax filing.",
+    href: "/knowledge/what-is-income-tax/",
+    badge: "Guide",
+  },
+  {
+    title: "Tax Brackets Explained",
+    description: "Learn how progressive marginal tax tiers apply only to income within each band.",
+    href: "/knowledge/tax-brackets-explained/",
+    badge: "Guide",
+  },
+  {
+    title: "Marginal vs Effective Rate",
+    description: "Understand the difference between your highest bracket and overall average tax rate.",
+    href: "/knowledge/marginal-vs-effective-tax-rate/",
+    badge: "Guide",
+  },
+  {
+    title: "GST vs VAT Explained",
+    description: "Compare invoice-credit Value Added Tax and Goods & Services Tax frameworks globally.",
+    href: "/knowledge/gst-vs-vat/",
+    badge: "Guide",
+  },
+  {
+    title: "Capital Gains Tax Basics",
+    description: "Cost basis, realized vs unrealized profits, and holding-period rules explained clearly.",
+    href: "/knowledge/capital-gains-tax-basics/",
+    badge: "Guide",
+  },
+  {
+    title: "Dave Ramsey Calculator",
+    description: "Calculate your retirement nest egg using the 15% rule (Baby Step 4) and compound growth.",
+    href: "/dave-ramsey-retirement-calculator/",
+    badge: "Tool",
+  },
+  {
+    title: "Universal Tax Glossary",
+    description: "Quick definitions for AGI, withholding, credits, deductions, and residency terms.",
+    href: "/knowledge/#glossary",
+    badge: "Glossary",
+  },
+];
+
 const homepageSchema = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": baseUrl }
-      ]
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": baseUrl },
+      ],
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "How much tax will I pay?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Your tax depends on your total income, deductions, filing status, and jurisdiction. Our tax estimator uses current tax slabs and rules to provide an accurate estimate. Select your country, enter your income details, and review the instant breakdown." }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I calculate my tax liability?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Start with your total income from all sources, subtract allowable deductions and exemptions to arrive at taxable income, then apply the relevant tax slab rates. Our income tax calculator automates this using the latest official rates and rules." }
-    },
-    {
-      "@type": "Question",
-      "name": "What is an income tax calculator?",
-      "acceptedAnswer": { "@type": "Answer", "text": "An income tax calculator is an online tool that estimates tax owed based on income, deductions, and applicable tax laws. It helps you understand take-home pay, effective tax rate, and potential refund. Finsiva supports multiple countries and tax types." }
-    },
-    {
-      "@type": "Question",
-      "name": "Is a tax calculator free to use?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. All core tax calculators on Finsiva are completely free with no paywalls, subscriptions, or hidden charges. Calculations run locally in your browser with no registration required." }
-    },
-    {
-      "@type": "Question",
-      "name": "How accurate are online tax calculators?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Online tax calculators provide estimates based on official tax rules and slab rates. They are accurate for planning purposes but may differ from final liability due to jurisdiction-specific nuances. Always verify important tax decisions with local tax authorities or a qualified professional." }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I calculate income tax online?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Select your country, enter your annual income, choose your filing status and tax year, then input applicable deductions. Our tax estimator instantly computes your tax liability and take-home pay. All calculations run locally in your browser." }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I calculate tax on salary?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Enter your gross salary into the salary tax calculator along with allowances, bonuses, and deductions. The tool applies relevant PAYE, Social Security, and local tax rules for your country. Use the monthly calculator for detailed breakdowns of earnings after tax." }
-    },
-    {
-      "@type": "Question",
-      "name": "Can I use a tax calculator for multiple countries?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Finsiva supports income tax, salary tax, payroll tax, GST, VAT, and more across 10+ countries. Each calculator is tailored to the specific tax rules of the country you select, so you get accurate estimates for every jurisdiction." }
-    },
-    {
-      "@type": "Question",
-      "name": "Which is better: old tax regime or new tax regime?",
-      "acceptedAnswer": { "@type": "Answer", "text": "The choice depends on your deductions and income level. Taxpayers with significant deductions like home loan interest, retirement contributions, and insurance often benefit from the old regime. Those with fewer deductions may prefer the new regime lower slab rates." }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I legally reduce my tax using deductions?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Claim all eligible deductions and credits such as retirement contributions, mortgage interest, charitable donations, education expenses, and business costs. Our tax estimator shows how each deduction lowers your tax base and increases your take-home pay." }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I calculate my net salary after tax?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Our net salary calculator takes your gross salary and subtracts income tax, Social Security contributions, and other deductions to show your take-home pay. It provides a detailed breakdown of every deduction so you understand where your money goes." }
-    },
-    {
-      "@type": "Question",
-      "name": "Are online tax calculators secure and private?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Finsiva is built with privacy by design. All calculations run entirely in your browser. We do not collect, store, or transmit your income, deduction, or any financial data to any server. Your information stays on your device." }
-    },
-    {
-      "@type": "Question",
-      "name": "How often are tax rates updated on Finsiva?",
-      "acceptedAnswer": { "@type": "Answer", "text": "We update our calculators whenever tax rules, slabs, thresholds, or regulations change. Our platform is actively maintained to reflect the latest official rates from government tax authorities across all supported countries." }
-    },
-      ]
+        {
+          "@type": "Question",
+          "name": "How does Finsiva keep my financial data private?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Every Finsiva calculator runs 100% locally in your web browser using JavaScript. Your income, deductions, and tax estimates are never sent to a remote server or saved in a database." },
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I find all tax calculators in one place?",
+          "acceptedAnswer": { "@type": "Answer", "text": `Visit the Tools directory (/tools/) to search and filter all ${totalCalculators} interactive tax and finance calculators by category or country, or pin favorites locally.` },
+        },
+        {
+          "@type": "Question",
+          "name": "Where do country-specific guides, comparisons, and rules live?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Each supported jurisdiction has its own dedicated country page under /countries/, housing its local calculators, tax guides, terminology, FAQs, and bilateral country comparisons in one place." },
+        },
+        {
+          "@type": "Question",
+          "name": "Are Finsiva tax calculators free to use?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. All calculators, guides, and glossary resources on Finsiva are completely free with no paywalls, signups, or usage limits." },
+        },
+        {
+          "@type": "Question",
+          "name": "How often are tax brackets and statutory rates updated?",
+          "acceptedAnswer": { "@type": "Answer", "text": "We update our calculation engines whenever national revenue authorities publish new statutory brackets, thresholds, or allowances." },
+        },
+      ],
     },
     {
       "@type": "Article",
-      "headline": "Finsiva Tax Hub -- Free Online Tax Estimator for Global Taxes",
-      "description": "Use our free tax hub to estimate income tax, salary tax, and take-home pay across multiple countries. Accurate, privacy-first, and always free.",
+      "headline": "Finsiva — Free Client-Side Tax & Finance Calculators",
+      "description": "Free, local-first tax and retirement calculators across 10 jurisdictions. Fast, transparent, and private.",
       "url": baseUrl,
       "mainEntityOfPage": { "@type": "WebPage", "@id": baseUrl },
       "author": { "@type": "Organization", "name": "Finsiva" },
       "publisher": { "@type": "Organization", "name": "Finsiva", "logo": { "@type": "ImageObject", "url": baseUrl + "/logo.png" } },
       "datePublished": "2025-01-01",
-      "dateModified": "2026-01-01"
-    }
-  ]
+      "dateModified": "2026-12-09",
+    },
+  ],
 };
 ---
 
 <Layout
-  title="Tax Hub | Free Online Tax Estimator | Finsiva"
-  description="Free tax calculator to estimate income tax, salary tax, and take-home pay. Accurate, privacy-first results for 10+ countries. Try Finsiva now."
+  title="Finsiva | Free Tax & Finance Calculators — Instant, Local & Private"
+  description={`Access ${totalCalculators} free interactive tax and finance calculators across ${countries.length} countries. Runs 100% locally in your browser with zero data uploaded.`}
   canonical={baseUrl}
   robots="index,follow"
   schema={homepageSchema}
   image="/og-image.svg"
-  imageAlt="Finsiva tax calculator dashboard showing income tax estimates across multiple countries"
+  imageAlt="Finsiva client-side tax and finance calculator workspace"
 >
   <article id="main-content" class="min-h-screen bg-canvas dark:bg-canvas">
-    
-    <!-- 1. ACTION-ORIENTED HERO SECTION -->
-    <section class="relative overflow-hidden pt-24 pb-16 lg:pt-32 lg:pb-24">
-      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-primary/5 to-canvas dark:from-primary/10 dark:to-canvas"></div>
-      <div class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[500px] w-[800px] rounded-full bg-primary/10 blur-3xl" aria-hidden="true"></div>
 
-      <div class="relative mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-        <span class="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-sm font-medium text-primary mb-6">
-          <span class="h-2 w-2 rounded-full bg-primary animate-pulse"></span>
-          Tax Tools Built for Clarity
-        </span>
-        
-        <h1 class="text-5xl font-extrabold tracking-tight text-ink dark:text-white sm:text-6xl lg:text-7xl mb-6">
-          Tax Hub,<br/> <span class="text-primary">Simplified.</span>
+    <!-- 1. TOOL-FIRST PRIVACY HERO (jellykit.site structure + aslitools.com warm aesthetic) -->
+    <section class="border-b border-hairline bg-surface/80 dark:border-overlay-light dark:bg-surface/30 pt-14 pb-16 sm:pt-20 sm:pb-20">
+      <div class="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+        <div class="inline-flex items-center gap-2 rounded-full border border-mint-200 bg-mint-100 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-primary-dark dark:border-primary/30 dark:bg-primary/20 dark:text-link mb-5">
+          <span class="h-2 w-2 rounded-full bg-success" aria-hidden="true"></span>
+          <span>100% Runs in Your Browser &middot; Nothing Uploaded</span>
+        </div>
+
+        <h1 class="text-4xl font-extrabold tracking-tight text-ink dark:text-on-primary sm:text-5xl lg:text-6xl">
+          Tax &amp; Finance Tools,<br class="hidden sm:inline" />
+          <span class="text-primary">Instant &amp; Private.</span>
         </h1>
-        
-        <p class="mx-auto max-w-2xl text-xl text-body dark:text-muted mb-10 leading-relaxed">
-          Estimate income tax, salary deductions, and take-home pay instantly. No registration, no data collection—just accurate, privacy-first results.
+
+        <p class="mx-auto mt-5 max-w-2xl text-base sm:text-lg text-body dark:text-muted leading-relaxed">
+          Compute income tax, take-home salary, GST/VAT, property duties, and retirement projections locally on your device—no account, no server storage, no tracking.
         </p>
-        
-        <!-- Quick Country Select Widget -->
-        <div class="mx-auto max-w-3xl bg-white dark:bg-surface border border-hairline dark:border-overlay-lighter rounded-2xl shadow-xl shadow-primary/5 p-5 sm:p-8 mb-8 text-left relative overflow-hidden">
-          <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-lime-accent to-primary"></div>
-          <h2 class="text-sm font-bold text-ink dark:text-on-primary uppercase tracking-wider mb-5">Quick Start: Select Your Country</h2>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {countries.slice(0, 7).map(country => (
-              <a href={`/countries/${country.slug}/`} class="group flex flex-col items-center justify-center gap-2 p-4 rounded-xl border border-hairline bg-canvas-soft hover:border-primary hover:bg-mint-50/60 hover:-translate-y-0.5 transition-all duration-200 dark:border-overlay-lighter dark:bg-surface dark:hover:border-primary">
-                <img src={country.flag} alt={`${country.name} flag`} class="h-8 w-auto object-contain transition-transform group-hover:scale-110" />
-                <span class="font-semibold text-ink dark:text-on-primary text-xs text-center">{country.name}</span>
-              </a>
-            ))}
-            <a href="/countries/" class="flex flex-col items-center justify-center gap-2 p-4 rounded-xl border border-dashed border-muted hover:border-primary text-primary transition-colors bg-canvas dark:bg-canvas-soft">
-              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
-              <span class="font-semibold text-xs text-center">View All</span>
-            </a>
-          </div>
+
+        <!-- Primary Action Bar -->
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a
+            href="/tools/"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-amber border border-primary-dark/30 px-7 py-3.5 text-sm font-bold text-brand-amber-ink shadow-sm hover:opacity-95 transition cursor-pointer"
+          >
+            <span>Browse All {totalCalculators} Tools</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <button
+            type="button"
+            id="hero-quick-search-btn"
+            class="inline-flex items-center justify-center gap-2 rounded-full border border-hairline bg-canvas px-6 py-3.5 text-sm font-bold text-ink hover:border-brand-amber transition cursor-pointer dark:border-overlay-light dark:bg-surface dark:text-on-primary"
+          >
+            <svg class="h-4 w-4 text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <span>Search Tools (<kbd class="font-mono text-xs">⌘K</kbd>)</span>
+          </button>
+          <a
+            href="/knowledge/"
+            class="inline-flex items-center justify-center gap-2 rounded-full border border-hairline bg-canvas px-6 py-3.5 text-sm font-bold text-ink hover:border-brand-amber transition dark:border-overlay-light dark:bg-surface dark:text-on-primary"
+          >
+            <span>Knowledge &amp; Glossary</span>
+          </a>
+        </div>
+
+        <!-- Quick Actions Strip (jellykit.site pattern) -->
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-2.5 text-xs">
+          <span class="font-bold uppercase tracking-wider text-muted mr-1">Quick Actions:</span>
+          <a href="/tools/" class="asli-pill">All Calculators ({totalCalculators})</a>
+          <a href="/dave-ramsey-retirement-calculator/" class="asli-pill">Retirement 15% Rule</a>
+          <a href="/countries/" class="asli-pill">{countries.length} Country Portals</a>
+          <a href="/knowledge/#glossary" class="asli-pill">Tax Glossary</a>
         </div>
       </div>
     </section>
 
-    <!-- 2. CONSOLIDATED "WHY FINSIVA" SECTION -->
-    <section class="py-16 bg-canvas-soft dark:bg-canvas relative z-10 border-y border-hairline dark:border-overlay-lighter">
+    <!-- 2. YOUR PINNED & RECENTLY USED TOOLS (100% Client-Side localStorage, jellykit.site pattern) -->
+    <section id="home-your-tools" class="hidden py-10 border-b border-hairline bg-canvas-soft/60 dark:border-overlay-light dark:bg-surface/20" aria-labelledby="your-tools-heading">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 class="text-3xl font-extrabold text-ink dark:text-on-primary text-center mb-12">Why Choose Finsiva?</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
-          <div class="p-4">
-             <div class="mx-auto h-12 w-12 bg-primary/10 rounded-full flex items-center justify-center mb-4 text-primary">
-               <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-             </div>
-             <h3 class="font-bold text-ink dark:text-on-primary mb-2 text-lg">Privacy First</h3>
-             <p class="text-sm text-body dark:text-muted">Calculations run locally in your browser. No data collected or stored.</p>
-          </div>
-          <div class="p-4">
-             <div class="mx-auto h-12 w-12 bg-primary/10 rounded-full flex items-center justify-center mb-4 text-primary">
-               <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-             </div>
-             <h3 class="font-bold text-ink dark:text-on-primary mb-2 text-lg">Instant Results</h3>
-             <p class="text-sm text-body dark:text-muted">No sign-ups, no waiting. Get your tax estimates in milliseconds.</p>
-          </div>
-          <div class="p-4">
-             <div class="mx-auto h-12 w-12 bg-primary/10 rounded-full flex items-center justify-center mb-4 text-primary">
-               <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
-             </div>
-             <h3 class="font-bold text-ink dark:text-on-primary mb-2 text-lg">Global Support</h3>
-             <p class="text-sm text-body dark:text-muted">Accurate tax slabs and rules for over 10+ countries worldwide.</p>
-          </div>
-          <div class="p-4">
-             <div class="mx-auto h-12 w-12 bg-primary/10 rounded-full flex items-center justify-center mb-4 text-primary">
-               <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-             </div>
-             <h3 class="font-bold text-ink dark:text-on-primary mb-2 text-lg">Always Updated</h3>
-             <p class="text-sm text-body dark:text-muted">Calculators dynamically reflect the latest statutory tax rules.</p>
-          </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 id="your-tools-heading" class="text-lg font-bold text-ink dark:text-on-primary flex items-center gap-2">
+            <span>★</span>
+            <span>Your Pinned &amp; Recent Calculators</span>
+          </h2>
+          <a href="/tools/" class="text-xs font-bold text-link hover:underline">Manage Pins in Tools &rarr;</a>
         </div>
+        <div id="home-your-tools-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
       </div>
     </section>
 
-    <!-- 3. HOW IT WORKS (Visual 3-step process) -->
-    <section class="py-20 relative z-10" aria-labelledby="how-heading">
+    <!-- 3. TOOL CATEGORIES DIRECTORY (aslitools.com card + icon grid) -->
+    <section class="py-14 border-b border-hairline dark:border-overlay-light" aria-labelledby="categories-dir-heading">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 id="how-heading" class="text-3xl font-extrabold text-ink mb-16 text-center dark:text-on-primary">How It Works</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-5xl mx-auto relative">
-          <!-- Connecting Line -->
-          <div class="hidden md:block absolute top-12 left-[15%] right-[15%] h-0.5 bg-gradient-to-r from-primary/10 via-primary to-primary/10 -z-10"></div>
-          
-          <div class="text-center bg-canvas dark:bg-canvas p-6">
-            <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white dark:bg-surface border-4 border-primary text-xl font-bold text-primary shadow-lg shadow-primary/20 mb-6">1</span>
-            <h3 class="text-xl font-bold text-ink dark:text-on-primary mb-3">Choose Country</h3>
-            <p class="text-body dark:text-muted leading-relaxed">Select the country whose tax rules apply to your situation. We tailor all fields locally.</p>
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Client-Side Engines</span>
+            <h2 id="categories-dir-heading" class="text-2xl sm:text-3xl font-bold text-ink dark:text-on-primary mt-1">
+              Explore Tools by Category
+            </h2>
+            <p class="text-sm text-body dark:text-muted mt-1 max-w-2xl">
+              Launch fast, zero-upload financial and tax estimators organized by calculation workflow.
+            </p>
           </div>
-          <div class="text-center bg-canvas dark:bg-canvas p-6">
-            <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white dark:bg-surface border-4 border-primary text-xl font-bold text-primary shadow-lg shadow-primary/20 mb-6">2</span>
-            <h3 class="text-xl font-bold text-ink dark:text-on-primary mb-3">Enter Details</h3>
-            <p class="text-body dark:text-muted leading-relaxed">Provide your income, deductions, and filing status safely—no data leaves your device.</p>
-          </div>
-          <div class="text-center bg-canvas dark:bg-canvas p-6">
-            <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-white dark:bg-surface border-4 border-primary text-xl font-bold text-primary shadow-lg shadow-primary/20 mb-6">3</span>
-            <h3 class="text-xl font-bold text-ink dark:text-on-primary mb-3">Get Estimate</h3>
-            <p class="text-body dark:text-muted leading-relaxed">Instantly review your tax liability, effective rate, and exact take-home pay.</p>
-          </div>
+          <a href="/tools/" class="text-sm font-bold text-link hover:underline">
+            View All {totalCalculators} Tools &rarr;
+          </a>
         </div>
-      </div>
-    </section>
 
-    <!-- 4. STREAMLINED POPULAR CALCULATORS -->
-    <section class="py-16 bg-canvas-soft dark:bg-surface/30 relative z-10 border-t border-hairline dark:border-overlay-lighter" aria-labelledby="calculators-heading">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
-          <div class="max-w-2xl">
-            <h2 id="calculators-heading" class="text-3xl font-extrabold text-ink mb-4 dark:text-on-primary">Popular Calculators</h2>
-            <p class="text-lg text-body dark:text-muted">Choose from our library of tools optimized for regional rules.</p>
-          </div>
-          <a href="/countries/" class="hidden md:inline-flex items-center gap-2 font-semibold text-primary hover:text-primary-hover">Explore all tools &rarr;</a>
-        </div>
-        
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <!-- Card 1 -->
-          <div class="group flex flex-col bg-white dark:bg-surface border border-hairline dark:border-overlay-lighter rounded-2xl p-5 shadow-sm hover:shadow-xl hover:border-primary transition-all duration-300">
-            <div class="h-10 w-10 bg-mint-100 text-primary dark:bg-emerald-950/60 dark:text-emerald-400 border border-mint-200 dark:border-emerald-800 rounded-xl flex items-center justify-center mb-4">
-              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-            </div>
-            <h3 class="text-lg font-bold text-ink dark:text-on-primary mb-1">Income Tax</h3>
-            <p class="text-sm text-body dark:text-muted mb-4 flex-grow">Estimate your income tax with the latest slab rates, standard deductions, and regional filing statuses.</p>
-            <div class="pt-3 border-t border-hairline dark:border-overlay-lighter">
-              <span class="text-xs font-bold text-muted uppercase tracking-wider block mb-2">Top Regions:</span>
-              <div class="flex flex-wrap gap-2">
-                <a href="/countries/united-states/income-tax/" class="px-2.5 py-0.5 bg-canvas rounded-full text-[11px] font-semibold hover:bg-primary hover:text-white transition-colors dark:bg-canvas-soft">US</a>
-                <a href="/countries/united-kingdom/income-tax/" class="px-2.5 py-0.5 bg-canvas rounded-full text-[11px] font-semibold hover:bg-primary hover:text-white transition-colors dark:bg-canvas-soft">UK</a>
-                <a href="/countries/india/income-tax/" class="px-2.5 py-0.5 bg-canvas rounded-full text-[11px] font-semibold hover:bg-primary hover:text-white transition-colors dark:bg-canvas-soft">India</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 2 -->
-          <div class="group flex flex-col bg-white dark:bg-surface border border-hairline dark:border-overlay-lighter rounded-2xl p-5 shadow-sm hover:shadow-xl hover:border-primary transition-all duration-300">
-            <div class="h-10 w-10 bg-lime-panel text-lime-dark dark:bg-lime-950/50 dark:text-lime-300 border border-lime-border dark:border-lime-800 rounded-xl flex items-center justify-center mb-4">
-              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-            </div>
-            <h3 class="text-lg font-bold text-ink dark:text-on-primary mb-1">Salary Tax</h3>
-            <p class="text-sm text-body dark:text-muted mb-4 flex-grow">Calculate tax on gross salary, including allowances, bonuses, and mandatory employer contributions.</p>
-            <div class="pt-3 border-t border-hairline dark:border-overlay-lighter">
-              <span class="text-xs font-bold text-muted uppercase tracking-wider block mb-2">Top Regions:</span>
-              <div class="flex flex-wrap gap-2">
-                <a href="/countries/hong-kong/salaries-tax/" class="px-2.5 py-0.5 bg-canvas rounded-full text-[11px] font-semibold hover:bg-primary hover:text-white transition-colors dark:bg-canvas-soft">Hong Kong</a>
-                <a href="/countries/singapore/income-tax/" class="px-2.5 py-0.5 bg-canvas rounded-full text-[11px] font-semibold hover:bg-primary hover:text-white transition-colors dark:bg-canvas-soft">Singapore</a>
-                <a href="/countries/malaysia/income-tax/" class="px-2.5 py-0.5 bg-canvas rounded-full text-[11px] font-semibold hover:bg-primary hover:text-white transition-colors dark:bg-canvas-soft">Malaysia</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 3 -->
-          <div class="group flex flex-col bg-white dark:bg-surface border border-hairline dark:border-overlay-lighter rounded-2xl p-5 shadow-sm hover:shadow-xl hover:border-primary transition-all duration-300">
-            <div class="h-10 w-10 bg-mint-100 text-primary dark:bg-emerald-950/60 dark:text-emerald-400 border border-mint-200 dark:border-emerald-800 rounded-xl flex items-center justify-center mb-4">
-              <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" /></svg>
-            </div>
-            <h3 class="text-lg font-bold text-ink dark:text-on-primary mb-1">VAT & GST</h3>
-            <p class="text-sm text-body dark:text-muted mb-4 flex-grow">Calculate Value Added Tax (VAT), Goods & Services Tax (GST), and input tax credits across major jurisdictions.</p>
-            <div class="pt-3 border-t border-hairline dark:border-overlay-lighter">
-              <span class="text-xs font-bold text-muted uppercase tracking-wider block mb-2">Top Regions:</span>
-              <div class="flex flex-wrap gap-2">
-                <a href="/countries/united-kingdom/vat/" class="px-2.5 py-0.5 bg-canvas rounded-full text-[11px] font-semibold hover:bg-primary hover:text-white transition-colors dark:bg-canvas-soft">UK</a>
-                <a href="/countries/india/gst/" class="px-2.5 py-0.5 bg-canvas rounded-full text-[11px] font-semibold hover:bg-primary hover:text-white transition-colors dark:bg-canvas-soft">India</a>
-                <a href="/countries/singapore/gst/" class="px-2.5 py-0.5 bg-canvas rounded-full text-[11px] font-semibold hover:bg-primary hover:text-white transition-colors dark:bg-canvas-soft">Singapore</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    
-    <!-- RESTORED SEO CONTENT -->
-    <div class="pt-12 border-t border-hairline dark:border-overlay-lighter">
-      <section id="why-millions-use" class="bg-canvas-soft dark:bg-canvas relative z-10" aria-labelledby="millions-heading">
-      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <h2 id="millions-heading" class="text-3xl font-semibold text-ink mb-12 text-center dark:text-on-primary">Why Use Tax Calculators?</h2>
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
-          <div class="flex flex-col md:flex-row gap-6">
-            <div class="flex-shrink-0 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 dark:bg-surface/30">
-              <svg class="h-8 w-8 text-primary dark:text-link" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
-            </div>
-            <div>
-              <h3 class="text-xl font-semibold text-ink dark:text-on-primary">Understand Your Tax Position</h3>
-              <p class="mt-2 text-body dark:text-muted">Tax systems vary dramatically across countries. A tax calculator helps you understand how much of your income goes to taxes and what factors most affect your bill — whether you are a salaried employee, freelancer, or business owner.</p>
-              <p class="mt-2 text-body dark:text-muted">Knowing your tax position before receiving a paycheck or signing a contract gives you a realistic picture of your financial future and helps you negotiate compensation with confidence.</p>
-            </div>
-          </div>
-          <div class="flex flex-col md:flex-row gap-6">
-            <div class="flex-shrink-0 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 dark:bg-surface/30">
-              <svg class="h-8 w-8 text-primary dark:text-link" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" /></svg>
-            </div>
-            <div>
-              <h3 class="text-xl font-semibold text-ink dark:text-on-primary">Plan Deductions and Save</h3>
-              <p class="mt-2 text-body dark:text-muted">Most taxpayers leave money on the table by missing deductions they are entitled to. A calculator helps you model different scenarios — adjusting income thresholds, claiming specific credits, or comparing old versus new regimes — so you can optimize your tax strategy.</p>
-              <p class="mt-2 text-body dark:text-muted">Try different scenarios to see how retirement contributions, mortgage interest, or charitable giving lower your taxable income. This kind of proactive planning is impossible with paper-based estimation.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="key-features" class="relative z-10" aria-labelledby="features-heading">
-      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <h2 id="features-heading" class="text-3xl font-semibold text-ink mb-12 text-center dark:text-on-primary">Features</h2>
-        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          <div class="card dark:border-overlay-lighter dark:bg-surface">
-            <h3 class="font-semibold text-ink dark:text-on-primary">Instant Calculations</h3>
-            <p class="mt-2 text-sm text-body dark:text-muted">Get results in milliseconds with optimized algorithms built for speed and accuracy.</p>
-          </div>
-          <div class="card dark:border-overlay-lighter dark:bg-surface">
-            <h3 class="font-semibold text-ink dark:text-on-primary">Accurate Estimates</h3>
-            <p class="mt-2 text-sm text-body dark:text-muted">Calculations based on official tax slabs, statutory rates, and regulatory guidelines from government sources.</p>
-          </div>
-          <div class="card dark:border-overlay-lighter dark:bg-surface">
-            <h3 class="font-semibold text-ink dark:text-on-primary">Multiple Countries</h3>
-            <p class="mt-2 text-sm text-body dark:text-muted">One platform for income tax, GST, VAT, payroll, and more across different jurisdictions worldwide.</p>
-          </div>
-          <div class="card dark:border-overlay-lighter dark:bg-surface">
-            <h3 class="font-semibold text-ink dark:text-on-primary">Multiple Tax Types</h3>
-            <p class="mt-2 text-sm text-body dark:text-muted">From income tax to capital gains, property tax to payroll — all calculator types in one place.</p>
-          </div>
-          <div class="card dark:border-overlay-lighter dark:bg-surface">
-            <h3 class="font-semibold text-ink dark:text-on-primary">Easy to Use</h3>
-            <p class="mt-2 text-sm text-body dark:text-muted">Clean interfaces with guided inputs so anyone can estimate their taxes in minutes.</p>
-          </div>
-          <div class="card dark:border-overlay-lighter dark:bg-surface">
-            <h3 class="font-semibold text-ink dark:text-on-primary">Mobile Friendly</h3>
-            <p class="mt-2 text-sm text-body dark:text-muted">Responsive design that works on desktop, tablet, and mobile without any app download.</p>
-          </div>
-          <div class="card dark:border-overlay-lighter dark:bg-surface">
-            <h3 class="font-semibold text-ink dark:text-on-primary">Statutory Revisions</h3>
-            <p class="mt-2 text-sm text-body dark:text-muted">We update our calculators whenever statutory tax rules, slabs, or thresholds change.</p>
-          </div>
-          <div class="card dark:border-overlay-lighter dark:bg-surface">
-            <h3 class="font-semibold text-ink dark:text-on-primary">Secure & Private</h3>
-            <p class="mt-2 text-sm text-body dark:text-muted">No accounts, no tracking, no data collection. Your financial data stays entirely on your device.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="benefits" class="bg-canvas-soft dark:bg-canvas relative z-10" aria-labelledby="benefits-heading">
-      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <h2 id="benefits-heading" class="text-3xl font-semibold text-ink mb-12 text-center dark:text-on-primary">Benefits</h2>
-        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          <div class="card bg-canvas dark:bg-surface dark:border-overlay-lighter rounded-xl p-6 shadow-sm">
-            <svg class="h-8 w-8 text-primary mb-4 dark:text-link" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-            <h3 class="font-semibold text-ink dark:text-on-primary">Save Time</h3>
-            <p class="mt-2 text-sm text-body dark:text-muted">Automate complex tax computations with instant, accurate results instead of manual spreadsheets or outdated formulas.</p>
-          </div>
-          <div class="card bg-canvas dark:bg-surface dark:border-overlay-lighter rounded-xl p-6 shadow-sm">
-            <svg class="h-8 w-8 text-primary mb-4 dark:text-link" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-            <h3 class="font-semibold text-ink dark:text-on-primary">Reduce Errors</h3>
-            <p class="mt-2 text-sm text-body dark:text-muted">Built-in logic follows official rules so you avoid common calculation mistakes that can trigger audits or missed refunds.</p>
-          </div>
-          <div class="card bg-canvas dark:bg-surface dark:border-overlay-lighter rounded-xl p-6 shadow-sm">
-            <svg class="h-8 w-8 text-primary mb-4 dark:text-link" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
-            <h3 class="font-semibold text-ink dark:text-on-primary">Compare Scenarios</h3>
-            <p class="mt-2 text-sm text-body dark:text-muted">Test different incomes, deductions, and regimes side by side to make informed financial decisions with confidence.</p>
-          </div>
-          <div class="card bg-canvas dark:bg-surface dark:border-overlay-lighter rounded-xl p-6 shadow-sm">
-            <svg class="h-8 w-8 text-primary mb-4 dark:text-link" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-            <h3 class="font-semibold text-ink dark:text-on-primary">Plan Ahead</h3>
-            <p class="mt-2 text-sm text-body dark:text-muted">Use quarterly and annual estimates to forecast payments, avoid surprises at tax time, and set aside the right amount.</p>
-          </div>
-          <div class="card bg-canvas dark:bg-surface dark:border-overlay-lighter rounded-xl p-6 shadow-sm">
-            <svg class="h-8 w-8 text-primary mb-4 dark:text-link" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-            <h3 class="font-semibold text-ink dark:text-on-primary">Understand Your Taxes</h3>
-            <p class="mt-2 text-sm text-body dark:text-muted">Detailed breakdowns explain exactly where your money goes and how deductions and credits affect your final liability.</p>
-          </div>
-          <div class="card bg-canvas dark:bg-surface dark:border-overlay-lighter rounded-xl p-6 shadow-sm">
-            <svg class="h-8 w-8 text-primary mb-4 dark:text-link" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-            <h3 class="font-semibold text-ink dark:text-on-primary">Free Forever</h3>
-            <p class="mt-2 text-sm text-body dark:text-muted">Core calculators remain free with no paywalls, subscriptions, or hidden charges. We believe tax information should be accessible to everyone.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="why-trust-finsiva" class="relative z-10" aria-labelledby="trust-heading">
-      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <h2 id="trust-heading" class="text-3xl font-semibold text-ink mb-12 text-center dark:text-on-primary">Why Trust Finsiva</h2>
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
-          <div class="flex gap-4">
-            <svg class="h-6 w-6 text-primary flex-shrink-0 mt-1 dark:text-link" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
-            <div>
-              <h3 class="font-semibold text-ink dark:text-on-primary">Expert-Reviewed Content</h3>
-              <p class="mt-2 text-sm text-body leading-relaxed dark:text-muted">All calculators, guides, and answers are reviewed for accuracy and clarity. We source our tax rules from official government and tax authority publications, and our content is updated whenever legislation changes.</p>
-            </div>
-          </div>
-          <div class="flex gap-4">
-            <svg class="h-6 w-6 text-primary flex-shrink-0 mt-1 dark:text-link" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-            <div>
-              <h3 class="font-semibold text-ink dark:text-on-primary">Transparent Methodology</h3>
-              <p class="mt-2 text-sm text-body leading-relaxed dark:text-muted">We clearly explain the assumptions and formulas behind every estimate. If a limitation or caveat applies — such as rounding differences or jurisdiction-specific edge cases — we say so upfront instead of hiding it.</p>
-            </div>
-          </div>
-          <div class="flex gap-4">
-            <svg class="h-6 w-6 text-primary flex-shrink-0 mt-1 dark:text-link" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
-            <div>
-              <h3 class="font-semibold text-ink dark:text-on-primary">Privacy by Design</h3>
-              <p class="mt-2 text-sm text-body leading-relaxed dark:text-muted">Calculations run entirely in your browser. We do not collect, store, or transmit your income, deduction, or any other financial data to any server. Your information never leaves your device.</p>
-            </div>
-          </div>
-          <div class="flex gap-4">
-            <svg class="h-6 w-6 text-primary flex-shrink-0 mt-1 dark:text-link" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
-            <div>
-              <h3 class="font-semibold text-ink dark:text-on-primary">Regular Updates</h3>
-              <p class="mt-2 text-sm text-body leading-relaxed dark:text-muted">Tax laws change every year. Our platform is actively maintained and updated to reflect new slabs, thresholds, and regulations across all supported countries so you always calculate with current rules.</p>
-            </div>
-          </div>
-          </div>
-        <div class="mt-12 rounded-xl border border-hairline bg-canvas p-6 dark:border-overlay-lighter dark:bg-surface">
-          <div class="flex items-start gap-4">
-            <svg class="h-6 w-6 text-muted flex-shrink-0 mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-            <div>
-              <h3 class="font-semibold text-ink dark:text-on-primary">Calculation Disclaimer</h3>
-              <p class="mt-2 text-sm text-body leading-relaxed dark:text-muted">All calculations provided by Finsiva are estimates based on available tax rules and statutory rates. They are intended for planning and educational purposes only and do not constitute professional tax advice. For important financial decisions, including tax filings, we strongly recommend verifying your results with your local tax authority or a qualified tax professional.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    
-    <section id="our-approach" class="py-16 relative z-10" aria-labelledby="approach-heading">
-      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <h2 id="approach-heading" class="text-3xl font-semibold text-ink mb-12 text-center dark:text-on-primary">Our Approach</h2>
-        <div class="space-y-12">
-          
-            <div class="flex flex-col sm:flex-row gap-6 items-start">
-              <svg class="h-6 w-6 text-primary flex-shrink-0 mt-1 dark:text-link" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {toolCategories.map((cat) => (
+            <a href={cat.href} class="card group p-6 flex flex-col justify-between dark:border-overlay-lighter dark:bg-surface">
               <div>
-                <h3 class="font-semibold text-ink dark:text-on-primary">Global Coverage, Local Accuracy</h3>
-                <p class="mt-2 text-sm text-body leading-relaxed dark:text-muted">From income tax in India and the US to VAT in Europe and GST in Southeast Asia, every calculator is built with country-specific rules, deductions, and filing requirements. Finsiva uses official tax information and transparent calculation methods to help you understand your taxes.</p>
-              </div>
-            </div>
-
-<div class="flex flex-col sm:flex-row gap-6 items-start">
-              <svg class="h-6 w-6 text-primary flex-shrink-0 mt-1 dark:text-link" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-              <div>
-                <h3 class="font-semibold text-ink dark:text-on-primary">Transparent, No-Nonsense Results</h3>
-                <p class="mt-2 text-sm text-body leading-relaxed dark:text-muted">We show you the full breakdown — gross income, taxable amount, effective rate, and take-home pay. No hidden assumptions, no fine print. If a rule does not apply to your situation, we tell you why so you can plan with confidence.</p>
-              </div>
-            </div>
-          
-        </div>
-      </div>
-  
-    </section>
-    <section id="tax-planning-tips" class="bg-canvas-soft dark:bg-canvas relative z-10" aria-labelledby="planning-heading">
-      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <h2 id="planning-heading" class="text-3xl font-semibold text-ink mb-12 text-center dark:text-on-primary">Tax Planning Tips</h2>
-
-<div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
-          <div class="flex flex-col sm:flex-row gap-6">
-            <div class="flex-shrink-0 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 dark:bg-surface/30">
-              <svg class="h-8 w-8 text-primary dark:text-link" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" /></svg>
-            </div>
-            <div>
-              <h3 class="text-xl font-semibold text-ink dark:text-on-primary">Maximize Eligible Deductions</h3>
-              <p class="mt-2 text-body dark:text-muted">Review every deduction you qualify for — retirement contributions, mortgage interest, education expenses, and charitable donations can significantly reduce your taxable income. Our calculators let you model these line items instantly.</p>
-              <p class="mt-2 text-body dark:text-muted">Keep records organized and file on time to claim every benefit you are entitled to.</p>
-            </div>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-6">
-            <div class="flex-shrink-0 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 dark:bg-surface/30">
-              <svg class="h-8 w-8 text-primary dark:text-link" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-            </div>
-            <div>
-              <h3 class="text-xl font-semibold text-ink dark:text-on-primary">Plan Around Filing Deadlines</h3>
-              <p class="mt-2 text-body dark:text-muted">Know your country-specific filing deadlines and estimated payment schedules. Missing a deadline can trigger penalties and interest that compound quickly. Use our country guides to stay ahead of critical dates.</p>
-              <p class="mt-2 text-body dark:text-muted">Set calendar reminders well in advance so you have time to gather documents and verify calculations.</p>
-            </div>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-6">
-            <div class="flex-shrink-0 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 dark:bg-surface/30">
-              <svg class="h-8 w-8 text-primary dark:text-link" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
-            </div>
-            <div>
-              <h3 class="text-xl font-semibold text-ink dark:text-on-primary">Compare Tax Regimes</h3>
-              <p class="mt-2 text-body dark:text-muted">Some countries offer multiple tax regimes. Compare old versus new slab structures to see which saves you more. Your optimal choice may change as your income or deductions evolve.</p>
-              <p class="mt-2 text-body dark:text-muted">Run side-by-side estimates at different income levels to make an informed decision.</p>
-            </div>
-          </div>
-          <div class="flex flex-col sm:flex-row gap-6">
-            <div class="flex-shrink-0 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 dark:bg-surface/30">
-              <svg class="h-8 w-8 text-primary dark:text-link" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" /></svg>
-            </div>
-            <div>
-              <h3 class="text-xl font-semibold text-ink dark:text-on-primary">Use Calculators Before Major Decisions</h3>
-              <p class="mt-2 text-body dark:text-muted">Before accepting a job offer, changing careers, or making a large purchase, run the numbers. A salary increase may place you in a higher tax bracket, and the net benefit may be smaller than it appears.</p>
-              <p class="mt-2 text-body dark:text-muted">Our tools help you understand the real take-home impact of life changes.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="popular-resources" class="bg-canvas-soft dark:bg-canvas relative z-10" aria-labelledby="resources-heading">
-      <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <h2 id="resources-heading" class="text-3xl font-semibold text-ink mb-4 dark:text-on-primary">Popular Resources</h2>
-        <p class="max-w-3xl text-lg text-body mb-10 dark:text-muted">Deepen your understanding of tax systems worldwide with our guides, tutorials, and explanatory articles.</p>
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <a href="/blogs/" class="card group dark:border-overlay-lighter dark:bg-surface dark:hover:border-primary">
-            <h3 class="font-semibold text-ink dark:text-on-primary">Tax Guides</h3>
-            <p class="mt-1 text-sm text-body dark:text-muted">Comprehensive walkthroughs of tax systems across 10+ countries.</p>
-          </a>
-          <a href="/compare/malaysia-vs-indonesia/" class="card group dark:border-overlay-lighter dark:bg-surface dark:hover:border-primary">
-            <h3 class="font-semibold text-ink dark:text-on-primary">Malaysia vs Indonesia Tax</h3>
-            <p class="mt-1 text-sm text-body dark:text-muted">Compare Southeast Asia expat, digital nomad, and foreign income tax rules side by side.</p>
-          </a>
-          <a href="/countries/india/income-tax/income-tax-calculator/" class="card group dark:border-overlay-lighter dark:bg-surface dark:hover:border-primary">
-            <h3 class="font-semibold text-ink dark:text-on-primary">Old vs New Tax Regime</h3>
-            <p class="mt-1 text-sm text-body dark:text-muted">Compare India old and new tax regimes side by side with practical examples.</p>
-          </a>
-          <a href="/dave-ramsey-retirement-calculator/" class="card group dark:border-overlay-lighter dark:bg-surface dark:hover:border-primary">
-            <h3 class="font-semibold text-ink dark:text-on-primary">Dave Ramsey Calculator</h3>
-            <p class="mt-1 text-sm text-body dark:text-muted">Calculate your nest egg using the 15% rule (Baby Step 4) and compound growth projections.</p>
-          </a>
-          <a href="/blogs/capital-gains-tax-guide-india/" class="card group dark:border-overlay-lighter dark:bg-surface dark:hover:border-primary">
-            <h3 class="font-semibold text-ink dark:text-on-primary">Capital Gains Guide</h3>
-            <p class="mt-1 text-sm text-body dark:text-muted">Understand long-term and short-term capital gains tax on investments in India.</p>
-          </a>
-          <a href="/blogs/hong-kong-salaries-tax-guide/" class="card group dark:border-overlay-lighter dark:bg-surface dark:hover:border-primary">
-            <h3 class="font-semibold text-ink dark:text-on-primary">Hong Kong Salaries Tax</h3>
-            <p class="mt-1 text-sm text-body dark:text-muted">Complete guide to HK salaries tax including allowances and deductions.</p>
-          </a>
-          <a href="/blogs/pakistan-fbr-tax-slabs/" class="card group dark:border-overlay-lighter dark:bg-surface dark:hover:border-primary">
-            <h3 class="font-semibold text-ink dark:text-on-primary">Pakistan Income Tax</h3>
-            <p class="mt-1 text-sm text-body dark:text-muted">Navigate Pakistan income tax slabs, filing requirements, and tax credits.</p>
-          </a>
-          <a href="/knowledge/glossary/" class="card group dark:border-overlay-lighter dark:bg-surface dark:hover:border-primary">
-            <h3 class="font-semibold text-ink dark:text-on-primary">Tax Glossary</h3>
-            <p class="mt-1 text-sm text-body dark:text-muted">Clear definitions and practical examples for AGI, VAT, GST, PAYE, withholding, and residency.</p>
-          </a>
-        </div>
-      </div>
-    </section>
-    <section id="faq" class="py-16 relative z-10" aria-labelledby="faq-heading">
-      <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <h2 id="faq-heading" class="mb-12 text-center text-3xl font-semibold text-ink dark:text-on-primary">Frequently Asked Questions</h2>
-        
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-          <!-- Left Column: FAQ Accordion -->
-          <div class="lg:col-span-7 space-y-4" id="faq-accordion">
-            <details class="group rounded-xl border border-hairline bg-canvas px-4 py-3 transition hover:border-primary focus-within:border-primary dark:border-overlay-lighter dark:bg-surface dark:hover:border-primary">
-              <summary class="flex cursor-pointer list-none items-center justify-between text-left" aria-label="Toggle answer for How much tax will I pay?">
-                <h3 class="text-sm font-semibold text-ink dark:text-on-primary">How much tax will I pay?</h3>
-                <svg class="h-5 w-5 shrink-0 text-ink transition-transform duration-200 group-open:rotate-180 dark:text-on-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-              </summary>
-              <p class="mt-3 text-sm text-body dark:text-muted">Your tax depends on your total income, deductions, filing status, and jurisdiction. Our tax estimator uses current tax slabs and rules to provide an accurate estimate. Select your country, enter your income details, and review the instant breakdown.</p>
-            </details>
-            <details class="group rounded-xl border border-hairline bg-canvas px-4 py-3 transition hover:border-primary focus-within:border-primary dark:border-overlay-lighter dark:bg-surface dark:hover:border-primary">
-              <summary class="flex cursor-pointer list-none items-center justify-between text-left" aria-label="Toggle answer for How do I calculate my tax liability?">
-                <h3 class="text-sm font-semibold text-ink dark:text-on-primary">How do I calculate my tax liability?</h3>
-                <svg class="h-5 w-5 shrink-0 text-ink transition-transform duration-200 group-open:rotate-180 dark:text-on-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-              </summary>
-              <p class="mt-3 text-sm text-body dark:text-muted">Start with your total income from all sources, subtract allowable deductions and exemptions to arrive at taxable income, then apply the relevant tax slab rates. Our income tax calculator automates this using the latest official rates and rules.</p>
-            </details>
-            <details class="group rounded-xl border border-hairline bg-canvas px-4 py-3 transition hover:border-primary focus-within:border-primary dark:border-overlay-lighter dark:bg-surface dark:hover:border-primary">
-              <summary class="flex cursor-pointer list-none items-center justify-between text-left" aria-label="Toggle answer for What is an income tax calculator?">
-                <h3 class="text-sm font-semibold text-ink dark:text-on-primary">What is an income tax calculator?</h3>
-                <svg class="h-5 w-5 shrink-0 text-ink transition-transform duration-200 group-open:rotate-180 dark:text-on-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-              </summary>
-              <p class="mt-3 text-sm text-body dark:text-muted">An income tax calculator is an online tool that estimates tax owed based on income, deductions, and applicable tax laws. It helps you understand take-home pay, effective tax rate, and potential refund. Finsiva supports multiple countries and tax types.</p>
-            </details>
-            <details class="group rounded-xl border border-hairline bg-canvas px-4 py-3 transition hover:border-primary focus-within:border-primary dark:border-overlay-lighter dark:bg-surface dark:hover:border-primary">
-              <summary class="flex cursor-pointer list-none items-center justify-between text-left" aria-label="Toggle answer for Is a tax calculator free to use?">
-                <h3 class="text-sm font-semibold text-ink dark:text-on-primary">Is a tax calculator free to use?</h3>
-                <svg class="h-5 w-5 shrink-0 text-ink transition-transform duration-200 group-open:rotate-180 dark:text-on-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-              </summary>
-              <p class="mt-3 text-sm text-body dark:text-muted">Yes. All core tax calculators on Finsiva are completely free with no paywalls, subscriptions, or hidden charges. Calculations run locally in your browser with no registration required.</p>
-            </details>
-            <details class="group rounded-xl border border-hairline bg-canvas px-4 py-3 transition hover:border-primary focus-within:border-primary dark:border-overlay-lighter dark:bg-surface dark:hover:border-primary">
-              <summary class="flex cursor-pointer list-none items-center justify-between text-left" aria-label="Toggle answer for How accurate are online tax calculators?">
-                <h3 class="text-sm font-semibold text-ink dark:text-on-primary">How accurate are online tax calculators?</h3>
-                <svg class="h-5 w-5 shrink-0 text-ink transition-transform duration-200 group-open:rotate-180 dark:text-on-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-              </summary>
-              <p class="mt-3 text-sm text-body dark:text-muted">Online tax calculators provide estimates based on official tax rules and slab rates. They are accurate for planning purposes but may differ from final liability due to jurisdiction-specific nuances. Always verify important tax decisions with local tax authorities or a qualified professional.</p>
-            </details>
-                        <div id="more-faqs" class="hidden space-y-4 mt-4">
-              <details class="group rounded-xl border border-hairline bg-canvas px-4 py-3 transition hover:border-primary focus-within:border-primary dark:border-overlay-lighter dark:bg-surface dark:hover:border-primary">
-              <summary class="flex cursor-pointer list-none items-center justify-between text-left" aria-label="Toggle answer for How do I calculate income tax online?">
-                <h3 class="text-sm font-semibold text-ink dark:text-on-primary">How do I calculate income tax online?</h3>
-                <svg class="h-5 w-5 shrink-0 text-ink transition-transform duration-200 group-open:rotate-180 dark:text-on-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-              </summary>
-              <p class="mt-3 text-sm text-body dark:text-muted">Select your country, enter your annual income, choose your filing status and tax year, then input applicable deductions. Our tax estimator instantly computes your tax liability and take-home pay. All calculations run locally in your browser.</p>
-            </details>
-                          <details class="group rounded-xl border border-hairline bg-canvas px-4 py-3 transition hover:border-primary focus-within:border-primary dark:border-overlay-lighter dark:bg-surface dark:hover:border-primary">
-              <summary class="flex cursor-pointer list-none items-center justify-between text-left" aria-label="Toggle answer for How do I calculate tax on salary?">
-                <h3 class="text-sm font-semibold text-ink dark:text-on-primary">How do I calculate tax on salary?</h3>
-                <svg class="h-5 w-5 shrink-0 text-ink transition-transform duration-200 group-open:rotate-180 dark:text-on-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-              </summary>
-              <p class="mt-3 text-sm text-body dark:text-muted">Enter your gross salary into the salary tax calculator along with allowances, bonuses, and deductions. The tool applies relevant PAYE, Social Security, and local tax rules for your country. Use the monthly calculator for detailed breakdowns of earnings after tax.</p>
-            </details>
-                          <details class="group rounded-xl border border-hairline bg-canvas px-4 py-3 transition hover:border-primary focus-within:border-primary dark:border-overlay-lighter dark:bg-surface dark:hover:border-primary">
-              <summary class="flex cursor-pointer list-none items-center justify-between text-left" aria-label="Toggle answer for Can I use a tax calculator for multiple countries?">
-                <h3 class="text-sm font-semibold text-ink dark:text-on-primary">Can I use a tax calculator for multiple countries?</h3>
-                <svg class="h-5 w-5 shrink-0 text-ink transition-transform duration-200 group-open:rotate-180 dark:text-on-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-              </summary>
-              <p class="mt-3 text-sm text-body dark:text-muted">Yes. Finsiva supports income tax, salary tax, payroll tax, GST, VAT, and more across 10+ countries. Each calculator is tailored to the specific tax rules of the country you select, so you get accurate estimates for every jurisdiction.</p>
-            </details>
-                          <details class="group rounded-xl border border-hairline bg-canvas px-4 py-3 transition hover:border-primary focus-within:border-primary dark:border-overlay-lighter dark:bg-surface dark:hover:border-primary">
-              <summary class="flex cursor-pointer list-none items-center justify-between text-left" aria-label="Toggle answer for Which is better: old tax regime or new tax regime?">
-                <h3 class="text-sm font-semibold text-ink dark:text-on-primary">Which is better: old tax regime or new tax regime?</h3>
-                <svg class="h-5 w-5 shrink-0 text-ink transition-transform duration-200 group-open:rotate-180 dark:text-on-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-              </summary>
-              <p class="mt-3 text-sm text-body dark:text-muted">The choice depends on your deductions and income level. Taxpayers with significant deductions like home loan interest, retirement contributions, and insurance often benefit from the old regime. Those with fewer deductions may prefer the new regime lower slab rates.</p>
-            </details>
-                          <details class="group rounded-xl border border-hairline bg-canvas px-4 py-3 transition hover:border-primary focus-within:border-primary dark:border-overlay-lighter dark:bg-surface dark:hover:border-primary">
-              <summary class="flex cursor-pointer list-none items-center justify-between text-left" aria-label="Toggle answer for How do I legally reduce my tax using deductions?">
-                <h3 class="text-sm font-semibold text-ink dark:text-on-primary">How do I legally reduce my tax using deductions?</h3>
-                <svg class="h-5 w-5 shrink-0 text-ink transition-transform duration-200 group-open:rotate-180 dark:text-on-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-              </summary>
-              <p class="mt-3 text-sm text-body dark:text-muted">Claim all eligible deductions and credits such as retirement contributions, mortgage interest, charitable donations, education expenses, and business costs. Our tax estimator shows how each deduction lowers your tax base and increases your take-home pay.</p>
-            </details>
-                          <details class="group rounded-xl border border-hairline bg-canvas px-4 py-3 transition hover:border-primary focus-within:border-primary dark:border-overlay-lighter dark:bg-surface dark:hover:border-primary">
-              <summary class="flex cursor-pointer list-none items-center justify-between text-left" aria-label="Toggle answer for How do I calculate my net salary after tax?">
-                <h3 class="text-sm font-semibold text-ink dark:text-on-primary">How do I calculate my net salary after tax?</h3>
-                <svg class="h-5 w-5 shrink-0 text-ink transition-transform duration-200 group-open:rotate-180 dark:text-on-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-              </summary>
-              <p class="mt-3 text-sm text-body dark:text-muted">Our net salary calculator takes your gross salary and subtracts income tax, Social Security contributions, and other deductions to show your take-home pay. It provides a detailed breakdown of every deduction so you understand where your money goes.</p>
-            </details>
-                          <details class="group rounded-xl border border-hairline bg-canvas px-4 py-3 transition hover:border-primary focus-within:border-primary dark:border-overlay-lighter dark:bg-surface dark:hover:border-primary">
-              <summary class="flex cursor-pointer list-none items-center justify-between text-left" aria-label="Toggle answer for Are online tax calculators secure and private?">
-                <h3 class="text-sm font-semibold text-ink dark:text-on-primary">Are online tax calculators secure and private?</h3>
-                <svg class="h-5 w-5 shrink-0 text-ink transition-transform duration-200 group-open:rotate-180 dark:text-on-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-              </summary>
-              <p class="mt-3 text-sm text-body dark:text-muted">Finsiva is built with privacy by design. All calculations run entirely in your browser. We do not collect, store, or transmit your income, deduction, or any financial data to any server. Your information stays on your device.</p>
-            </details>
-                          <details class="group rounded-xl border border-hairline bg-canvas px-4 py-3 transition hover:border-primary focus-within:border-primary dark:border-overlay-lighter dark:bg-surface dark:hover:border-primary">
-              <summary class="flex cursor-pointer list-none items-center justify-between text-left" aria-label="Toggle answer for How often are tax rates updated on Finsiva?">
-                <h3 class="text-sm font-semibold text-ink dark:text-on-primary">How often are tax rates updated on Finsiva?</h3>
-                <svg class="h-5 w-5 shrink-0 text-ink transition-transform duration-200 group-open:rotate-180 dark:text-on-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-              </summary>
-              <p class="mt-3 text-sm text-body dark:text-muted">We update our calculators whenever tax rules, slabs, thresholds, or regulations change. Our platform is actively maintained to reflect the latest official rates from government tax authorities across all supported countries.</p>
-            </details>
-            </div>
-            <div class="mt-6 text-center lg:text-left">
-              <button type="button" id="toggle-faqs-btn" class="btn btn-secondary" aria-expanded="false" aria-controls="more-faqs" onclick="const content = document.getElementById('more-faqs'); const isHidden = content.classList.toggle('hidden'); this.setAttribute('aria-expanded', !isHidden); this.textContent = isHidden ? 'View More FAQs' : 'Show Less';">View More FAQs</button>
-            </div>
-          </div>
-
-          <!-- Right Column: Visual Image & Callout Box -->
-          <div class="lg:col-span-5 lg:sticky lg:top-24 space-y-6">
-            <div class="overflow-hidden rounded-2xl border border-hairline bg-canvas shadow-lg dark:border-overlay-lighter dark:bg-surface">
-              
-              <img 
-                src="/images/faq-support.jpg" 
-                alt="Finsiva Tax Support & Financial Guidance" 
-                class="w-full h-auto object-cover max-h-[240px] hover:scale-105 transition-transform duration-300"
-                loading="lazy"
-                width="600"
-                height="400"
-              />
-              <div class="p-6">
-                <h3 class="text-xl font-bold text-ink dark:text-on-primary">Still Have Questions?</h3>
-                <p class="mt-2 text-sm text-body leading-relaxed dark:text-muted">
-                  Explore our comprehensive country guides, tax calculators, and knowledge center to get clear, step-by-step answers tailored to your financial situation.
+                <div class="flex items-start justify-between gap-3 mb-4">
+                  <span class="asli-icon-badge" aria-hidden="true">
+                    <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={cat.icon} />
+                    </svg>
+                  </span>
+                  <span class="rounded-full bg-canvas-soft border border-hairline px-2.5 py-0.5 text-[11px] font-bold text-muted dark:bg-canvas dark:border-overlay-light">
+                    {cat.count}
+                  </span>
+                </div>
+                <h3 class="text-lg font-bold text-ink dark:text-on-primary group-hover:text-primary transition">
+                  {cat.title}
+                </h3>
+                <p class="mt-2 text-sm text-body dark:text-muted leading-relaxed">
+                  {cat.description}
                 </p>
-                <div class="mt-5 flex flex-wrap gap-3">
-                  <a 
-                    href="/knowledge/" 
-                    class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-primary text-on-primary hover:bg-primary-hover transition dark:bg-on-primary dark:text-primary"
-                  >
-                    Knowledge Center &rarr;
-                  </a>
-                  <a 
-                    href="/countries/" 
-                    class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold bg-canvas-soft border border-hairline text-ink hover:border-primary transition dark:bg-canvas dark:text-on-primary dark:border-overlay-lighter"
-                  >
-                    Browse All Countries
-                  </a>
-                </div>
               </div>
-            </div>
+              <div class="mt-5 pt-3 border-t border-hairline/70 dark:border-overlay-light flex items-center justify-between text-xs font-bold text-link">
+                <span>Browse {cat.title} Tools</span>
+                <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">&rarr;</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
 
-            <!-- Helpful Tip Card -->
-            <div class="rounded-xl border border-hairline bg-primary/5 p-5 dark:border-overlay-lighter dark:bg-surface/50">
-              <div class="flex items-start gap-3">
-                <span class="text-xl">💡</span>
-                <div>
-                  <h4 class="text-sm font-semibold text-ink dark:text-on-primary">Privacy & Accuracy Guarantee</h4>
-                  <p class="text-xs text-body mt-1 leading-relaxed dark:text-muted">All calculations on Finsiva are performed locally in your web browser. No personal income data is saved or sent to any remote server.</p>
-                </div>
-              </div>
+    <!-- 4. PRIVACY & LOCAL EXECUTION GUARANTEE (jellykit.site structure) -->
+    <section class="py-14 bg-canvas-soft/60 border-b border-hairline dark:border-overlay-light dark:bg-surface/20" aria-labelledby="local-privacy-heading">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Privacy Architecture</span>
+            <h2 id="local-privacy-heading" class="text-2xl sm:text-3xl font-bold text-ink dark:text-on-primary mt-1">
+              Every Calculation Runs Locally in Your Browser
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-body dark:text-muted leading-relaxed">
+              Just like offline desktop software, Finsiva executes static tax math directly on your CPU. Your income, deductions, and property values never cross a network connection.
+            </p>
+          </div>
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="card p-5 dark:border-overlay-lighter dark:bg-surface">
+              <div class="asli-icon-badge mb-3" aria-hidden="true">🔒</div>
+              <h3 class="text-sm font-bold text-ink dark:text-on-primary">Zero Server Uploads</h3>
+              <p class="mt-1.5 text-xs text-body dark:text-muted leading-relaxed">No database accounts, no form telemetry, and zero cloud transmission of financial inputs.</p>
+            </div>
+            <div class="card p-5 dark:border-overlay-lighter dark:bg-surface">
+              <div class="asli-icon-badge mb-3" aria-hidden="true">⚡</div>
+              <h3 class="text-sm font-bold text-ink dark:text-on-primary">Instant Results</h3>
+              <p class="mt-1.5 text-xs text-body dark:text-muted leading-relaxed">Real-time bracket math updates with zero network latency as you adjust assumptions.</p>
+            </div>
+            <div class="card p-5 dark:border-overlay-lighter dark:bg-surface">
+              <div class="asli-icon-badge mb-3" aria-hidden="true">★</div>
+              <h3 class="text-sm font-bold text-ink dark:text-on-primary">Saved Locally Only</h3>
+              <p class="mt-1.5 text-xs text-body dark:text-muted leading-relaxed">Pinned and recent calculators stay strictly inside your browser&apos;s own storage.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
-    
-    </div>
-  
-    <!-- 5. FINAL CTA -->
-    <section class="py-20 relative z-10" aria-labelledby="conclusion-heading">
-      <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-        <h2 id="conclusion-heading" class="text-4xl font-extrabold text-ink mb-6 dark:text-on-primary">Ready to optimize your taxes?</h2>
-        <p class="text-xl text-body mb-10 dark:text-muted">
-          Join thousands of users who plan their finances with Finsiva's accurate, private tax calculators.
-        </p>
-        <a href="/countries/" class="inline-flex items-center gap-2 rounded-full bg-primary px-10 py-4 text-lg font-bold text-white shadow-xl shadow-primary/30 transition hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/40 dark:bg-on-primary dark:text-primary">
-          Start Calculating Now &rarr;
-        </a>
+
+    <!-- 5. COUNTRY HUB PORTALS DIRECTORY (NEUTRAL PORTALS ONLY — NO CROSS-COUNTRY DUPLICATES) -->
+    <section class="py-14 border-b border-hairline dark:border-overlay-light" aria-labelledby="jurisdictions-heading">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Country Hubs</span>
+            <h2 id="jurisdictions-heading" class="text-2xl sm:text-3xl font-bold text-ink dark:text-on-primary mt-1">
+              Dedicated Country Hubs
+            </h2>
+            <p class="text-sm text-body dark:text-muted mt-1 max-w-2xl">
+              Select a country hub to view all local calculators, country guides, bilateral comparisons, terminology, and FAQs in one place.
+            </p>
+          </div>
+          <a href="/countries/" class="text-sm font-bold text-link hover:underline">
+            All {countries.length} Countries &rarr;
+          </a>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          {countries.map((c) => {
+            const count = c.taxCategories.reduce((s, cat) => s + cat.calculators.length, 0);
+            return (
+              <a href={`/countries/${c.slug}/`} class="card group p-4 flex flex-col justify-between dark:border-overlay-lighter dark:bg-surface">
+                <div class="flex items-center justify-between mb-3">
+                  <img src={c.flag} alt={`${c.name} flag`} class="h-6 w-9 rounded object-cover border border-hairline" loading="lazy" />
+                  <span class="text-[11px] font-bold text-muted">{count} tools</span>
+                </div>
+                <h3 class="text-sm font-bold text-ink dark:text-on-primary group-hover:text-primary transition">{c.name}</h3>
+              </a>
+            );
+          })}
+        </div>
       </div>
     </section>
 
+    <!-- 6. UNIVERSAL RESOURCES & KNOWLEDGE HUB (STRICTLY UNIVERSAL — NO COUNTRY DUPLICATES) -->
+    <section id="popular-resources" class="py-14 bg-canvas-soft/50 border-b border-hairline dark:border-overlay-light dark:bg-surface/20" aria-labelledby="resources-heading">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">Tax Literacy</span>
+            <h2 id="resources-heading" class="text-2xl sm:text-3xl font-bold text-ink dark:text-on-primary mt-1">
+              Universal Tax Guides &amp; Glossary
+            </h2>
+            <p class="text-sm text-body dark:text-muted mt-1 max-w-2xl">
+              Foundational tax principles and definitions that apply globally—all unified inside our Knowledge Center.
+            </p>
+          </div>
+          <a href="/knowledge/" class="text-sm font-bold text-link hover:underline">
+            Open Unified Knowledge Hub &rarr;
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {universalResources.map((item) => (
+            <a href={item.href} class="card group p-5 flex flex-col justify-between dark:border-overlay-lighter dark:bg-surface">
+              <div>
+                <span class="inline-block rounded-md bg-mint-100 px-2 py-0.5 text-[11px] font-bold text-primary-dark dark:bg-primary/20 dark:text-link mb-2">
+                  {item.badge}
+                </span>
+                <h3 class="text-base font-bold text-ink dark:text-on-primary group-hover:text-primary transition">
+                  {item.title}
+                </h3>
+                <p class="mt-1.5 text-xs text-body dark:text-muted leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+              <span class="mt-3 text-xs font-bold text-link group-hover:underline">Explore &rarr;</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ ACCORDION -->
+    <section id="faq" class="py-14 border-b border-hairline dark:border-overlay-light" aria-labelledby="faq-heading">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <h2 id="faq-heading" class="text-2xl sm:text-3xl font-bold text-ink dark:text-on-primary text-center mb-8">
+          Frequently Asked Questions
+        </h2>
+        <div class="space-y-3">
+          <details class="group card p-5 dark:border-overlay-lighter dark:bg-surface">
+            <summary class="flex cursor-pointer list-none items-center justify-between text-left font-bold text-ink dark:text-on-primary">
+              <span>How does Finsiva keep my financial data private?</span>
+              <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="mt-3 text-sm text-body dark:text-muted leading-relaxed">All Finsiva calculators execute 100% locally in your browser. We never send or store your income, deductions, or portfolio figures on remote servers.</p>
+          </details>
+          <details class="group card p-5 dark:border-overlay-lighter dark:bg-surface">
+            <summary class="flex cursor-pointer list-none items-center justify-between text-left font-bold text-ink dark:text-on-primary">
+              <span>Where can I browse every calculator on Finsiva?</span>
+              <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="mt-3 text-sm text-body dark:text-muted leading-relaxed">Open the <a href="/tools/" class="text-link hover:underline">Tools</a> directory in the header to filter all {totalCalculators} calculators by category or jurisdiction and pin your favorites locally.</p>
+          </details>
+          <details class="group card p-5 dark:border-overlay-lighter dark:bg-surface">
+            <summary class="flex cursor-pointer list-none items-center justify-between text-left font-bold text-ink dark:text-on-primary">
+              <span>Where are country guides and comparisons located?</span>
+              <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="mt-3 text-sm text-body dark:text-muted leading-relaxed">Every country hub under <a href="/countries/" class="text-link hover:underline">Countries</a> consolidates all local guides, regional FAQs, calculators, local glossary definitions, and bilateral comparisons specific to that jurisdiction.</p>
+          </details>
+          <details class="group card p-5 dark:border-overlay-lighter dark:bg-surface">
+            <summary class="flex cursor-pointer list-none items-center justify-between text-left font-bold text-ink dark:text-on-primary">
+              <span>Are Finsiva tools completely free without signup?</span>
+              <svg class="h-5 w-5 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </summary>
+            <p class="mt-3 text-sm text-body dark:text-muted leading-relaxed">Yes. Every calculator, tax guide, and glossary entry is 100% free with zero registration or paywalls.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FINAL CTA -->
+    <section class="py-16" aria-labelledby="conclusion-heading">
+      <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <h2 id="conclusion-heading" class="text-3xl font-extrabold text-ink dark:text-on-primary mb-4">
+          Ready to run your numbers locally?
+        </h2>
+        <p class="text-base sm:text-lg text-body dark:text-muted mb-8">
+          Jump straight into all {totalCalculators} interactive tax &amp; retirement calculators or pick your country hub.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a href="/tools/" class="inline-flex items-center gap-2 rounded-full bg-brand-amber px-8 py-3.5 text-sm font-bold text-brand-amber-ink shadow-sm hover:opacity-95 transition">
+            Open All Tools &rarr;
+          </a>
+          <a href="/countries/" class="inline-flex items-center gap-2 rounded-full border border-hairline bg-surface px-8 py-3.5 text-sm font-bold text-ink hover:border-brand-amber transition dark:border-overlay-light dark:bg-surface dark:text-on-primary">
+            Explore Countries
+          </a>
+        </div>
+      </div>
+    </section>
   </article>
+
+  <script is:inline>
+    (function() {
+      var heroSearchBtn = document.getElementById('hero-quick-search-btn');
+      if (heroSearchBtn) {
+        heroSearchBtn.addEventListener('click', function() {
+          var trigger = document.getElementById('search-trigger');
+          if (trigger) trigger.click();
+        });
+      }
+
+      var section = document.getElementById('home-your-tools');
+      var grid = document.getElementById('home-your-tools-grid');
+      if (!section || !grid) return;
+
+      function readList(key) {
+        try {
+          return JSON.parse(localStorage.getItem(key) || '[]');
+        } catch (e) {
+          return [];
+        }
+      }
+
+      var favs = readList('finsiva_favorite_tools');
+      var recents = readList('finsiva_recent_tools');
+      var seen = new Set();
+      var combined = [];
+
+      favs.forEach(function(item) {
+        if (item && item.href && !seen.has(item.href)) {
+          seen.add(item.href);
+          combined.push({ href: item.href, name: item.name, country: item.country, badge: '★ Pinned' });
+        }
+      });
+      recents.forEach(function(item) {
+        if (item && item.href && !seen.has(item.href)) {
+          seen.add(item.href);
+          combined.push({ href: item.href, name: item.name, country: item.country, badge: 'Recent' });
+        }
+      });
+
+      if (combined.length === 0) return;
+
+      section.classList.remove('hidden');
+      grid.innerHTML = '';
+      combined.slice(0, 8).forEach(function(item) {
+        var a = document.createElement('a');
+        a.href = item.href;
+        a.className = 'card p-4 flex items-center justify-between gap-2 dark:border-overlay-lighter dark:bg-surface';
+        var left = document.createElement('div');
+        left.className = 'min-w-0';
+        var tag = document.createElement('span');
+        tag.className = 'inline-block text-[10px] font-bold uppercase tracking-wider text-primary mb-1';
+        tag.textContent = item.badge + (item.country ? ' · ' + item.country : '');
+        var title = document.createElement('div');
+        title.className = 'text-sm font-bold text-ink dark:text-on-primary truncate';
+        title.textContent = item.name;
+        left.appendChild(tag);
+        left.appendChild(title);
+        var arrow = document.createElement('span');
+        arrow.className = 'text-xs font-bold text-primary shrink-0';
+        arrow.textContent = '→';
+        a.appendChild(left);
+        a.appendChild(arrow);
+        grid.appendChild(a);
+      });
+    })();
+  </script>
 </Layout>

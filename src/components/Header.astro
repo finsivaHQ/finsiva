@@ -13,22 +13,26 @@ const isTools = currentPath.startsWith("/tools");
 const is404 = currentPath === "/404";
 ---
 
-<header class="sticky top-0 z-50 border-b border-hairline bg-canvas/90 backdrop-blur-md dark:border-overlay-light dark:bg-surface/90">
+<header class="sticky top-0 z-50 border-b border-hairline/80 bg-surface/95 backdrop-blur-md shadow-sm dark:border-overlay-light dark:bg-canvas/95">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="flex h-16 items-center justify-between">
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-4">
         <a href="/" class="flex items-center gap-2 font-bold text-ink dark:text-on-primary" aria-label="Finsiva Home">
           <img
             src="/logo.png"
-            alt="logo"
+            alt="Finsiva logo"
             class="h-9 w-9 object-contain"
             loading="lazy" />
-          <span class="text-lg text-ink dark:text-on-primary" translate="no">Finsiva</span>
+          <span class="text-lg font-extrabold tracking-tight text-ink dark:text-on-primary" translate="no">Finsiva</span>
+          <span class="hidden lg:inline-flex items-center gap-1 rounded-full border border-hairline bg-canvas-soft px-2 py-0.5 text-[11px] font-semibold text-muted dark:border-overlay-light dark:bg-surface dark:text-muted">
+            <span class="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true"></span>
+            Local
+          </span>
         </a>
         <nav class="hidden md:flex items-center gap-1" aria-label="Main navigation">
-          <a href="/" class={`nav-link rounded-pill px-3 py-2 text-sm font-medium transition ${isHome ? "nav-link-active" : "text-ink dark:text-on-primary"}`} aria-current={isHome ? "page" : undefined}><span data-i18n="common.home">Home</span></a>
+          <a href="/" class={`nav-link rounded-pill px-3.5 py-2 text-sm font-bold tracking-wide transition ${isHome ? "nav-link-active" : "text-ink dark:text-on-primary"}`} aria-current={isHome ? "page" : undefined}><span data-i18n="common.home">Home</span></a>
           <div class="relative group">
-            <a href="/countries/" id="country-picker-btn" class={`nav-link rounded-pill px-3 py-2 text-sm font-medium transition inline-flex items-center gap-1 ${isCountries ? "nav-link-active" : "text-ink dark:text-on-primary"}`} aria-current={isCountries ? "page" : undefined} aria-expanded="false" aria-haspopup="true">
+            <a href="/countries/" id="country-picker-btn" class={`nav-link rounded-pill px-3.5 py-2 text-sm font-bold tracking-wide transition inline-flex items-center gap-1 ${isCountries ? "nav-link-active" : "text-ink dark:text-on-primary"}`} aria-current={isCountries ? "page" : undefined} aria-expanded="false" aria-haspopup="true">
               <span data-i18n="common.countries">Countries</span>
               <svg class="h-3 w-3 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </a>
@@ -83,64 +87,14 @@ const is404 = currentPath === "/404";
               </div>
             </div>
           </div>
-          
-          <div class="relative group">
-            <button id="compare-picker-btn" class="nav-link rounded-pill px-3 py-2 text-sm font-medium transition inline-flex items-center gap-1 text-ink dark:text-on-primary" aria-expanded="false" aria-haspopup="true">
-              <span>Compare</span>
-              <svg class="h-3 w-3 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-            <div id="compare-picker-menu" class="hidden group-hover:block absolute left-0 z-50 mt-1 w-64 origin-top-left rounded-xl border border-hairline bg-canvas/95 backdrop-blur-md p-2 shadow-xl dark:border-overlay-lighter dark:bg-surface/95 transition-all duration-200">
-              <div class="px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-muted dark:text-muted mb-1">Popular Comparisons</div>
-              <div class="grid grid-cols-1 gap-1">
-                <a href="/compare/united-states-vs-united-kingdom/" class="block px-3 py-2 rounded-lg hover:bg-canvas-soft dark:hover:bg-overlay-light transition-colors">
-                  <div class="text-sm font-semibold text-ink dark:text-on-primary">UK vs US</div>
-                  <div class="text-xs text-muted mt-0.5">Compare income tax and rates</div>
-                </a>
-                <a href="/compare/hong-kong-vs-singapore/" class="block px-3 py-2 rounded-lg hover:bg-canvas-soft dark:hover:bg-overlay-light transition-colors">
-                  <div class="text-sm font-semibold text-ink dark:text-on-primary">Singapore vs Hong Kong</div>
-                  <div class="text-xs text-muted mt-0.5">Compare Asian financial hubs</div>
-                </a>
-                <a href="/compare/india-vs-singapore-nri-tax/" class="block px-3 py-2 rounded-lg hover:bg-canvas-soft dark:hover:bg-overlay-light transition-colors">
-                  <div class="text-sm font-semibold text-ink dark:text-on-primary">India vs Singapore</div>
-                  <div class="text-xs text-muted mt-0.5">NRI and expat tax differences</div>
-                </a>
-              </div>
-              <div class="mt-1 pt-1 border-t border-hairline dark:border-overlay-light text-center">
-                <a href="/compare/" class="block py-1 text-xs font-semibold text-primary hover:underline">Compare All Countries →</a>
-              </div>
-            </div>
-          </div>
 
-          <div class="relative group">
-            <button id="learn-picker-btn" class={`nav-link rounded-pill px-3 py-2 text-sm font-medium transition inline-flex items-center gap-1 ${isKnowledge || isBlog || isTools ? "nav-link-active" : "text-ink dark:text-on-primary"}`} aria-expanded="false" aria-haspopup="true">
-              <span>Resources</span>
-              <svg class="h-3 w-3 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </button>
-            <div id="learn-picker-menu" class="hidden group-hover:block absolute left-0 z-50 mt-1 w-64 origin-top-left rounded-xl border border-hairline bg-canvas/95 backdrop-blur-md p-2 shadow-xl dark:border-overlay-lighter dark:bg-surface/95 transition-all duration-200">
-              <div class="grid grid-cols-1 gap-1">
-                <a href="/tools/" class="block px-3 py-2 rounded-lg hover:bg-canvas-soft dark:hover:bg-overlay-light transition-colors">
-                  <div class="text-sm font-semibold text-ink dark:text-on-primary">Tools</div>
-                  <div class="text-xs text-muted mt-0.5">All tax &amp; retirement calculators</div>
-                </a>
-                <a href="/knowledge/" class="block px-3 py-2 rounded-lg hover:bg-canvas-soft dark:hover:bg-overlay-light transition-colors">
-                  <div class="text-sm font-semibold text-ink dark:text-on-primary">Tax Knowledge Center</div>
-                  <div class="text-xs text-muted mt-0.5">Comprehensive tax concept overviews</div>
-                </a>
-                <a href="/dave-ramsey-retirement-calculator/" class="block px-3 py-2 rounded-lg hover:bg-canvas-soft dark:hover:bg-overlay-light transition-colors">
-                  <div class="text-sm font-semibold text-ink dark:text-on-primary">Dave Ramsey Calculator</div>
-                  <div class="text-xs text-muted mt-0.5">15% rule & compound nest egg tool</div>
-                </a>
-                <a href="/countries/" class="block px-3 py-2 rounded-lg hover:bg-canvas-soft dark:hover:bg-overlay-light transition-colors">
-                  <div class="text-sm font-semibold text-ink dark:text-on-primary">All Country Guides</div>
-                  <div class="text-xs text-muted mt-0.5">Tax slabs and rules for 10+ countries</div>
-                </a>
-                <a href="/knowledge/glossary/" class="block px-3 py-2 rounded-lg hover:bg-canvas-soft dark:hover:bg-overlay-light transition-colors">
-                  <div class="text-sm font-semibold text-ink dark:text-on-primary">Tax Glossary</div>
-                  <div class="text-xs text-muted mt-0.5">Dictionary of common tax terms</div>
-                </a>
-              </div>
-            </div>
-          </div>
+          <a
+            href="/tools/"
+            class={`nav-link rounded-pill px-3.5 py-2 text-sm font-bold tracking-wide transition ${isTools ? "nav-link-active" : "text-ink dark:text-on-primary"}`}
+            aria-current={isTools ? "page" : undefined}
+          >
+            <span>Tools</span>
+          </a>
         </nav>
       </div>
 
@@ -173,23 +127,11 @@ const is404 = currentPath === "/404";
           <span>Search calculators, guides, countries...</span>
         </button>
       </div>
-      <a href="/" class="mobile-nav-link block rounded-pill px-4 py-3 text-sm font-medium text-ink dark:text-on-primary transition-colors"><span data-i18n="common.home">Home</span></a>
-      <a href="/countries/" class="mobile-nav-link block rounded-pill px-4 py-3 text-sm font-medium text-ink dark:text-on-primary transition-colors"><span data-i18n="common.countries">Countries</span></a>
-            <div class="px-4 py-2">
-        <div class="text-xs font-bold text-muted uppercase tracking-wider mb-2">Compare Tax</div>
-        <a href="/compare/united-states-vs-united-kingdom/" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-ink dark:text-on-primary hover:bg-canvas-soft transition-colors mb-1">UK vs US</a>
-        <a href="/compare/hong-kong-vs-singapore/" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-ink dark:text-on-primary hover:bg-canvas-soft transition-colors mb-1">Singapore vs Hong Kong</a>
-        <a href="/compare/" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-primary hover:bg-canvas-soft transition-colors">Compare All Countries &rarr;</a>
-      </div>
-      <div class="px-4 py-2">
-        <div class="text-xs font-bold text-muted uppercase tracking-wider mb-2">Tax Resources</div>
-        <a href="/tools/" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-ink dark:text-on-primary hover:bg-canvas-soft transition-colors mb-1">Tools (All Calculators)</a>
-        <a href="/knowledge/" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-ink dark:text-on-primary hover:bg-canvas-soft transition-colors mb-1">Tax Knowledge Center</a>
-        <a href="/dave-ramsey-retirement-calculator/" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-ink dark:text-on-primary hover:bg-canvas-soft transition-colors mb-1">Dave Ramsey Retirement Calculator</a>
-        <a href="/countries/" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-ink dark:text-on-primary hover:bg-canvas-soft transition-colors mb-1">All Country Guides</a>
-        <a href="/knowledge/glossary/" class="mobile-nav-link block rounded-lg px-3 py-2 text-sm font-medium text-ink dark:text-on-primary hover:bg-canvas-soft transition-colors">Tax Glossary</a>
-      </div>
-      <a href="/contact/" class="mobile-nav-link block rounded-pill px-4 py-3 text-sm font-medium text-ink dark:text-on-primary transition-colors"><span data-i18n="common.contact">Contact</span></a>
+      <a href="/" class="mobile-nav-link block rounded-pill px-4 py-3 text-sm font-semibold text-ink dark:text-on-primary transition-colors"><span data-i18n="common.home">Home</span></a>
+      <a href="/countries/" class="mobile-nav-link block rounded-pill px-4 py-3 text-sm font-semibold text-ink dark:text-on-primary transition-colors"><span data-i18n="common.countries">Countries</span></a>
+      <a href="/tools/" class="mobile-nav-link block rounded-pill px-4 py-3 text-sm font-semibold text-ink dark:text-on-primary transition-colors">Tools (All Calculators)</a>
+      <a href="/knowledge/" class="mobile-nav-link block rounded-pill px-4 py-3 text-sm font-semibold text-ink dark:text-on-primary transition-colors">Knowledge Center &amp; Glossary</a>
+      <a href="/contact/" class="mobile-nav-link block rounded-pill px-4 py-3 text-sm font-semibold text-ink dark:text-on-primary transition-colors"><span data-i18n="common.contact">Contact</span></a>
     </div>
   </div>
 </header>
@@ -209,30 +151,6 @@ const is404 = currentPath === "/404";
       var menuIconClose = document.getElementById('menu-icon-close');
       var mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
       var themeToggle = document.getElementById('theme-toggle');
-      var learnBtn = document.getElementById('learn-picker-btn');
-      var learnMenu = document.getElementById('learn-picker-menu');
-
-      if (learnBtn && learnMenu && !learnBtn.dataset.boundLearn) {
-        learnBtn.dataset.boundLearn = 'true';
-        learnBtn.addEventListener('click', function(e) {
-          e.stopPropagation();
-          var isHidden = learnMenu.classList.toggle('hidden');
-          learnBtn.setAttribute('aria-expanded', String(!isHidden));
-        });
-        document.addEventListener('click', function(e) {
-          if (!learnMenu.contains(e.target) && e.target !== learnBtn) {
-            learnMenu.classList.add('hidden');
-            learnBtn.setAttribute('aria-expanded', 'false');
-          }
-        });
-        learnBtn.addEventListener('keydown', function(e) {
-          if (e.key === 'Escape') {
-            learnMenu.classList.add('hidden');
-            learnBtn.setAttribute('aria-expanded', 'false');
-            learnBtn.focus();
-          }
-        });
-      }
 
       if (themeToggle && !themeToggle.dataset.boundTheme) {
         themeToggle.dataset.boundTheme = 'true';

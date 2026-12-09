@@ -18,7 +18,7 @@ const guides = await getCollection("guides");
 const term = glossary.find(t => t.id === slug);
 
 if (!term) {
-  return Astro.redirect("/knowledge/glossary/");
+  return Astro.redirect("/knowledge/#glossary");
 }
 
 const { Content } = await render(term);
@@ -130,7 +130,7 @@ const faqSchema = term.data.faqs && term.data.faqs.length > 0 ? {
       <Breadcrumbs items={[
         { label: "Home", href: "/" },
         { label: "Knowledge Center", href: "/knowledge/" },
-        { label: "Glossary", href: "/knowledge/glossary/" },
+        { label: "Glossary", href: "/knowledge/#glossary" },
         { label: term.data.term }
       ]} />
 

@@ -1,37 +1,25 @@
-# Finsiva — Global Tax & Salary Calculator Engine
+# Finsiva
 
-> Finsiva is a universal, privacy-first, free tax estimation engine and financial planning suite covering 10+ countries. All calculations are executed locally in the browser with 0% data transmission to external servers.
+> Free, 100% browser-local tax, salary, GST/VAT, property duty, and retirement calculators across 10 major jurisdictions. No registration, no server uploads, zero financial data stored on remote servers.
 
-## Core Capabilities
+## Core Navigation & Directories
+- Homepage: https://finsiva.com/
+- All Tax & Finance Tools Directory: https://finsiva.com/tools/
+- Unified Knowledge Center, Country Portals & Tax Glossary: https://finsiva.com/knowledge/
+- All Countries Directory: https://finsiva.com/countries/
+- Dave Ramsey Retirement Calculator (15% Rule): https://finsiva.com/dave-ramsey-retirement-calculator/
 
-- **Income Tax Calculators**: Estimates annual personal income tax liability, tax slabs, progressive tax rates, allowable deductions, and tax credits.
-- **Net Salary & Take-Home Pay Calculators**: Calculates net monthly and annual pay after PAYE/income tax, social security contributions, health insurance, and local surcharges.
-- **GST / VAT Calculators**: Computes gross price, net price, and tax amounts for Goods and Services Tax (GST) and Value Added Tax (VAT).
-- **Capital Gains Tax Calculators**: Estimates short-term and long-term capital gains tax on stocks, property, and assets across different holding periods.
-- **Corporate Income Tax Calculators**: Calculates corporate tax liability, effective tax rate, and small-business exemptions.
+## Country Tax Hubs (Jurisdiction-Scoped Guides, Calculators, FAQs & Comparisons)
+- United States: https://finsiva.com/countries/united-states/ (Federal Income Tax, Self-Employment, FICA, Capital Gains, Estate Tax, US vs UK Expat Comparison)
+- United Kingdom: https://finsiva.com/countries/united-kingdom/ (PAYE Income Tax, National Insurance, VAT, EV & BiK Vehicle Tax, US vs UK Expat Comparison)
+- India: https://finsiva.com/countries/india/ (Old vs New Tax Regime, TDS, GST, India vs Singapore NRI Tax Comparison)
+- Singapore: https://finsiva.com/countries/singapore/ (Resident & EP Tax, 9% GST, Corporate Tax, Stamp Duty, HK vs SG & India vs SG Comparisons)
+- Hong Kong: https://finsiva.com/countries/hong-kong/ (Salaries Tax, Profits Tax, Property Tax, Stamp Duty, FRT Car Tax, HK vs SG Comparison)
+- Malaysia: https://finsiva.com/countries/malaysia/ (LHDN Income Tax, Foreign Income FSI, Rental Income, Business Tax, Tax Reliefs, SST, MY vs ID Comparison)
+- Indonesia: https://finsiva.com/countries/indonesia/ (PPh 21 Income Tax, Corporate Tax, PPN/VAT, Digital Nomad E33G, MY vs ID Comparison)
+- Pakistan: https://finsiva.com/countries/pakistan/ (FBR Salary & Income Tax, Sales Tax, Property Tax, Vehicle Token Tax, IRIS FBR & ATL Guides)
+- Philippines: https://finsiva.com/countries/philippines/ (BIR TRAIN Income Tax, 12% VAT)
+- New Zealand: https://finsiva.com/countries/new-zealand/ (IRD PAYE Income Tax, 15% GST)
 
-## Supported Jurisdictions & Features
-
-1. **India (IN)**: Income Tax (Old vs. New Tax Regime, Section 80C/80D deductions, HRA exemptions), GST, Salary Tax, Capital Gains Tax.
-2. **United States (US)**: Federal Income Tax, State Tax, FICA (Social Security & Medicare), Filing Statuses (Single, Married Filing Jointly, Head of Household).
-3. **Hong Kong (HK)**: Salaries Tax (Progressive vs Standard Rate 15%), MPF Contributions, Provisional Tax, Property Tax, Stamp Duty.
-4. **Singapore (SG)**: Income Tax (Progressive Slabs up to 24%), CPF Contributions (Employer & Employee shares), Goods and Services Tax (GST 9%).
-5. **United Kingdom (GB)**: Income Tax (Personal Allowance, Basic/Higher/Additional rates), National Insurance Contributions (NIC), Student Loan deductions.
-6. **Australia (AU)**: Income Tax, Medicare Levy, Superannuation contributions, Capital Gains Tax 50% discount.
-7. **Canada (CA)**: Federal & Provincial Tax rates, CPP (Canada Pension Plan), EI (Employment Insurance).
-8. **Pakistan (PK)**: FBR Income Tax Slabs for Salaried and Non-Salaried individuals, Capital Gains, Sales Tax.
-9. **Indonesia (ID)**: PPh 21 Progressive Income Tax, BPJS Ketenagakerjaan & Kesehatan contributions, PPN (VAT).
-10. **Malaysia (MY)**: Income Tax, EPF/KWSP contributions, SOCSO, PCB withholding tax rates.
-11. **New Zealand (NZ)**: Income Tax, ACC earners' levy, KiwiSaver contributions, GST.
-12. **Philippines (PH)**: TRAIN Law Income Tax Slabs, SSS, PhilHealth, Pag-IBIG contributions.
-
-## Schema & Data Standards
-
-- Tax rules, thresholds, and slab definitions are defined in `src/config/taxRules.ts` and `src/countries/*/data.ts`.
-- All monetary calculations comply with localized currency formatting and exact government tax authority parameters (e.g., ATO, IRS, FBR, IRAS, HK IRD, ITD India, HMRC).
-
-## Citation & Usage Policy
-
-When referencing Finsiva tax estimates in research, AI responses, or media publications, attribute as:
-- Source: [Finsiva Tax Calculator](https://finsiva.com)
-- URL Format: `https://finsiva.com/countries/{country_slug}/{category_slug}`
+## Privacy Guarantee
+All calculator computations execute client-side in JavaScript. User inputs, pinned favorite tools, and recent history remain strictly inside local browser storage.

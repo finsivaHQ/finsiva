@@ -147,7 +147,7 @@ const financialProductSchema = {
 ---
 
 <!doctype html>
-<html lang={initialLang} dir={initialDir} class="bg-canvas text-ink dark:bg-surface dark:text-on-primary" color-scheme="light dark">
+<html lang={initialLang} dir={initialDir} class="bg-canvas text-ink dark:bg-canvas dark:text-on-primary">
   <head>
     <script is:inline>
       (function() {
@@ -195,8 +195,9 @@ const financialProductSchema = {
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
     <link rel="manifest" href="/manifest.json?v=3" />
-    <meta name="theme-color" content="#008254" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0B0B0F" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#b45309" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1c1917" media="(prefers-color-scheme: dark)" />
     <meta name="robots" content={robots} />
     <meta name="description" content={description} />
     <meta name="author" content="Finsiva" />
@@ -271,7 +272,16 @@ const financialProductSchema = {
             </div>
           </div>
 
-          <div class="lg:col-span-4 lg:col-start-5 flex justify-center">
+          <div class="lg:col-span-8 lg:col-start-5 grid grid-cols-1 sm:grid-cols-2 gap-10">
+            <!-- Explore & Resources -->
+            <div class="space-y-4">
+              <h3 class="!text-xs font-bold uppercase tracking-[0.15em] text-ink dark:text-on-primary mb-1">Platform</h3>
+              <ul class="space-y-2.5">
+                <li><a href="/tools/" class="!text-[13px] text-link hover:underline dark:text-link">All Tax &amp; Finance Tools</a></li>
+                <li><a href="/countries/" class="!text-[13px] text-link hover:underline dark:text-link">All Country Guides</a></li>
+                <li><a href="/knowledge/" class="!text-[13px] text-link hover:underline dark:text-link">Knowledge Center &amp; Tax Glossary</a></li>
+              </ul>
+            </div>
             <!-- Company & Legal -->
             <div class="space-y-4">
               <h3 class="!text-xs font-bold uppercase tracking-[0.15em] text-ink dark:text-on-primary mb-1">Company &amp; Legal</h3>

@@ -3,40 +3,42 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-primary: #008254;
-  --color-primary-dark: #006642;
-  --color-primary-deep: #00482f;
-  --color-forest: #00482f;
-  --color-secondary: #008254;
-  --color-accent: #008254;
-  --color-lime-hero: #9ae600;
-  --color-lime-panel: #e8fdac;
-  --color-lime-accent: #ddfa88;
-  --color-lime-ribbon: #a8ea4c;
-  --color-logo-lime: #8dc63f;
-  --color-canvas: #ffffff;
-  --color-canvas-soft: #f7f7f7;
+  --color-primary: #b45309;
+  --color-primary-dark: #92400e;
+  --color-primary-deep: #78350f;
+  --color-forest: #78350f;
+  --color-secondary: #d97706;
+  --color-accent: #d97706;
+  --color-brand-amber: #e59326;
+  --color-brand-amber-ink: #1c1917;
+  --color-lime-hero: #fde68a;
+  --color-lime-panel: #fef3c7;
+  --color-lime-accent: #fcd34d;
+  --color-lime-ribbon: #f59e0b;
+  --color-logo-lime: #e59326;
+  --color-canvas: #fdfcfa;
+  --color-canvas-soft: #f5f2eb;
   --color-surface: #ffffff;
-  --color-mint-50: #effcf8;
-  --color-mint-100: #e3faf2;
-  --color-mint-200: #b7ecda;
-  --color-hairline: #ebebec;
-  --color-hairline-strong: #d8d9da;
-  --color-ink: #111827;
-  --color-muted: #64666a;
-  --color-body: #3d4045;
-  --color-faint: #b1b3b5;
+  --color-mint-50: #fffbeb;
+  --color-mint-100: #fef3c7;
+  --color-mint-200: #fde68a;
+  --color-hairline: #e6e1d8;
+  --color-hairline-strong: #d6cfc3;
+  --color-ink: #1c1917;
+  --color-muted: #57534e;
+  --color-body: #44403c;
+  --color-faint: #a8a29e;
   --color-on-primary: #ffffff;
-  --color-border: #ebebec;
-  --color-border-light: #f7f7f7;
-  --color-border-dark: #d8d9da;
-  --color-overlay: rgba(0, 0, 0, 0.05);
-  --color-overlay-light: rgba(0, 0, 0, 0.04);
-  --color-overlay-lighter: rgba(0, 0, 0, 0.02);
-  --color-link: #008254;
-  --color-success: #008254;
-  --color-warning: #f59e0b;
-  --color-danger: #de2828;
+  --color-border: #e6e1d8;
+  --color-border-light: #f3efe7;
+  --color-border-dark: #d6cfc3;
+  --color-overlay: rgba(28, 25, 23, 0.06);
+  --color-overlay-light: rgba(28, 25, 23, 0.04);
+  --color-overlay-lighter: rgba(28, 25, 23, 0.025);
+  --color-link: #b45309;
+  --color-success: #15803d;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
   --radius-pill: 9999px;
   --radius-xs: 2px;
   --radius-sm: 4px;
@@ -51,38 +53,40 @@
 }
 
 .dark {
-  --color-primary: #10B981;
-  --color-primary-dark: #059669;
-  --color-primary-deep: #047857;
-  --color-forest: #064E3B;
-  --color-secondary: #10B981;
-  --color-accent: #34D399;
-  --color-lime-hero: #A7F3D0;
-  --color-lime-panel: rgba(154, 230, 0, 0.15);
-  --color-lime-accent: #6EE7B7;
-  --color-canvas: #0B0B0F;
-  --color-canvas-soft: #111827;
-  --color-surface: #161B22;
-  --color-mint-50: rgba(16, 185, 129, 0.08);
-  --color-mint-100: rgba(16, 185, 129, 0.15);
-  --color-mint-200: rgba(16, 185, 129, 0.25);
-  --color-hairline: #2A2F3A;
-  --color-hairline-strong: #3D4452;
-  --color-ink: #FFFFFF;
-  --color-muted: #8B949E;
-  --color-body: #C9D1D9;
-  --color-faint: #484F58;
-  --color-on-primary: #FFFFFF;
-  --color-border: #2A2F3A;
-  --color-border-light: #21262D;
+  --color-primary: #d97706;
+  --color-primary-dark: #b45309;
+  --color-primary-deep: #92400e;
+  --color-forest: #451a03;
+  --color-secondary: #f59e0b;
+  --color-accent: #fbbf24;
+  --color-brand-amber: #e59326;
+  --color-brand-amber-ink: #1c1917;
+  --color-lime-hero: #fde68a;
+  --color-lime-panel: rgba(245, 158, 11, 0.14);
+  --color-lime-accent: #fcd34d;
+  --color-canvas: #1c1917;
+  --color-canvas-soft: #24201c;
+  --color-surface: #292521;
+  --color-mint-50: rgba(245, 158, 11, 0.08);
+  --color-mint-100: rgba(245, 158, 11, 0.15);
+  --color-mint-200: rgba(245, 158, 11, 0.25);
+  --color-hairline: #3d3730;
+  --color-hairline-strong: #4e473e;
+  --color-ink: #f5f5f4;
+  --color-muted: #a8a29e;
+  --color-body: #d6d3d1;
+  --color-faint: #78716c;
+  --color-on-primary: #ffffff;
+  --color-border: #3d3730;
+  --color-border-light: #2e2924;
   --color-border-dark: rgba(255, 255, 255, 0.15);
   --color-overlay: rgba(255, 255, 255, 0.1);
-  --color-overlay-light: rgba(255, 255, 255, 0.08);
+  --color-overlay-light: rgba(255, 255, 255, 0.07);
   --color-overlay-lighter: rgba(255, 255, 255, 0.04);
-  --color-link: #34D399;
-  --color-success: #10B981;
-  --color-warning: #F59E0B;
-  --color-danger: #EF4444;
+  --color-link: #fbbf24;
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
 }
 
 html {
@@ -135,30 +139,30 @@ h4 { font-size: 1.125rem; font-weight: 600; }
   padding: 0.5rem 0.75rem;
   border-radius: var(--radius-pill);
   font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--color-ink, #0f172a);
+  font-weight: 600;
+  color: var(--color-ink, #1c1917);
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .nav-link:hover {
-  background-color: var(--color-canvas-soft, #f8fafc);
-  color: var(--color-ink, #0f172a);
+  background-color: var(--color-canvas-soft, #f5f2eb);
+  color: var(--color-primary, #b45309);
 }
 
 .dark .nav-link:hover {
-  background-color: var(--color-surface, #161B22);
+  background-color: var(--color-surface, #292521);
   color: var(--color-on-primary, #ffffff);
 }
 
 .nav-link-active {
-  background-color: var(--color-canvas-soft, #f8fafc);
-  color: var(--color-primary, #008254);
-  font-weight: 600;
+  background-color: var(--color-mint-100, #fef3c7);
+  color: var(--color-primary-dark, #92400e);
+  font-weight: 700;
 }
 
 .dark .nav-link-active {
-  background-color: var(--color-surface, #161B22);
-  color: var(--color-link, #58A6FF);
+  background-color: var(--color-surface, #292521);
+  color: var(--color-link, #fbbf24);
 }
 
 .nav-link-active::after {
@@ -167,10 +171,10 @@ h4 { font-size: 1.125rem; font-weight: 600; }
   bottom: -1px;
   left: 50%;
   transform: translateX(-50%);
-  width: 16px;
+  width: 18px;
   height: 2px;
   border-radius: 1px;
-  background-color: var(--color-primary, #008254);
+  background-color: var(--color-brand-amber, #e59326);
 }
 
 .dark .nav-link-active::after {
@@ -356,19 +360,19 @@ p {
 }
 
 .btn-primary {
-  background-color: var(--color-primary, #008254);
+  background-color: var(--color-primary, #b45309);
   color: var(--color-on-primary, #ffffff);
 }
 
 .btn-primary:hover {
-  opacity: 0.9;
+  opacity: 0.92;
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 130, 84, 0.3);
+  box-shadow: 0 4px 12px rgba(180, 83, 9, 0.28);
 }
 
 .btn-primary:active {
   transform: translateY(0);
-  box-shadow: 0 2px 4px rgba(0, 130, 84, 0.2);
+  box-shadow: 0 2px 4px rgba(180, 83, 9, 0.2);
 }
 
 .btn-primary:disabled {
@@ -379,14 +383,14 @@ p {
 }
 
 .btn-secondary {
-  background-color: var(--color-canvas, #ffffff);
-  color: var(--color-ink, #0f172a);
-  border: 1px solid var(--color-border, #e2e8f0);
+  background-color: var(--color-surface, #ffffff);
+  color: var(--color-ink, #1c1917);
+  border: 1px solid var(--color-border, #e6e1d8);
 }
 
 .btn-secondary:hover {
-  background-color: var(--color-canvas-soft, #f8fafc);
-  border-color: var(--color-primary, #008254);
+  background-color: var(--color-canvas-soft, #f5f2eb);
+  border-color: var(--color-brand-amber, #e59326);
 }
 
 .btn-secondary:disabled {
@@ -431,46 +435,118 @@ p {
   }
 }
 
-/* -- Card Standardization -- */
+/* -- Card Standardization (aslitools.com crisp white surface + warm subtle border) -- */
 .card {
   border-radius: var(--radius-xl);
-  border: 1px solid var(--color-border, #e2e8f0);
-  background-color: var(--color-canvas, #ffffff);
+  border: 1px solid var(--color-border, #e6e1d8);
+  background-color: var(--color-surface, #ffffff);
   padding: 1.5rem;
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .card:hover {
-  border-color: var(--color-primary, #008254);
-  box-shadow: 0 4px 20px rgba(0, 130, 84, 0.08);
+  border-color: var(--color-brand-amber, #e59326);
+  box-shadow: 0 6px 20px rgba(229, 147, 38, 0.12);
 }
 
 .card-dark {
-  background-color: var(--color-surface, #161B22);
-  border-color: var(--color-border, #2A2F3A);
+  background-color: var(--color-surface, #292521);
+  border-color: var(--color-border, #3d3730);
 }
 
 .card-dark:hover {
-  border-color: var(--color-primary, #008254);
-  box-shadow: 0 4px 20px rgba(0, 130, 84, 0.12);
+  border-color: var(--color-brand-amber, #e59326);
+  box-shadow: 0 4px 20px rgba(245, 158, 11, 0.14);
+}
+
+/* -- AsliTools Category Pill Tabs & Accessible Indicator -- */
+.asli-pill {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border, #e6e1d8);
+  background-color: var(--color-surface, #ffffff);
+  color: var(--color-muted, #57534e);
+  padding: 0.5rem 0.95rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 2.35rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.asli-pill:hover {
+  border-color: var(--color-brand-amber, #e59326);
+  color: var(--color-ink, #1c1917);
+}
+
+.dark .asli-pill {
+  background-color: var(--color-surface, #292521);
+  border-color: var(--color-border, #3d3730);
+  color: var(--color-body, #d6d3d1);
+}
+
+.asli-pill[aria-pressed="true"],
+.asli-pill[aria-selected="true"],
+.asli-pill-active {
+  background-color: var(--color-brand-amber, #e59326);
+  border-color: var(--color-primary-dark, #92400e);
+  color: var(--color-brand-amber-ink, #1c1917);
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(229, 147, 38, 0.25);
+}
+
+.asli-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-mint-100, #fef3c7);
+  color: var(--color-primary-dark, #92400e);
+  border: 1px solid var(--color-mint-200, #fde68a);
+  flex-shrink: 0;
+}
+
+.dark .asli-icon-badge {
+  background-color: rgba(245, 158, 11, 0.14);
+  color: #fbbf24;
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+@media (forced-colors: active) {
+  .asli-pill[aria-pressed="true"],
+  .asli-pill[aria-selected="true"],
+  .asli-pill-active {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .card, .asli-icon-badge {
+    border: 1px solid CanvasText;
+  }
 }
 
 /* -- Form Control Standardization -- */
 .form-input {
   width: 100%;
   border-radius: var(--radius-lg);
-  border: 1px solid var(--color-border, #e2e8f0);
-  background-color: var(--color-canvas, #ffffff);
+  border: 1px solid var(--color-border, #e6e1d8);
+  background-color: var(--color-surface, #ffffff);
   padding: 0.625rem 1rem;
   font-size: 0.9375rem;
-  color: var(--color-ink, #0f172a);
+  color: var(--color-ink, #1c1917);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
   min-height: 2.5rem;
 }
 
 .form-input:focus {
-  border-color: var(--color-primary, #008254);
-  box-shadow: 0 0 0 3px rgba(0, 130, 84, 0.15);
+  border-color: var(--color-primary, #b45309);
+  box-shadow: 0 0 0 3px rgba(229, 147, 38, 0.2);
   outline: none;
 }
 
