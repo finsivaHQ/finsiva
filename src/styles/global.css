@@ -3531,6 +3531,97 @@ details[open] .faq-chevron {
   color: #4ade80;
 }
 
+/* Workbench Tabs & Compact Action Pills (Jellykit single-screen result tabs) */
+.wb-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-muted, #57534e);
+  border: 1px solid transparent;
+  border-bottom: 2px solid transparent;
+  border-radius: 0.5rem 0.5rem 0 0;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.wb-tab:hover {
+  color: var(--color-ink, #1c1917);
+  background-color: rgba(245, 158, 11, 0.08);
+}
+
+.wb-tab--active,
+.wb-tab[aria-selected="true"] {
+  color: var(--color-primary-dark, #92400e);
+  font-weight: 700;
+  background-color: var(--color-surface, #ffffff);
+  border-color: var(--color-border, #e6e1d8);
+  border-bottom: 2px solid var(--color-primary, #b45309);
+}
+
+.dark .wb-tab {
+  color: var(--color-muted, #a8a29e);
+}
+
+.dark .wb-tab:hover {
+  color: var(--color-on-primary, #ffffff);
+  background-color: rgba(245, 158, 11, 0.1);
+}
+
+.dark .wb-tab--active,
+.dark .wb-tab[aria-selected="true"] {
+  color: var(--color-link, #fbbf24);
+  background-color: var(--color-surface, #292524);
+  border-color: var(--color-border, #3d3730);
+  border-bottom: 2px solid var(--color-link, #fbbf24);
+}
+
+.wb-tab:focus-visible {
+  outline: 2px solid var(--color-primary, #b45309);
+  outline-offset: -2px;
+}
+
+@media (forced-colors: active) {
+  .wb-tab[aria-selected="true"] {
+    outline: 2px solid SelectedItem;
+    border-bottom-color: SelectedItem;
+  }
+}
+
+.wb-action-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border, #e6e1d8);
+  background-color: var(--color-canvas, #fdfcfa);
+  padding: 0.3rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-ink, #1c1917);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.wb-action-pill:hover {
+  border-color: var(--color-brand-amber, #e59326);
+  background-color: var(--color-mint-50, #fffbeb);
+}
+
+.dark .wb-action-pill {
+  border-color: var(--color-border, #3d3730);
+  background-color: var(--color-canvas, #1c1917);
+  color: var(--color-on-primary, #ffffff);
+}
+
+.dark .wb-action-pill:hover {
+  border-color: var(--color-link, #fbbf24);
+  background-color: rgba(245, 158, 11, 0.1);
+}
+
 /* ============================================
    PREMIUM RESULT SECTION WRAPPER
    ============================================ */
