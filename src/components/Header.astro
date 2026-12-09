@@ -178,12 +178,6 @@ const is404 = currentPath === "/404";
           </div>
         </div>
 
-        <!-- Theme Quick Toggle -->
-        <button id="theme-toggle" class="inline-flex items-center justify-center rounded-full border border-hairline bg-canvas-soft/80 p-2 text-ink hover:border-brand-amber transition cursor-pointer dark:border-overlay-light dark:bg-surface dark:text-on-primary" aria-label="Toggle light or dark theme" title="Toggle theme">
-          <svg id="theme-icon-dark" class="h-4 w-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-          <svg id="theme-icon-light" class="h-4 w-4 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-        </button>
-
         <!-- Settings Menu Popover (Replaces old 3-lines hamburger menu!) -->
         <div class="relative">
           <button
@@ -278,7 +272,6 @@ const is404 = currentPath === "/404";
       var langButtons = langMenu ? langMenu.querySelectorAll('button[data-lang]') : [];
       var langLabel = langBtn ? langBtn.querySelector('#lang-label') : null;
       var langChevron = document.getElementById('lang-chevron');
-      var themeToggle = document.getElementById('theme-toggle');
 
       var localBtn = document.getElementById('local-privacy-btn');
       var localPopover = document.getElementById('local-privacy-popover');
@@ -338,16 +331,6 @@ const is404 = currentPath === "/404";
         if (quickSidebarToggle) {
           quickSidebarToggle.textContent = sidebarMode === 'compact' ? 'Hidden' : 'Expanded';
         }
-      }
-
-      if (themeToggle && !themeToggle.dataset.boundTheme) {
-        themeToggle.dataset.boundTheme = 'true';
-        themeToggle.addEventListener('click', function() {
-          var isDark = document.documentElement.classList.toggle('dark');
-          try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch (e) {}
-          window.dispatchEvent(new Event('finsiva:settings-changed'));
-          syncQuickSettingsUI();
-        });
       }
 
       if (localBtn && localPopover) {
