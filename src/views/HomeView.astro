@@ -80,11 +80,13 @@ const bizCatMap: Record<BusinessToolCategory, string> = {
 
 const businessHomeTools: HomeTool[] = businessTools.map((bt) => {
   const nKey = `biz.${bt.slug}.name`;
+  const dKey = `biz.${bt.slug}.desc`;
   const locName = t(nKey) !== nKey ? t(nKey) : bt.name;
+  const locDesc = t(dKey) !== dKey ? t(dKey) : bt.description;
   const themeKey = bizCatMap[bt.category];
   return {
     name: locName,
-    description: bt.description,
+    description: locDesc,
     href: translatePath(`/tools/${bt.slug}/`),
     countryName: t("tools.business_suite"),
     categoryName: t(themeKey),

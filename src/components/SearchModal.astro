@@ -40,6 +40,7 @@ const searchItems = rawSearchItems.map((item) => ({
   ...item,
   url: translatePath(item.url),
   title: t(item.title) || item.title,
+  description: t(item.description) || item.description,
 }));
 ---
 

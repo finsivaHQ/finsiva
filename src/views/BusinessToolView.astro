@@ -28,6 +28,22 @@ const canonicalHref = translatePath(`/tools/${tool.slug}/`);
 const canonicalFull = `${baseUrl}${canonicalHref}`;
 const localName = t(`biz.${tool.slug}.name`) !== `biz.${tool.slug}.name` ? t(`biz.${tool.slug}.name`) : tool.name;
 const localDesc = t(`biz.${tool.slug}.desc`) !== `biz.${tool.slug}.desc` ? t(`biz.${tool.slug}.desc`) : tool.description;
+const localFormula = t(`biz.${tool.slug}.formula`) !== `biz.${tool.slug}.formula` ? t(`biz.${tool.slug}.formula`) : tool.formulaSummary;
+const localHowTo = (tool.howToUse || []).map((step, idx) => {
+  const k = `biz.${tool.slug}.how_${idx + 1}`;
+  const v = t(k);
+  return v !== k ? v : step;
+});
+const localFaqs = (tool.faqs || []).map((f, idx) => {
+  const qk = `biz.${tool.slug}.faq_q${idx + 1}`;
+  const ak = `biz.${tool.slug}.faq_a${idx + 1}`;
+  const qv = t(qk);
+  const av = t(ak);
+  return {
+    question: qv !== qk ? qv : f.question,
+    answer: av !== ak ? av : f.answer,
+  };
+});
 
 const relatedTools = businessTools
   .filter((bt) => bt.category === tool.category && bt.slug !== tool.slug)
@@ -64,7 +80,7 @@ const catLabelMap: Record<string, string> = {
           <span class="rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-bold text-primary">
             {catLabelMap[tool.category]}
           </span>
-          <span class="text-[11px] font-medium text-muted">100% Browser-Local · Free</span>
+          <span class="text-[11px] font-medium text-muted">{t('biz_ui.local_free')}</span>
         </div>
         <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink dark:text-on-primary">
           {localName}
@@ -83,26 +99,26 @@ const catLabelMap: Record<string, string> = {
     <!-- Methodology, How-To & FAQs (hidden on print) -->
     <div class="no-print grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
       <section class="rounded-xl border border-hairline bg-surface p-5 sm:p-6 dark:border-overlay-lighter">
-        <h2 class="text-lg font-bold text-ink dark:text-on-primary mb-3">How to Use {localName}</h2>
+        <h2 class="text-lg font-bold text-ink dark:text-on-primary mb-3">{t('biz_ui.how_to_use', { name: localName })}</h2>
         <ol class="list-decimal pl-5 space-y-2 text-sm text-body dark:text-muted">
-          {tool.howToUse.map((step) => (
+          {localHowTo.map((step) => (
             <li>{step}</li>
           ))}
         </ol>
       </section>
 
       <section class="rounded-xl border border-hairline bg-surface p-5 sm:p-6 dark:border-overlay-lighter">
-        <h2 class="text-lg font-bold text-ink dark:text-on-primary mb-3">Formula &amp; Privacy</h2>
-        <p class="text-sm text-body dark:text-muted leading-relaxed mb-3">{tool.formulaSummary}</p>
+        <h2 class="text-lg font-bold text-ink dark:text-on-primary mb-3">{t('biz_ui.formula_privacy')}</h2>
+        <p class="text-sm text-body dark:text-muted leading-relaxed mb-3">{localFormula}</p>
         <p class="text-xs text-muted">{t('header.local_desc')}</p>
       </section>
     </div>
 
-    {tool.faqs.length > 0 && (
+    {localFaqs.length > 0 && (
       <section class="no-print mb-10 rounded-xl border border-hairline bg-surface p-5 sm:p-6 dark:border-overlay-lighter">
-        <h2 class="text-lg font-bold text-ink dark:text-on-primary mb-4">Frequently Asked Questions</h2>
+        <h2 class="text-lg font-bold text-ink dark:text-on-primary mb-4">{t('biz_ui.faqs_heading')}</h2>
         <div class="space-y-4">
-          {tool.faqs.map((faq) => (
+          {localFaqs.map((faq) => (
             <details class="group border-b border-hairline last:border-0 pb-3 dark:border-overlay-light">
               <summary class="cursor-pointer font-semibold text-sm text-ink dark:text-on-primary">{faq.question}</summary>
               <p class="mt-2 text-sm text-body dark:text-muted leading-relaxed">{faq.answer}</p>
@@ -115,7 +131,7 @@ const catLabelMap: Record<string, string> = {
     {relatedTools.length > 0 && (
       <section class="no-print mb-8">
         <div class="flex items-center justify-between mb-4">
-          <h2 class="text-lg font-bold text-ink dark:text-on-primary">Related Tools in {catLabelMap[tool.category]}</h2>
+          <h2 class="text-lg font-bold text-ink dark:text-on-primary">{t('biz_ui.related_tools_in', { category: catLabelMap[tool.category] })}</h2>
           <a href={translatePath('/tools/')} class="text-xs font-semibold text-primary hover:underline">{t('home.all_calculators')} →</a>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -150,13 +166,13 @@ const catLabelMap: Record<string, string> = {
       description: localDesc,
     })}
   />
-  {tool.faqs.length > 0 && (
+  {localFaqs.length > 0 && (
     <script
       type="application/ld+json"
       set:html={JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: tool.faqs.map((f) => ({
+        mainEntity: localFaqs.map((f) => ({
           '@type': 'Question',
           name: f.question,
           acceptedAnswer: { '@type': 'Answer', text: f.answer },

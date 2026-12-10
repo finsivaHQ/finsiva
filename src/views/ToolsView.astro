@@ -98,12 +98,14 @@ const bizCategoryKeyMap: Record<BusinessToolCategory, string> = {
 const businessToolItems: ToolItem[] = businessTools.map((bt) => {
   const themeKey = bizCategoryKeyMap[bt.category];
   const nKey = `biz.${bt.slug}.name`;
+  const dKey = `biz.${bt.slug}.desc`;
   const locName = t(nKey) !== nKey ? t(nKey) : bt.name;
+  const locDesc = t(dKey) !== dKey ? t(dKey) : bt.description;
   const bHref = `/tools/${bt.slug}/`;
   return {
     name: locName,
     rawName: `biz.${bt.slug}.name`,
-    description: bt.description,
+    description: locDesc,
     href: translatePath(bHref),
     baseHref: bHref,
     countrySlug: "business",

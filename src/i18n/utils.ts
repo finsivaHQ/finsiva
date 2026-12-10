@@ -155,10 +155,18 @@ export function getHreflangAlternates(pathname: string, siteUrl = "https://finsi
   return alternates;
 }
 
+const SSR_PROSE_KEY_RE = /^biz\.[^.]+\.(desc|formula|how_\d+|faq_[qa]\d+)$/;
+
 /** Returns compact localized dictionary for client-side dynamic scripts (tabs, insights, calculations). */
 export function getClientDictionary(lang: UiLocale): Record<string, string> {
-  if (lang === defaultLang) return { ...ui.en };
-  return { ...ui.en, ...(ui[lang] || {}) };
+  const merged = lang === defaultLang ? ui.en : { ...ui.en, ...(ui[lang] || {}) };
+  const compact: Record<string, string> = {};
+  for (const [k, v] of Object.entries(merged)) {
+    if (!SSR_PROSE_KEY_RE.test(k)) {
+      compact[k] = v;
+    }
+  }
+  return compact;
 }
 
 export function getAllLocalizedPathsList(): string[] {

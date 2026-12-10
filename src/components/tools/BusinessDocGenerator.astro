@@ -12,6 +12,7 @@ const { tool, canonicalHref } = Astro.props;
 const cfg = tool.docConfig!;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const localName = t(`biz.${tool.slug}.name`) !== `biz.${tool.slug}.name` ? t(`biz.${tool.slug}.name`) : tool.name;
 const today = new Date().toISOString().slice(0, 10);
 ---
 
@@ -33,7 +34,7 @@ const today = new Date().toISOString().slice(0, 10);
           type="button"
           id="doc-pin-btn"
           data-pin-href={canonicalHref}
-          data-pin-name={tool.name}
+          data-pin-name={localName}
           data-pin-country={t('common.tools')}
           data-pin-unpinned={t('wb.pin_tool')}
           data-pin-pinned={t('wb.pinned')}
@@ -48,11 +49,11 @@ const today = new Date().toISOString().slice(0, 10);
 
     <div class="grid grid-cols-2 gap-3">
       <div>
-        <label for="doc-num" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">Document #</label>
+        <label for="doc-num" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">{t('biz_doc.doc_num')}</label>
         <input id="doc-num" type="text" value={cfg.docPrefix} class="form-input text-sm py-1.5" />
       </div>
       <div>
-        <label for="doc-date" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">Issue Date</label>
+        <label for="doc-date" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">{t('biz_doc.issue_date')}</label>
         <input id="doc-date" type="date" value={today} class="form-input text-sm py-1.5" />
       </div>
       {cfg.showPrices && (
@@ -66,38 +67,38 @@ const today = new Date().toISOString().slice(0, 10);
         </div>
       )}
       <div>
-        <label for="doc-extra" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">{cfg.extraFieldLabel || 'Reference'}</label>
+        <label for="doc-extra" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">{cfg.extraFieldLabel ? t(cfg.extraFieldLabel) : t('biz_doc.reference')}</label>
         <input id="doc-extra" type="text" value={cfg.extraFieldDefault || ''} class="form-input text-sm py-1.5" />
       </div>
       <div>
-        <label for="doc-stamp" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">Status Stamp</label>
+        <label for="doc-stamp" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">{t('biz_doc.status_stamp')}</label>
         <select id="doc-stamp" class="form-input text-sm py-1.5">
-          <option value="">None</option>
-          <option value="PAID" selected={Boolean(cfg.badgeText?.includes('PAID'))}>PAID</option>
-          <option value="DUE">PAYMENT DUE</option>
-          <option value="DRAFT">DRAFT</option>
-          <option value="CREDIT MEMO" selected={Boolean(cfg.badgeText?.includes('CREDIT'))}>CREDIT MEMO</option>
-          <option value="VOID">VOID</option>
+          <option value="">{t('biz_doc.stamp_none')}</option>
+          <option value={t('biz_doc.stamp_paid')} selected={Boolean(cfg.badgeText?.includes('PAID'))}>{t('biz_doc.stamp_paid')}</option>
+          <option value={t('biz_doc.stamp_due')}>{t('biz_doc.stamp_due')}</option>
+          <option value={t('biz_doc.stamp_draft')}>{t('biz_doc.stamp_draft')}</option>
+          <option value={t('biz_doc.stamp_credit_memo')} selected={Boolean(cfg.badgeText?.includes('CREDIT'))}>{t('biz_doc.stamp_credit_memo')}</option>
+          <option value={t('biz_doc.stamp_void')}>{t('biz_doc.stamp_void')}</option>
         </select>
       </div>
       <div>
-        <label for="doc-accent" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">Highlight Accent</label>
+        <label for="doc-accent" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">{t('biz_doc.highlight_accent')}</label>
         <select id="doc-accent" class="form-input text-sm py-1.5">
-          <option value="#FFD84D" selected>Amber Gold</option>
-          <option value="#1C1917">Classic Charcoal</option>
-          <option value="#0F766E">Emerald Slate</option>
-          <option value="#1D4ED8">Royal Navy</option>
+          <option value="#FFD84D" selected>{t('biz_doc.accent_amber')}</option>
+          <option value="#1C1917">{t('biz_doc.accent_charcoal')}</option>
+          <option value="#0F766E">{t('biz_doc.accent_emerald')}</option>
+          <option value="#1D4ED8">{t('biz_doc.accent_navy')}</option>
         </select>
       </div>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <div>
-        <label for="doc-from" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">{cfg.partyFromLabel}</label>
+        <label for="doc-from" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">{t(cfg.partyFromLabel)}</label>
         <textarea id="doc-from" rows="4" class="form-input text-xs py-2 leading-relaxed">{cfg.defaultFromName}</textarea>
       </div>
       <div>
-        <label for="doc-to" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">{cfg.partyToLabel}</label>
+        <label for="doc-to" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">{t(cfg.partyToLabel)}</label>
         <textarea id="doc-to" rows="4" class="form-input text-xs py-2 leading-relaxed">{cfg.defaultToName}</textarea>
       </div>
     </div>
@@ -105,17 +106,17 @@ const today = new Date().toISOString().slice(0, 10);
     <!-- Optional Logo Upload (client FileReader only) -->
     <div class="flex items-center justify-between gap-2 rounded-lg border border-dashed border-hairline dark:border-overlay-light px-3 py-2 bg-canvas-soft dark:bg-canvas">
       <label for="doc-logo-input" class="text-xs font-medium text-ink dark:text-on-primary cursor-pointer flex items-center gap-2">
-        <span>🖼️ Optional Logo (Local Only)</span>
+        <span>🖼️ {t('biz_doc.optional_logo')}</span>
         <input id="doc-logo-input" type="file" accept="image/*" class="hidden" />
       </label>
-      <button type="button" id="doc-logo-clear" class="hidden text-[11px] font-semibold text-danger cursor-pointer">Remove</button>
+      <button type="button" id="doc-logo-clear" class="hidden text-[11px] font-semibold text-danger cursor-pointer">{t('biz_doc.remove')}</button>
     </div>
 
     <!-- Line Items Editor -->
     <div>
       <div class="flex items-center justify-between mb-2">
-        <span class="text-xs font-bold text-ink dark:text-on-primary">Line Items</span>
-        <button type="button" id="doc-add-row" class="rounded-md bg-primary/10 text-primary px-2.5 py-1 text-xs font-bold hover:bg-primary hover:text-white transition cursor-pointer">+ Add Item</button>
+        <span class="text-xs font-bold text-ink dark:text-on-primary">{t('biz_doc.line_items')}</span>
+        <button type="button" id="doc-add-row" class="rounded-md bg-primary/10 text-primary px-2.5 py-1 text-xs font-bold hover:bg-primary hover:text-white transition cursor-pointer">{t('biz_doc.add_item')}</button>
       </div>
       <div id="doc-items-editor" class="space-y-2 max-h-[260px] overflow-y-auto pr-1"></div>
     </div>
@@ -123,33 +124,33 @@ const today = new Date().toISOString().slice(0, 10);
     {cfg.showTaxAndDiscount && (
       <div class="grid grid-cols-3 gap-2.5">
         <div>
-          <label for="doc-tax-pct" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">Tax (%)</label>
+          <label for="doc-tax-pct" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">{t('biz_doc.tax_pct')}</label>
           <input id="doc-tax-pct" type="number" value="10" min="0" max="100" step="0.5" class="form-input text-sm py-1.5" />
         </div>
         <div>
-          <label for="doc-discount-pct" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">Discount (%)</label>
+          <label for="doc-discount-pct" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">{t('biz_doc.discount_pct')}</label>
           <input id="doc-discount-pct" type="number" value="0" min="0" max="100" step="0.5" class="form-input text-sm py-1.5" />
         </div>
         <div>
-          <label for="doc-shipping" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">Shipping</label>
+          <label for="doc-shipping" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">{t('biz_doc.shipping')}</label>
           <input id="doc-shipping" type="number" value="0" min="0" step="1" class="form-input text-sm py-1.5" />
         </div>
       </div>
     )}
 
     <div>
-      <label for="doc-notes" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">Notes / Terms</label>
-      <textarea id="doc-notes" rows="2" class="form-input text-xs py-1.5">Thank you for your business. Please retain this document for your records.</textarea>
+      <label for="doc-notes" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">{t('biz_doc.notes_terms')}</label>
+      <textarea id="doc-notes" rows="2" class="form-input text-xs py-1.5">{t('biz_doc.default_note')}</textarea>
     </div>
   </div>
 
   <!-- RIGHT LIVE DOCUMENT SHEET -->
   <div class="lg:col-span-7 space-y-3">
     <div class="no-print flex flex-wrap items-center justify-between gap-2 rounded-xl border border-hairline bg-surface px-4 py-2.5 dark:border-overlay-lighter">
-      <span class="text-xs font-semibold text-muted">Live Print-Ready Preview · Browser Local</span>
+      <span class="text-xs font-semibold text-muted">{t('biz_doc.live_preview')}</span>
       <div class="flex flex-wrap items-center gap-2">
-        <button type="button" id="doc-csv-btn" class="wb-action-pill cursor-pointer">Export CSV</button>
-        <button type="button" id="doc-xlsx-btn" class="wb-action-pill cursor-pointer">Export .XLSX</button>
+        <button type="button" id="doc-csv-btn" class="wb-action-pill cursor-pointer">{t('biz_ui.export_csv')}</button>
+        <button type="button" id="doc-xlsx-btn" class="wb-action-pill cursor-pointer">{t('biz_ui.export_xlsx')}</button>
         <button type="button" id="doc-print-btn" class="rounded-lg bg-primary px-3.5 py-1.5 text-xs font-bold text-white hover:bg-primary/90 shadow-xs cursor-pointer">
           {t('wb.print_pdf')}
         </button>
@@ -165,27 +166,27 @@ const today = new Date().toISOString().slice(0, 10);
         <div class="flex items-start gap-3">
           <img id="pv-logo" src="" alt="" class="hidden h-12 w-auto object-contain rounded" />
           <div>
-            <h2 class="text-2xl font-extrabold tracking-tight text-slate-900">{cfg.docTitle}</h2>
+            <h2 class="text-2xl font-extrabold tracking-tight text-slate-900">{t(cfg.docTitle)}</h2>
             <span id="pv-stamp" class="hidden mt-1 rounded border-2 border-slate-900 px-2 py-0.5 text-[10px] font-extrabold tracking-wider uppercase text-slate-900">
               {cfg.badgeText || ''}
             </span>
           </div>
         </div>
         <div class="text-right text-xs space-y-1">
-          <p><span class="text-slate-500 font-semibold">No:</span> <strong id="pv-num" class="text-slate-900">{cfg.docPrefix}</strong></p>
-          <p><span class="text-slate-500 font-semibold">Date:</span> <span id="pv-date" class="text-slate-800">{today}</span></p>
-          <p><span class="text-slate-500 font-semibold">{cfg.extraFieldLabel || 'Ref'}:</span> <span id="pv-extra" class="text-slate-800">{cfg.extraFieldDefault}</span></p>
+          <p><span class="text-slate-500 font-semibold">{t('biz_doc.no_label')}</span> <strong id="pv-num" class="text-slate-900">{cfg.docPrefix}</strong></p>
+          <p><span class="text-slate-500 font-semibold">{t('biz_doc.date_label')}</span> <span id="pv-date" class="text-slate-800">{today}</span></p>
+          <p><span class="text-slate-500 font-semibold">{cfg.extraFieldLabel ? t(cfg.extraFieldLabel) : t('biz_doc.reference')}:</span> <span id="pv-extra" class="text-slate-800">{cfg.extraFieldDefault}</span></p>
         </div>
       </div>
 
       <!-- Parties -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 py-5 border-b border-slate-200 text-xs">
         <div>
-          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">{cfg.partyFromLabel}</p>
+          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">{t(cfg.partyFromLabel)}</p>
           <p id="pv-from" class="whitespace-pre-line text-slate-800 leading-relaxed font-medium"></p>
         </div>
         <div class="sm:text-right">
-          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">{cfg.partyToLabel}</p>
+          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">{t(cfg.partyToLabel)}</p>
           <p id="pv-to" class="whitespace-pre-line text-slate-800 leading-relaxed font-medium"></p>
         </div>
       </div>
@@ -195,12 +196,12 @@ const today = new Date().toISOString().slice(0, 10);
         <table class="w-full text-xs text-left border-collapse">
           <thead>
             <tr class="border-b-2 border-slate-200 text-[10.5px] uppercase tracking-wider text-slate-500">
-              <th class="py-2 pr-3">{cfg.isExpenseReport ? 'Expense / Category' : 'Description'}</th>
-              <th class="py-2 px-2 text-right">{cfg.isTimesheet ? 'Hours' : 'Qty'}</th>
+              <th class="py-2 pr-3">{cfg.isExpenseReport ? t('biz_doc.expense_category') : t('biz_doc.description')}</th>
+              <th class="py-2 px-2 text-right">{cfg.isTimesheet ? t('biz_doc.hours') : t('biz_doc.qty')}</th>
               {cfg.showPrices && (
                 <>
-                  <th class="py-2 px-2 text-right">{cfg.isTimesheet ? 'Rate' : 'Unit Price'}</th>
-                  <th class="py-2 pl-2 text-right">Amount</th>
+                  <th class="py-2 px-2 text-right">{cfg.isTimesheet ? t('biz_doc.rate') : t('biz_doc.unit_price')}</th>
+                  <th class="py-2 pl-2 text-right">{t('biz_doc.amount')}</th>
                 </>
               )}
             </tr>
@@ -216,7 +217,7 @@ const today = new Date().toISOString().slice(0, 10);
 
       <!-- Notes -->
       <div class="mt-6 pt-4 border-t border-slate-200 text-[11px] text-slate-600">
-        <p class="font-bold text-slate-700 mb-1">Notes &amp; Terms</p>
+        <p class="font-bold text-slate-700 mb-1">{t('biz_doc.notes_and_terms')}</p>
         <p id="pv-notes" class="whitespace-pre-line leading-relaxed"></p>
       </div>
     </div>
@@ -295,6 +296,13 @@ const today = new Date().toISOString().slice(0, 10);
 
     const val = (id: string) => (document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null)?.value || '';
 
+    const tr = (key: string, vars?: Record<string, string | number>): string => {
+      const fn = (window as unknown as { finsivaT?: (k: string, v?: Record<string, string | number>) => string }).finsivaT;
+      if (typeof fn === 'function') return fn(key, vars);
+      if (!vars) return key;
+      return key.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : `{${k}}`));
+    };
+
     function renderPreview() {
       const cur = val('doc-currency') || 'USD';
       const setTxt = (id: string, txt: string) => {
@@ -323,7 +331,7 @@ const today = new Date().toISOString().slice(0, 10);
       if (pvTotals) {
         if (!showPrices) {
           const totalUnits = rows.reduce((s, r) => s + r.qty, 0);
-          pvTotals.innerHTML = `<div class="flex justify-between py-1 font-bold text-sm text-slate-900"><span>Total Packed Units:</span><span>${totalUnits}</span></div>`;
+          pvTotals.innerHTML = `<div class="flex justify-between py-1 font-bold text-sm text-slate-900"><span>${escapeHtml(tr('biz_doc.total_packed_units'))}</span><span>${totalUnits}</span></div>`;
         } else {
           const sub = rows.reduce((s, r) => s + r.qty * r.rate, 0);
           const discPct = showTax ? Math.max(0, parseFloat(val('doc-discount-pct') || '0')) : 0;
@@ -334,13 +342,13 @@ const today = new Date().toISOString().slice(0, 10);
           const taxAmt = taxable * (taxPct / 100);
           const grand = taxable + taxAmt + shipping;
 
-          let html = `<div class="flex justify-between text-slate-600"><span>Subtotal:</span><span>${fmtMoney(sub, cur)}</span></div>`;
-          if (discAmt > 0) html += `<div class="flex justify-between text-emerald-700"><span>Discount (${discPct}%):</span><span>-${fmtMoney(discAmt, cur)}</span></div>`;
-          if (showTax && taxPct > 0) html += `<div class="flex justify-between text-slate-600"><span>Tax (${taxPct}%):</span><span>${fmtMoney(taxAmt, cur)}</span></div>`;
-          if (shipping > 0) html += `<div class="flex justify-between text-slate-600"><span>Shipping:</span><span>${fmtMoney(shipping, cur)}</span></div>`;
+          let html = `<div class="flex justify-between text-slate-600"><span>${escapeHtml(tr('biz_doc.subtotal'))}</span><span>${fmtMoney(sub, cur)}</span></div>`;
+          if (discAmt > 0) html += `<div class="flex justify-between text-emerald-700"><span>${escapeHtml(tr('biz_doc.discount_label', { pct: discPct }))}</span><span>-${fmtMoney(discAmt, cur)}</span></div>`;
+          if (showTax && taxPct > 0) html += `<div class="flex justify-between text-slate-600"><span>${escapeHtml(tr('biz_doc.tax_label', { pct: taxPct }))}</span><span>${fmtMoney(taxAmt, cur)}</span></div>`;
+          if (shipping > 0) html += `<div class="flex justify-between text-slate-600"><span>${escapeHtml(tr('biz_doc.shipping_label'))}</span><span>${fmtMoney(shipping, cur)}</span></div>`;
           const accent = val('doc-accent') || '#FFD84D';
           const isDarkBg = accent === '#1C1917' || accent === '#0F766E' || accent === '#1D4ED8';
-          html += `<div class="flex justify-between items-center mt-2 border-2 border-slate-900 px-3 py-2 text-base font-extrabold" style="background:${accent};color:${isDarkBg ? '#ffffff' : '#0f172a'}"><span>Total</span><span>${fmtMoney(grand, cur)}</span></div>`;
+          html += `<div class="flex justify-between items-center mt-2 border-2 border-slate-900 px-3 py-2 text-base font-extrabold" style="background:${accent};color:${isDarkBg ? '#ffffff' : '#0f172a'}"><span>${escapeHtml(tr('biz_doc.total_label'))}</span><span>${fmtMoney(grand, cur)}</span></div>`;
           pvTotals.innerHTML = html;
         }
       }
@@ -373,7 +381,7 @@ const today = new Date().toISOString().slice(0, 10);
         const descInp = document.createElement('input');
         descInp.type = 'text';
         descInp.value = row.desc;
-        descInp.placeholder = 'Description';
+        descInp.placeholder = tr('biz_doc.description');
         descInp.className = showPrices ? 'col-span-6 form-input text-xs py-1.5' : 'col-span-9 form-input text-xs py-1.5';
         descInp.addEventListener('input', () => {
           rows[idx].desc = descInp.value;
@@ -411,7 +419,7 @@ const today = new Date().toISOString().slice(0, 10);
         const delBtn = document.createElement('button');
         delBtn.type = 'button';
         delBtn.textContent = '×';
-        delBtn.title = 'Remove item';
+        delBtn.title = tr('biz_doc.remove');
         delBtn.className = 'col-span-1 text-center text-sm font-bold text-muted hover:text-danger cursor-pointer';
         delBtn.addEventListener('click', () => {
           if (rows.length > 1) {
@@ -471,7 +479,9 @@ const today = new Date().toISOString().slice(0, 10);
     document.getElementById('doc-print-btn')?.addEventListener('click', () => window.print());
 
     document.getElementById('doc-csv-btn')?.addEventListener('click', () => {
-      const hdr = showPrices ? ['Description', 'Qty', 'Unit Rate', 'Line Total'] : ['Description', 'Quantity'];
+      const hdr = showPrices
+        ? [tr('biz_doc.description'), tr('biz_doc.qty'), tr('biz_doc.unit_price'), tr('biz_doc.amount')]
+        : [tr('biz_doc.description'), tr('biz_doc.qty')];
       const esc = (v: string | number) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
       const data = rows.map((r) => (showPrices ? [r.desc, r.qty, r.rate, (r.qty * r.rate).toFixed(2)] : [r.desc, r.qty]));
       const csv = [hdr.map(esc).join(','), ...data.map((r) => r.map(esc).join(','))].join('\r\n');
@@ -483,9 +493,12 @@ const today = new Date().toISOString().slice(0, 10);
     });
 
     document.getElementById('doc-xlsx-btn')?.addEventListener('click', () => {
+      const hdr = showPrices
+        ? [tr('biz_doc.description'), tr('biz_doc.qty'), tr('biz_doc.unit_price'), tr('biz_doc.amount')]
+        : [tr('biz_doc.description'), tr('biz_doc.qty')];
       const sheetRows: (string | number)[][] = showPrices
-        ? [['Description', 'Qty', 'Unit Rate', 'Line Total'], ...rows.map((r) => [r.desc, r.qty, r.rate, Number((r.qty * r.rate).toFixed(2))])]
-        : [['Description', 'Quantity'], ...rows.map((r) => [r.desc, r.qty])];
+        ? [hdr, ...rows.map((r) => [r.desc, r.qty, r.rate, Number((r.qty * r.rate).toFixed(2))])]
+        : [hdr, ...rows.map((r) => [r.desc, r.qty])];
       const bytes = buildXlsxBytes(slug, sheetRows);
       const blob = new Blob([new Uint8Array(bytes)], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
       const a = document.createElement('a');

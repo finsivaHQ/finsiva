@@ -92,7 +92,7 @@ export function buildSearchItems(
       id: `biz-${bt.slug}`,
       title: `biz.${bt.slug}.name`,
       category: "Calculator",
-      description: bt.description,
+      description: `biz.${bt.slug}.desc`,
       url: `/tools/${bt.slug}/`,
       keywords: [bt.slug, bt.name.toLowerCase(), bt.category, ...bt.slug.split("-")],
     });

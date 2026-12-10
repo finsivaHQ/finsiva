@@ -148,7 +148,18 @@ export function convertAmountToWords(amount: number, currency = 'USD', system: '
   return { chequeWords, plainWords };
 }
 
-export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unknown>): CalcResult {
+export type TranslateFn = (key: string, vars?: Record<string, string | number>) => string;
+
+const defaultTr: TranslateFn = (key, vars) => {
+  if (!vars) return key;
+  return key.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : `{${k}}`));
+};
+
+export function evaluateFinanceTool(
+  slug: string,
+  rawInputs: Record<string, unknown>,
+  tr: TranslateFn = defaultTr
+): CalcResult {
   const cur = String(rawInputs.currency || 'USD');
 
   switch (slug) {
@@ -180,7 +191,7 @@ export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unkn
         totalContrib += yearContrib;
         const cumInterest = Math.max(0, bal - totalContrib);
         rows.push([
-          `Year ${y}`,
+          tr('Year {n}', { n: y }),
           fmtMoney(bal, cur, 2),
           fmtMoney(totalContrib, cur, 2),
           fmtMoney(cumInterest, cur, 2),
@@ -193,7 +204,7 @@ export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unkn
       const mult = totalContrib > 0 ? (bal / totalContrib).toFixed(2) : '1.00';
       return {
         metrics: [
-          { id: 'futureValue', label: 'Final balance', value: fmtMoney(bal, cur), highlight: true, hint: `${mult}× what you put in` },
+          { id: 'futureValue', label: 'Final balance', value: fmtMoney(bal, cur), highlight: true, hint: tr('{mult}x what you put in', { mult }) },
           { id: 'totalPrincipal', label: 'Total contributed', value: fmtMoney(totalContrib, cur) },
           { id: 'totalInterest', label: 'Interest earned', value: fmtMoney(interestEarned, cur), highlight: true },
         ],
@@ -276,7 +287,7 @@ export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unkn
         monthsTaken = m;
         if (m <= 24 || m % 12 === 0 || bal <= 0.01) {
           rows.push([
-            `Month ${m}`,
+            tr('Month {n}', { n: m }),
             fmtMoney(payment, cur),
             fmtMoney(principalPaid, cur),
             fmtMoney(interest, cur),
@@ -295,8 +306,8 @@ export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unkn
           { id: 'totalInterest', label: 'Total Interest', value: fmtMoney(totalInt, cur), highlight: true },
           { id: 'totalPayable', label: 'Total Repayment', value: fmtMoney(totalPaid, cur) },
           extraMonthly > 0
-            ? { id: 'saved', label: 'Interest Saved', value: fmtMoney(interestSaved, cur), hint: `${totalMonths - monthsTaken} mo earlier` }
-            : { id: 'months', label: 'Payoff Duration', value: `${monthsTaken} mo` },
+            ? { id: 'saved', label: 'Interest Saved', value: fmtMoney(interestSaved, cur), hint: tr('{n} mo earlier', { n: totalMonths - monthsTaken }) }
+            : { id: 'months', label: 'Payoff Duration', value: tr('{n} mo', { n: monthsTaken }) },
         ],
         ratio: {
           title: 'Principal vs Total Interest',
@@ -348,7 +359,7 @@ export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unkn
           bal = Math.max(0, bal - (pay - int));
         }
         totalInt += yInt;
-        rows.push([`Year ${y}`, fmtMoney(yPrin, cur, 0), fmtMoney(yInt, cur, 0), fmtMoney(bal, cur, 0)]);
+        rows.push([tr('Year {n}', { n: y }), fmtMoney(yPrin, cur, 0), fmtMoney(yInt, cur, 0), fmtMoney(bal, cur, 0)]);
         bars.push({ label: String(y), base: yPrin, gain: yInt });
       }
 
@@ -356,7 +367,7 @@ export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unkn
       const pPct = totalLoanCost > 0 ? (principal / totalLoanCost) * 100 : 100;
       return {
         metrics: [
-          { id: 'totalMonthly', label: 'Total monthly (PITI)', value: fmtMoney(totalMonthly, cur), highlight: true, hint: `P&I ${fmtMoney(monthlyPI, cur)} + Escrow ${fmtMoney(monthlyTaxIns, cur)}` },
+          { id: 'totalMonthly', label: 'Total monthly (PITI)', value: fmtMoney(totalMonthly, cur), highlight: true, hint: tr('P&I {pi} + Escrow {esc}', { pi: fmtMoney(monthlyPI, cur), esc: fmtMoney(monthlyTaxIns, cur) }) },
           { id: 'loanAmount', label: 'Loan principal', value: fmtMoney(principal, cur) },
           { id: 'totalInterest', label: 'Lifetime interest', value: fmtMoney(totalInt, cur) },
           { id: 'downAmount', label: 'Down payment', value: fmtMoney(downAmt, cur) },
@@ -400,7 +411,7 @@ export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unkn
           invested += currentMonthly;
         }
         const yGain = Math.max(0, bal - invested);
-        rows.push([`Year ${y}`, fmtMoney(bal, cur, 0), fmtMoney(invested, cur, 0), fmtMoney(yGain, cur, 0)]);
+        rows.push([tr('Year {n}', { n: y }), fmtMoney(bal, cur, 0), fmtMoney(invested, cur, 0), fmtMoney(yGain, cur, 0)]);
         bars.push({ label: String(y), base: invested, gain: yGain });
         currentMonthly = currentMonthly * (1 + stepUp);
       }
@@ -409,7 +420,7 @@ export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unkn
 
       return {
         metrics: [
-          { id: 'maturityValue', label: 'Estimated value', value: fmtMoney(bal, cur), highlight: true, hint: `${invested > 0 ? (bal / invested).toFixed(2) : '1.00'}× total invested` },
+          { id: 'maturityValue', label: 'Estimated value', value: fmtMoney(bal, cur), highlight: true, hint: tr('{mult}x total invested', { mult: invested > 0 ? (bal / invested).toFixed(2) : '1.00' }) },
           { id: 'investedAmount', label: 'Total invested', value: fmtMoney(invested, cur) },
           { id: 'wealthGained', label: 'Estimated returns', value: fmtMoney(gain, cur), highlight: true },
         ],
@@ -444,7 +455,7 @@ export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unkn
       const wholeYrs = Math.min(30, Math.max(1, Math.ceil(years)));
       for (let y = 1; y <= wholeYrs; y++) {
         const val = begin * Math.pow(1 + cagr / 100, y);
-        rows.push([`Year ${y}`, fmtMoney(val, cur), fmtPct((val / begin - 1) * 100, 1)]);
+        rows.push([tr('Year {n}', { n: y }), fmtMoney(val, cur), fmtPct((val / begin - 1) * 100, 1)]);
       }
       return {
         metrics: [
@@ -469,7 +480,7 @@ export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unkn
       for (let y = 1; y <= years; y++) {
         const fc = amount * Math.pow(1 + infRate, y);
         const pp = amount / Math.pow(1 + infRate, y);
-        rows.push([`Year ${y}`, fmtMoney(fc, cur, 0), fmtMoney(pp, cur, 0)]);
+        rows.push([tr('Year {n}', { n: y }), fmtMoney(fc, cur, 0), fmtMoney(pp, cur, 0)]);
       }
       return {
         metrics: [
@@ -496,17 +507,17 @@ export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unkn
           {
             id: 'r72',
             label: mode === 'rateToYears' ? 'Years to Double (Rule of 72)' : 'Rate Needed (Rule of 72)',
-            value: mode === 'rateToYears' ? `${r72.toFixed(2)} yrs` : fmtPct(r72, 2),
+            value: mode === 'rateToYears' ? tr('{n} yrs', { n: r72.toFixed(2) }) : fmtPct(r72, 2),
             highlight: true,
           },
           {
             id: 'exact',
             label: mode === 'rateToYears' ? 'Exact Compounding Time' : 'Exact Annual Rate',
-            value: mode === 'rateToYears' ? `${exact.toFixed(2)} yrs` : fmtPct(exact, 2),
+            value: mode === 'rateToYears' ? tr('{n} yrs', { n: exact.toFixed(2) }) : fmtPct(exact, 2),
             highlight: true,
           },
-          { id: 'quadruple', label: '4x Milestone', value: mode === 'rateToYears' ? `${(exact * 2).toFixed(1)} yrs` : fmtPct(exact, 2) },
-          { id: 'octuple', label: '8x Milestone', value: mode === 'rateToYears' ? `${(exact * 3).toFixed(1)} yrs` : fmtPct(exact, 2) },
+          { id: 'quadruple', label: '4x Milestone', value: mode === 'rateToYears' ? tr('{n} yrs', { n: (exact * 2).toFixed(1) }) : fmtPct(exact, 2) },
+          { id: 'octuple', label: '8x Milestone', value: mode === 'rateToYears' ? tr('{n} yrs', { n: (exact * 3).toFixed(1) }) : fmtPct(exact, 2) },
         ],
       };
     }
@@ -580,10 +591,10 @@ export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unkn
       const targetUnits = cm > 0 ? Math.ceil((fixed + targetProfit) / cm) : 0;
       return {
         metrics: [
-          { id: 'beUnits', label: 'Break-Even Units', value: cm > 0 ? `${beUnits.toLocaleString('en-US')} units` : 'N/A (Price <= Cost)', highlight: true },
+          { id: 'beUnits', label: 'Break-Even Units', value: cm > 0 ? tr('{n} units', { n: beUnits.toLocaleString('en-US') }) : tr('N/A (Price <= Cost)'), highlight: true },
           { id: 'beRevenue', label: 'Break-Even Revenue', value: cm > 0 ? fmtMoney(beRevenue, cur) : 'N/A', highlight: true },
-          { id: 'contribMargin', label: 'Contribution / Unit', value: fmtMoney(cm, cur), hint: `${fmtPct(cmRatio, 1)} margin` },
-          { id: 'targetUnits', label: targetProfit > 0 ? 'Units for Target Profit' : 'CM Ratio', value: targetProfit > 0 ? `${targetUnits.toLocaleString('en-US')} units` : fmtPct(cmRatio, 1) },
+          { id: 'contribMargin', label: 'Contribution / Unit', value: fmtMoney(cm, cur), hint: tr('{pct} margin', { pct: fmtPct(cmRatio, 1) }) },
+          { id: 'targetUnits', label: targetProfit > 0 ? 'Units for Target Profit' : 'CM Ratio', value: targetProfit > 0 ? tr('{n} units', { n: targetUnits.toLocaleString('en-US') }) : fmtPct(cmRatio, 1) },
         ],
       };
     }
@@ -597,13 +608,13 @@ export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unkn
       const rows: (string | number)[][] = [];
       for (let m = 1; m <= months; m++) {
         cumulative += curMrr;
-        rows.push([`Month ${m}`, fmtMoney(curMrr, cur, 0), fmtMoney(curMrr * 12, cur, 0), fmtMoney(cumulative, cur, 0)]);
+        rows.push([tr('Month {n}', { n: m }), fmtMoney(curMrr, cur, 0), fmtMoney(curMrr * 12, cur, 0), fmtMoney(cumulative, cur, 0)]);
         curMrr = Math.max(0, curMrr * (1 + growth));
       }
       const endingMrr = startMrr * Math.pow(1 + growth, Math.max(0, months - 1));
       return {
         metrics: [
-          { id: 'endingMrr', label: `Month ${months} MRR`, value: fmtMoney(endingMrr, cur), highlight: true },
+          { id: 'endingMrr', label: tr('Month {n} MRR', { n: months }), value: fmtMoney(endingMrr, cur), highlight: true },
           { id: 'endingArr', label: 'Projected Annual Run-Rate', value: fmtMoney(endingMrr * 12, cur), highlight: true },
           { id: 'cumRevenue', label: 'Cumulative Period Revenue', value: fmtMoney(cumulative, cur) },
           { id: 'totalGrowth', label: 'Total MRR Change', value: fmtPct(startMrr > 0 ? ((endingMrr / startMrr) - 1) * 100 : 0, 1) },
@@ -659,7 +670,7 @@ export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unkn
           { id: 'hourlyRate', label: 'Required Hourly Rate', value: fmtMoney(hourly, cur), highlight: true },
           { id: 'dayRate', label: 'Equivalent Day Rate', value: fmtMoney(daily, cur), highlight: true },
           { id: 'weeklyRate', label: 'Weekly Billing Target', value: fmtMoney(weekly, cur) },
-          { id: 'grossNeeded', label: 'Annual Gross Revenue Target', value: fmtMoney(preTaxGrossNeeded, cur), hint: `${billableHours} billable hrs/yr` },
+          { id: 'grossNeeded', label: 'Annual Gross Revenue Target', value: fmtMoney(preTaxGrossNeeded, cur), hint: tr('{n} billable hrs/yr', { n: billableHours }) },
         ],
       };
     }
@@ -805,14 +816,14 @@ export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unkn
       const uB = pB / qB;
       const uA100 = uA * 100;
       const uB100 = uB * 100;
-      const cheaper = Math.abs(uA - uB) < 1e-9 ? 'Tie' : uA < uB ? 'Option A is Cheaper' : 'Option B is Cheaper';
+      const cheaper = Math.abs(uA - uB) < 1e-9 ? tr('Tie') : uA < uB ? tr('Option A is Cheaper') : tr('Option B is Cheaper');
       const savingsPct = Math.max(uA, uB) > 0 ? ((Math.max(uA, uB) - Math.min(uA, uB)) / Math.max(uA, uB)) * 100 : 0;
       return {
         metrics: [
           { id: 'winner', label: 'Best Value', value: cheaper, highlight: true },
           { id: 'savings', label: 'Unit Savings', value: fmtPct(savingsPct, 1), highlight: true },
-          { id: 'unitA', label: `Option A per 100 ${unitLabel}`, value: fmtMoney(uA100, cur, 3) },
-          { id: 'unitB', label: `Option B per 100 ${unitLabel}`, value: fmtMoney(uB100, cur, 3) },
+          { id: 'unitA', label: tr('Option A per 100 {unit}', { unit: tr(unitLabel) }), value: fmtMoney(uA100, cur, 3) },
+          { id: 'unitB', label: tr('Option B per 100 {unit}', { unit: tr(unitLabel) }), value: fmtMoney(uB100, cur, 3) },
         ],
       };
     }
@@ -844,7 +855,7 @@ export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unkn
       const d1 = new Date(startStr + 'T00:00:00');
       const d2 = new Date(endStr + 'T00:00:00');
       if (Number.isNaN(d1.getTime()) || Number.isNaN(d2.getTime())) {
-        return { metrics: [{ id: 'error', label: 'Status', value: 'Enter valid dates', highlight: true }] };
+        return { metrics: [{ id: 'error', label: 'Status', value: tr('Enter valid dates'), highlight: true }] };
       }
       const start = d1 <= d2 ? d1 : d2;
       const end = d1 <= d2 ? d2 : d1;
@@ -863,9 +874,9 @@ export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unkn
       const netBusinessDays = Math.max(0, weekdays - holidaysCount);
       return {
         metrics: [
-          { id: 'businessDays', label: 'Net Working Days', value: `${netBusinessDays} days`, highlight: true },
-          { id: 'calendarDays', label: 'Total Calendar Days', value: `${totalDays} days` },
-          { id: 'weekendDays', label: 'Weekend Days', value: `${weekends} days` },
+          { id: 'businessDays', label: 'Net Working Days', value: tr('{n} days', { n: netBusinessDays }), highlight: true },
+          { id: 'calendarDays', label: 'Total Calendar Days', value: tr('{n} days', { n: totalDays }) },
+          { id: 'weekendDays', label: 'Weekend Days', value: tr('{n} days', { n: weekends }) },
           { id: 'weeks', label: 'Equivalent Work Weeks', value: fmtNum(netBusinessDays / 5, 1) },
         ],
       };
@@ -889,7 +900,7 @@ export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unkn
           { id: 'zakatDue', label: 'Total Zakat Due (2.5%)', value: fmtMoney(zakatDue, cur), highlight: true },
           { id: 'netWealth', label: 'Net Zakatable Wealth', value: fmtMoney(netZakatable, cur), highlight: true },
           { id: 'grossWealth', label: 'Total Zakatable Assets', value: fmtMoney(grossWealth, cur) },
-          { id: 'nisabStatus', label: 'Nisab Status', value: eligible ? 'Eligible (Above Nisab)' : 'Below Nisab (Exempt)' },
+          { id: 'nisabStatus', label: 'Nisab Status', value: eligible ? tr('Eligible (Above Nisab)') : tr('Below Nisab (Exempt)') },
         ],
       };
     }
@@ -901,7 +912,7 @@ export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unkn
       return {
         metrics: [
           { id: 'formatted', label: 'Numeric Value', value: fmtMoney(amt, cur), highlight: true },
-          { id: 'system', label: 'Numbering Format', value: system === 'indian' ? 'Indian (Lakh / Crore)' : 'International (Million / Billion)' },
+          { id: 'system', label: 'Numbering Format', value: system === 'indian' ? tr('Indian (Lakh / Crore)') : tr('International (Million / Billion)') },
         ],
         textOutput: `${chequeWords}\n(${plainWords})`,
       };

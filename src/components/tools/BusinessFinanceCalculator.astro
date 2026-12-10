@@ -11,6 +11,7 @@ interface Props {
 const { tool, canonicalHref } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
+const localName = t(`biz.${tool.slug}.name`) !== `biz.${tool.slug}.name` ? t(`biz.${tool.slug}.name`) : tool.name;
 const inputs = tool.inputs || [];
 ---
 
@@ -31,7 +32,7 @@ const inputs = tool.inputs || [];
               type="button"
               id="biz-pin-btn"
               data-pin-href={canonicalHref}
-              data-pin-name={tool.name}
+              data-pin-name={localName}
               data-pin-country={t('common.tools')}
               data-pin-unpinned={t('wb.pin_tool')}
               data-pin-pinned={t('wb.pinned')}
@@ -58,21 +59,23 @@ const inputs = tool.inputs || [];
               </label>
               <select id="biz-in-currency" data-field="currency" class="form-input text-sm py-2">
                 {Object.entries(CURRENCIES).map(([code, meta]) => (
-                  <option value={code}>{code} ({meta.symbol.trim()}) — {meta.name}</option>
+                  <option value={code}>{code} ({meta.symbol.trim()}) — {t(`cur.${meta.name}`)}</option>
                 ))}
               </select>
             </div>
           )}
 
-          {inputs.map((inp) => (
+          {inputs.map((inp) => {
+            const locInpLabel = t(inp.label);
+            return (
             <div>
               <label for={`biz-in-${inp.id}`} class="block text-xs font-medium text-ink dark:text-on-primary mb-1">
-                {inp.label}
+                {locInpLabel}
               </label>
               {inp.type === 'select' ? (
                 <select id={`biz-in-${inp.id}`} data-field={inp.id} class="form-input text-sm py-2">
                   {(inp.options || []).map((opt) => (
-                    <option value={opt.value} selected={String(inp.defaultValue) === String(opt.value)}>{opt.label}</option>
+                    <option value={opt.value} selected={String(inp.defaultValue) === String(opt.value)}>{t(opt.label)}</option>
                   ))}
                 </select>
               ) : inp.type === 'date' ? (
@@ -91,7 +94,7 @@ const inputs = tool.inputs || [];
                     data-step-dir="-1"
                     data-step-val={inp.step ?? 1}
                     class="px-2.5 text-sm font-semibold text-muted hover:bg-canvas-soft hover:text-ink dark:hover:text-on-primary transition cursor-pointer select-none"
-                    aria-label={`Decrease ${inp.label}`}
+                    aria-label={t('biz_ui.decrease_label', { label: locInpLabel })}
                   >
                     −
                   </button>
@@ -114,14 +117,15 @@ const inputs = tool.inputs || [];
                     data-step-dir="1"
                     data-step-val={inp.step ?? 1}
                     class="px-2.5 text-sm font-semibold text-muted hover:bg-canvas-soft hover:text-ink dark:hover:text-on-primary transition cursor-pointer select-none"
-                    aria-label={`Increase ${inp.label}`}
+                    aria-label={t('biz_ui.increase_label', { label: locInpLabel })}
                   >
                     +
                   </button>
                 </div>
               )}
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
@@ -165,7 +169,7 @@ const inputs = tool.inputs || [];
       <!-- Clean Two-Tone Ratio Bar (shown when no bar chart & ratio exists) -->
       <div id="biz-ratio-card" class="hidden rounded-xl border border-hairline bg-surface p-4 dark:border-overlay-lighter shadow-xs">
         <div class="flex items-center justify-between text-xs font-semibold mb-2">
-          <span id="biz-ratio-title" class="text-ink dark:text-on-primary">Breakdown</span>
+          <span id="biz-ratio-title" class="text-ink dark:text-on-primary">{t('biz_ui.breakdown')}</span>
           <span id="biz-ratio-badge" class="text-[11px] font-semibold text-muted tabular-nums"></span>
         </div>
         <div class="h-2.5 w-full rounded-full bg-canvas-soft dark:bg-canvas overflow-hidden flex">
@@ -181,10 +185,10 @@ const inputs = tool.inputs || [];
       <!-- Stacked Bar Chart (JellyKit Growth Visual) -->
       <div id="biz-chart-card" class="hidden rounded-xl border border-hairline bg-surface p-4 sm:p-5 dark:border-overlay-lighter shadow-xs">
         <div class="flex items-center justify-between gap-2 mb-3">
-          <span id="biz-chart-title" class="text-xs font-semibold text-ink dark:text-on-primary">Growth</span>
+          <span id="biz-chart-title" class="text-xs font-semibold text-ink dark:text-on-primary">{t('Growth')}</span>
           <div class="flex items-center gap-3 text-[11px] text-muted">
-            <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-xs bg-[#1c1917] dark:bg-stone-300"></span><span id="biz-chart-l1">Contributions</span></span>
-            <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-xs bg-[#e6b984]"></span><span id="biz-chart-l2">Interest</span></span>
+            <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-xs bg-[#1c1917] dark:bg-stone-300"></span><span id="biz-chart-l1">{t('Contributions')}</span></span>
+            <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-xs bg-[#e6b984]"></span><span id="biz-chart-l2">{t('Interest')}</span></span>
           </div>
         </div>
         <div id="biz-chart-bars" class="h-36 flex items-end gap-1 pt-2 border-b border-hairline dark:border-overlay-light"></div>
@@ -195,10 +199,10 @@ const inputs = tool.inputs || [];
   <!-- FULL-WIDTH INLINE SCHEDULE LEDGER TABLE (directly visible, no hidden tab) -->
   <div id="biz-schedule-card" class="hidden rounded-xl border border-hairline bg-surface shadow-xs overflow-hidden dark:border-overlay-lighter">
     <div class="no-print flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-hairline dark:border-overlay-light bg-canvas-soft/60 dark:bg-canvas">
-      <span class="text-xs font-semibold text-ink dark:text-on-primary">Breakdown Schedule</span>
+      <span class="text-xs font-semibold text-ink dark:text-on-primary">{t('biz_ui.breakdown_schedule')}</span>
       <div class="flex items-center gap-2">
-        <button type="button" id="biz-csv-btn" class="wb-action-pill cursor-pointer">Export CSV</button>
-        <button type="button" id="biz-xlsx-btn" class="wb-action-pill cursor-pointer">Export .XLSX</button>
+        <button type="button" id="biz-csv-btn" class="wb-action-pill cursor-pointer">{t('biz_ui.export_csv')}</button>
+        <button type="button" id="biz-xlsx-btn" class="wb-action-pill cursor-pointer">{t('biz_ui.export_xlsx')}</button>
         <button type="button" id="biz-print-btn" class="wb-action-pill cursor-pointer">{t('wb.print')}</button>
       </div>
     </div>
@@ -263,11 +267,18 @@ const inputs = tool.inputs || [];
       return obj;
     }
 
+    function tr(key: string, vars?: Record<string, string | number>): string {
+      const fn = (window as unknown as { finsivaT?: (k: string, v?: Record<string, string | number>) => string }).finsivaT;
+      if (typeof fn === 'function') return fn(key, vars);
+      if (!vars) return key;
+      return key.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : `{${k}}`));
+    }
+
     function makeCopyBtn(textToCopy: string) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'no-print text-muted hover:text-ink dark:hover:text-on-primary p-1 rounded cursor-pointer transition';
-      btn.title = 'Copy value';
+      btn.title = tr('wb.copy');
       btn.innerHTML = `<svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>`;
       btn.addEventListener('click', () => {
         navigator.clipboard?.writeText(textToCopy).catch(() => {});
@@ -278,11 +289,12 @@ const inputs = tool.inputs || [];
     }
 
     function render() {
-      const res = evaluateFinanceTool(slug, collectInputs());
+      const res = evaluateFinanceTool(slug, collectInputs(), tr);
       const [hero, ...rest] = res.metrics;
 
       if (hero && heroLbl && heroVal && heroSub) {
-        heroLbl.textContent = hero.label;
+        const locHeroLbl = tr(hero.label);
+        heroLbl.textContent = locHeroLbl;
         heroVal.textContent = hero.value;
         if (hero.hint) {
           heroSub.textContent = hero.hint;
@@ -290,7 +302,7 @@ const inputs = tool.inputs || [];
         } else {
           heroSub.classList.add('hidden');
         }
-        if (statusSummary) statusSummary.textContent = `${hero.label}: ${hero.value}`;
+        if (statusSummary) statusSummary.textContent = `${locHeroLbl}: ${hero.value}`;
       }
 
       if (textBox && textOut) {
@@ -312,7 +324,7 @@ const inputs = tool.inputs || [];
           topRow.className = 'flex items-center justify-between gap-2';
           const lbl = document.createElement('span');
           lbl.className = 'text-xs font-medium text-muted truncate';
-          lbl.textContent = m.label;
+          lbl.textContent = tr(m.label);
           topRow.appendChild(lbl);
           topRow.appendChild(makeCopyBtn(m.value));
           const val = document.createElement('p');
@@ -337,16 +349,18 @@ const inputs = tool.inputs || [];
         const cTitle = document.getElementById('biz-chart-title');
         const cl1 = document.getElementById('biz-chart-l1');
         const cl2 = document.getElementById('biz-chart-l2');
-        if (cTitle) cTitle.textContent = res.chartSeries.title;
-        if (cl1) cl1.textContent = res.chartSeries.baseLabel;
-        if (cl2) cl2.textContent = res.chartSeries.gainLabel;
+        const baseLbl = tr(res.chartSeries.baseLabel);
+        const gainLbl = tr(res.chartSeries.gainLabel);
+        if (cTitle) cTitle.textContent = tr(res.chartSeries.title);
+        if (cl1) cl1.textContent = baseLbl;
+        if (cl2) cl2.textContent = gainLbl;
 
         const maxTotal = Math.max(1, ...res.chartSeries.bars.map((b) => b.base + b.gain));
         chartBars.innerHTML = '';
         res.chartSeries.bars.forEach((b) => {
           const col = document.createElement('div');
           col.className = 'flex-1 h-full flex flex-col justify-end group min-w-[4px]';
-          col.title = `${b.label}: ${Math.round(b.base + b.gain).toLocaleString()} (${res.chartSeries?.baseLabel}: ${Math.round(b.base).toLocaleString()}, ${res.chartSeries?.gainLabel}: ${Math.round(b.gain).toLocaleString()})`;
+          col.title = `${b.label}: ${Math.round(b.base + b.gain).toLocaleString()} (${baseLbl}: ${Math.round(b.base).toLocaleString()}, ${gainLbl}: ${Math.round(b.gain).toLocaleString()})`;
           const gainPct = ((b.gain / maxTotal) * 100).toFixed(2);
           const basePct = ((b.base / maxTotal) * 100).toFixed(2);
           const gBar = document.createElement('div');
@@ -371,20 +385,20 @@ const inputs = tool.inputs || [];
           const vp = document.getElementById('biz-val-p');
           const ls = document.getElementById('biz-lbl-s');
           const vs = document.getElementById('biz-val-s');
-          if (tEl) tEl.textContent = res.ratio.title;
+          if (tEl) tEl.textContent = tr(res.ratio.title);
           if (bEl) bEl.textContent = `${res.ratio.primaryPct.toFixed(1)}% / ${res.ratio.secondaryPct.toFixed(1)}%`;
           if (bp) bp.style.width = `${Math.max(0, Math.min(100, res.ratio.primaryPct))}%`;
           if (bs) bs.style.width = `${Math.max(0, Math.min(100, res.ratio.secondaryPct))}%`;
-          if (lp) lp.textContent = res.ratio.primaryLabel;
+          if (lp) lp.textContent = tr(res.ratio.primaryLabel);
           if (vp) vp.textContent = res.ratio.primaryValue;
-          if (ls) ls.textContent = res.ratio.secondaryLabel;
+          if (ls) ls.textContent = tr(res.ratio.secondaryLabel);
           if (vs) vs.textContent = res.ratio.secondaryValue;
         } else {
           ratioCard?.classList.add('hidden');
         }
       }
 
-      latestHeaders = res.scheduleHeaders || [];
+      latestHeaders = (res.scheduleHeaders || []).map((h) => tr(h));
       latestRows = res.scheduleRows || [];
       if (schedCard && schedHead && schedBody && latestHeaders.length > 0 && latestRows.length > 0) {
         schedCard.classList.remove('hidden');
