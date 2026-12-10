@@ -76,9 +76,30 @@ const t = useTranslations(lang);
     if (!dlg || !okBtn) return;
 
     var voteStatus = '';
+    var pendingSync = '';
     try {
       voteStatus = localStorage.getItem('finsiva_site_voted') || '';
+      pendingSync = localStorage.getItem('finsiva_site_vote_pending') || '';
     } catch (e) {}
+    if (voteStatus === 'liked' && pendingSync === '1') {
+      fetch('/api/likes/?_=' + Date.now(), {
+        method: 'POST',
+        cache: 'no-store',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json' },
+      })
+        .then(function(res) { return res.ok ? res.json() : null; })
+        .then(function(data) {
+          if (data && data.persistent && typeof data.likes === 'number') {
+            try {
+              localStorage.removeItem('finsiva_site_vote_pending');
+              localStorage.setItem('finsiva_site_likes_cached', String(data.likes));
+            } catch (e) {}
+            window.dispatchEvent(new CustomEvent('finsiva:likes-updated', { detail: { likes: data.likes } }));
+          }
+        })
+        .catch(function() {});
+    }
     if (voteStatus) return;
 
     function openPopup() {
@@ -110,16 +131,27 @@ const t = useTranslations(lang);
     okBtn.addEventListener('click', function() {
       clearTimeout(timer);
       okBtn.disabled = true;
-      try { localStorage.setItem('finsiva_site_voted', 'liked'); } catch (e) {}
+      try {
+        localStorage.setItem('finsiva_site_voted', 'liked');
+        localStorage.setItem('finsiva_site_vote_pending', '1');
+      } catch (e) {}
 
-      fetch('/api/likes/', { method: 'POST', headers: { 'Content-Type': 'application/json' } })
+      fetch('/api/likes/?_=' + Date.now(), {
+        method: 'POST',
+        cache: 'no-store',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json' },
+      })
         .then(function(res) {
           if (!res.ok) throw new Error('API unavailable');
           return res.json();
         })
         .then(function(data) {
           var nextCount = typeof data.likes === 'number' ? data.likes : 1;
-          try { localStorage.setItem('finsiva_site_likes_cached', String(nextCount)); } catch (e) {}
+          try {
+            if (data.persistent) localStorage.removeItem('finsiva_site_vote_pending');
+            localStorage.setItem('finsiva_site_likes_cached', String(nextCount));
+          } catch (e) {}
           window.dispatchEvent(new CustomEvent('finsiva:likes-updated', { detail: { likes: nextCount } }));
           if (statusEl) {
             statusEl.textContent = thanksText + ' (' + nextCount.toLocaleString() + ')';
