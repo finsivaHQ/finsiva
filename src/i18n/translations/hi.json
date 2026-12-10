@@ -506,5 +506,8 @@
   "sidebar.cat_biz_finance": "मार्जिन और व्यापार KPI",
   "sidebar.cat_loans": "ऋण, SIP व चक्रवृद्धि",
   "sidebar.cat_accounting": "बैंक स्टेटमेंट व अकाउंटिंग",
-  "tools.business_suite": "वैश्विक वित्त और व्यापार सूट"
+  "tools.business_suite": "वैश्विक वित्त और व्यापार सूट",
+  "calculator.input_heading": "इनपुट मान",
+  "calculator.no_inputs": "गणना के लिए ऊपर मान दर्ज करें।",
+  "calculator.error": "कृपया मान्य संख्यात्मक मान दर्ज करें।"
 }

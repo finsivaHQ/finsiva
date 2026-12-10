@@ -69,16 +69,36 @@ const today = new Date().toISOString().slice(0, 10);
         <label for="doc-extra" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">{cfg.extraFieldLabel || 'Reference'}</label>
         <input id="doc-extra" type="text" value={cfg.extraFieldDefault || ''} class="form-input text-sm py-1.5" />
       </div>
+      <div>
+        <label for="doc-stamp" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">Status Stamp</label>
+        <select id="doc-stamp" class="form-input text-sm py-1.5">
+          <option value="">None</option>
+          <option value="PAID" selected={Boolean(cfg.badgeText?.includes('PAID'))}>PAID</option>
+          <option value="DUE">PAYMENT DUE</option>
+          <option value="DRAFT">DRAFT</option>
+          <option value="CREDIT MEMO" selected={Boolean(cfg.badgeText?.includes('CREDIT'))}>CREDIT MEMO</option>
+          <option value="VOID">VOID</option>
+        </select>
+      </div>
+      <div>
+        <label for="doc-accent" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">Highlight Accent</label>
+        <select id="doc-accent" class="form-input text-sm py-1.5">
+          <option value="#FFD84D" selected>Amber Gold</option>
+          <option value="#1C1917">Classic Charcoal</option>
+          <option value="#0F766E">Emerald Slate</option>
+          <option value="#1D4ED8">Royal Navy</option>
+        </select>
+      </div>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <div>
         <label for="doc-from" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">{cfg.partyFromLabel}</label>
-        <textarea id="doc-from" rows="3" class="form-input text-xs py-1.5">{cfg.defaultFromName}</textarea>
+        <textarea id="doc-from" rows="4" class="form-input text-xs py-2 leading-relaxed">{cfg.defaultFromName}</textarea>
       </div>
       <div>
         <label for="doc-to" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">{cfg.partyToLabel}</label>
-        <textarea id="doc-to" rows="3" class="form-input text-xs py-1.5">{cfg.defaultToName}</textarea>
+        <textarea id="doc-to" rows="4" class="form-input text-xs py-2 leading-relaxed">{cfg.defaultToName}</textarea>
       </div>
     </div>
 
@@ -146,11 +166,9 @@ const today = new Date().toISOString().slice(0, 10);
           <img id="pv-logo" src="" alt="" class="hidden h-12 w-auto object-contain rounded" />
           <div>
             <h2 class="text-2xl font-extrabold tracking-tight text-slate-900">{cfg.docTitle}</h2>
-            {cfg.badgeText && (
-              <span class="inline-block mt-1 rounded border border-emerald-600 bg-emerald-50 px-2 py-0.5 text-[10px] font-extrabold tracking-wider text-emerald-700">
-                {cfg.badgeText}
-              </span>
-            )}
+            <span id="pv-stamp" class="hidden inline-block mt-1 rounded border-2 border-slate-900 px-2 py-0.5 text-[10px] font-extrabold tracking-wider uppercase text-slate-900">
+              {cfg.badgeText || ''}
+            </span>
           </div>
         </div>
         <div class="text-right text-xs space-y-1">
@@ -320,8 +338,21 @@ const today = new Date().toISOString().slice(0, 10);
           if (discAmt > 0) html += `<div class="flex justify-between text-emerald-700"><span>Discount (${discPct}%):</span><span>-${fmtMoney(discAmt, cur)}</span></div>`;
           if (showTax && taxPct > 0) html += `<div class="flex justify-between text-slate-600"><span>Tax (${taxPct}%):</span><span>${fmtMoney(taxAmt, cur)}</span></div>`;
           if (shipping > 0) html += `<div class="flex justify-between text-slate-600"><span>Shipping:</span><span>${fmtMoney(shipping, cur)}</span></div>`;
-          html += `<div class="flex justify-between pt-2 mt-1 border-t border-slate-300 text-base font-extrabold text-slate-900"><span>Total:</span><span>${fmtMoney(grand, cur)}</span></div>`;
+          const accent = val('doc-accent') || '#FFD84D';
+          const isDarkBg = accent === '#1C1917' || accent === '#0F766E' || accent === '#1D4ED8';
+          html += `<div class="flex justify-between items-center mt-2 border-2 border-slate-900 px-3 py-2 text-base font-extrabold" style="background:${accent};color:${isDarkBg ? '#ffffff' : '#0f172a'}"><span>Total</span><span>${fmtMoney(grand, cur)}</span></div>`;
           pvTotals.innerHTML = html;
+        }
+      }
+
+      const stampEl = document.getElementById('pv-stamp');
+      if (stampEl) {
+        const s = val('doc-stamp');
+        if (s) {
+          stampEl.textContent = s;
+          stampEl.classList.remove('hidden');
+        } else {
+          stampEl.classList.add('hidden');
         }
       }
     }
@@ -399,7 +430,7 @@ const today = new Date().toISOString().slice(0, 10);
       renderPreview();
     });
 
-    ['doc-num', 'doc-date', 'doc-currency', 'doc-extra', 'doc-from', 'doc-to', 'doc-tax-pct', 'doc-discount-pct', 'doc-shipping', 'doc-notes'].forEach((id) => {
+    ['doc-num', 'doc-date', 'doc-currency', 'doc-extra', 'doc-stamp', 'doc-accent', 'doc-from', 'doc-to', 'doc-tax-pct', 'doc-discount-pct', 'doc-shipping', 'doc-notes'].forEach((id) => {
       const el = document.getElementById(id);
       el?.addEventListener('input', renderPreview);
       el?.addEventListener('change', renderPreview);

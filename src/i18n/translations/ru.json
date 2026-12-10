@@ -506,5 +506,8 @@
   "sidebar.cat_biz_finance": "Маржа и показатели",
   "sidebar.cat_loans": "Кредиты и сложный процент",
   "sidebar.cat_accounting": "Выписки и бухгалтерия",
-  "tools.business_suite": "Финансовые и бизнес-инструменты"
+  "tools.business_suite": "Финансовые и бизнес-инструменты",
+  "calculator.input_heading": "Входные данные",
+  "calculator.no_inputs": "Введите значения выше для расчёта.",
+  "calculator.error": "Пожалуйста, введите корректные числовые значения."
 }

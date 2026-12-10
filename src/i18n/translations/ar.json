@@ -506,5 +506,8 @@
   "sidebar.cat_biz_finance": "الهوامش ومؤشرات الأعمال",
   "sidebar.cat_loans": "القروض والفائدة المركبة",
   "sidebar.cat_accounting": "كشوف الحساب والمحاسبة",
-  "tools.business_suite": "مجموعة المال والأعمال العالمية"
+  "tools.business_suite": "مجموعة المال والأعمال العالمية",
+  "calculator.input_heading": "المدخلات",
+  "calculator.no_inputs": "أدخل القيم أعلاه للحساب.",
+  "calculator.error": "يرجى إدخال قيم رقمية صالحة."
 }

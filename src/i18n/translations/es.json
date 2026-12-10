@@ -506,5 +506,8 @@
   "sidebar.cat_biz_finance": "Márgenes y Finanzas",
   "sidebar.cat_loans": "Préstamos e Interés Compuesto",
   "sidebar.cat_accounting": "Extractos y Contabilidad",
-  "tools.business_suite": "Suite Global de Finanzas y Negocios"
+  "tools.business_suite": "Suite Global de Finanzas y Negocios",
+  "calculator.input_heading": "Datos de Entrada",
+  "calculator.no_inputs": "Ingresa valores arriba para calcular.",
+  "calculator.error": "Por favor ingresa valores numéricos válidos."
 }

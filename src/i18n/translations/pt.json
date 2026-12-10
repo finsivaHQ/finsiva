@@ -506,5 +506,8 @@
   "sidebar.cat_biz_finance": "Margens e KPIs",
   "sidebar.cat_loans": "Empréstimos e Juros Compostos",
   "sidebar.cat_accounting": "Extratos e Contabilidade",
-  "tools.business_suite": "Suíte Global de Finanças e Negócios"
+  "tools.business_suite": "Suíte Global de Finanças e Negócios",
+  "calculator.input_heading": "Entradas",
+  "calculator.no_inputs": "Insira os valores acima para calcular.",
+  "calculator.error": "Insira valores numéricos válidos."
 }

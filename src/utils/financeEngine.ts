@@ -20,6 +20,12 @@ export interface CalcResult {
   };
   scheduleHeaders?: string[];
   scheduleRows?: (string | number)[][];
+  chartSeries?: {
+    title: string;
+    baseLabel: string;
+    gainLabel: string;
+    bars: { label: string; base: number; gain: number }[];
+  };
   textOutput?: string;
 }
 
@@ -157,6 +163,7 @@ export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unkn
       let bal = p;
       let totalContrib = p;
       const rows: (string | number)[][] = [];
+      const bars: { label: string; base: number; gain: number }[] = [];
       const stepsPerYear = 12;
       const effectiveMonthly = Math.pow(1 + rate / compFreq, compFreq / 12) - 1;
       const monthlyContrib = (contrib * contribFreq) / 12;
@@ -171,22 +178,24 @@ export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unkn
           yearContrib += monthlyContrib;
         }
         totalContrib += yearContrib;
+        const cumInterest = Math.max(0, bal - totalContrib);
         rows.push([
           `Year ${y}`,
-          fmtMoney(totalContrib, cur, 0),
-          fmtMoney(bal - totalContrib, cur, 0),
-          fmtMoney(bal, cur, 0),
+          fmtMoney(bal, cur, 2),
+          fmtMoney(totalContrib, cur, 2),
+          fmtMoney(cumInterest, cur, 2),
         ]);
+        bars.push({ label: String(y), base: totalContrib, gain: cumInterest });
       }
 
       const interestEarned = Math.max(0, bal - totalContrib);
       const cPct = bal > 0 ? (totalContrib / bal) * 100 : 100;
+      const mult = totalContrib > 0 ? (bal / totalContrib).toFixed(2) : '1.00';
       return {
         metrics: [
-          { id: 'futureValue', label: 'Future Balance', value: fmtMoney(bal, cur), highlight: true },
-          { id: 'totalPrincipal', label: 'Total Contributions', value: fmtMoney(totalContrib, cur) },
-          { id: 'totalInterest', label: 'Compound Interest', value: fmtMoney(interestEarned, cur), highlight: true },
-          { id: 'growthMultiple', label: 'Growth Multiple', value: `${totalContrib > 0 ? (bal / totalContrib).toFixed(2) : '1.00'}x` },
+          { id: 'futureValue', label: 'Final balance', value: fmtMoney(bal, cur), highlight: true, hint: `${mult}× what you put in` },
+          { id: 'totalPrincipal', label: 'Total contributed', value: fmtMoney(totalContrib, cur) },
+          { id: 'totalInterest', label: 'Interest earned', value: fmtMoney(interestEarned, cur), highlight: true },
         ],
         ratio: {
           title: 'Principal vs Compound Interest',
@@ -197,7 +206,13 @@ export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unkn
           secondaryValue: fmtMoney(interestEarned, cur, 0),
           secondaryPct: 100 - cPct,
         },
-        scheduleHeaders: ['Year', 'Total Contributed', 'Cumulative Interest', 'Ending Balance'],
+        chartSeries: {
+          title: 'Growth',
+          baseLabel: 'Contributions',
+          gainLabel: 'Interest',
+          bars: bars.slice(0, 30),
+        },
+        scheduleHeaders: ['Year', 'Balance', 'Contributed', 'Interest'],
         scheduleRows: rows,
       };
     }
@@ -321,6 +336,7 @@ export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unkn
       let bal = principal;
       let totalInt = 0;
       const rows: (string | number)[][] = [];
+      const bars: { label: string; base: number; gain: number }[] = [];
       for (let y = 1; y <= years && bal > 0.01; y++) {
         let yPrin = 0;
         let yInt = 0;
@@ -333,18 +349,17 @@ export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unkn
         }
         totalInt += yInt;
         rows.push([`Year ${y}`, fmtMoney(yPrin, cur, 0), fmtMoney(yInt, cur, 0), fmtMoney(bal, cur, 0)]);
+        bars.push({ label: String(y), base: yPrin, gain: yInt });
       }
 
       const totalLoanCost = principal + totalInt;
       const pPct = totalLoanCost > 0 ? (principal / totalLoanCost) * 100 : 100;
       return {
         metrics: [
-          { id: 'totalMonthly', label: 'Total Monthly (PITI)', value: fmtMoney(totalMonthly, cur), highlight: true },
-          { id: 'monthlyPI', label: 'Principal & Interest', value: fmtMoney(monthlyPI, cur), highlight: true },
-          { id: 'downAmount', label: 'Down Payment', value: fmtMoney(downAmt, cur) },
-          { id: 'totalInterest', label: 'Total Loan Interest', value: fmtMoney(totalInt, cur) },
-          { id: 'escrow', label: 'Taxes, Ins, HOA & PMI', value: fmtMoney(monthlyTaxIns, cur) },
-          { id: 'loanAmount', label: 'Loan Principal', value: fmtMoney(principal, cur) },
+          { id: 'totalMonthly', label: 'Total monthly (PITI)', value: fmtMoney(totalMonthly, cur), highlight: true, hint: `P&I ${fmtMoney(monthlyPI, cur)} + Escrow ${fmtMoney(monthlyTaxIns, cur)}` },
+          { id: 'loanAmount', label: 'Loan principal', value: fmtMoney(principal, cur) },
+          { id: 'totalInterest', label: 'Lifetime interest', value: fmtMoney(totalInt, cur) },
+          { id: 'downAmount', label: 'Down payment', value: fmtMoney(downAmt, cur) },
         ],
         ratio: {
           title: 'Loan Principal vs Lifetime Interest',
@@ -354,6 +369,12 @@ export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unkn
           secondaryLabel: 'Interest',
           secondaryValue: fmtMoney(totalInt, cur, 0),
           secondaryPct: 100 - pPct,
+        },
+        chartSeries: {
+          title: 'Annual Principal vs Interest',
+          baseLabel: 'Principal',
+          gainLabel: 'Interest',
+          bars: bars.slice(0, 30),
         },
         scheduleHeaders: ['Year', 'Annual Principal', 'Annual Interest', 'Year-End Balance'],
         scheduleRows: rows,
@@ -371,13 +392,16 @@ export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unkn
       let invested = 0;
       let currentMonthly = monthly;
       const rows: (string | number)[][] = [];
+      const bars: { label: string; base: number; gain: number }[] = [];
 
       for (let y = 1; y <= years; y++) {
         for (let m = 0; m < 12; m++) {
           bal = (bal + currentMonthly) * (1 + mr);
           invested += currentMonthly;
         }
-        rows.push([`Year ${y}`, fmtMoney(currentMonthly, cur, 0), fmtMoney(invested, cur, 0), fmtMoney(bal, cur, 0)]);
+        const yGain = Math.max(0, bal - invested);
+        rows.push([`Year ${y}`, fmtMoney(bal, cur, 0), fmtMoney(invested, cur, 0), fmtMoney(yGain, cur, 0)]);
+        bars.push({ label: String(y), base: invested, gain: yGain });
         currentMonthly = currentMonthly * (1 + stepUp);
       }
       const gain = Math.max(0, bal - invested);
@@ -385,10 +409,9 @@ export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unkn
 
       return {
         metrics: [
-          { id: 'maturityValue', label: 'Estimated Value', value: fmtMoney(bal, cur), highlight: true },
-          { id: 'investedAmount', label: 'Total Invested', value: fmtMoney(invested, cur) },
-          { id: 'wealthGained', label: 'Wealth Gained', value: fmtMoney(gain, cur), highlight: true },
-          { id: 'returnMult', label: 'Total Gain %', value: fmtPct(invested > 0 ? (gain / invested) * 100 : 0, 1) },
+          { id: 'maturityValue', label: 'Estimated value', value: fmtMoney(bal, cur), highlight: true, hint: `${invested > 0 ? (bal / invested).toFixed(2) : '1.00'}× total invested` },
+          { id: 'investedAmount', label: 'Total invested', value: fmtMoney(invested, cur) },
+          { id: 'wealthGained', label: 'Estimated returns', value: fmtMoney(gain, cur), highlight: true },
         ],
         ratio: {
           title: 'Invested Capital vs Wealth Gain',
@@ -399,7 +422,13 @@ export function evaluateFinanceTool(slug: string, rawInputs: Record<string, unkn
           secondaryValue: fmtMoney(gain, cur, 0),
           secondaryPct: 100 - invPct,
         },
-        scheduleHeaders: ['Year', 'Monthly SIP', 'Total Invested', 'Portfolio Value'],
+        chartSeries: {
+          title: 'SIP Growth',
+          baseLabel: 'Invested',
+          gainLabel: 'Returns',
+          bars: bars.slice(0, 30),
+        },
+        scheduleHeaders: ['Year', 'Portfolio Value', 'Invested', 'Gain'],
         scheduleRows: rows,
       };
     }

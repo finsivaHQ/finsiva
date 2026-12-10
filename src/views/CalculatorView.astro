@@ -668,126 +668,115 @@ const calcWebAppSchema = {
           </div>
 
           <div id="result" class="flex-1 flex flex-col" role="region" aria-label={t("wb.live_tax_results")}>
-            <div class="no-print flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-hairline dark:border-overlay-light">
-              <div class="flex items-center gap-2 min-w-0">
-                <h2 class="text-sm font-bold text-ink dark:text-on-primary">{t("wb.live_tax_results")}</h2>
-                <span class="hidden sm:inline text-[11px] text-muted">{t("wb.auto_updated")}</span>
+            <div class="no-print wb-tablist flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 border-b border-hairline dark:border-overlay-light bg-canvas-soft/60 dark:bg-canvas">
+              <div class="flex items-center gap-1" role="tablist" aria-label={t("wb.live_tax_results")}>
+                <button
+                  type="button"
+                  id="wb-tab-summary"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="wb-panel-summary"
+                  tabindex="0"
+                  class="wb-tab wb-tab--active"
+                >
+                  {t("wb.tab_summary")}
+                </button>
+                <button
+                  type="button"
+                  id="wb-tab-analytics"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="wb-panel-analytics"
+                  tabindex="-1"
+                  class="wb-tab"
+                >
+                  {t("wb.visual_breakdown")}
+                </button>
+                <button
+                  type="button"
+                  id="wb-tab-tools"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="wb-panel-tools"
+                  tabindex="-1"
+                  class="wb-tab"
+                >
+                  {t("wb.tab_tools")}
+                </button>
               </div>
               <PayFrequencyToggle />
-            </div>
-
-            <div
-              class="no-print wb-tablist flex items-center gap-1 overflow-x-auto border-b border-hairline bg-canvas-soft px-3 pt-1.5 dark:border-overlay-light dark:bg-canvas"
-              role="tablist"
-              aria-label={t("wb.live_tax_results")}
-            >
-              <button
-                type="button"
-                id="wb-tab-summary"
-                role="tab"
-                aria-selected="true"
-                aria-controls="wb-panel-summary"
-                tabindex="0"
-                class="wb-tab wb-tab--active"
-              >
-                {t("wb.tab_summary")}
-              </button>
-              <button
-                type="button"
-                id="wb-tab-analytics"
-                role="tab"
-                aria-selected="false"
-                aria-controls="wb-panel-analytics"
-                tabindex="-1"
-                class="wb-tab"
-              >
-                {t("wb.tab_analytics")}
-              </button>
-              <button
-                type="button"
-                id="wb-tab-terms"
-                role="tab"
-                aria-selected="false"
-                aria-controls="wb-panel-terms"
-                tabindex="-1"
-                class="wb-tab"
-              >
-                {t("wb.tab_terms")}
-              </button>
-              <button
-                type="button"
-                id="wb-tab-tools"
-                role="tab"
-                aria-selected="false"
-                aria-controls="wb-panel-tools"
-                tabindex="-1"
-                class="wb-tab"
-              >
-                {t("wb.tab_tools")}
-              </button>
             </div>
 
             <div
               id="wb-panel-summary"
               role="tabpanel"
               aria-labelledby="wb-tab-summary"
-              class="flex-1 flex flex-col justify-between p-3.5 sm:p-4"
+              class="flex-1 flex flex-col justify-between p-4"
             >
-              <div class="space-y-3">
-                <div id="visual-breakdown-card" class="rounded-lg border border-hairline bg-canvas px-3 py-2 dark:border-overlay-light dark:bg-canvas">
-                  <div class="flex items-center justify-between text-[11px] font-bold mb-1.5">
+              <div class="space-y-3.5">
+                <!-- Warm Amber Primary Result Hero Card (JellyKit signature) -->
+                <div id="wb-tax-hero" class="rounded-xl border border-[#cfa068] bg-[#e6b984] text-[#1c1917] dark:border-[#b45309]/50 dark:bg-[#92400e]/30 dark:text-on-primary p-4 sm:p-5 shadow-xs relative">
+                  <button
+                    type="button"
+                    id="premium-copy-btn"
+                    class="no-print result-action-btn--copy absolute top-3.5 right-3.5 inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-[#1c1917]/75 hover:bg-black/10 dark:text-on-primary/80 dark:hover:bg-white/10 transition cursor-pointer"
+                    aria-label={t("wb.copy")}
+                  >
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    <span class="sr-only">{t("wb.copy")}</span>
+                  </button>
+                  <p id="wb-hero-label" class="text-xs font-medium opacity-80 pr-10">{t("wb.take_home")}</p>
+                  <p id="wb-hero-value" class="mt-1 text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums">—</p>
+                  <p id="wb-hero-sub" class="mt-1.5 text-xs font-medium opacity-80"></p>
+                </div>
+
+                <!-- Clean Two-Tone Net vs Tax Bar -->
+                <div id="visual-breakdown-card" class="rounded-xl border border-hairline bg-canvas p-3 dark:border-overlay-light">
+                  <div class="flex items-center justify-between text-xs font-medium mb-1.5">
                     <span class="text-ink dark:text-on-primary">{t("wb.net_vs_tax")}</span>
-                    <span id="visual-tax-percentage" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-mint-100 text-primary-dark dark:bg-primary/20 dark:text-link">0% {t("wb.tax_suffix")}</span>
+                    <span id="visual-tax-percentage" class="text-[11px] font-semibold tabular-nums text-muted">0% {t("wb.tax_suffix")}</span>
                   </div>
-
-                  <div class="h-2.5 w-full rounded-full bg-canvas-soft dark:bg-surface overflow-hidden flex border border-hairline dark:border-overlay-light">
-                    <div id="visual-bar-net" class="bg-emerald-600 transition-all duration-300" style="width: 100%;" title={t("wb.net_word")}></div>
-                    <div id="visual-bar-tax" class="bg-brand-amber transition-all duration-300" style="width: 0%;" title={t("wb.tax_suffix")}></div>
+                  <div class="h-2.5 w-full rounded-full bg-canvas-soft dark:bg-surface overflow-hidden flex">
+                    <div id="visual-bar-net" class="bg-[#1c1917] dark:bg-stone-300 transition-all duration-300" style="width: 100%;" title={t("wb.net_word")}></div>
+                    <div id="visual-bar-tax" class="bg-[#e6b984] transition-all duration-300" style="width: 0%;" title={t("wb.tax_suffix")}></div>
                   </div>
-
-                  <div class="flex flex-wrap items-center justify-between gap-2 mt-1.5 text-[11px]">
-                    <div class="flex items-center gap-1.5">
-                      <span class="h-2 w-2 rounded-full bg-emerald-600 shrink-0" aria-hidden="true"></span>
-                      <span class="text-muted">{t("wb.net_label")}</span>
-                      <span id="visual-net-text" class="font-bold tabular-nums text-ink dark:text-on-primary">-</span>
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                      <span class="h-2 w-2 rounded-full bg-brand-amber shrink-0" aria-hidden="true"></span>
-                      <span class="text-muted">{t("wb.tax_label")}</span>
-                      <span id="visual-tax-text" class="font-bold tabular-nums text-primary">-</span>
-                    </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 mt-1.5 text-xs">
+                    <span class="text-muted"><span class="inline-block h-2 w-2 rounded-xs bg-[#1c1917] dark:bg-stone-300 mr-1.5" aria-hidden="true"></span>{t("wb.net_label")} <strong id="visual-net-text" class="tabular-nums text-ink dark:text-on-primary">-</strong></span>
+                    <span class="text-muted"><span class="inline-block h-2 w-2 rounded-xs bg-[#e6b984] mr-1.5" aria-hidden="true"></span>{t("wb.tax_label")} <strong id="visual-tax-text" class="tabular-nums text-ink dark:text-on-primary">-</strong></span>
                   </div>
                 </div>
 
+                <!-- Clean Stat Tiles (no multi-box highlight spam or truncated descriptions) -->
                 <div>
                   {rule ? (
                     <div class="grid grid-cols-2 lg:grid-cols-3 gap-2.5">
                       {rule.outputs.map((output) => {
-                        const isHighlighted = ['incomeTax', 'totalTax', 'federalTax', 'capitalGainsTax', 'takeHomePay', 'afterTaxIncome', 'afterTaxGain', 'cess', 'totalDeductions', 'stampDuty', 'propertyTax', 'salariesTax', 'profitsTax', 'totalFICA', 'socialSecurity', 'medicare'].includes(output.id);
                         const outLabel = t(output.label) || output.label;
                         const outDesc = output.description ? (t(output.description) || output.description) : "";
                         return (
                           <div
-                            class={"rounded-lg border px-3 py-2 transition " + (isHighlighted ? "border-brand-amber/45 bg-mint-50 dark:border-primary/30 dark:bg-primary/10" : "border-hairline bg-canvas dark:border-overlay-light dark:bg-canvas")}
+                            class="rounded-xl border border-hairline bg-canvas px-3.5 py-2.5 dark:border-overlay-light"
                             title={outDesc}
                           >
-                            <p class="text-[10.5px] font-bold uppercase tracking-wider text-muted truncate">{outLabel}</p>
-                            <p class={"mt-0.5 font-extrabold tabular-nums overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden " + (isHighlighted ? "text-lg sm:text-xl text-primary dark:text-link" : "text-base sm:text-lg text-ink dark:text-on-primary")} id={"result-" + output.id}>
+                            <p class="text-[11px] font-medium text-muted truncate">{outLabel}</p>
+                            <p class="mt-0.5 text-base sm:text-lg font-bold tabular-nums text-ink dark:text-on-primary overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" id={"result-" + output.id} data-output-label={outLabel}>
                               {output.format === "currency" ? formatCurrency(0, country.currency) : output.format === "percentage" ? "0%" : "0"}
                             </p>
-                            <p class="text-[10.5px] text-muted mt-0.5 line-clamp-1">{outDesc}</p>
                           </div>
                         );
                       })}
                     </div>
                   ) : (
-                    <p class="text-2xl font-extrabold tabular-nums text-primary dark:text-link" id="result-value">
+                    <p class="text-2xl font-extrabold tabular-nums text-ink dark:text-on-primary" id="result-value">
                       {formatCurrency(0, country.currency)}
                     </p>
                   )}
                 </div>
 
-                <div id="premium-dashboard-wrapper" class="hidden">
+                <!-- Clean Compact Calculation Ledger Table -->
+                <div id="premium-dashboard-wrapper" class="hidden rounded-xl border border-hairline overflow-hidden dark:border-overlay-light">
                   <div id="premium-dashboard-container"></div>
                 </div>
               </div>
@@ -795,7 +784,6 @@ const calcWebAppSchema = {
               <div class="mt-3 pt-2.5 border-t border-hairline dark:border-overlay-light flex flex-wrap items-center justify-between gap-2 print:hidden">
                 <div id="wb-actions-container" class="flex flex-wrap items-center gap-1.5">
                   <button type="button" id="premium-print-btn" class="wb-action-pill" aria-label={t("wb.print")}>{t("wb.print")}</button>
-                  <button type="button" id="premium-copy-btn" class="wb-action-pill result-action-btn--copy" aria-label={t("wb.copy")}>{t("wb.copy")}</button>
                   <button type="button" id="premium-pdf-btn" class="wb-action-pill" aria-label={t("wb.pdf")}>{t("wb.pdf")}</button>
                   <button type="button" id="premium-share-btn" class="wb-action-pill" aria-label={t("wb.share")}>{t("wb.share")}</button>
                 </div>
@@ -810,22 +798,10 @@ const calcWebAppSchema = {
               role="tabpanel"
               aria-labelledby="wb-tab-analytics"
               hidden
-              class="flex-1 p-3.5 sm:p-4 lg:max-h-[450px] lg:overflow-y-auto"
+              class="flex-1 p-4 lg:max-h-[450px] lg:overflow-y-auto"
             >
               <div id="wb-analytics-container" class="space-y-3">
                 <p class="text-xs text-muted">{t("wb.analytics_empty")}</p>
-              </div>
-            </div>
-
-            <div
-              id="wb-panel-terms"
-              role="tabpanel"
-              aria-labelledby="wb-tab-terms"
-              hidden
-              class="flex-1 p-3.5 sm:p-4 lg:max-h-[450px] lg:overflow-y-auto"
-            >
-              <div id="wb-terms-container" class="space-y-3">
-                <p class="text-xs text-muted">{t("wb.terms_empty")}</p>
               </div>
             </div>
 
@@ -834,7 +810,7 @@ const calcWebAppSchema = {
               role="tabpanel"
               aria-labelledby="wb-tab-tools"
               hidden
-              class="flex-1 p-3.5 sm:p-4 lg:max-h-[450px] lg:overflow-y-auto"
+              class="flex-1 p-4 lg:max-h-[450px] lg:overflow-y-auto"
             >
               <div id="advanced-tools-content" class="space-y-4">
                 <TaxSavingsWidget countrySlug={country.slug} currency={country.currency} />
@@ -848,12 +824,12 @@ const calcWebAppSchema = {
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-hairline bg-canvas-soft px-4 py-1.5 text-[11px] font-medium text-muted dark:border-overlay-light dark:bg-canvas">
-            <span class="inline-flex items-center gap-1.5">
-              <span class="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true"></span>
-              <span>{t("wb.ready_status")}</span>
+          <div class="no-print flex flex-wrap items-center justify-between gap-2 border-t border-hairline bg-canvas-soft/60 px-4 py-1.5 text-[11px] font-medium text-muted dark:border-overlay-light dark:bg-canvas">
+            <span class="inline-flex items-center gap-1.5 text-ink dark:text-on-primary tabular-nums">
+              <span class="h-2 w-2 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+              <span id="wb-footer-status">{t("wb.ready_status")}</span>
             </span>
-            <span>{t("wb.browser_disclaimer")}</span>
+            <span>{t("wb.nothing_uploaded")}</span>
           </div>
         </div>
       </div>
@@ -1016,8 +992,8 @@ const calcWebAppSchema = {
         var container = document.getElementById('premium-dashboard-container');
         if (!wrapper || !container) return;
 
+        var tr = window.finsivaT || function(k) { return k; };
         var sym = currencySymbols[currencyCode] || '$';
-        var ruleEl = form ? form.getAttribute('data-rule-id') : '';
 
         function getVal(id) {
           var el = document.getElementById('result-' + id);
@@ -1031,15 +1007,13 @@ const calcWebAppSchema = {
         }
 
         var grossText = getVal('grossIncome') || getVal('totalIncome') || getVal('annualIncome') || getVal('totalAmount') || getVal('grossAmount') || '';
-        var taxText = getVal('incomeTax') || getVal('totalTax') || getVal('federalTax') || getVal('profitsTax') || getVal('capitalGainsTax') || getVal('salariesTax') || getVal('propertyTax') || getVal('stampDuty') || getVal('totalFICA') || getVal('niContributions') || getVal('estateTax') || getVal('vehicleTax') || getVal('tokenTax') || getVal('transferFee') || getVal('tdsAmount') || getVal('taxAmount') || getVal('gstAmount') || getVal('vatAmount') || getVal('firstRegistrationTax') || getVal('corporateTax') || getVal('seTax') || getVal('annualBiKTax') || getVal('totalAnnualVED') || '';
+        var taxText = getVal('totalTax') || getVal('incomeTax') || getVal('federalTax') || getVal('profitsTax') || getVal('capitalGainsTax') || getVal('salariesTax') || getVal('propertyTax') || getVal('stampDuty') || getVal('totalFICA') || getVal('niContributions') || getVal('estateTax') || getVal('vehicleTax') || getVal('tokenTax') || getVal('transferFee') || getVal('tdsAmount') || getVal('taxAmount') || getVal('gstAmount') || getVal('vatAmount') || getVal('firstRegistrationTax') || getVal('corporateTax') || getVal('seTax') || getVal('annualBiKTax') || getVal('totalAnnualVED') || '';
         var netText = getVal('takeHomePay') || getVal('afterTaxIncome') || getVal('afterTaxGain') || getVal('netAmount') || '';
         var effectiveText = getVal('effectiveRate') || '';
-        var taxableText = getVal('taxableIncome') || getVal('netChargeableIncome') || getVal('netAssessableValue') || getVal('bikTaxableValue') || '';
 
         var gross = parseNum(grossText);
         var tax = parseNum(taxText);
         var net = parseNum(netText);
-        var effective = parseFloat(effectiveText.replace('%', '')) || 0;
 
         if (net === 0 && gross > 0 && tax > 0) {
           net = Math.max(0, gross - tax);
@@ -1056,78 +1030,79 @@ const calcWebAppSchema = {
         var textNet = document.getElementById('visual-net-text');
         var textTax = document.getElementById('visual-tax-text');
         var pctBadge = document.getElementById('visual-tax-percentage');
+        var vbCard = document.getElementById('visual-breakdown-card');
 
+        if (vbCard) {
+          vbCard.classList.toggle('hidden', totalVal <= 0);
+        }
         if (barNet && barTax && totalVal > 0) {
           barNet.style.width = Math.min(100, Math.max(0, netPct)).toFixed(1) + '%';
           barTax.style.width = Math.min(100, Math.max(0, taxPct)).toFixed(1) + '%';
           if (textNet) textNet.textContent = fmtCurrency(net, currencyCode);
           if (textTax) textTax.textContent = fmtCurrency(tax, currencyCode);
-          if (pctBadge) pctBadge.textContent = taxPct.toFixed(1) + '% ' + (window.finsivaT ? window.finsivaT('wb.tax_suffix') : 'Tax');
+          if (pctBadge) pctBadge.textContent = taxPct.toFixed(1) + '% ' + tr('wb.tax_suffix');
         }
 
-        var monthly = net > 0 ? (net / 12) : 0;
-        var weekly = net > 0 ? (net / 52) : 0;
-        var daily = net > 0 ? (net / 365) : 0;
+        // Populate JellyKit-style Amber Hero Card + Footer Status
+        var heroLabelEl = document.getElementById('wb-hero-label');
+        var heroValueEl = document.getElementById('wb-hero-value');
+        var heroSubEl = document.getElementById('wb-hero-sub');
+        var footerStatusEl = document.getElementById('wb-footer-status');
 
-        var additionalCards = '';
-        var highlightIds = ['incomeTax', 'totalTax', 'federalTax', 'capitalGainsTax', 'takeHomePay', 'afterTaxIncome', 'afterTaxGain', 'cess', 'totalDeductions', 'stampDuty', 'propertyTax', 'salariesTax', 'profitsTax', 'totalFICA', 'socialSecurity', 'medicare', 'grossIncome', 'totalIncome', 'taxableIncome', 'netChargeableIncome', 'grossRentalIncome', 'standardDeduction', 'allowances', 'niContributions', 'corporateTax', 'estateTax', 'seTax', 'deductiblePortion', 'tdsRate', 'tdsAmount', 'taxAmount', 'totalAmount', 'netAmount', 'vatAmount', 'gstAmount', 'firstRegistrationTax', 'stampDuty', 'propertyTax', 'vehicleTax', 'tokenTax', 'transferFee', 'additionalMedicare', 'employerMatch', 'itemizedAmount', 'vedFirstYear', 'vedStandardYear', 'luxuryCarSupplement', 'totalAnnualVED', 'bikRate', 'bikTaxableValue', 'annualBiKTax', 'employerNI'];
-        var outputLabels = {
-          'grossIncome': 'Gross Total Income', 'totalDeductions': 'Total Deductions', 'taxableIncome': 'Taxable Income',
-          'incomeTax': 'Income Tax', 'cess': 'Health & Education Cess', 'totalTax': 'Total Tax Liability',
-          'effectiveRate': 'Effective Rate', 'takeHomePay': 'Take-Home Pay', 'federalTax': 'Federal Tax',
-          'stateTax': 'State Tax', 'marginalRate': 'Marginal Tax Rate', 'socialSecurity': 'Social Security',
-          'medicare': 'Medicare', 'additionalMedicare': 'Additional Medicare', 'totalFICA': 'Total FICA',
-          'employerMatch': 'Employer Match', 'corporateTax': 'Federal Tax', 'afterTaxIncome': 'After-Tax Income',
-          'capitalGainsTax': 'Capital Gains Tax', 'afterTaxGain': 'After-Tax Gain', 'grossRentalIncome': 'Gross Rental Income',
-          'standardDeduction': 'Standard Deduction', 'netAssessableValue': 'Net Assessable Value', 'propertyTax': 'Property Tax',
-          'stampDuty': 'Stamp Duty', 'totalCost': 'Total Cost', 'totalIncome': 'Total Income', 'allowances': 'Total Allowances',
-          'netChargeableIncome': 'Net Chargeable Income', 'salariesTax': 'Salaries Tax', 'profitsTax': 'Profits Tax',
-          'estateTax': 'Estate Tax', 'taxableEstate': 'Taxable Estate', 'niContributions': 'NI Contributions',
-          'seTax': 'Self-Employment Tax', 'deductiblePortion': 'Deductible Portion', 'tdsRate': 'TDS Rate',
-          'tdsAmount': 'TDS Deducted', 'netAmount': 'Net Amount', 'taxAmount': 'Tax Amount', 'totalAmount': 'Total Amount',
-          'vatAmount': 'VAT Amount', 'gstAmount': 'GST Amount', 'firstRegistrationTax': 'First Registration Tax',
-          'vehicleTax': 'Vehicle Tax', 'tokenTax': 'Token Tax', 'transferFee': 'Transfer Fee',
-          'vedFirstYear': 'First-Year VED', 'vedStandardYear': 'Standard Annual VED', 'luxuryCarSupplement': 'Expensive Car Supplement',
-          'totalAnnualVED': 'Total Annual VED', 'bikRate': 'BiK Rate', 'bikTaxableValue': 'BiK Taxable Value',
-          'annualBiKTax': 'Employee Annual BiK Tax', 'employerNI': 'Employer Class 1A NI'
-        };
+        var primaryLabel = tr('wb.take_home');
+        var primaryValue = netText;
+        if (!primaryValue || net === 0) {
+          var firstEl = resultDiv ? resultDiv.querySelector('[id^="result-totalTax"], [id^="result-incomeTax"], [id^="result-stampDuty"], [id^="result-propertyTax"], [id^="result-vatAmount"], [id^="result-gstAmount"], [id^="result-totalAmount"], [id^="result-"]') : null;
+          if (firstEl) {
+            primaryLabel = firstEl.getAttribute('data-output-label') || tr('wb.live_tax_results');
+            primaryValue = firstEl.textContent.trim();
+          }
+        } else {
+          var netEl = resultDiv ? resultDiv.querySelector('[id="result-takeHomePay"], [id="result-afterTaxIncome"], [id="result-afterTaxGain"], [id="result-netAmount"]') : null;
+          if (netEl && netEl.getAttribute('data-output-label')) {
+            primaryLabel = netEl.getAttribute('data-output-label');
+          }
+        }
 
-        if (form) {
-          var resultEls = form.querySelectorAll('[id^="result-"]');
-          resultEls.forEach(function(el) {
-            var id = el.id.replace('result-', '');
-            var text = el.textContent.trim();
-            if (!text || text === '0' || text === '0%') return;
-            var isHL = highlightIds.indexOf(id) >= 0;
-            var label = outputLabels[id] || id;
-            additionalCards += '<div class="premium-additional-card' + (isHL ? ' premium-additional-card--highlight' : '') + '">' +
-              '<span class="premium-additional-label">' + label + '</span>' +
-              '<span class="premium-additional-value block w-full overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">' + text + '</span>' +
-              '</div>';
+        if (heroLabelEl) heroLabelEl.textContent = primaryLabel;
+        if (heroValueEl) heroValueEl.textContent = primaryValue || fmtCurrency(0, currencyCode);
+        if (heroSubEl) {
+          var parts = [];
+          if (taxText && tax > 0) parts.push(tr('wb.tax_label') + ' ' + taxText);
+          if (effectiveText && effectiveText !== '0%') parts.push(effectiveText + ' ' + tr('wb.term_eff_rate').toLowerCase());
+          else if (totalVal > 0 && net > 0) parts.push(netPct.toFixed(1) + '% ' + tr('wb.net_word').toLowerCase());
+          heroSubEl.textContent = parts.join(' · ');
+        }
+        if (footerStatusEl) {
+          footerStatusEl.textContent = primaryLabel + ': ' + (primaryValue || fmtCurrency(0, currencyCode));
+        }
+
+        // Build clean Calculation Breakdown Ledger Table (matching JellyKit & AsliTools)
+        var ledgerRows = '';
+        if (resultDiv) {
+          var outEls = resultDiv.querySelectorAll('[id^="result-"]');
+          outEls.forEach(function(el) {
+            var valText = el.textContent.trim();
+            var labelText = el.getAttribute('data-output-label') || el.id.replace('result-', '');
+            if (!valText) return;
+            var isPct = valText.indexOf('%') >= 0;
+            var rawVal = parseNum(valText);
+            var monthlyStr = !isPct && rawVal > 0 ? fmtCurrency(rawVal / 12, currencyCode) : '—';
+            ledgerRows += '<tr class="hover:bg-canvas-soft/60 dark:hover:bg-overlay-light/20">' +
+              '<td class="px-3.5 py-2 text-xs font-medium text-ink dark:text-on-primary">' + labelText + '</td>' +
+              '<td class="px-3.5 py-2 text-xs font-bold tabular-nums text-right text-ink dark:text-on-primary whitespace-nowrap">' + valText + '</td>' +
+              '<td class="px-3.5 py-2 text-xs tabular-nums text-right text-muted whitespace-nowrap">' + monthlyStr + '</td>' +
+            '</tr>';
           });
         }
 
-        var tr = window.finsivaT || function(k) { return k; };
-        var freqHtml = '';
-        if (net > 0) {
-          freqHtml = '<div class="grid grid-cols-3 gap-2">' +
-            '<div class="rounded-lg border border-hairline bg-canvas-soft px-2.5 py-1.5 text-center dark:border-overlay-light dark:bg-canvas">' +
-              '<span class="block text-[10px] font-bold uppercase tracking-wider text-muted">' + tr('wb.monthly') + '</span>' +
-              '<span class="block text-sm font-extrabold tabular-nums text-ink dark:text-on-primary truncate">' + sym + monthly.toLocaleString('en-US', {minimumFractionDigits: 0, maximumFractionDigits: 0}) + '</span>' +
-            '</div>' +
-            '<div class="rounded-lg border border-hairline bg-canvas-soft px-2.5 py-1.5 text-center dark:border-overlay-light dark:bg-canvas">' +
-              '<span class="block text-[10px] font-bold uppercase tracking-wider text-muted">' + tr('wb.weekly') + '</span>' +
-              '<span class="block text-sm font-extrabold tabular-nums text-ink dark:text-on-primary truncate">' + sym + weekly.toLocaleString('en-US', {minimumFractionDigits: 0, maximumFractionDigits: 0}) + '</span>' +
-            '</div>' +
-            '<div class="rounded-lg border border-hairline bg-canvas-soft px-2.5 py-1.5 text-center dark:border-overlay-light dark:bg-canvas">' +
-              '<span class="block text-[10px] font-bold uppercase tracking-wider text-muted">' + tr('wb.daily') + '</span>' +
-              '<span class="block text-sm font-extrabold tabular-nums text-ink dark:text-on-primary truncate">' + sym + daily.toLocaleString('en-US', {minimumFractionDigits: 0, maximumFractionDigits: 0}) + '</span>' +
-            '</div>' +
-          '</div>';
-        }
-
-        container.innerHTML = freqHtml;
-        if (freqHtml) {
+        if (ledgerRows) {
+          container.innerHTML = '<table class="min-w-full text-xs">' +
+            '<thead class="bg-canvas-soft/60 dark:bg-canvas text-[11px] font-semibold uppercase tracking-wider text-muted border-b border-hairline dark:border-overlay-light">' +
+              '<tr><th class="px-3.5 py-2 text-left">Item</th><th class="px-3.5 py-2 text-right">' + tr('wb.annual_view') + '</th><th class="px-3.5 py-2 text-right">' + tr('wb.monthly') + '</th></tr>' +
+            '</thead>' +
+            '<tbody class="divide-y divide-hairline dark:divide-overlay-light">' + ledgerRows + '</tbody>' +
+          '</table>';
           wrapper.classList.remove('hidden');
         } else {
           wrapper.classList.add('hidden');
@@ -1136,38 +1111,14 @@ const calcWebAppSchema = {
         var analyticsContainer = document.getElementById('wb-analytics-container');
         if (analyticsContainer) {
           var analyticsHtml = '';
-          if (gross > 0 || taxableText) {
-            analyticsHtml += '<div class="tax-breakdown">' +
-              '<h3 class="tax-breakdown-title">' + tr('wb.calc_flow') + '</h3>' +
-              '<div class="tax-breakdown-flow">' +
-                (grossText ? '<div class="tax-breakdown-step"><span class="block max-w-[150px] sm:max-w-[200px] overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">' + grossText + '</span><span class="text-xs text-muted ml-1 whitespace-nowrap">' + tr('wb.gross') + '</span></div>' : '') +
-                '<span class="tax-breakdown-arrow" aria-hidden="true">→</span>' +
-                (taxableText ? '<div class="tax-breakdown-step"><span class="block max-w-[150px] sm:max-w-[200px] overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">' + taxableText + '</span><span class="text-xs text-muted ml-1 whitespace-nowrap">' + tr('wb.taxable') + '</span></div>' : '') +
-                '<span class="tax-breakdown-arrow" aria-hidden="true">→</span>' +
-                (taxText ? '<div class="tax-breakdown-step tax-breakdown-step--highlight"><span class="block max-w-[150px] sm:max-w-[200px] overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">' + taxText + '</span><span class="text-xs text-muted ml-1 whitespace-nowrap">' + tr('wb.tax_suffix') + '</span></div>' : '') +
-                '<span class="tax-breakdown-arrow" aria-hidden="true">→</span>' +
-                (netText ? '<div class="tax-breakdown-step tax-breakdown-step--highlight"><span class="block max-w-[150px] sm:max-w-[200px] overflow-x-auto whitespace-nowrap [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">' + netText + '</span><span class="text-xs text-muted ml-1 whitespace-nowrap">' + tr('wb.net_word') + '</span></div>' : '') +
-              '</div>' +
-            '</div>';
-          }
           if (tax > 0 && net > 0) {
             var chartSvg = buildDonutChart(tax, net, sym);
-            analyticsHtml += '<div>' +
-              '<h3 class="premium-section-title">' + tr('wb.visual_breakdown') + '</h3>' +
+            analyticsHtml = '<div>' +
+              '<h3 class="text-sm font-bold text-ink dark:text-on-primary mb-3">' + tr('wb.visual_breakdown') + '</h3>' +
               '<div class="chart-container" role="img" aria-label="' + tr('wb.visual_breakdown') + '">' + chartSvg + '</div>' +
             '</div>';
           }
           analyticsContainer.innerHTML = analyticsHtml || '<p class="text-xs text-muted">' + tr('wb.analytics_zero') + '</p>';
-        }
-
-        var termsContainer = document.getElementById('wb-terms-container');
-        if (termsContainer) {
-          var termsContent = '';
-          if (gross > 0 && (tax > 0 || net > 0)) {
-            termsContent += buildInsights(gross, tax, net, effective, sym, ruleId);
-          }
-          termsContent += buildTaxExplainer(ruleId);
-          termsContainer.innerHTML = termsContent;
         }
 
         if (shouldScroll && resultWrapper && window.innerWidth < 1024) {
@@ -1182,6 +1133,8 @@ const calcWebAppSchema = {
         if (total <= 0) return '';
         var taxPct = (tax / total) * 100;
         var netPct = (net / total) * 100;
+        var taxDeg = Math.min(359.9, (tax / total) * 360);
+        var netDeg = Math.min(359.9, (net / total) * 360);
 
         function polar(cx, cy, r, angle) {
           var rad = ((angle - 90) * Math.PI) / 180;
@@ -1207,20 +1160,20 @@ const calcWebAppSchema = {
         }
 
         var size = 200, cx = 100, cy = 100, R = 80, r = 50;
-        var taxPath = taxPct > 0 ? donutSegment(cx, cy, R, r, 0, taxPct) : '';
-        var netPath = netPct > 0 ? donutSegment(cx, cy, R, r, taxPct, taxPct + netPct) : '';
+        var taxPath = taxDeg > 0 ? donutSegment(cx, cy, R, r, 0, taxDeg) : '';
+        var netPath = netDeg > 0 ? donutSegment(cx, cy, R, r, taxDeg, taxDeg + netDeg) : '';
         var centerCircle = '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="var(--color-canvas, #ffffff)" />';
 
         return '<svg viewBox="0 0 ' + size + ' ' + size + '" class="chart-donut" aria-hidden="true">' +
-          (taxPath ? '<path d="' + taxPath + '" fill="#d97706" />' : '') +
-          (netPath ? '<path d="' + netPath + '" fill="#15803d" />' : '') +
+          (taxPath ? '<path d="' + taxPath + '" fill="#e6b984" />' : '') +
+          (netPath ? '<path d="' + netPath + '" fill="#1c1917" />' : '') +
           centerCircle +
           '<text x="' + cx + '" y="' + (cy - 8) + '" text-anchor="middle" class="chart-center-text chart-center-label">' + tr('wb.total_center') + '</text>' +
           '<text x="' + cx + '" y="' + (cy + 14) + '" text-anchor="middle" class="chart-center-text chart-center-value">' + sym + total.toLocaleString('en-US', {maximumFractionDigits: 0}) + '</text>' +
         '</svg>' +
         '<div class="chart-legend" role="list">' +
-          '<div class="chart-legend-item" role="listitem"><span class="chart-legend-color" style="background-color: #d97706" aria-hidden="true"></span><span class="chart-legend-label">' + tr('wb.tax_suffix') + '</span><span class="chart-legend-value">' + sym + tax.toLocaleString('en-US', {maximumFractionDigits: 0}) + ' (' + taxPct.toFixed(1) + '%)</span></div>' +
-          '<div class="chart-legend-item" role="listitem"><span class="chart-legend-color" style="background-color: #15803d" aria-hidden="true"></span><span class="chart-legend-label">' + tr('wb.take_home') + '</span><span class="chart-legend-value">' + sym + net.toLocaleString('en-US', {maximumFractionDigits: 0}) + ' (' + netPct.toFixed(1) + '%)</span></div>' +
+          '<div class="chart-legend-item" role="listitem"><span class="chart-legend-color" style="background-color: #e6b984" aria-hidden="true"></span><span class="chart-legend-label">' + tr('wb.tax_suffix') + '</span><span class="chart-legend-value">' + sym + tax.toLocaleString('en-US', {maximumFractionDigits: 0}) + ' (' + taxPct.toFixed(1) + '%)</span></div>' +
+          '<div class="chart-legend-item" role="listitem"><span class="chart-legend-color" style="background-color: #1c1917" aria-hidden="true"></span><span class="chart-legend-label">' + tr('wb.take_home') + '</span><span class="chart-legend-value">' + sym + net.toLocaleString('en-US', {maximumFractionDigits: 0}) + ' (' + netPct.toFixed(1) + '%)</span></div>' +
         '</div>';
       }
 

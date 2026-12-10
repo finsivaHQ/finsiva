@@ -506,5 +506,8 @@
   "sidebar.cat_biz_finance": "利益率・ビジネス指標",
   "sidebar.cat_loans": "ローン・積立・複利",
   "sidebar.cat_accounting": "明細・会計ファイル変換",
-  "tools.business_suite": "グローバル財務・ビジネスツール"
+  "tools.business_suite": "グローバル財務・ビジネスツール",
+  "calculator.input_heading": "入力項目",
+  "calculator.no_inputs": "上の欄に数値を入力してください。",
+  "calculator.error": "有効な数値を入力してください。"
 }

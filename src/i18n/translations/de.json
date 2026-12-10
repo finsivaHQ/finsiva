@@ -506,5 +506,8 @@
   "sidebar.cat_biz_finance": "Margen & Kennzahlen",
   "sidebar.cat_loans": "Kredite & Zinseszins",
   "sidebar.cat_accounting": "Kontoauszüge & Buchhaltung",
-  "tools.business_suite": "Globale Finanz- & Business-Suite"
+  "tools.business_suite": "Globale Finanz- & Business-Suite",
+  "calculator.input_heading": "Eingaben",
+  "calculator.no_inputs": "Werte oben eingeben zum Berechnen.",
+  "calculator.error": "Bitte gültige Zahlenwerte eingeben."
 }

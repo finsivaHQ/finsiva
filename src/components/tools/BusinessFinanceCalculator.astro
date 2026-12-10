@@ -16,197 +16,233 @@ const inputs = tool.inputs || [];
 
 <div
   id="biz-calc-root"
-  class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch"
+  class="space-y-4"
   data-tool-slug={tool.slug}
   data-supports-currency={tool.supportsCurrency ? '1' : '0'}
 >
-  <!-- LEFT: Compact Inputs Pane -->
-  <div class="lg:col-span-5 rounded-xl border border-hairline bg-surface p-4 sm:p-5 shadow-xs dark:border-overlay-lighter flex flex-col justify-between">
-    <div>
-      <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-hairline dark:border-overlay-light">
-        <span class="text-xs font-bold uppercase tracking-wider text-ink dark:text-on-primary">{t('calculator.input')}</span>
-        <div class="flex items-center gap-2">
-          <button
-            type="button"
-            id="biz-pin-btn"
-            data-pin-href={canonicalHref}
-            data-pin-name={tool.name}
-            data-pin-country={t('common.tools')}
-            data-pin-unpinned={t('wb.pin_tool')}
-            data-pin-pinned={t('wb.pinned')}
-            class="inline-flex items-center gap-1 rounded-full border border-hairline bg-canvas-soft px-2.5 py-1 text-[11px] font-semibold text-ink hover:border-primary dark:border-overlay-light dark:text-on-primary cursor-pointer"
-          >
-            <span id="biz-pin-icon">☆</span>
-            <span id="biz-pin-label">{t('wb.pin_tool')}</span>
-          </button>
-          <button
-            type="button"
-            id="biz-reset-btn"
-            class="text-[11px] font-semibold text-muted hover:text-primary transition cursor-pointer"
-          >
-            {t('calculator.reset')}
-          </button>
-        </div>
-      </div>
-
-      <div class="space-y-3.5" id="biz-inputs-form">
-        {tool.supportsCurrency && (
-          <div>
-            <label for="biz-in-currency" class="block text-xs font-semibold text-ink dark:text-on-primary mb-1">
-              {t('country.currency')}
-            </label>
-            <select id="biz-in-currency" data-field="currency" class="form-input text-sm py-2">
-              {Object.entries(CURRENCIES).map(([code, meta]) => (
-                <option value={code}>{code} ({meta.symbol.trim()}) — {meta.name}</option>
-              ))}
-            </select>
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+    <!-- LEFT: Clean Inputs Card -->
+    <div class="lg:col-span-5 rounded-xl border border-hairline bg-surface p-4 sm:p-5 shadow-xs dark:border-overlay-lighter flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-2 pb-2.5 mb-3.5 border-b border-hairline dark:border-overlay-light">
+          <span class="text-xs font-semibold text-muted">{t('calculator.input_heading')}</span>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="biz-pin-btn"
+              data-pin-href={canonicalHref}
+              data-pin-name={tool.name}
+              data-pin-country={t('common.tools')}
+              data-pin-unpinned={t('wb.pin_tool')}
+              data-pin-pinned={t('wb.pinned')}
+              class="inline-flex items-center gap-1 rounded-md border border-hairline bg-canvas-soft px-2 py-0.5 text-[11px] font-medium text-ink hover:border-primary dark:border-overlay-light dark:text-on-primary cursor-pointer"
+            >
+              <span id="biz-pin-icon">☆</span>
+              <span id="biz-pin-label">{t('wb.pin_tool')}</span>
+            </button>
+            <button
+              type="button"
+              id="biz-reset-btn"
+              class="text-[11px] font-medium text-muted hover:text-ink dark:hover:text-on-primary transition cursor-pointer"
+            >
+              {t('calculator.reset')}
+            </button>
           </div>
-        )}
+        </div>
 
-        {inputs.map((inp) => (
-          <div>
-            <label for={`biz-in-${inp.id}`} class="block text-xs font-semibold text-ink dark:text-on-primary mb-1">
-              {inp.label}
-            </label>
-            {inp.type === 'select' ? (
-              <select id={`biz-in-${inp.id}`} data-field={inp.id} class="form-input text-sm py-2">
-                {(inp.options || []).map((opt) => (
-                  <option value={opt.value} selected={String(inp.defaultValue) === String(opt.value)}>{opt.label}</option>
+        <div class="space-y-3" id="biz-inputs-form">
+          {tool.supportsCurrency && (
+            <div>
+              <label for="biz-in-currency" class="block text-xs font-medium text-ink dark:text-on-primary mb-1">
+                {t('country.currency')}
+              </label>
+              <select id="biz-in-currency" data-field="currency" class="form-input text-sm py-2">
+                {Object.entries(CURRENCIES).map(([code, meta]) => (
+                  <option value={code}>{code} ({meta.symbol.trim()}) — {meta.name}</option>
                 ))}
               </select>
-            ) : inp.type === 'date' ? (
-              <input
-                id={`biz-in-${inp.id}`}
-                data-field={inp.id}
-                type="date"
-                value={String(inp.defaultValue)}
-                class="form-input text-sm py-2"
-              />
-            ) : (
-              <div class="flex items-stretch rounded-lg border border-hairline bg-canvas dark:border-overlay-light overflow-hidden">
-                <button
-                  type="button"
-                  data-step-for={inp.id}
-                  data-step-dir="-1"
-                  data-step-val={inp.step ?? 1}
-                  class="px-3 text-sm font-bold text-muted hover:bg-canvas-soft hover:text-ink dark:hover:text-on-primary transition cursor-pointer select-none"
-                  aria-label={`Decrease ${inp.label}`}
-                >
-                  −
-                </button>
+            </div>
+          )}
+
+          {inputs.map((inp) => (
+            <div>
+              <label for={`biz-in-${inp.id}`} class="block text-xs font-medium text-ink dark:text-on-primary mb-1">
+                {inp.label}
+              </label>
+              {inp.type === 'select' ? (
+                <select id={`biz-in-${inp.id}`} data-field={inp.id} class="form-input text-sm py-2">
+                  {(inp.options || []).map((opt) => (
+                    <option value={opt.value} selected={String(inp.defaultValue) === String(opt.value)}>{opt.label}</option>
+                  ))}
+                </select>
+              ) : inp.type === 'date' ? (
                 <input
                   id={`biz-in-${inp.id}`}
                   data-field={inp.id}
-                  type="number"
-                  value={inp.defaultValue}
-                  min={inp.min}
-                  max={inp.max}
-                  step={inp.step ?? 'any'}
-                  class="w-full bg-transparent px-2 py-2 text-center text-sm font-semibold tabular-nums text-ink dark:text-on-primary outline-none"
+                  type="date"
+                  value={String(inp.defaultValue)}
+                  class="form-input text-sm py-2"
                 />
-                {inp.suffix && (
-                  <span class="self-center pr-2 text-xs font-medium text-muted select-none">{inp.suffix}</span>
-                )}
-                <button
-                  type="button"
-                  data-step-for={inp.id}
-                  data-step-dir="1"
-                  data-step-val={inp.step ?? 1}
-                  class="px-3 text-sm font-bold text-muted hover:bg-canvas-soft hover:text-ink dark:hover:text-on-primary transition cursor-pointer select-none"
-                  aria-label={`Increase ${inp.label}`}
-                >
-                  +
-                </button>
-              </div>
-            )}
-          </div>
-        ))}
+              ) : (
+                <div class="flex items-stretch rounded-lg border border-hairline bg-canvas dark:border-overlay-light overflow-hidden focus-within:border-ink dark:focus-within:border-on-primary">
+                  <button
+                    type="button"
+                    data-step-for={inp.id}
+                    data-step-dir="-1"
+                    data-step-val={inp.step ?? 1}
+                    class="px-2.5 text-sm font-semibold text-muted hover:bg-canvas-soft hover:text-ink dark:hover:text-on-primary transition cursor-pointer select-none"
+                    aria-label={`Decrease ${inp.label}`}
+                  >
+                    −
+                  </button>
+                  <input
+                    id={`biz-in-${inp.id}`}
+                    data-field={inp.id}
+                    type="number"
+                    value={inp.defaultValue}
+                    min={inp.min}
+                    max={inp.max}
+                    step={inp.step ?? 'any'}
+                    class="w-full bg-transparent px-2.5 py-2 text-sm font-medium tabular-nums text-ink dark:text-on-primary outline-none"
+                  />
+                  {inp.suffix && (
+                    <span class="self-center pr-3 text-xs text-muted select-none">{inp.suffix}</span>
+                  )}
+                  <button
+                    type="button"
+                    data-step-for={inp.id}
+                    data-step-dir="1"
+                    data-step-val={inp.step ?? 1}
+                    class="px-2.5 text-sm font-semibold text-muted hover:bg-canvas-soft hover:text-ink dark:hover:text-on-primary transition cursor-pointer select-none"
+                    aria-label={`Increase ${inp.label}`}
+                  >
+                    +
+                  </button>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Concise Formula Line (JellyKit style) -->
+      <div class="mt-4 pt-3 border-t border-hairline dark:border-overlay-light">
+        <p class="font-mono text-[11px] text-muted leading-relaxed">{tool.formulaSummary}</p>
       </div>
     </div>
 
-    <div class="mt-4 pt-3 border-t border-hairline dark:border-overlay-light flex items-center justify-between text-[11px] text-muted">
-      <span class="inline-flex items-center gap-1.5">
-        <span class="h-1.5 w-1.5 rounded-full bg-success"></span>
-        <span>{t('wb.live_auto_calc')}</span>
-      </span>
-      <span>100% Client-Side</span>
+    <!-- RIGHT: Hero Card + Stat Cards + Visual Growth Chart -->
+    <div class="lg:col-span-7 space-y-3.5">
+      <!-- Primary Hero Result Card -->
+      <div class="rounded-xl border border-[#cfa068] bg-[#e6b984] text-[#1c1917] dark:border-[#b45309]/50 dark:bg-[#92400e]/30 dark:text-on-primary p-5 shadow-xs relative">
+        <button
+          type="button"
+          id="biz-copy-hero-btn"
+          data-copied={t('wb.copied')}
+          data-copy={t('wb.copy')}
+          class="no-print absolute top-3.5 right-3.5 inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-[#1c1917]/75 hover:bg-black/10 dark:text-on-primary/80 dark:hover:bg-white/10 transition cursor-pointer"
+          aria-label={t('wb.copy')}
+        >
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span id="biz-copy-hero-lbl" class="sr-only">{t('wb.copy')}</span>
+        </button>
+
+        <p id="biz-hero-label" class="text-xs font-medium opacity-80 pr-10">—</p>
+        <p id="biz-hero-value" class="mt-1.5 text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums">—</p>
+        <p id="biz-hero-sub" class="mt-1.5 text-xs font-medium opacity-80 hidden"></p>
+      </div>
+
+      <!-- Formatted Text Output (Cheque Writer) -->
+      <div id="biz-text-output-box" class="hidden rounded-xl border border-hairline bg-surface p-4 dark:border-overlay-lighter">
+        <p id="biz-text-output" class="text-base sm:text-lg font-bold text-ink dark:text-on-primary whitespace-pre-line leading-relaxed"></p>
+      </div>
+
+      <!-- Secondary Stat Tiles -->
+      <div id="biz-secondary-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+      <!-- Clean Two-Tone Ratio Bar (shown when no bar chart & ratio exists) -->
+      <div id="biz-ratio-card" class="hidden rounded-xl border border-hairline bg-surface p-4 dark:border-overlay-lighter shadow-xs">
+        <div class="flex items-center justify-between text-xs font-semibold mb-2">
+          <span id="biz-ratio-title" class="text-ink dark:text-on-primary">Breakdown</span>
+          <span id="biz-ratio-badge" class="text-[11px] font-semibold text-muted tabular-nums"></span>
+        </div>
+        <div class="h-2.5 w-full rounded-full bg-canvas-soft dark:bg-canvas overflow-hidden flex">
+          <div id="biz-bar-primary" class="bg-[#1c1917] dark:bg-white/80 transition-all duration-300" style="width: 60%;"></div>
+          <div id="biz-bar-secondary" class="bg-[#e6b984] transition-all duration-300" style="width: 40%;"></div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mt-2 text-xs">
+          <span class="text-muted"><span class="inline-block h-2.5 w-2.5 rounded-xs bg-[#1c1917] dark:bg-white/80 mr-1.5"></span><span id="biz-lbl-p"></span> <strong id="biz-val-p" class="text-ink dark:text-on-primary tabular-nums ml-1"></strong></span>
+          <span class="text-muted"><span class="inline-block h-2.5 w-2.5 rounded-xs bg-[#e6b984] mr-1.5"></span><span id="biz-lbl-s"></span> <strong id="biz-val-s" class="text-ink dark:text-on-primary tabular-nums ml-1"></strong></span>
+        </div>
+      </div>
+
+      <!-- Stacked Bar Chart (JellyKit Growth Visual) -->
+      <div id="biz-chart-card" class="hidden rounded-xl border border-hairline bg-surface p-4 sm:p-5 dark:border-overlay-lighter shadow-xs">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span id="biz-chart-title" class="text-xs font-semibold text-ink dark:text-on-primary">Growth</span>
+          <div class="flex items-center gap-3 text-[11px] text-muted">
+            <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-xs bg-[#1c1917] dark:bg-stone-300"></span><span id="biz-chart-l1">Contributions</span></span>
+            <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-xs bg-[#e6b984]"></span><span id="biz-chart-l2">Interest</span></span>
+          </div>
+        </div>
+        <div id="biz-chart-bars" class="h-36 flex items-end gap-1 pt-2 border-b border-hairline dark:border-overlay-light"></div>
+      </div>
     </div>
   </div>
 
-  <!-- RIGHT: Live Tabbed Results Workbench -->
-  <div class="lg:col-span-7 rounded-xl border border-hairline bg-surface shadow-xs overflow-hidden dark:border-overlay-lighter flex flex-col">
-    <div class="no-print flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-hairline dark:border-overlay-light bg-canvas-soft dark:bg-canvas">
-      <div class="flex items-center gap-1" role="tablist">
-        <button type="button" data-biz-tab="summary" class="biz-tab wb-tab wb-tab--active cursor-pointer">{t('wb.tab_summary')}</button>
-        <button type="button" id="biz-tab-btn-schedule" data-biz-tab="schedule" class="biz-tab wb-tab hidden cursor-pointer">Schedule</button>
-      </div>
-      <div class="flex items-center gap-1.5">
-        <button type="button" id="biz-copy-btn" data-copied={t('wb.copied')} data-copy={t('wb.copy')} class="wb-action-pill cursor-pointer">{t('wb.copy')}</button>
-        <button type="button" id="biz-csv-btn" class="wb-action-pill hidden cursor-pointer">CSV</button>
+  <!-- FULL-WIDTH INLINE SCHEDULE LEDGER TABLE (directly visible, no hidden tab) -->
+  <div id="biz-schedule-card" class="hidden rounded-xl border border-hairline bg-surface shadow-xs overflow-hidden dark:border-overlay-lighter">
+    <div class="no-print flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-hairline dark:border-overlay-light bg-canvas-soft/60 dark:bg-canvas">
+      <span class="text-xs font-semibold text-ink dark:text-on-primary">Breakdown Schedule</span>
+      <div class="flex items-center gap-2">
+        <button type="button" id="biz-csv-btn" class="wb-action-pill cursor-pointer">Export CSV</button>
+        <button type="button" id="biz-xlsx-btn" class="wb-action-pill cursor-pointer">Export .XLSX</button>
         <button type="button" id="biz-print-btn" class="wb-action-pill cursor-pointer">{t('wb.print')}</button>
       </div>
     </div>
-
-    <!-- Summary Panel -->
-    <div id="biz-panel-summary" class="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-4">
-      <div class="space-y-4">
-        <div id="biz-text-output-box" class="hidden rounded-xl border border-brand-amber/40 bg-mint-50 dark:bg-primary/10 p-4">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-muted mb-1">Formatted Legal Cheque Words</p>
-          <p id="biz-text-output" class="text-base sm:text-lg font-bold text-ink dark:text-on-primary whitespace-pre-line leading-relaxed"></p>
-        </div>
-
-        <div id="biz-ratio-card" class="hidden rounded-lg border border-hairline bg-canvas p-3 dark:border-overlay-light">
-          <div class="flex items-center justify-between text-[11px] font-bold mb-1.5">
-            <span id="biz-ratio-title" class="text-ink dark:text-on-primary">Breakdown</span>
-            <span id="biz-ratio-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-mint-100 text-primary-dark dark:bg-primary/20 dark:text-link"></span>
-          </div>
-          <div class="h-2.5 w-full rounded-full bg-canvas-soft dark:bg-surface overflow-hidden flex border border-hairline dark:border-overlay-light">
-            <div id="biz-bar-primary" class="bg-emerald-600 transition-all duration-300" style="width: 60%;"></div>
-            <div id="biz-bar-secondary" class="bg-brand-amber transition-all duration-300" style="width: 40%;"></div>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-2 mt-1.5 text-[11px]">
-            <span class="text-muted"><span class="inline-block h-2 w-2 rounded-full bg-emerald-600 mr-1"></span><span id="biz-lbl-p"></span>: <strong id="biz-val-p" class="text-ink dark:text-on-primary tabular-nums"></strong></span>
-            <span class="text-muted"><span class="inline-block h-2 w-2 rounded-full bg-brand-amber mr-1"></span><span id="biz-lbl-s"></span>: <strong id="biz-val-s" class="text-primary tabular-nums"></strong></span>
-          </div>
-        </div>
-
-        <div id="biz-metrics-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-      </div>
-
-      <div class="pt-3 border-t border-hairline dark:border-overlay-light flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted">
-        <span>{t('wb.ready_status')}</span>
-        <span>{t('wb.nothing_uploaded')}</span>
-      </div>
+    <div class="overflow-x-auto max-h-[380px]">
+      <table class="min-w-full text-xs">
+        <thead id="biz-sched-head" class="bg-canvas-soft/50 dark:bg-canvas text-[11px] font-semibold uppercase tracking-wider text-muted border-b border-hairline dark:border-overlay-light sticky top-0"></thead>
+        <tbody id="biz-sched-body" class="divide-y divide-hairline dark:divide-overlay-light tabular-nums"></tbody>
+      </table>
     </div>
+  </div>
 
-    <!-- Schedule Panel -->
-    <div id="biz-panel-schedule" class="p-4 sm:p-5 hidden flex-1 overflow-auto max-h-[430px]">
-      <div class="overflow-x-auto rounded-lg border border-hairline dark:border-overlay-light">
-        <table class="min-w-full text-xs text-left">
-          <thead id="biz-sched-head" class="bg-canvas-soft dark:bg-canvas text-muted uppercase text-[10.5px] font-bold border-b border-hairline dark:border-overlay-light"></thead>
-          <tbody id="biz-sched-body" class="divide-y divide-hairline dark:divide-overlay-light tabular-nums"></tbody>
-        </table>
-      </div>
-    </div>
+  <!-- MINIMALIST STATUS FOOTER STRIP (JellyKit pattern) -->
+  <div class="no-print flex flex-wrap items-center justify-between gap-2 rounded-lg border border-hairline bg-surface px-3.5 py-2 text-xs text-muted dark:border-overlay-lighter">
+    <span class="inline-flex items-center gap-2 font-medium text-ink dark:text-on-primary tabular-nums">
+      <span class="h-2 w-2 rounded-full bg-success shrink-0" aria-hidden="true"></span>
+      <span id="biz-status-summary">—</span>
+    </span>
+    <span>{t('wb.nothing_uploaded')}</span>
   </div>
 </div>
 
 <script>
   import { evaluateFinanceTool } from '../../utils/financeEngine';
+  import { buildXlsxBytes } from '../../utils/accountingFormats';
 
   function initBusinessFinanceCalc() {
     const root = document.getElementById('biz-calc-root');
     if (!root) return;
     const slug = root.getAttribute('data-tool-slug') || '';
     const form = document.getElementById('biz-inputs-form');
-    const metricsGrid = document.getElementById('biz-metrics-grid');
+
+    const heroLbl = document.getElementById('biz-hero-label');
+    const heroVal = document.getElementById('biz-hero-value');
+    const heroSub = document.getElementById('biz-hero-sub');
+    const secGrid = document.getElementById('biz-secondary-grid');
     const ratioCard = document.getElementById('biz-ratio-card');
-    const textBox = document.getElementById('biz-text-output-box');
-    const textOut = document.getElementById('biz-text-output');
-    const schedTabBtn = document.getElementById('biz-tab-btn-schedule');
-    const csvBtn = document.getElementById('biz-csv-btn');
+    const chartCard = document.getElementById('biz-chart-card');
+    const chartBars = document.getElementById('biz-chart-bars');
+    const schedCard = document.getElementById('biz-schedule-card');
     const schedHead = document.getElementById('biz-sched-head');
     const schedBody = document.getElementById('biz-sched-body');
+    const textBox = document.getElementById('biz-text-output-box');
+    const textOut = document.getElementById('biz-text-output');
+    const statusSummary = document.getElementById('biz-status-summary');
 
     let latestHeaders: string[] = [];
     let latestRows: (string | number)[][] = [];
@@ -227,8 +263,35 @@ const inputs = tool.inputs || [];
       return obj;
     }
 
+    function makeCopyBtn(textToCopy: string) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'no-print text-muted hover:text-ink dark:hover:text-on-primary p-1 rounded cursor-pointer transition';
+      btn.title = 'Copy value';
+      btn.innerHTML = `<svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>`;
+      btn.addEventListener('click', () => {
+        navigator.clipboard?.writeText(textToCopy).catch(() => {});
+        btn.classList.add('text-success');
+        setTimeout(() => btn.classList.remove('text-success'), 1000);
+      });
+      return btn;
+    }
+
     function render() {
       const res = evaluateFinanceTool(slug, collectInputs());
+      const [hero, ...rest] = res.metrics;
+
+      if (hero && heroLbl && heroVal && heroSub) {
+        heroLbl.textContent = hero.label;
+        heroVal.textContent = hero.value;
+        if (hero.hint) {
+          heroSub.textContent = hero.hint;
+          heroSub.classList.remove('hidden');
+        } else {
+          heroSub.classList.add('hidden');
+        }
+        if (statusSummary) statusSummary.textContent = `${hero.label}: ${hero.value}`;
+      }
 
       if (textBox && textOut) {
         if (res.textOutput) {
@@ -239,8 +302,66 @@ const inputs = tool.inputs || [];
         }
       }
 
-      if (ratioCard) {
-        if (res.ratio) {
+      if (secGrid) {
+        secGrid.innerHTML = '';
+        secGrid.className = rest.length === 1 ? 'grid grid-cols-1 gap-3' : rest.length >= 3 ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3' : 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+        rest.forEach((m) => {
+          const card = document.createElement('div');
+          card.className = 'rounded-xl border border-hairline bg-surface p-4 shadow-xs dark:border-overlay-lighter flex flex-col justify-between';
+          const topRow = document.createElement('div');
+          topRow.className = 'flex items-center justify-between gap-2';
+          const lbl = document.createElement('span');
+          lbl.className = 'text-xs font-medium text-muted truncate';
+          lbl.textContent = m.label;
+          topRow.appendChild(lbl);
+          topRow.appendChild(makeCopyBtn(m.value));
+          const val = document.createElement('p');
+          val.className = 'mt-1.5 text-xl sm:text-2xl font-bold tabular-nums text-ink dark:text-on-primary truncate';
+          val.textContent = m.value;
+          card.appendChild(topRow);
+          card.appendChild(val);
+          if (m.hint) {
+            const h = document.createElement('p');
+            h.className = 'mt-0.5 text-[11px] text-muted';
+            h.textContent = m.hint;
+            card.appendChild(h);
+          }
+          secGrid.appendChild(card);
+        });
+      }
+
+      // Render Bar Chart when chartSeries is returned; otherwise show compact Ratio bar
+      if (chartCard && chartBars && res.chartSeries && res.chartSeries.bars.length > 0) {
+        chartCard.classList.remove('hidden');
+        ratioCard?.classList.add('hidden');
+        const cTitle = document.getElementById('biz-chart-title');
+        const cl1 = document.getElementById('biz-chart-l1');
+        const cl2 = document.getElementById('biz-chart-l2');
+        if (cTitle) cTitle.textContent = res.chartSeries.title;
+        if (cl1) cl1.textContent = res.chartSeries.baseLabel;
+        if (cl2) cl2.textContent = res.chartSeries.gainLabel;
+
+        const maxTotal = Math.max(1, ...res.chartSeries.bars.map((b) => b.base + b.gain));
+        chartBars.innerHTML = '';
+        res.chartSeries.bars.forEach((b) => {
+          const col = document.createElement('div');
+          col.className = 'flex-1 h-full flex flex-col justify-end group min-w-[4px]';
+          col.title = `${b.label}: ${Math.round(b.base + b.gain).toLocaleString()} (${res.chartSeries?.baseLabel}: ${Math.round(b.base).toLocaleString()}, ${res.chartSeries?.gainLabel}: ${Math.round(b.gain).toLocaleString()})`;
+          const gainPct = ((b.gain / maxTotal) * 100).toFixed(2);
+          const basePct = ((b.base / maxTotal) * 100).toFixed(2);
+          const gBar = document.createElement('div');
+          gBar.className = 'w-full bg-[#e6b984] rounded-t-[2px] transition-all duration-300';
+          gBar.style.height = `${gainPct}%`;
+          const bBar = document.createElement('div');
+          bBar.className = 'w-full bg-[#1c1917] dark:bg-stone-300 transition-all duration-300';
+          bBar.style.height = `${basePct}%`;
+          col.appendChild(gBar);
+          col.appendChild(bBar);
+          chartBars.appendChild(col);
+        });
+      } else {
+        chartCard?.classList.add('hidden');
+        if (ratioCard && res.ratio) {
           ratioCard.classList.remove('hidden');
           const tEl = document.getElementById('biz-ratio-title');
           const bEl = document.getElementById('biz-ratio-badge');
@@ -251,7 +372,7 @@ const inputs = tool.inputs || [];
           const ls = document.getElementById('biz-lbl-s');
           const vs = document.getElementById('biz-val-s');
           if (tEl) tEl.textContent = res.ratio.title;
-          if (bEl) bEl.textContent = `${res.ratio.secondaryPct.toFixed(1)}% / ${res.ratio.primaryPct.toFixed(1)}%`;
+          if (bEl) bEl.textContent = `${res.ratio.primaryPct.toFixed(1)}% / ${res.ratio.secondaryPct.toFixed(1)}%`;
           if (bp) bp.style.width = `${Math.max(0, Math.min(100, res.ratio.primaryPct))}%`;
           if (bs) bs.style.width = `${Math.max(0, Math.min(100, res.ratio.secondaryPct))}%`;
           if (lp) lp.textContent = res.ratio.primaryLabel;
@@ -259,54 +380,25 @@ const inputs = tool.inputs || [];
           if (ls) ls.textContent = res.ratio.secondaryLabel;
           if (vs) vs.textContent = res.ratio.secondaryValue;
         } else {
-          ratioCard.classList.add('hidden');
+          ratioCard?.classList.add('hidden');
         }
-      }
-
-      if (metricsGrid) {
-        metricsGrid.innerHTML = '';
-        res.metrics.forEach((m) => {
-          const card = document.createElement('div');
-          card.className = m.highlight
-            ? 'rounded-xl border border-brand-amber/45 bg-mint-50 dark:border-primary/30 dark:bg-primary/10 px-4 py-3'
-            : 'rounded-xl border border-hairline bg-canvas dark:border-overlay-light px-4 py-3';
-          const lbl = document.createElement('p');
-          lbl.className = 'text-[11px] font-bold uppercase tracking-wider text-muted truncate';
-          lbl.textContent = m.label;
-          const val = document.createElement('p');
-          val.className = m.highlight
-            ? 'mt-1 text-xl sm:text-2xl font-extrabold tabular-nums text-primary dark:text-link truncate'
-            : 'mt-1 text-lg sm:text-xl font-bold tabular-nums text-ink dark:text-on-primary truncate';
-          val.textContent = m.value;
-          card.appendChild(lbl);
-          card.appendChild(val);
-          if (m.hint) {
-            const h = document.createElement('p');
-            h.className = 'mt-0.5 text-[11px] text-muted';
-            h.textContent = m.hint;
-            card.appendChild(h);
-          }
-          metricsGrid.appendChild(card);
-        });
       }
 
       latestHeaders = res.scheduleHeaders || [];
       latestRows = res.scheduleRows || [];
-      if (latestHeaders.length > 0 && latestRows.length > 0 && schedHead && schedBody) {
-        schedTabBtn?.classList.remove('hidden');
-        csvBtn?.classList.remove('hidden');
-        schedHead.innerHTML = `<tr>${latestHeaders.map((h) => `<th class="px-3 py-2">${h}</th>`).join('')}</tr>`;
+      if (schedCard && schedHead && schedBody && latestHeaders.length > 0 && latestRows.length > 0) {
+        schedCard.classList.remove('hidden');
+        schedHead.innerHTML = `<tr>${latestHeaders.map((h, i) => `<th class="px-4 py-2.5 ${i === 0 ? 'text-left' : 'text-right'}">${h}</th>`).join('')}</tr>`;
         schedBody.innerHTML = latestRows
           .map(
             (r) =>
-              `<tr class="hover:bg-canvas-soft dark:hover:bg-overlay-light/30">${r
-                .map((c) => `<td class="px-3 py-1.5 text-ink dark:text-on-primary whitespace-nowrap">${String(c)}</td>`)
+              `<tr class="hover:bg-canvas-soft/60 dark:hover:bg-overlay-light/20">${r
+                .map((c, i) => `<td class="px-4 py-2 whitespace-nowrap text-ink dark:text-on-primary ${i === 0 ? 'text-left font-medium' : 'text-right'}">${String(c)}</td>`)
                 .join('')}</tr>`
           )
           .join('');
       } else {
-        schedTabBtn?.classList.add('hidden');
-        csvBtn?.classList.add('hidden');
+        schedCard?.classList.add('hidden');
       }
     }
 
@@ -338,50 +430,35 @@ const inputs = tool.inputs || [];
       render();
     });
 
-    // Tabs
-    root.querySelectorAll<HTMLButtonElement>('.biz-tab').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const target = btn.getAttribute('data-biz-tab');
-        root.querySelectorAll<HTMLButtonElement>('.biz-tab').forEach((b) => {
-          b.classList.toggle('wb-tab--active', b === btn);
-        });
-        document.getElementById('biz-panel-summary')?.classList.toggle('hidden', target !== 'summary');
-        document.getElementById('biz-panel-schedule')?.classList.toggle('hidden', target !== 'schedule');
-      });
-    });
-
-    // Copy / CSV / Print
-    const copyBtn = document.getElementById('biz-copy-btn');
-    copyBtn?.addEventListener('click', () => {
-      const txt = metricsGrid?.innerText || textOut?.textContent || '';
+    document.getElementById('biz-copy-hero-btn')?.addEventListener('click', () => {
+      const txt = textOut?.textContent || heroVal?.textContent || '';
       if (!txt) return;
-      navigator.clipboard?.writeText(txt).then(() => {
-        const done = copyBtn.getAttribute('data-copied') || 'Copied!';
-        const orig = copyBtn.getAttribute('data-copy') || 'Copy';
-        copyBtn.textContent = done;
-        setTimeout(() => { copyBtn.textContent = orig; }, 1800);
-      });
+      navigator.clipboard?.writeText(txt).catch(() => {});
     });
 
-    csvBtn?.addEventListener('click', () => {
+    document.getElementById('biz-csv-btn')?.addEventListener('click', () => {
       if (!latestRows.length) return;
-      const esc = (v: string | number) => {
-        const s = String(v);
-        return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-      };
+      const esc = (v: string | number) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
       const csv = [latestHeaders.map(esc).join(','), ...latestRows.map((r) => r.map(esc).join(','))].join('\r\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
+      a.href = URL.createObjectURL(blob);
       a.download = `${slug}-schedule.csv`;
       a.click();
-      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('biz-xlsx-btn')?.addEventListener('click', () => {
+      if (!latestRows.length) return;
+      const bytes = buildXlsxBytes(slug, [latestHeaders, ...latestRows]);
+      const blob = new Blob([new Uint8Array(bytes)], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${slug}-schedule.xlsx`;
+      a.click();
     });
 
     document.getElementById('biz-print-btn')?.addEventListener('click', () => window.print());
 
-    // Pin & Recent tracking
     const pinBtn = document.getElementById('biz-pin-btn');
     if (pinBtn) {
       const href = pinBtn.getAttribute('data-pin-href') || location.pathname;
@@ -391,22 +468,19 @@ const inputs = tool.inputs || [];
       const pinnedLbl = pinBtn.getAttribute('data-pin-pinned') || 'Pinned';
       const pIcon = document.getElementById('biz-pin-icon');
       const pLbl = document.getElementById('biz-pin-label');
-
       const syncPin = () => {
         try {
           const favs = JSON.parse(localStorage.getItem('finsiva_favorite_tools') || '[]');
-          const isPinned = favs.some((f: { href: string }) => f.href === href);
-          if (pIcon) pIcon.textContent = isPinned ? '★' : '☆';
-          if (pLbl) pLbl.textContent = isPinned ? pinnedLbl : unpinnedLbl;
+          const p = favs.some((f: { href: string }) => f.href === href);
+          if (pIcon) pIcon.textContent = p ? '★' : '☆';
+          if (pLbl) pLbl.textContent = p ? pinnedLbl : unpinnedLbl;
         } catch {}
       };
       pinBtn.addEventListener('click', () => {
         try {
           const favs = JSON.parse(localStorage.getItem('finsiva_favorite_tools') || '[]');
           const exists = favs.some((f: { href: string }) => f.href === href);
-          const next = exists
-            ? favs.filter((f: { href: string }) => f.href !== href)
-            : [{ href, name, country }, ...favs].slice(0, 12);
+          const next = exists ? favs.filter((f: { href: string }) => f.href !== href) : [{ href, name, country }, ...favs].slice(0, 12);
           localStorage.setItem('finsiva_favorite_tools', JSON.stringify(next));
           syncPin();
         } catch {}
@@ -415,8 +489,7 @@ const inputs = tool.inputs || [];
 
       try {
         if (localStorage.getItem('finsiva_track_recent') !== 'off') {
-          const rec = JSON.parse(localStorage.getItem('finsiva_recent_tools') || '[]')
-            .filter((r: { href: string }) => r.href !== href);
+          const rec = JSON.parse(localStorage.getItem('finsiva_recent_tools') || '[]').filter((r: { href: string }) => r.href !== href);
           rec.unshift({ href, name, country });
           localStorage.setItem('finsiva_recent_tools', JSON.stringify(rec.slice(0, 6)));
         }

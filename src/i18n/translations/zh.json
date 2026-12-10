@@ -506,5 +506,8 @@
   "sidebar.cat_biz_finance": "利润率与商业指标",
   "sidebar.cat_loans": "贷款、定投与复利",
   "sidebar.cat_accounting": "银行账单与会计转换",
-  "tools.business_suite": "全球财务与商业工具套件"
+  "tools.business_suite": "全球财务与商业工具套件",
+  "calculator.input_heading": "输入参数",
+  "calculator.no_inputs": "在上方输入数值进行计算。",
+  "calculator.error": "请输入有效的数值。"
 }

@@ -5,23 +5,23 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<div class="my-1 flex items-center justify-end">
-  <div class="inline-flex rounded-xl border border-hairline bg-canvas-soft p-1 dark:border-overlay-lighter dark:bg-surface shadow-sm">
+<div class="my-0.5 flex items-center justify-end">
+  <div class="inline-flex rounded-lg border border-hairline bg-canvas-soft p-0.5 dark:border-overlay-lighter dark:bg-canvas">
     <button
       type="button"
       id="pay-toggle-annual"
-      class="pay-freq-btn rounded-lg px-2.5 py-1 text-xs font-bold transition bg-primary text-on-primary shadow-sm cursor-pointer"
+      class="pay-freq-btn rounded-md px-2.5 py-1 text-xs font-semibold transition bg-[#1c1917] text-white dark:bg-on-primary dark:text-[#1c1917] cursor-pointer"
       data-freq="annual"
     >
-      📅 {t("wb.annual_view")}
+      {t("wb.annual_view")}
     </button>
     <button
       type="button"
       id="pay-toggle-monthly"
-      class="pay-freq-btn rounded-lg px-2.5 py-1 text-xs font-semibold text-muted hover:text-ink dark:hover:text-on-primary transition cursor-pointer"
+      class="pay-freq-btn rounded-md px-2.5 py-1 text-xs font-medium text-muted hover:text-ink dark:hover:text-on-primary transition cursor-pointer"
       data-freq="monthly"
     >
-      🗓️ {t("wb.monthly_breakdown")}
+      {t("wb.monthly")}
     </button>
   </div>
 </div>
@@ -38,11 +38,11 @@ const t = useTranslations(lang);
       currentFreq = freq;
 
       if (freq === 'annual') {
-        annualBtn.className = 'pay-freq-btn rounded-lg px-2.5 py-1 text-xs font-bold transition bg-primary text-on-primary shadow-sm cursor-pointer';
-        monthlyBtn.className = 'pay-freq-btn rounded-lg px-2.5 py-1 text-xs font-semibold text-muted hover:text-ink dark:hover:text-on-primary transition cursor-pointer';
+        annualBtn.className = 'pay-freq-btn rounded-md px-2.5 py-1 text-xs font-semibold transition bg-[#1c1917] text-white dark:bg-on-primary dark:text-[#1c1917] cursor-pointer';
+        monthlyBtn.className = 'pay-freq-btn rounded-md px-2.5 py-1 text-xs font-medium text-muted hover:text-ink dark:hover:text-on-primary transition cursor-pointer';
       } else {
-        monthlyBtn.className = 'pay-freq-btn rounded-lg px-2.5 py-1 text-xs font-bold transition bg-primary text-on-primary shadow-sm cursor-pointer';
-        annualBtn.className = 'pay-freq-btn rounded-lg px-2.5 py-1 text-xs font-semibold text-muted hover:text-ink dark:hover:text-on-primary transition cursor-pointer';
+        monthlyBtn.className = 'pay-freq-btn rounded-md px-2.5 py-1 text-xs font-semibold transition bg-[#1c1917] text-white dark:bg-on-primary dark:text-[#1c1917] cursor-pointer';
+        annualBtn.className = 'pay-freq-btn rounded-md px-2.5 py-1 text-xs font-medium text-muted hover:text-ink dark:hover:text-on-primary transition cursor-pointer';
       }
 
       var resultElements = document.querySelectorAll('[id^="result-"]');

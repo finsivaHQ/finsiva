@@ -506,5 +506,8 @@
   "sidebar.cat_biz_finance": "Marges & Rentabilité",
   "sidebar.cat_loans": "Prêts & Intérêts Composés",
   "sidebar.cat_accounting": "Relevés & Comptabilité",
-  "tools.business_suite": "Suite Finance & Entreprise"
+  "tools.business_suite": "Suite Finance & Entreprise",
+  "calculator.input_heading": "Paramètres",
+  "calculator.no_inputs": "Saisissez les valeurs ci-dessus pour calculer.",
+  "calculator.error": "Veuillez saisir des valeurs numériques valides."
 }

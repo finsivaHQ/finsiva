@@ -506,5 +506,8 @@
   "sidebar.cat_biz_finance": "Margins & Business KPIs",
   "sidebar.cat_loans": "Loans, SIP & Compounding",
   "sidebar.cat_accounting": "Bank Statement & Accounting",
-  "tools.business_suite": "Global Finance & Business Suite"
+  "tools.business_suite": "Global Finance & Business Suite",
+  "calculator.input_heading": "Inputs",
+  "calculator.no_inputs": "Enter values above to calculate.",
+  "calculator.error": "Please enter valid numeric values."
 }
