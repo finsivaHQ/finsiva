@@ -343,7 +343,7 @@ const today = new Date().toISOString().slice(0, 10);
           const grand = taxable + taxAmt + shipping;
 
           let html = `<div class="flex justify-between text-slate-600"><span>${escapeHtml(tr('biz_doc.subtotal'))}</span><span>${fmtMoney(sub, cur)}</span></div>`;
-          if (discAmt > 0) html += `<div class="flex justify-between text-emerald-700"><span>${escapeHtml(tr('biz_doc.discount_label', { pct: discPct }))}</span><span>-${fmtMoney(discAmt, cur)}</span></div>`;
+          if (discAmt > 0) html += `<div class="flex justify-between text-slate-700 font-medium"><span>${escapeHtml(tr('biz_doc.discount_label', { pct: discPct }))}</span><span>-${fmtMoney(discAmt, cur)}</span></div>`;
           if (showTax && taxPct > 0) html += `<div class="flex justify-between text-slate-600"><span>${escapeHtml(tr('biz_doc.tax_label', { pct: taxPct }))}</span><span>${fmtMoney(taxAmt, cur)}</span></div>`;
           if (shipping > 0) html += `<div class="flex justify-between text-slate-600"><span>${escapeHtml(tr('biz_doc.shipping_label'))}</span><span>${fmtMoney(shipping, cur)}</span></div>`;
           const accent = val('doc-accent') || '#FFD84D';

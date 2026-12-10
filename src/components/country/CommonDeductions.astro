@@ -18,7 +18,7 @@ const { country } = Astro.props;
 
   {country.standardDeductions && (
     <div class="callout callout-success mb-6">
-      <p class="text-sm font-semibold text-success dark:text-success mb-1">Standard Deduction</p>
+      <p class="text-sm font-semibold text-ink dark:text-on-primary mb-1">Standard Deduction</p>
       <p class="text-sm text-body dark:text-muted">{country.standardDeductions}</p>
     </div>
   )}
@@ -27,7 +27,7 @@ const { country } = Astro.props;
     {country.majorDeductions.length > 0 && country.majorDeductions.map(deduction => (
       <div class="deduction-card">
         <div class="deduction-card-icon">
-          <svg class="w-5 h-5 text-success dark:text-success" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+          <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
         </div>
         <div>
           <h4 class="deduction-card-title">{deduction.name}</h4>

@@ -7,8 +7,8 @@ interface Props {
 const { currency = "HK$" } = Astro.props;
 ---
 
-<div id="refund-estimator-widget" class="mt-6 rounded-2xl border border-blue-500/30 bg-blue-500/5 p-5 shadow-sm dark:border-blue-500/30 dark:bg-surface">
-  <div class="flex items-center justify-between border-b border-blue-500/20 pb-3 mb-4">
+<div id="refund-estimator-widget" class="mt-6 rounded-2xl border border-hairline dark:border-overlay-lighter bg-canvas-soft dark:bg-surface p-5 shadow-sm">
+  <div class="flex items-center justify-between border-b border-hairline dark:border-overlay-lighter pb-3 mb-4">
     <div class="flex items-center gap-2">
       <ToolSymbol symbol="receipt-tax" size="sm" badge={false} />
       <div>
@@ -16,7 +16,7 @@ const { currency = "HK$" } = Astro.props;
         <p class="text-xs text-muted dark:text-muted">Did your employer withhold too much tax during the year?</p>
       </div>
     </div>
-    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-700 dark:text-blue-300">
+    <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-canvas-soft dark:bg-surface text-ink dark:text-on-primary">
       Refund Calculator
     </span>
   </div>
@@ -32,9 +32,9 @@ const { currency = "HK$" } = Astro.props;
       />
     </div>
 
-    <div id="refund-result-box" class="hidden rounded-xl border border-blue-500/30 bg-canvas p-4 text-center dark:bg-canvas/60">
-      <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Estimated Refund Status</span>
-      <div id="refund-result-text" class="text-lg font-extrabold text-blue-600 dark:text-blue-400 mt-1">
+    <div id="refund-result-box" class="hidden rounded-xl border border-hairline dark:border-overlay-lighter bg-canvas p-4 text-center dark:bg-canvas/60">
+      <span class="text-xs font-bold uppercase tracking-wider text-ink dark:text-on-primary">Estimated Refund Status</span>
+      <div id="refund-result-text" class="text-lg font-extrabold text-ink dark:text-on-primary mt-1">
         Calculating...
       </div>
     </div>
@@ -57,14 +57,14 @@ const { currency = "HK$" } = Astro.props;
         resultBox.classList.remove('hidden');
         const diff = prepaid - estimatedTax;
         if (diff > 0) {
-          resultText.className = 'text-lg font-extrabold text-emerald-600 dark:text-emerald-400 mt-1';
+          resultText.className = 'text-lg font-extrabold text-ink dark:text-on-primary mt-1';
           resultText.textContent = `Estimated Tax Refund: HK$ ${Math.round(diff).toLocaleString()}`;
         } else if (diff < 0) {
           const balance = Math.abs(diff);
-          resultText.className = 'text-lg font-extrabold text-amber-600 dark:text-amber-400 mt-1';
+          resultText.className = 'text-lg font-extrabold text-ink dark:text-on-primary mt-1';
           resultText.textContent = `Remaining Balance Due: HK$ ${Math.round(balance).toLocaleString()}`;
         } else {
-          resultText.className = 'text-lg font-extrabold text-blue-600 dark:text-blue-400 mt-1';
+          resultText.className = 'text-lg font-extrabold text-ink dark:text-on-primary mt-1';
           resultText.textContent = `Exact amount paid! Zero tax balance remaining.`;
         }
       } else if (resultBox) {

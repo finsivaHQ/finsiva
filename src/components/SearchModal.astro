@@ -130,42 +130,42 @@ const searchItems = rawSearchItems.map((item) => ({
             <span class="text-xs text-muted font-medium">{t("common.popular")}</span>
             <button
               type="button"
-              class="search-suggestion inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-full bg-mint-50 dark:bg-surface text-primary dark:text-emerald-400 border border-mint-200 dark:border-hairline hover:bg-mint-100 dark:hover:bg-overlay-light transition-colors cursor-pointer"
+              class="search-suggestion inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-full bg-mint-50 dark:bg-surface text-primary dark:text-on-primary border border-mint-200 dark:border-hairline hover:bg-mint-100 dark:hover:bg-overlay-light transition-colors cursor-pointer"
               data-query="income tax"
             >
               Income Tax
             </button>
             <button
               type="button"
-              class="search-suggestion inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-full bg-mint-50 dark:bg-surface text-primary dark:text-emerald-400 border border-mint-200 dark:border-hairline hover:bg-mint-100 dark:hover:bg-overlay-light transition-colors cursor-pointer"
+              class="search-suggestion inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-full bg-mint-50 dark:bg-surface text-primary dark:text-on-primary border border-mint-200 dark:border-hairline hover:bg-mint-100 dark:hover:bg-overlay-light transition-colors cursor-pointer"
               data-query="united states"
             >
               United States
             </button>
             <button
               type="button"
-              class="search-suggestion inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-full bg-mint-50 dark:bg-surface text-primary dark:text-emerald-400 border border-mint-200 dark:border-hairline hover:bg-mint-100 dark:hover:bg-overlay-light transition-colors cursor-pointer"
+              class="search-suggestion inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-full bg-mint-50 dark:bg-surface text-primary dark:text-on-primary border border-mint-200 dark:border-hairline hover:bg-mint-100 dark:hover:bg-overlay-light transition-colors cursor-pointer"
               data-query="india"
             >
               India
             </button>
             <button
               type="button"
-              class="search-suggestion inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-full bg-mint-50 dark:bg-surface text-primary dark:text-emerald-400 border border-mint-200 dark:border-hairline hover:bg-mint-100 dark:hover:bg-overlay-light transition-colors cursor-pointer"
+              class="search-suggestion inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-full bg-mint-50 dark:bg-surface text-primary dark:text-on-primary border border-mint-200 dark:border-hairline hover:bg-mint-100 dark:hover:bg-overlay-light transition-colors cursor-pointer"
               data-query="salaries tax"
             >
               Salaries Tax
             </button>
             <button
               type="button"
-              class="search-suggestion inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-full bg-mint-50 dark:bg-surface text-primary dark:text-emerald-400 border border-mint-200 dark:border-hairline hover:bg-mint-100 dark:hover:bg-overlay-light transition-colors cursor-pointer"
+              class="search-suggestion inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-full bg-mint-50 dark:bg-surface text-primary dark:text-on-primary border border-mint-200 dark:border-hairline hover:bg-mint-100 dark:hover:bg-overlay-light transition-colors cursor-pointer"
               data-query="dave ramsey"
             >
               Dave Ramsey
             </button>
             <button
               type="button"
-              class="search-suggestion inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-full bg-mint-50 dark:bg-surface text-primary dark:text-emerald-400 border border-mint-200 dark:border-hairline hover:bg-mint-100 dark:hover:bg-overlay-light transition-colors cursor-pointer"
+              class="search-suggestion inline-flex items-center px-2.5 py-1 text-xs font-medium rounded-full bg-mint-50 dark:bg-surface text-primary dark:text-on-primary border border-mint-200 dark:border-hairline hover:bg-mint-100 dark:hover:bg-overlay-light transition-colors cursor-pointer"
               data-query="gst"
             >
               GST / VAT
@@ -334,10 +334,10 @@ const searchItems = rawSearchItems.map((item) => ({
 
     function getCategoryColorClass(category) {
       switch (category) {
-        case 'Calculator': return 'bg-mint-100 text-primary dark:bg-emerald-950/60 dark:text-emerald-400 border border-mint-200 dark:border-emerald-800';
-        case 'Country': return 'bg-lime-panel text-lime-dark dark:bg-lime-950/50 dark:text-lime-300 border border-lime-border dark:border-lime-800';
-        case 'Guide': return 'bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800';
-        case 'Glossary': return 'bg-sky-50 text-sky-800 dark:bg-sky-950/40 dark:text-sky-300 border border-sky-200 dark:border-sky-800';
+        case 'Calculator': return 'bg-canvas-soft dark:bg-surface text-ink dark:text-on-primary border border-hairline dark:border-overlay-lighter';
+        case 'Country': return 'bg-canvas-soft dark:bg-surface text-ink dark:text-on-primary border border-hairline dark:border-overlay-lighter';
+        case 'Guide': return 'bg-canvas-soft dark:bg-surface text-ink dark:text-on-primary border border-hairline dark:border-overlay-lighter';
+        case 'Glossary': return 'bg-canvas-soft dark:bg-surface text-ink dark:text-on-primary border border-hairline dark:border-overlay-lighter';
         default: return 'bg-canvas-soft text-muted border border-hairline';
       }
     }
@@ -431,14 +431,14 @@ const searchItems = rawSearchItems.map((item) => ({
           a.className = 'flex items-start gap-3 px-3 py-2.5 rounded-lg border border-transparent transition-colors ' + (index === selectedIndex ? 'bg-mint-50/80 dark:bg-overlay-light border-mint-200/70 dark:border-hairline' : 'hover:bg-canvas-soft dark:hover:bg-overlay-light');
           a.innerHTML =
             '<div class="flex-shrink-0 mt-0.5">' +
-              '<span class="inline-flex items-center justify-center h-8 w-8 rounded-lg ' + getCategoryColorClass(item.category) + '">' +
+              '<span class="inline-flex items-center justify-center h-8 w-8 rounded-lg ' + getCategoryColorClass(item.category)">' +
                 '<svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">' + getCategoryIcon(item.category) + '</svg>' +
               '</span>' +
             '</div>' +
             '<div class="flex-1 min-w-0">' +
               '<div class="flex items-center gap-2">' +
                 '<span class="text-sm font-semibold text-ink dark:text-on-primary truncate">' + highlightText(item.title, query) + '</span>' +
-                '<span class="search-result-badge inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider ' + getCategoryColorClass(item.category) + '">' + item.category + '</span>' +
+                '<span class="search-result-badge inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider ' + getCategoryColorClass(item.category)">' + item.category + '</span>' +
               '</div>' +
               '<p class="mt-0.5 text-xs text-muted line-clamp-1">' + highlightText(item.description, query) + '</p>' +
             '</div>' +

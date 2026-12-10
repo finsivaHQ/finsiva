@@ -62,8 +62,8 @@ const { currency = "HK$" } = Astro.props;
         <!-- Scenario B -->
         <div class="rounded-xl border border-primary/30 bg-primary/5 p-4 dark:border-primary/40 dark:bg-surface">
           <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Scenario B (Alternative)</span>
-            <span class="text-[11px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-medium">Comparison</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-ink dark:text-on-primary">Scenario B (Alternative)</span>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-canvas-soft dark:bg-surface text-ink dark:text-on-primary font-medium">Comparison</span>
           </div>
 
           <div class="space-y-3 text-xs sm:text-sm">
@@ -78,7 +78,7 @@ const { currency = "HK$" } = Astro.props;
 
             <div class="pt-3 border-t border-hairline dark:border-overlay-light space-y-1">
               <div class="flex justify-between text-muted"><span>Taxable Base:</span> <strong id="scen-b-base" class="text-ink dark:text-on-primary">{currency} 370,000</strong></div>
-              <div class="flex justify-between text-muted"><span>Est. Annual Tax:</span> <strong id="scen-b-tax" class="text-emerald-600 dark:text-emerald-400 font-bold">{currency} 23,000</strong></div>
+              <div class="flex justify-between text-muted"><span>Est. Annual Tax:</span> <strong id="scen-b-tax" class="text-ink dark:text-on-primary font-bold">{currency} 23,000</strong></div>
               <div class="flex justify-between text-muted"><span>Monthly Take-Home:</span> <strong id="scen-b-pay" class="text-ink dark:text-on-primary">{currency} 48,083</strong></div>
             </div>
           </div>
@@ -86,9 +86,9 @@ const { currency = "HK$" } = Astro.props;
       </div>
 
       <!-- Delta Highlight -->
-      <div id="scen-delta-box" class="mt-6 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-center">
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Comparison Result</span>
-        <div class="text-lg sm:text-xl font-extrabold text-emerald-700 dark:text-emerald-300 mt-1" id="scen-delta-text">
+      <div id="scen-delta-box" class="mt-6 rounded-xl border border-hairline dark:border-overlay-lighter bg-canvas-soft dark:bg-surface p-4 text-center">
+        <span class="text-xs font-bold uppercase tracking-wider text-ink dark:text-on-primary">Comparison Result</span>
+        <div class="text-lg sm:text-xl font-extrabold text-ink dark:text-on-primary mt-1" id="scen-delta-text">
           Scenario B saves {currency} 12,000 in tax (34.2% lower liability).
         </div>
       </div>
@@ -150,11 +150,11 @@ const { currency = "HK$" } = Astro.props;
         if (diff > 0) {
           const pct = ((diff / (taxA || 1)) * 100).toFixed(1);
           deltaText.textContent = `Scenario B saves HK$ ${Math.round(diff).toLocaleString()} in tax (${pct}% lower liability).`;
-          if (deltaBox) deltaBox.className = 'mt-6 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-center';
+          if (deltaBox) deltaBox.className = 'mt-6 rounded-xl border border-hairline dark:border-overlay-lighter bg-canvas-soft dark:bg-surface p-4 text-center';
         } else if (diff < 0) {
           const extra = Math.abs(diff);
           deltaText.textContent = `Scenario B results in HK$ ${Math.round(extra).toLocaleString()} higher tax liability.`;
-          if (deltaBox) deltaBox.className = 'mt-6 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-center';
+          if (deltaBox) deltaBox.className = 'mt-6 rounded-xl border border-hairline dark:border-overlay-lighter bg-canvas-soft dark:bg-surface p-4 text-center';
         } else {
           deltaText.textContent = 'Both scenarios produce identical tax liability.';
           if (deltaBox) deltaBox.className = 'mt-6 rounded-xl border border-hairline bg-canvas-soft p-4 text-center';

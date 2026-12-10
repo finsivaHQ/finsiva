@@ -364,7 +364,7 @@ const breadcrumbSchema = {
                 {t("dave.tab_compare")}
               </button>
             </div>
-            <span id="years-to-invest" class="hidden sm:inline-block mb-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <span id="years-to-invest" class="hidden sm:inline-block mb-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-canvas-soft border border-hairline text-ink dark:bg-canvas dark:text-on-primary dark:border-overlay-light">
               35 {t("dave.years_compounding")}
             </span>
           </div>
@@ -449,10 +449,10 @@ const breadcrumbSchema = {
             </p>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-3.5">
-                <div class="font-bold text-emerald-600 dark:text-emerald-400 mb-1 flex items-center justify-between">
+              <div class="rounded-xl border border-hairline bg-canvas-soft/60 p-3.5 dark:border-overlay-light dark:bg-canvas">
+                <div class="font-bold text-ink dark:text-on-primary mb-1 flex items-center justify-between">
                   <span>{t("dave.dave_rule")}</span>
-                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10">{t("dave.high_income")}</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-canvas border border-hairline text-muted dark:bg-surface dark:border-overlay-lighter">{t("dave.high_income")}</span>
                 </div>
                 <div id="comp-dave-monthly" class="text-xl font-black text-ink dark:text-on-primary my-1 tabular-nums">
                   $18,862 / mo
@@ -463,10 +463,10 @@ const breadcrumbSchema = {
                 <p class="text-[11px] text-muted mt-1.5">{t("dave.dave_caveat")}</p>
               </div>
 
-              <div class="rounded-xl border border-primary/30 bg-primary/5 p-3.5">
-                <div class="font-bold text-primary mb-1 flex items-center justify-between">
+              <div class="rounded-xl border border-hairline bg-canvas-soft/60 p-3.5 dark:border-overlay-light dark:bg-canvas">
+                <div class="font-bold text-ink dark:text-on-primary mb-1 flex items-center justify-between">
                   <span>{t("dave.trinity_rule")}</span>
-                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-primary/10">{t("dave.ultra_safe")}</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-canvas border border-hairline text-muted dark:bg-surface dark:border-overlay-lighter">{t("dave.ultra_safe")}</span>
                 </div>
                 <div id="comp-trinity-monthly" class="text-xl font-black text-ink dark:text-on-primary my-1 tabular-nums">
                   $9,431 / mo
@@ -561,9 +561,9 @@ const breadcrumbSchema = {
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <!-- Guide 1 -->
-        <div class="rounded-2xl bg-gradient-to-br from-primary/10 via-primary/5 to-transparent border border-primary/20 p-5 sm:p-6 flex flex-col justify-between shadow-sm">
+        <div class="rounded-2xl bg-surface border border-hairline p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:border-primary transition dark:border-overlay-lighter">
           <div class="space-y-2 mb-4">
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-primary/15 text-primary text-xs font-bold uppercase">15% Rule & Math</span>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-canvas-soft border border-hairline text-muted text-xs font-bold uppercase dark:bg-canvas dark:border-overlay-light">15% Rule & Math</span>
             <h4 class="text-base font-bold text-ink dark:text-on-primary leading-snug">
               Dave Ramsey Retirement Guide: 15% Rule & Real Math
             </h4>
@@ -581,9 +581,9 @@ const breadcrumbSchema = {
         </div>
 
         <!-- Guide 2 -->
-        <div class="rounded-2xl bg-gradient-to-br from-emerald-500/10 via-emerald-500/5 to-transparent border border-emerald-500/20 p-5 sm:p-6 flex flex-col justify-between shadow-sm">
+        <div class="rounded-2xl bg-surface border border-hairline p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:border-primary transition dark:border-overlay-lighter">
           <div class="space-y-2 mb-4">
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold uppercase">Age Milestones & 4 Funds</span>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-canvas-soft border border-hairline text-muted text-xs font-bold uppercase dark:bg-canvas dark:border-overlay-light">Age Milestones & 4 Funds</span>
             <h4 class="text-base font-bold text-ink dark:text-on-primary leading-snug">
               Retirement by Age: Nest Egg Targets & 4-Fund Mix
             </h4>
@@ -593,7 +593,7 @@ const breadcrumbSchema = {
           </div>
           <a
             href="/blogs/dave-ramsey-retirement-by-age-fund-allocation/"
-            class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 group"
+            class="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-primary-hover group"
           >
             <span>Read By Age Guide</span>
             <svg class="h-3.5 w-3.5 transform group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
@@ -601,9 +601,9 @@ const breadcrumbSchema = {
         </div>
 
         <!-- Guide 3 -->
-        <div class="rounded-2xl bg-gradient-to-br from-blue-500/10 via-blue-500/5 to-transparent border border-blue-500/20 p-5 sm:p-6 flex flex-col justify-between shadow-sm">
+        <div class="rounded-2xl bg-surface border border-hairline p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:border-primary transition dark:border-overlay-lighter">
           <div class="space-y-2 mb-4">
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-300 text-xs font-bold uppercase">Account Hierarchy</span>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-canvas-soft border border-hairline text-muted text-xs font-bold uppercase dark:bg-canvas dark:border-overlay-light">Account Hierarchy</span>
             <h4 class="text-base font-bold text-ink dark:text-on-primary leading-snug">
               Dave Ramsey Roth IRA vs 401(k) Order
             </h4>
@@ -613,7 +613,7 @@ const breadcrumbSchema = {
           </div>
           <a
             href="/blogs/dave-ramsey-roth-ira-vs-401k-order/"
-            class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 dark:text-blue-400 hover:text-blue-700 group"
+            class="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-primary-hover group"
           >
             <span>Read Account Order Guide</span>
             <svg class="h-3.5 w-3.5 transform group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
@@ -746,7 +746,7 @@ const breadcrumbSchema = {
             </thead>
             <tbody class="divide-y divide-hairline dark:divide-overlay-lighter">
               <tr>
-                <td class="py-3.5 px-4 font-bold text-emerald-600 dark:text-emerald-400">Sarah (Early Bird)</td>
+                <td class="py-3.5 px-4 font-bold text-ink dark:text-on-primary">Sarah (Early Bird)</td>
                 <td class="py-3.5 px-4">Age 25</td>
                 <td class="py-3.5 px-4">40 Years</td>
                 <td class="py-3.5 px-4 font-medium">$288,000</td>
@@ -928,7 +928,7 @@ const breadcrumbSchema = {
           tableHtml += '<td class="py-3 px-4 font-bold text-ink dark:text-on-primary">Age ' + (curAge + y) + '</td>';
           tableHtml += '<td class="py-3 px-4 text-muted">' + y + ' Years In</td>';
           tableHtml += '<td class="py-3 px-4 font-medium text-ink dark:text-on-primary">' + formatMoney(subContrib) + '</td>';
-          tableHtml += '<td class="py-3 px-4 font-semibold text-emerald-600 dark:text-emerald-400">+' + formatMoney(subGrowth) + '</td>';
+          tableHtml += '<td class="py-3 px-4 font-semibold text-ink dark:text-on-primary">+' + formatMoney(subGrowth) + '</td>';
           tableHtml += '<td class="py-3 px-4 font-extrabold text-ink dark:text-on-primary">' + formatMoney(subTotal) + '</td>';
           tableHtml += '<td class="py-3 px-4 font-bold text-primary">' + formatMoney(subMonthlyInc) + '/mo</td>';
           tableHtml += '</tr>';
@@ -940,7 +940,7 @@ const breadcrumbSchema = {
           tableHtml += '<td class="py-3 px-4 font-black text-primary">Age ' + retAge + ' (Target)</td>';
           tableHtml += '<td class="py-3 px-4 text-muted">' + years + ' Years (Final)</td>';
           tableHtml += '<td class="py-3 px-4">' + formatMoney(totalContributed) + '</td>';
-          tableHtml += '<td class="py-3 px-4 text-emerald-600 dark:text-emerald-400">+' + formatMoney(totalGrowth) + '</td>';
+          tableHtml += '<td class="py-3 px-4 font-semibold text-ink dark:text-on-primary">+' + formatMoney(totalGrowth) + '</td>';
           tableHtml += '<td class="py-3 px-4 font-black text-ink dark:text-on-primary">' + formatMoney(totalNestEgg) + '</td>';
           tableHtml += '<td class="py-3 px-4 text-primary">' + formatMoney(monthlyIncome) + '/mo</td>';
           tableHtml += '</tr>';

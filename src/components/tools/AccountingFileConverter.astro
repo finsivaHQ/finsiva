@@ -126,11 +126,11 @@ const localName = t(`biz.${tool.slug}.name`) !== `biz.${tool.slug}.name` ? t(`bi
       </div>
       <div class="rounded-lg border border-hairline bg-canvas p-2.5 dark:border-overlay-light">
         <p class="text-[10px] font-bold uppercase text-muted">{t('biz_acct.inflows')}</p>
-        <p id="acct-stat-in" class="text-base font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">$0.00</p>
+        <p id="acct-stat-in" class="text-base font-extrabold text-ink dark:text-on-primary tabular-nums">$0.00</p>
       </div>
       <div class="rounded-lg border border-hairline bg-canvas p-2.5 dark:border-overlay-light">
         <p class="text-[10px] font-bold uppercase text-muted">{t('biz_acct.outflows')}</p>
-        <p id="acct-stat-out" class="text-base font-extrabold text-rose-600 dark:text-rose-400 tabular-nums">$0.00</p>
+        <p id="acct-stat-out" class="text-base font-extrabold text-ink dark:text-on-primary tabular-nums">$0.00</p>
       </div>
       <div class="rounded-lg border border-brand-amber/40 bg-mint-50 dark:bg-primary/10 p-2.5">
         <p class="text-[10px] font-bold uppercase text-muted">{t('biz_acct.net_change')}</p>
@@ -299,10 +299,8 @@ const localName = t(`biz.${tool.slug}.name`) !== `biz.${tool.slug}.name` ? t(`bi
               (tx) => `<tr>
                 <td class="px-3 py-2 text-ink dark:text-on-primary whitespace-nowrap">${escapeHtml(tx.date || '-')}</td>
                 <td class="px-3 py-2 text-ink dark:text-on-primary font-medium">${escapeHtml(tx.description)}</td>
-                <td class="px-3 py-2"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${
-                  tx.amount >= 0 ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
-                }">${tx.type}</span></td>
-                <td class="px-3 py-2 text-right font-bold whitespace-nowrap ${tx.amount >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${tx.amount.toFixed(2)}</td>
+                <td class="px-3 py-2"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${ tx.amount >= 0 ? 'bg-canvas-soft dark:bg-surface text-ink dark:text-on-primary' : 'bg-canvas-soft dark:bg-surface dark:text-on-primary' }">${tx.type}</span></td>
+                <td class="px-3 py-2 text-right font-bold whitespace-nowrap ${tx.amount >= 0 ? 'text-ink dark:text-on-primary' : 'text-ink dark:text-on-primary'}">${tx.amount.toFixed(2)}</td>
                 <td class="px-3 py-2 text-muted font-mono text-[10.5px]">${escapeHtml(tx.fitid)}</td>
               </tr>`
             )
