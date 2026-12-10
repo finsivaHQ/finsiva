@@ -200,7 +200,7 @@ const categoryShortcuts = [
               }`}
             >
               <span class="flex items-center gap-2 truncate">
-                <span aria-hidden="true" class="text-xs">{flagEmoji[c.slug] || "🌐"}</span>
+                <span aria-hidden="true" class="text-xs">{flagEmoji[c.slug] || ""}</span>
                 <span class="truncate">{t(countryKeyMap[c.slug] || c.name) || c.name}</span>
               </span>
               <span class="text-[11px] font-semibold text-muted tabular-nums">{cTools}</span>

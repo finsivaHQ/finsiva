@@ -24,7 +24,7 @@ const { currency = "HK$" } = Astro.props;
       <div class="flex items-center justify-between border-b border-hairline pb-4 dark:border-overlay-lighter">
         <div>
           <h3 class="text-lg font-bold text-ink dark:text-on-primary flex items-center gap-2">
-            <span>⚖️</span> Side-by-Side Tax Comparison Mode
+            Side-by-Side Tax Comparison Mode
           </h3>
           <p class="text-xs text-muted dark:text-muted mt-0.5">Compare two income or deduction scenarios to see exact tax savings.</p>
         </div>
@@ -89,7 +89,7 @@ const { currency = "HK$" } = Astro.props;
       <div id="scen-delta-box" class="mt-6 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-center">
         <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Comparison Result</span>
         <div class="text-lg sm:text-xl font-extrabold text-emerald-700 dark:text-emerald-300 mt-1" id="scen-delta-text">
-          Scenario B saves {currency} 12,000 in tax (34.2% lower liability)! 🎉
+          Scenario B saves {currency} 12,000 in tax (34.2% lower liability).
         </div>
       </div>
     </div>
@@ -149,7 +149,7 @@ const { currency = "HK$" } = Astro.props;
       if (deltaText) {
         if (diff > 0) {
           const pct = ((diff / (taxA || 1)) * 100).toFixed(1);
-          deltaText.textContent = `Scenario B saves HK$ ${Math.round(diff).toLocaleString()} in tax (${pct}% lower liability)! 🎉`;
+          deltaText.textContent = `Scenario B saves HK$ ${Math.round(diff).toLocaleString()} in tax (${pct}% lower liability).`;
           if (deltaBox) deltaBox.className = 'mt-6 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-center';
         } else if (diff < 0) {
           const extra = Math.abs(diff);

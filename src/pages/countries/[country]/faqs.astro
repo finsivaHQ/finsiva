@@ -4,6 +4,7 @@ import { countries, getCountryBySlug } from "../../../data/countries";
 import { countryFaqHubs } from "../../../data/countryFaqHubData";
 import FactCheckedBadge from "../../../components/FactCheckedBadge.astro";
 import AuthorBioCard from "../../../components/AuthorBioCard.astro";
+import ToolSymbol from "../../../components/ToolSymbol.astro";
 
 export function getStaticPaths() {
   return countries.map(country => ({
@@ -118,15 +119,17 @@ const faqSchema = {
     <div class="flex flex-wrap gap-2">
       <a
         href="#tax-brackets"
-        class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-canvas-soft border border-hairline text-ink hover:border-primary hover:text-primary transition dark:bg-surface dark:text-on-primary dark:border-overlay-lighter"
+        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-canvas-soft border border-hairline text-ink hover:border-primary hover:text-primary transition dark:bg-surface dark:text-on-primary dark:border-overlay-lighter"
       >
-        📊 Tax Slabs &amp; Brackets
+        <ToolSymbol symbol="bar-chart" size="sm" badge={false} />
+        <span>Tax Slabs &amp; Brackets</span>
       </a>
       <a
         href="#residency-rules"
-        class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-canvas-soft border border-hairline text-ink hover:border-primary hover:text-primary transition dark:bg-surface dark:text-on-primary dark:border-overlay-lighter"
+        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-canvas-soft border border-hairline text-ink hover:border-primary hover:text-primary transition dark:bg-surface dark:text-on-primary dark:border-overlay-lighter"
       >
-        🌐 Residency Rules
+        <ToolSymbol symbol="globe" size="sm" badge={false} />
+        <span>Residency Rules</span>
       </a>
       {hub.sections.map(sec => (
         <a
@@ -138,15 +141,17 @@ const faqSchema = {
       ))}
       <a
         href="#filing-process"
-        class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-canvas-soft border border-hairline text-ink hover:border-primary hover:text-primary transition dark:bg-surface dark:text-on-primary dark:border-overlay-lighter"
+        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-canvas-soft border border-hairline text-ink hover:border-primary hover:text-primary transition dark:bg-surface dark:text-on-primary dark:border-overlay-lighter"
       >
-        📝 Filing &amp; Penalties
+        <ToolSymbol symbol="document-text" size="sm" badge={false} />
+        <span>Filing &amp; Penalties</span>
       </a>
       <a
         href="#calculators"
-        class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-canvas-soft border border-hairline text-ink hover:border-primary hover:text-primary transition dark:bg-surface dark:text-on-primary dark:border-overlay-lighter"
+        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-canvas-soft border border-hairline text-ink hover:border-primary hover:text-primary transition dark:bg-surface dark:text-on-primary dark:border-overlay-lighter"
       >
-        🧮 Interactive Calculators
+        <ToolSymbol symbol="calculator" size="sm" badge={false} />
+        <span>Interactive Calculators</span>
       </a>
     </div>
   </nav>
@@ -156,8 +161,9 @@ const faqSchema = {
     <div class="rounded-3xl border border-hairline bg-canvas p-6 sm:p-8 shadow-sm dark:border-overlay-lighter dark:bg-surface">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 mb-6 border-b border-hairline dark:border-overlay-lighter">
         <div>
-          <h2 class="text-2xl font-bold text-ink dark:text-on-primary flex items-center gap-2">
-            <span>📊</span> Official {hub.countryName} Tax Brackets &amp; Rates ({hub.taxYear})
+          <h2 class="text-2xl font-bold text-ink dark:text-on-primary flex items-center gap-2.5">
+            <ToolSymbol symbol="bar-chart" size="md" />
+            <span>Official {hub.countryName} Tax Brackets &amp; Rates ({hub.taxYear})</span>
           </h2>
           <p class="mt-1 text-sm text-body dark:text-muted">
             {hub.taxBracketsIntro}
@@ -202,9 +208,7 @@ const faqSchema = {
   <section id="residency-rules" class="mb-14 scroll-mt-24">
     <div class="rounded-3xl border border-hairline bg-canvas-soft/70 p-6 sm:p-8 dark:border-overlay-lighter dark:bg-surface/40">
       <div class="flex items-start gap-4">
-        <div class="hidden sm:flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary dark:bg-primary/20 dark:text-link text-2xl">
-          🌐
-        </div>
+        <ToolSymbol symbol="globe" size="lg" class="hidden sm:inline-flex shrink-0" />
         <div>
           <h2 class="text-2xl font-bold text-ink dark:text-on-primary">
             {hub.countryName} Tax Residency &amp; Worldwide Scope
@@ -215,7 +219,7 @@ const faqSchema = {
           <div class="mt-4 flex flex-wrap gap-3">
             {hub.residencyBadges && hub.residencyBadges.map(badge => (
               <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-canvas border border-hairline text-ink dark:bg-surface dark:text-on-primary">
-                ✓ {badge}
+                {badge}
               </span>
             ))}
           </div>
@@ -271,8 +275,9 @@ const faqSchema = {
           {section.calculator && (
             <div class="mb-8 p-5 rounded-2xl bg-gradient-to-r from-primary/5 via-canvas to-primary/10 border border-primary/20 dark:from-primary/10 dark:via-surface dark:to-primary/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
               <div>
-                <div class="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-primary dark:text-link mb-1">
-                  <span>🧮</span> Interactive Calculator Tool
+                <div class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-primary dark:text-link mb-1">
+                  <ToolSymbol symbol="calculator" size="sm" badge={false} />
+                  <span>Interactive Calculator Tool</span>
                 </div>
                 <h3 class="font-bold text-base sm:text-lg text-ink dark:text-on-primary">
                   {section.calculator.name}
@@ -307,8 +312,8 @@ const faqSchema = {
 
                 {faq.keyPoints && faq.keyPoints.length > 0 && (
                   <div class="mt-4 p-4 rounded-xl bg-canvas border border-hairline dark:bg-surface dark:border-overlay-lighter">
-                    <div class="text-xs font-bold uppercase tracking-wider text-ink dark:text-on-primary mb-2 flex items-center gap-1.5">
-                      <span>📌</span> Key Statutory Takeaways:
+                    <div class="text-xs font-bold uppercase tracking-wider text-ink dark:text-on-primary mb-2">
+                      Key Statutory Takeaways:
                     </div>
                     <ul class="space-y-1.5 text-xs sm:text-sm">
                       {faq.keyPoints.map(point => (
@@ -333,8 +338,9 @@ const faqSchema = {
   <!-- SECTION 4: OFFICIAL FILING PROCEDURES & PENALTIES -->
   <section id="filing-process" class="mb-14 scroll-mt-24">
     <div class="rounded-3xl border border-hairline bg-canvas p-6 sm:p-8 shadow-sm dark:border-overlay-lighter dark:bg-surface">
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-ink dark:text-on-primary mb-3 flex items-center gap-2">
-        <span>📝</span> How to File Taxes in {hub.countryName}: Step-by-Step
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-ink dark:text-on-primary mb-3 flex items-center gap-2.5">
+        <ToolSymbol symbol="document-text" size="md" />
+        <span>How to File Taxes in {hub.countryName}: Step-by-Step</span>
       </h2>
       <p class="text-sm sm:text-base text-body dark:text-muted mb-6 leading-relaxed">
         {hub.filingIntro}
@@ -390,8 +396,9 @@ const faqSchema = {
     <div class="p-6 sm:p-8 rounded-3xl border border-hairline bg-canvas shadow-sm dark:border-overlay-lighter dark:bg-surface">
       <div class="flex items-center justify-between mb-6">
         <div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink dark:text-on-primary flex items-center gap-2">
-            <span>🧮</span> Free {hub.countryName} Tax Calculators
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink dark:text-on-primary flex items-center gap-2.5">
+            <ToolSymbol symbol="calculator" size="md" />
+            <span>Free {hub.countryName} Tax Calculators</span>
           </h2>
           <p class="mt-2 text-sm sm:text-base text-body dark:text-muted">
             {hub.calculatorSuiteIntro}
@@ -418,12 +425,17 @@ const faqSchema = {
             class="group p-5 rounded-2xl border border-hairline bg-canvas-soft hover:border-primary hover:shadow-md transition dark:bg-surface dark:border-overlay-lighter flex flex-col justify-between"
           >
             <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-primary dark:text-link mb-1">
-                {calc.categoryName}
+              <div class="flex items-start gap-3 mb-2">
+                <ToolSymbol slug={calc.slug} category={calc.categorySlug} size="md" class="shrink-0" />
+                <div>
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-primary dark:text-link mb-0.5">
+                    {calc.categoryName}
+                  </div>
+                  <h3 class="font-bold text-base text-ink group-hover:text-primary transition-colors dark:text-on-primary">
+                    {calc.name}
+                  </h3>
+                </div>
               </div>
-              <h3 class="font-bold text-base text-ink group-hover:text-primary transition-colors dark:text-on-primary">
-                {calc.name}
-              </h3>
               <p class="mt-2 text-xs text-muted leading-relaxed line-clamp-2">
                 {calc.description}
               </p>
@@ -442,8 +454,9 @@ const faqSchema = {
     <section id="related-guides" class="mb-14 scroll-mt-24">
       <div class="p-6 sm:p-8 rounded-3xl border border-hairline bg-canvas shadow-sm dark:border-overlay-lighter dark:bg-surface">
         <div class="mb-6">
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink dark:text-on-primary flex items-center gap-2">
-            <span>📚</span> Related {hub.countryName} Tax Guides &amp; Glossary Terms
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-ink dark:text-on-primary flex items-center gap-2.5">
+            <ToolSymbol symbol="book-open" size="md" />
+            <span>Related {hub.countryName} Tax Guides &amp; Glossary Terms</span>
           </h2>
           <p class="mt-2 text-sm sm:text-base text-body dark:text-muted">
             Explore statutory deep dives, official portal walkthroughs, and tax term definitions for {hub.countryName}.

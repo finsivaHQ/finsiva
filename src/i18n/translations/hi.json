@@ -592,5 +592,6 @@
   "biz_acct.extracting_pdf": "{name} से टेक्स्ट निकाला जा रहा है...",
   "biz_acct.could_not_read": "{name} पढ़ा नहीं जा सका: {msg}",
   "biz_acct.loaded_sample": "अंतर्निहित सैंपल स्टेटमेंट लोड हो गया",
-  "biz_acct.acct_meta": "खाता: {acct} ({cur}) · {count} लेन-देन"
+  "biz_acct.acct_meta": "खाता: {acct} ({cur}) · {count} लेन-देन",
+  "biz_ui.companion_links": "संबंधित कैलकुलेटर और गाइड"
 }

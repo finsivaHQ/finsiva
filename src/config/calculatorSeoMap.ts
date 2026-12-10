@@ -84,6 +84,34 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "title": "Year-Round Tax Planning Calculator 2025: Strategic Tax Reductions",
     "description": "Simulate year-round tax reduction strategies: tax loss harvesting, charitable bunching, retirement contributions, and quarterly payments."
   },
+  "united-states-sales-tax-sales-tax-calculator": {
+    "title": "US Sales Tax Calculator 2026: Add or Extract State Tax Rates",
+    "description": "Calculate US sales tax on purchases or remove built-in tax from receipts. Supports California, Texas, New York, Florida, Washington, and more."
+  },
+  "united-states-property-tax-property-tax-calculator": {
+    "title": "US Property Tax Calculator 2026: Assessed Value & Annual Tax",
+    "description": "Estimate annual US real estate property tax from home market value, local millage/effective rate, and county assessment ratio."
+  },
+  "united-states-tax-credits-child-tax-credit": {
+    "title": "Child Tax Credit Calculator 2026: $2,000 Credit & Phase-Outs",
+    "description": "Calculate your IRS Child Tax Credit ($2,000 per child under 17), MAGI phase-out reductions ($200k/$400k), and refundable ACTC up to $1,700."
+  },
+  "united-states-tax-credits-eitc": {
+    "title": "EITC Calculator 2026: Earned Income Tax Credit & Eligibility",
+    "description": "Estimate your 2025/2026 Earned Income Tax Credit based on earned income, qualifying children (0 to 3+), and the $11,600 investment income cap."
+  },
+  "united-states-tax-deductions-standard-deduction": {
+    "title": "IRS Standard Deduction Calculator 2026: Single, MFJ & HoH",
+    "description": "Check your exact 2025/2026 IRS standard deduction ($15,000 Single, $30,000 Married Joint, $22,500 HoH) including extra age 65+ and blind allowances."
+  },
+  "united-states-irs-filing-refunds-refund-calculator": {
+    "title": "US Tax Refund Calculator 2026: Estimate Federal Refund or Due",
+    "description": "Estimate your federal IRS tax refund or balance due based on annual income, W-2 tax withheld, filing status, and refundable tax credits."
+  },
+  "united-states-tax-withholding-withholding-calculator": {
+    "title": "Paycheck Tax Withholding Calculator 2026: W-4 Per-Paycheck",
+    "description": "Calculate federal income tax withheld per weekly, bi-weekly, semi-monthly, or monthly paycheck under IRS Publication 15-T and W-4 dependent rules."
+  },
   "hong-kong-salaries-tax-salaries-tax-calculator": {
     "title": "Hong Kong Salaries Tax Calculator 2026 | Progressive & Standard Rates",
     "description": "Calculate Hong Kong Salaries Tax with 2026 IRD progressive slabs (2%-17%) vs 15% standard rate cap, MPF deductions, and statutory allowances."

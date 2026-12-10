@@ -1054,5 +1054,6 @@
   "biz_acct.extracting_pdf": "正在從 {name} 提取文字...",
   "biz_acct.could_not_read": "無法讀取 {name}：{msg}",
   "biz_acct.loaded_sample": "已載入內建範例對帳單",
-  "biz_acct.acct_meta": "帳戶：{acct} ({cur}) · {count} 筆交易"
+  "biz_acct.acct_meta": "帳戶：{acct} ({cur}) · {count} 筆交易",
+  "biz_ui.companion_links": "相關計算機與指南"
 }

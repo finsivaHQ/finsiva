@@ -1,4 +1,5 @@
 ---
+import ToolSymbol from './ToolSymbol.astro';
 interface Props {
   countryName?: string;
 }
@@ -9,7 +10,7 @@ const { countryName = "Hong Kong" } = Astro.props;
 <div id="residency-quiz-widget" class="mt-6 rounded-2xl border border-purple-500/30 bg-purple-500/5 p-5 shadow-sm dark:border-purple-500/30 dark:bg-surface">
   <div class="flex items-center justify-between border-b border-purple-500/20 pb-3 mb-4">
     <div class="flex items-center gap-2">
-      <span class="text-xl">🏛️</span>
+      <ToolSymbol symbol="landmark" size="sm" badge={false} />
       <div>
         <h3 class="text-base font-bold text-ink dark:text-on-primary">Am I a Tax Resident in {countryName}?</h3>
         <p class="text-xs text-muted dark:text-muted">Take this 3-second check to confirm your tax residency status.</p>
@@ -65,7 +66,7 @@ const { countryName = "Hong Kong" } = Astro.props;
         resultBox.classList.remove('hidden');
         if (days === '180+' || (days === '90-179' && home === 'yes')) {
           resultText.className = 'text-base font-extrabold text-emerald-600 dark:text-emerald-400 mt-1';
-          resultText.textContent = '✅ You qualify as a Tax Resident! Entitled to full personal allowances and tax reliefs.';
+          resultText.textContent = 'You qualify as a Tax Resident — entitled to full personal allowances and tax reliefs.';
         } else {
           resultText.className = 'text-base font-extrabold text-purple-700 dark:text-purple-300 mt-1';
           resultText.textContent = 'ℹ️ Non-Resident status likely applies. Taxes are limited strictly to locally sourced income.';

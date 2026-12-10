@@ -1301,5 +1301,313 @@ export const usContent: Record<string, RichCalculatorContent> = {
       "What is an employer 401(k) match?": "An employer match is company-funded retirement contributions matching a percentage of your salary deferrals.",
       "At what age can I withdraw from my 401(k) without penalty?": "Withdrawals are penalty-free starting at age 59½, or at age 55 under the Rule of 55 upon separating from service."
     }
+  },
+  "united-states-sales-tax-sales-tax-calculator": {
+    "definitionBox": "<p><strong>US Sales Tax:</strong> Administered at the state, county, and municipal level rather than federally, sales tax is added at checkout on taxable retail goods and digital services. Five states—Alaska, Delaware, Montana, New Hampshire, and Oregon—levy 0% statewide sales tax.</p>",
+    "overview": {
+      "title": "How US State & Local Sales Tax Works",
+      "html": "<p>Unlike countries with a unified federal VAT or GST, the United States delegates sales taxation to individual states and local jurisdictions. Retailers calculate tax by multiplying the taxable purchase price by the combined state, county, city, and special transit rate.</p><p>Whether you are pricing consumer goods, verifying a vendor invoice, or backing out embedded tax from a tax-inclusive receipt, enter your purchase amount and select either <strong>Tax Exclusive</strong> (adds sales tax to net price) or <strong>Tax Inclusive</strong> (extracts embedded sales tax from the register total).</p><p>Related tools: <a href=\"/countries/united-states/income-tax/federal-income-tax/\" class=\"text-primary font-semibold hover:underline\">US Federal Income Tax Calculator</a> and <a href=\"/countries/united-states/property-tax/property-tax-calculator/\" class=\"text-primary font-semibold hover:underline\">US Property Tax Calculator</a>.</p>"
+    },
+    "howToUse": {
+      "title": "How to Use the Sales Tax Calculator",
+      "html": "<ol class=\"list-decimal pl-6 space-y-2\"><li>Enter the <strong>Purchase Amount</strong> in US Dollars.</li><li>Select the applicable <strong>US State</strong> base rate.</li><li>Choose <strong>Add Sales Tax (Exclusive)</strong> for pre-tax prices or <strong>Remove Sales Tax (Inclusive)</strong> for all-in receipts.</li></ol>"
+    },
+    "understandingResults": {
+      "title": "Understanding Net Price, Tax & Total Paid",
+      "html": "<ul class=\"list-disc pl-6 space-y-2\"><li><strong>Net Amount:</strong> The pre-tax value of goods sold.</li><li><strong>Sales Tax:</strong> Combined state tax amount owed at checkout.</li><li><strong>Total Amount:</strong> Gross customer register total including sales tax.</li></ul>"
+    },
+    "formula": {
+      "title": "Sales Tax Forward & Reverse Extraction Formulas",
+      "html": "<p><strong>Exclusive (Add Tax):</strong> Total = Net Price × (1 + Rate).<br/><strong>Inclusive (Reverse Extract):</strong> Net Price = Gross Total ÷ (1 + Rate); Embedded Tax = Gross Total − Net Price.</p>"
+    },
+    "workedExample": {
+      "title": "Worked Sales Tax Example ($100 Purchase)",
+      "html": "<p>On a $100.00 taxable purchase in California (7.25% statewide base rate), sales tax equals <strong>$7.25</strong>, bringing the register total to <strong>$107.25</strong>. If a receipt shows $107.25 inclusive of 7.25% tax, dividing $107.25 by 1.0725 recovers the exact $100.00 net item price.</p>"
+    },
+    "taxSlabs": {
+      "title": "Sample Statewide Sales Tax Rates",
+      "html": "<p>State base rates exclude optional county and city add-ons: California (7.25%), Texas (6.25%), Washington (6.50%), Illinois (6.25%), Florida (6.00%), and New York (4.00% state rate before local NYC surcharge).</p>"
+    },
+    "commonMistakes": {
+      "title": "Common Sales Tax Errors",
+      "html": "<ul class=\"list-disc pl-6 space-y-2\"><li>Subtracting 7.25% directly from a tax-inclusive total instead of dividing by 1 + Rate.</li><li>Forgetting that county and city districts often add 1% to 4% above the state base rate.</li></ul>"
+    },
+    "benefits": {
+      "title": "Why Check Forward & Reverse Sales Tax",
+      "html": "<ul class=\"list-disc pl-6 space-y-2\"><li>Audit vendor invoices and customer receipts cleanly without rounding errors.</li><li>Compare net pre-tax merchandise costs across states.</li></ul>"
+    },
+    "limitations": {
+      "title": "Scope & Local District Surcharges",
+      "html": "<p>Computes statewide base rates. Local city/county transit taxes and product-specific exemptions (such as groceries or prescription medication) vary by municipality.</p>"
+    },
+    "faq": [
+      { "question": "How do I reverse-calculate sales tax from a total receipt?", "answer": "Divide the gross total by (1 + tax rate as a decimal). Subtract the resulting pre-tax amount from the gross total to isolate the exact sales tax." },
+      { "question": "Which US states have 0% state sales tax?", "answer": "Alaska, Delaware, Montana, New Hampshire, and Oregon levy 0% statewide sales tax (though certain Alaskan municipalities impose local sales taxes)." },
+      { "question": "Is sales tax deductible on a federal return?", "answer": "Taxpayers who itemize on Schedule A can choose to deduct either state income taxes or general sales taxes paid, subject to the $10,000 SALT deduction cap." }
+    ]
+  },
+  "united-states-property-tax-property-tax-calculator": {
+    "definitionBox": "<p><strong>US Property Tax:</strong> Assessed annually by county, municipal, and school district authorities based on real estate value. Tax liability equals the property's assessed value multiplied by the local millage or effective property tax rate.</p>",
+    "overview": {
+      "title": "Understanding US Real Estate Property Taxes & Assessment Ratios",
+      "html": "<p>Unlike federal income tax, property taxes in the United States are levied locally to fund public schools, infrastructure, and county services. Your annual bill depends on two variables: your home's <strong>Assessed Value</strong> (market value multiplied by your county's assessment ratio) and the combined local tax rate.</p><p>Some states assess homes at 100% of market value, while others apply statutory assessment ratios (such as 33.3% or 50%) paired with higher millage rates. Use our <a href=\"/tools/mortgage-calculator/\" class=\"text-primary font-semibold hover:underline\">Mortgage Calculator</a> to see how annual property tax affects your monthly PITI escrow payment.</p>"
+    },
+    "howToUse": {
+      "title": "How to Estimate Annual Property Tax",
+      "html": "<ol class=\"list-decimal pl-6 space-y-2\"><li>Enter your home's estimated <strong>Market Property Value</strong>.</li><li>Enter your combined local <strong>Effective Tax Rate (%)</strong> (typically 0.5% to 2.2%).</li><li>Adjust the <strong>Assessment Ratio (%)</strong> if your county assesses property at less than 100% of market value.</li></ol>"
+    },
+    "understandingResults": {
+      "title": "Assessed Value vs Effective Property Tax Rate",
+      "html": "<p><strong>Assessed Value:</strong> Market Value × Assessment Ratio.<br/><strong>Annual Property Tax:</strong> Assessed Value × Local Rate.<br/><strong>Effective Rate:</strong> Total annual tax divided by full market value.</p>"
+    },
+    "formula": {
+      "title": "Property Tax Formula",
+      "html": "<p>Annual Property Tax = Market Value × (Assessment Ratio ÷ 100) × (Tax Rate ÷ 100).</p>"
+    },
+    "workedExample": {
+      "title": "Example: $400,000 Home at 1.20% Effective Rate",
+      "html": "<p>For a $400,000 home assessed at 100% of market value with a 1.20% county tax rate, annual property tax is <strong>$4,800/year</strong> ($400/month escrowed into a mortgage payment).</p>"
+    },
+    "taxSlabs": {
+      "title": "State Property Tax Landscape",
+      "html": "<p>Effective residential property tax rates range from ~0.27% in Hawaii and ~0.39% in Alabama up to ~1.7%–2.2% in New Jersey, Illinois, and Texas.</p>"
+    },
+    "commonMistakes": {
+      "title": "Common Mistakes When Budgeting Property Taxes",
+      "html": "<ul class=\"list-disc pl-6 space-y-2\"><li>Assuming the seller's current tax bill applies after purchase—sales often trigger a fresh reassessment at the new purchase price.</li><li>Overlooking Homestead Exemptions for primary residences, which lower taxable assessed value in many states.</li></ul>"
+    },
+    "benefits": {
+      "title": "Why Estimate Property Taxes Before Buying",
+      "html": "<ul class=\"list-disc pl-6 space-y-2\"><li>Avoid lender escrow shortages during your second year of homeownership.</li><li>Compare ownership carrying costs fairly across high-tax and low-tax counties.</li></ul>"
+    },
+    "limitations": {
+      "title": "Exemptions & Reassessment Cycles",
+      "html": "<p>This estimator excludes local Homestead, senior, or veteran exemptions and special municipal bond assessments unless factored directly into your effective rate.</p>"
+    },
+    "faq": [
+      { "question": "What is an assessment ratio in property taxes?", "answer": "An assessment ratio is the percentage of fair market value that a county uses as the taxable base. If a $400,000 house has a 50% assessment ratio, taxes apply to $200,000." },
+      { "question": "Can I deduct property taxes on my federal tax return?", "answer": "Yes, if you itemize deductions on Schedule A, property taxes combine with state income taxes under the federal $10,000 SALT cap." },
+      { "question": "Why does property tax rise after buying a house?", "answer": "Many counties reassess property values upon ownership transfer, replacing capped prior-owner values with the current purchase price." }
+    ]
+  },
+  "united-states-tax-credits-child-tax-credit": {
+    "definitionBox": "<p><strong>IRS Child Tax Credit (CTC):</strong> Provides up to <strong>$2,000 per qualifying child under age 17</strong> directly reducing federal income tax dollar-for-dollar, with up to <strong>$1,700</strong> potentially refundable through the Additional Child Tax Credit (ACTC).</p>",
+    "overview": {
+      "title": "How the Federal Child Tax Credit Works (2025/2026)",
+      "html": "<p>The Child Tax Credit lowers your federal income tax bill directly rather than merely reducing taxable income. Families receive up to $2,000 per dependent child under age 17 who lives with the taxpayer for more than half the year and holds a valid Social Security Number.</p><p>High earners face a statutory phase-out of $50 for every $1,000 (or fraction thereof) by which Modified Adjusted Gross Income (MAGI) exceeds <strong>$200,000</strong> ($400,000 for Married Filing Jointly). Compare credit impact with our <a href=\"/countries/united-states/irs-filing-refunds/refund-calculator/\" class=\"text-primary font-semibold hover:underline\">US Tax Refund Calculator</a> and <a href=\"/countries/united-states/tax-credits/eitc/\" class=\"text-primary font-semibold hover:underline\">EITC Calculator</a>.</p>"
+    },
+    "howToUse": {
+      "title": "How to Calculate Your Child Tax Credit",
+      "html": "<ol class=\"list-decimal pl-6 space-y-2\"><li>Enter the number of <strong>Qualifying Children under 17</strong> at year-end.</li><li>Enter your household <strong>MAGI</strong>.</li><li>Select your <strong>Filing Status</strong> to apply the correct $200,000 or $400,000 phase-out threshold.</li></ol>"
+    },
+    "understandingResults": {
+      "title": "Non-Refundable CTC vs Refundable ACTC",
+      "html": "<p><strong>Total CTC:</strong> $2,000 × Qualifying Children before phase-out.<br/><strong>Final Credit:</strong> Net eligible credit after subtracting $50 per $1,000 over the MAGI threshold.<br/><strong>Refundable Portion (ACTC):</strong> Up to $1,700 per qualifying child may be paid out as a tax refund even if federal tax owed reaches zero (subject to earned income rules).</p>"
+    },
+    "formula": {
+      "title": "Child Tax Credit & Phase-Out Formula",
+      "html": "<p>Phase-Out Reduction = ⌈max(0, MAGI − Threshold) ÷ 1,000⌉ × $50.<br/>Threshold = $400,000 (Married Filing Jointly) or $200,000 (Single / Head of Household).</p>"
+    },
+    "workedExample": {
+      "title": "Worked Example: 2 Children at $180,000 vs $220,000 Single",
+      "html": "<p>A Single parent with 2 children under 17 earning $180,000 MAGI sits below the $200,000 threshold and keeps the full <strong>$4,000 credit</strong>. At $220,000 MAGI ($20,000 over threshold), the credit phases down by 20 × $50 = $1,000, leaving <strong>$3,000</strong>.</p>"
+    },
+    "taxSlabs": {
+      "title": "CTC Eligibility & Phase-Out Thresholds",
+      "html": "<p>Single / Head of Household / MFS phase-out begins above $200,000 MAGI. Married Filing Jointly phase-out begins above $400,000 MAGI. Dependents age 17+ or qualifying adult relatives instead qualify for the separate $500 Credit for Other Dependents.</p>"
+    },
+    "commonMistakes": {
+      "title": "Common Child Tax Credit Filing Mistakes",
+      "html": "<ul class=\"list-disc pl-6 space-y-2\"><li>Claiming the $2,000 credit for a child who turned 17 during the tax year (only under-17 children qualify).</li><li>Omitting a child's valid Social Security Number issued before the return due date.</li></ul>"
+    },
+    "benefits": {
+      "title": "Planning Around the Credit Phase-Out",
+      "html": "<ul class=\"list-disc pl-6 space-y-2\"><li>Pre-tax 401(k) or HSA contributions lower MAGI, potentially preserving Child Tax Credit eligibility near the $200k/$400k boundary.</li></ul>"
+    },
+    "limitations": {
+      "title": "Statutory Limitations",
+      "html": "<p>Refundable ACTC requires at least $2,500 in earned income and equals 15% of earned income above $2,500 up to $1,700 per qualifying child.</p>"
+    },
+    "faq": [
+      { "question": "When does a child age out of the $2,000 Child Tax Credit?", "answer": "A child must be under age 17 at the close of the tax year. Dependents aged 17 or older typically qualify instead for the $500 Credit for Other Dependents." },
+      { "question": "Is the Child Tax Credit refundable?", "answer": "The base $2,000 credit reduces tax owed to $0; up to $1,700 per child is refundable as the Additional Child Tax Credit if you have qualifying earned income over $2,500." },
+      { "question": "What income ends Child Tax Credit eligibility?", "answer": "Because the credit drops by $50 per $1,000 above $200,000 ($400,000 MFJ), a single parent with one child fully phases out at $240,000 MAGI." }
+    ]
+  },
+  "united-states-tax-credits-eitc": {
+    "definitionBox": "<p><strong>Earned Income Tax Credit (EITC):</strong> A refundable federal credit for low-to-moderate income working individuals and couples. Because it is refundable, any credit exceeding tax owed increases your IRS refund directly.</p>",
+    "overview": {
+      "title": "Understanding the Earned Income Tax Credit (EITC)",
+      "html": "<p>The Earned Income Tax Credit supplements wages and self-employment income, particularly for families raising qualifying children. Maximum credit amounts scale steeply with family size—from $632 with no children up to $7,430+ with three or more qualifying children—before phasing out gradually above statutory income thresholds.</p><p>Investment income (dividends, capital gains, rental income) cannot exceed the IRS cap ($11,600 for 2025). Check how credits combine with W-2 taxes using our <a href=\"/countries/united-states/irs-filing-refunds/refund-calculator/\" class=\"text-primary font-semibold hover:underline\">Tax Refund Calculator</a> and <a href=\"/countries/united-states/tax-credits/child-tax-credit/\" class=\"text-primary font-semibold hover:underline\">Child Tax Credit Calculator</a>.</p>"
+    },
+    "howToUse": {
+      "title": "How to Estimate Your EITC",
+      "html": "<ol class=\"list-decimal pl-6 space-y-2\"><li>Enter annual <strong>Earned Income</strong> (W-2 wages, tips, or net Schedule C profit).</li><li>Enter the number of <strong>Qualifying Children</strong>.</li><li>Verify <strong>Investment Income</strong> stays below the $11,600 IRS limit.</li></ol>"
+    },
+    "understandingResults": {
+      "title": "EITC Credit Amount & Effective Wage Boost",
+      "html": "<p><strong>EITC Amount:</strong> Estimated refundable credit based on income tier and number of qualifying children.<br/><strong>Effective Rate:</strong> Credit value expressed as a percentage supplement to your earned income.</p>"
+    },
+    "formula": {
+      "title": "EITC Three-Stage Curve (Phase-In, Plateau, Phase-Out)",
+      "html": "<p>Maximum baseline caps modeled in this estimator: <strong>$7,430</strong> (3+ children), <strong>$5,980</strong> (2 children), <strong>$3,965</strong> (1 child), and <strong>$632</strong> (0 children), phased out as earned income exceeds statutory plateaus.</p>"
+    },
+    "workedExample": {
+      "title": "Worked Example: Single Parent with 1 Child Earning $30,000",
+      "html": "<p>A working parent with 1 qualifying child earning $30,000 in W-2 wages and $0 investment income receives an estimated <strong>$3,965 EITC</strong>—a <strong>13.22%</strong> effective wage boost refunded even when income tax liability is $0.</p>"
+    },
+    "taxSlabs": {
+      "title": "Key EITC Qualification Rules",
+      "html": "<p>Requires earned income, US residency for over half the year, valid SSNs for filers and children, and investment income under $11,600 (2025).</p>"
+    },
+    "commonMistakes": {
+      "title": "Common EITC Audit Triggers to Avoid",
+      "html": "<ul class=\"list-disc pl-6 space-y-2\"><li>Claiming a child who did not live with you for more than half the tax year.</li><li>Filing Married Filing Separately—MFS filers generally cannot claim the EITC unless separated and living apart.</li></ul>"
+    },
+    "benefits": {
+      "title": "Why Check EITC Eligibility Every Year",
+      "html": "<ul class=\"list-disc pl-6 space-y-2\"><li>Hours cut, job transitions, or new dependents can unexpectedly bring households into EITC eligibility.</li></ul>"
+    },
+    "limitations": {
+      "title": "Refund Timing Note (PATH Act)",
+      "html": "<p>By law under the PATH Act, the IRS cannot issue tax refunds containing the Earned Income Tax Credit before mid-February each year.</p>"
+    },
+    "faq": [
+      { "question": "Does investment income disqualify me from the EITC?", "answer": "Yes—if taxable interest, dividends, capital gains, or passive net income exceed $11,600 for 2025, you are ineligible for the EITC." },
+      { "question": "Can I claim the EITC without any children?", "answer": "Yes, workers aged 25 to 64 without qualifying children can still qualify for up to ~$632 if earned income falls within IRS limits." },
+      { "question": "Do self-employed 1099 contractors qualify for the EITC?", "answer": "Yes. Net Schedule C self-employment profit counts as earned income toward EITC eligibility." }
+    ]
+  },
+  "united-states-tax-deductions-standard-deduction": {
+    "definitionBox": "<p><strong>IRS Standard Deduction:</strong> A flat dollar amount subtracted from Adjusted Gross Income (AGI) before federal tax brackets apply—<strong>$15,000 Single</strong>, <strong>$30,000 Married Filing Jointly</strong>, and <strong>$22,500 Head of Household</strong> in 2025.</p>",
+    "overview": {
+      "title": "2024–2026 Federal Standard Deduction Guide",
+      "html": "<p>Nearly 90% of US households claim the standard deduction instead of itemizing expenses on Schedule A because it shields a high baseline of income at 0% tax with zero receipt documentation.</p><p>Taxpayers who are age 65 or older—or legally blind—receive an additional statutory deduction bump per qualifying condition. Compare this deduction directly against your Schedule A expenses using our <a href=\"/countries/united-states/income-tax/itemized-vs-standard/\" class=\"text-primary font-semibold hover:underline\">Itemized vs Standard Deduction Calculator</a>.</p>"
+    },
+    "howToUse": {
+      "title": "How to Look Up Your Standard Deduction",
+      "html": "<ol class=\"list-decimal pl-6 space-y-2\"><li>Select your IRS <strong>Filing Status</strong>.</li><li>Enter your <strong>Age</strong> at December 31 (65+ adds an extra deduction).</li><li>Select whether you qualify for the additional <strong>Blind</strong> allowance and choose the <strong>Tax Year</strong>.</li></ol>"
+    },
+    "understandingResults": {
+      "title": "Understanding Base vs Additional Deduction",
+      "html": "<p>Your total Standard Deduction equals your base filing-status allowance plus any applicable age 65+ or blindness add-ons, reducing Adjusted Gross Income directly before brackets apply.</p>"
+    },
+    "formula": {
+      "title": "Standard Deduction Formula",
+      "html": "<p>Total Standard Deduction = Status Base ($15,000 Single / $30,000 MFJ / $22,500 HoH in 2025) + Additional Allowance ($1,550–$2,000 Single; $1,300–$1,600 Married per qualifying age/blind factor).</p>"
+    },
+    "workedExample": {
+      "title": "Worked Example: Single Age 30 vs Age 67",
+      "html": "<p>A 30-year-old Single filer receives the <strong>$15,000</strong> standard deduction in 2025. A 67-year-old Single filer receives the $15,000 base plus the additional senior allowance, lowering taxable income automatically.</p>"
+    },
+    "taxSlabs": {
+      "title": "IRS Base Standard Deduction Schedule",
+      "html": "<p><strong>2024:</strong> $14,600 Single | $29,200 MFJ | $21,900 HoH.<br/><strong>2025/2026:</strong> $15,000 Single | $30,000 MFJ | $22,500 HoH.</p>"
+    },
+    "commonMistakes": {
+      "title": "Common Standard Deduction Mistakes",
+      "html": "<ul class=\"list-disc pl-6 space-y-2\"><li>Married Filing Separately spouses cannot claim the standard deduction if the other spouse itemizes on Schedule A.</li><li>Dependents claimed on another taxpayer's return have a reduced standard deduction limit.</li></ul>"
+    },
+    "benefits": {
+      "title": "When the Standard Deduction Wins",
+      "html": "<ul class=\"list-disc pl-6 space-y-2\"><li>Requires zero Schedule A documentation and shields income immediately up to $30,000 for joint filers.</li></ul>"
+    },
+    "limitations": {
+      "title": "Dependent & Non-Resident Rules",
+      "html": "<p>Non-resident aliens generally cannot claim the standard deduction (except certain Indian students and business apprentices under treaty rules).</p>"
+    },
+    "faq": [
+      { "question": "Does the standard deduction reduce tax liability dollar-for-dollar?", "answer": "No—it reduces your taxable income. A $15,000 deduction saves $3,300 in federal tax for someone in the 22% marginal bracket." },
+      { "question": "Can I take the standard deduction and still deduct HSA or Traditional IRA contributions?", "answer": "Yes. HSA, 401(k), and deductible IRA contributions are above-the-line adjustments or pre-tax exclusions claimed on top of the standard deduction." },
+      { "question": "When do you get the extra age 65+ deduction?", "answer": "Anyone turning 65 on or before January 1 following the tax year qualifies for the additional senior standard deduction." }
+    ]
+  },
+  "united-states-irs-filing-refunds-refund-calculator": {
+    "definitionBox": "<p><strong>Federal Tax Refund Estimator:</strong> Calculates whether W-2 federal withholding and refundable credits exceed your estimated Form 1040 income tax liability—resulting in either an IRS refund or a remaining April balance due.</p>",
+    "overview": {
+      "title": "How IRS Tax Refunds vs Balances Due Are Calculated",
+      "html": "<p>Your annual tax refund is not a windfall bonus—it is simply the difference between total federal tax payments you made throughout the year (via W-2 paycheck withholding, 1099 estimated payments, and tax credits) and your actual tax liability calculated on Form 1040.</p><p>If you routinely owe a balance or get an oversized refund, adjust your W-4 using our <a href=\"/countries/united-states/tax-withholding/withholding-calculator/\" class=\"text-primary font-semibold hover:underline\">Paycheck Withholding Calculator</a> and check bracket exposure with the <a href=\"/countries/united-states/income-tax/federal-income-tax/\" class=\"text-primary font-semibold hover:underline\">Federal Income Tax Calculator</a>.</p>"
+    },
+    "howToUse": {
+      "title": "How to Estimate Your Tax Refund",
+      "html": "<ol class=\"list-decimal pl-6 space-y-2\"><li>Enter your <strong>Total Annual Income</strong> across W-2s and 1099s.</li><li>Enter year-to-date <strong>Federal Tax Withheld</strong> (Box 2 on Form W-2).</li><li>Include total eligible <strong>Tax Credits</strong> and select your <strong>Filing Status</strong>.</li></ol>"
+    },
+    "understandingResults": {
+      "title": "Reading Your Refund or Balance Due Output",
+      "html": "<p><strong>Estimated Tax:</strong> Projected federal income tax liability after standard deduction.<br/><strong>Total Payments:</strong> Federal taxes withheld plus applied credits.<br/><strong>Refund or Balance Due:</strong> Positive values show an expected refund; negative values indicate additional tax owed by April 15.</p>"
+    },
+    "formula": {
+      "title": "Tax Refund Equation",
+      "html": "<p>Refund (+) or Balance Due (−) = (Federal Tax Withheld + Tax Credits) − Federal Income Tax Liability.</p>"
+    },
+    "workedExample": {
+      "title": "Worked Example: $75,000 Income with $10,000 Withheld",
+      "html": "<p>A Single filer earning $75,000 with $10,000 withheld from paychecks and $2,000 in tax credits has $12,000 in total credits/payments against ~$8,966 estimated federal tax, leaving a projected <strong>$3,034 IRS refund</strong>.</p>"
+    },
+    "taxSlabs": {
+      "title": "Standard Refund Delivery Windows",
+      "html": "<p>Electronic Form 1040 filers choosing direct deposit generally receive refunds within <strong>21 calendar days</strong> (unless held until mid-February under the PATH Act for EITC/ACTC claims).</p>"
+    },
+    "commonMistakes": {
+      "title": "Avoid These Refund Estimation Errors",
+      "html": "<ul class=\"list-disc pl-6 space-y-2\"><li>Entering FICA Social Security/Medicare tax withheld (Box 4/6) instead of federal income tax withheld (Box 2).</li><li>Forgetting untaxed 1099 freelance income, which adds both income tax and 15.3% self-employment tax.</li></ul>"
+    },
+    "benefits": {
+      "title": "Why Run a Year-End Refund Check Before December 31",
+      "html": "<ul class=\"list-disc pl-6 space-y-2\"><li>Spot under-withholding penalties early while you can still make Q4 estimated payments or boost year-end 401(k)/HSA contributions.</li></ul>"
+    },
+    "limitations": {
+      "title": "Estimation Scope",
+      "html": "<p>Uses standard deduction baselines without state returns or Schedule C self-employment surcharges unless modeled separately.</p>"
+    },
+    "faq": [
+      { "question": "Why is my tax refund smaller than last year?", "answer": "Common reasons include higher earned income pushing more dollars into higher brackets, changes in IRS withholding tables, a child turning 17, or fewer tax credits." },
+      { "question": "Does Box 2 on my W-2 include Social Security and Medicare?", "answer": "No. Box 2 shows federal income tax withheld only; Social Security and Medicare appear in Boxes 4 and 6." },
+      { "question": "When are federal tax returns and payments due?", "answer": "Individual Form 1040 returns and any tax balance due are generally payable by April 15 (or the next business day)." }
+    ]
+  },
+  "united-states-tax-withholding-withholding-calculator": {
+    "definitionBox": "<p><strong>US Paycheck Tax Withholding:</strong> Estimates federal income tax deducted from each paycheck based on annual salary, pay frequency (weekly, bi-weekly, semi-monthly, monthly), filing status, and W-4 dependent adjustments.</p>",
+    "overview": {
+      "title": "How IRS Form W-4 Paycheck Withholding Works",
+      "html": "<p>Employers calculate federal tax withholding per payroll cycle using IRS Publication 15-T formulas applied to your annualized wages and Form W-4 selections. Over-withholding reduces your take-home pay in exchange for a larger April refund, while under-withholding risks an IRS tax bill and potential penalties.</p><p>Use this estimator after a raise, marriage, new child, or starting a second job—then check your projected year-end settlement in our <a href=\"/countries/united-states/irs-filing-refunds/refund-calculator/\" class=\"text-primary font-semibold hover:underline\">Tax Refund Calculator</a> and <a href=\"/countries/united-states/payroll-tax/fica-calculator/\" class=\"text-primary font-semibold hover:underline\">FICA Tax Calculator</a>.</p>"
+    },
+    "howToUse": {
+      "title": "How to Estimate Per-Paycheck Federal Withholding",
+      "html": "<ol class=\"list-decimal pl-6 space-y-2\"><li>Enter your gross <strong>Annual Salary / Wages</strong>.</li><li>Choose your <strong>Pay Frequency</strong> (52, 26, 24, or 12 pay periods per year).</li><li>Select <strong>Single</strong> or <strong>Married</strong> W-4 status and enter <strong>Dependents</strong> claimed on Step 3 of Form W-4.</li></ol>"
+    },
+    "understandingResults": {
+      "title": "Per-Paycheck vs Annual Withholding",
+      "html": "<p><strong>Federal Withholding:</strong> Estimated federal income tax taken out of each individual paycheck.<br/><strong>Annual Withholding:</strong> Total federal income tax remitted over 12 months.<br/><strong>Effective Rate:</strong> Federal income tax withheld divided by gross salary (excluding 7.65% FICA).</p>"
+    },
+    "formula": {
+      "title": "Paycheck Annualization & W-4 Method",
+      "html": "<p>Annualized Gross → Subtract Filing Standard Deduction → Apply IRS Progressive Brackets → Subtract Dependent Credit ($2,000 × Dependents) → Divide by Pay Periods (52 / 26 / 24 / 12).</p>"
+    },
+    "workedExample": {
+      "title": "Worked Example: $60,000 Salary Paid Monthly",
+      "html": "<p>For a Single employee earning $60,000/year paid monthly (12 checks) with 0 dependents, estimated annual federal withholding is roughly <strong>$5,400/year</strong>—about <strong>$450 per monthly paycheck</strong> (9.0% effective federal rate before 7.65% FICA).</p>"
+    },
+    "taxSlabs": {
+      "title": "Payroll Period Multipliers",
+      "html": "<p>Weekly (52 checks) | Bi-Weekly (26 checks) | Semi-Monthly (24 checks) | Monthly (12 checks). Choosing 26 bi-weekly periods produces slightly smaller checks than 24 semi-monthly checks despite identical annual pay.</p>"
+    },
+    "commonMistakes": {
+      "title": "Common Form W-4 Mistakes",
+      "html": "<ul class=\"list-disc pl-6 space-y-2\"><li>Both working spouses selecting Married Filing Jointly without checking Step 2 (Multiple Jobs), causing chronic under-withholding.</li><li>Confusing federal income tax withholding with mandatory 6.2% Social Security and 1.45% Medicare FICA deductions.</li></ul>"
+    },
+    "benefits": {
+      "title": "Optimize Take-Home Pay Without April Surprises",
+      "html": "<ul class=\"list-disc pl-6 space-y-2\"><li>Match payroll withholding closely to true tax liability so cash stays in your paycheck year-round.</li></ul>"
+    },
+    "limitations": {
+      "title": "Pre-Tax Payroll Deductions",
+      "html": "<p>401(k), HSA, and health insurance premiums deducted before federal withholding lower actual paycheck tax withheld—enter post-benefit taxable wages for tighter precision.</p>"
+    },
+    "faq": [
+      { "question": "Does a bonus have different withholding than a regular paycheck?", "answer": "Employers often withhold federal taxes on supplemental bonuses at a flat 22% rate (37% above $1M), though actual tax liability settles on your Form 1040 return." },
+      { "question": "How often can I submit an updated Form W-4 to my employer?", "answer": "You can update your Form W-4 with payroll/HR at any time during the year, and changes usually take effect within one to two pay cycles." },
+      { "question": "Are FICA taxes included in W-4 withholding calculations?", "answer": "No. Form W-4 controls federal income tax withholding only; 7.65% FICA applies automatically regardless of dependents." }
+    ]
   }
 };

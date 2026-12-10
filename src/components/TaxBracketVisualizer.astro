@@ -1,4 +1,5 @@
 ---
+import ToolSymbol from './ToolSymbol.astro';
 interface Props {
   currency?: string;
 }
@@ -9,7 +10,7 @@ const { currency = "HK$" } = Astro.props;
 <div id="tax-bracket-visualizer" class="mt-6 rounded-2xl border border-hairline bg-canvas p-5 shadow-sm dark:border-overlay-lighter dark:bg-surface">
   <div class="flex items-center justify-between border-b border-hairline pb-3 mb-4 dark:border-overlay-lighter">
     <div class="flex items-center gap-2">
-      <span class="text-xl">📊</span>
+      <ToolSymbol symbol="bar-chart" size="sm" badge={false} />
       <div>
         <h3 class="text-base font-bold text-ink dark:text-on-primary">Marginal Tax Bracket Breakdown</h3>
         <p class="text-xs text-muted dark:text-muted">How your income is distributed across tax brackets.</p>

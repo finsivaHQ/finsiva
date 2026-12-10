@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import FactCheckedBadge from "../components/FactCheckedBadge.astro";
 import AuthorBioCard from "../components/AuthorBioCard.astro";
+import ToolSymbol from "../components/ToolSymbol.astro";
 import { getLangFromUrl, useTranslatedPath, useTranslations } from "../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
@@ -71,6 +72,15 @@ const webAppSchema = {
     "priceCurrency": "USD"
   }
 };
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": t("common.home"), "item": "https://finsiva.com/" },
+    { "@type": "ListItem", "position": 2, "name": t("common.tools"), "item": "https://finsiva.com/tools/" },
+    { "@type": "ListItem", "position": 3, "name": t("dave.title"), "item": canonicalUrl }
+  ]
+};
 ---
 
 <Layout
@@ -80,6 +90,7 @@ const webAppSchema = {
   schema={faqSchema}
 >
   <script type="application/ld+json" set:html={JSON.stringify(webAppSchema)} slot="head" />
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} slot="head" />
   <div class="mx-auto max-w-7xl px-4 py-4 sm:py-6 sm:px-6 lg:px-8">
     <Breadcrumbs
       items={[
@@ -92,22 +103,25 @@ const webAppSchema = {
     {/* Compact Single-Row Workbench Header Bar */}
     <header class="mt-2 mb-3 rounded-xl border border-hairline bg-surface px-4 py-2.5 dark:border-overlay-lighter dark:bg-surface shadow-xs">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
-        <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
-            <span class="rounded-full bg-mint-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary-dark dark:bg-primary/20 dark:text-link">
-              {t("dave.badge")}
-            </span>
-            <span class="inline-flex items-center gap-1 rounded-full border border-mint-200 bg-mint-50 px-2 py-0.5 text-[10px] font-bold text-primary-dark dark:border-primary/30 dark:bg-primary/20 dark:text-link">
-              <span class="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true"></span>
-              <span>{t("common.local")}</span>
-            </span>
+        <div class="min-w-0 flex items-start gap-3">
+          <ToolSymbol slug="dave-ramsey-retirement-calculator" size="lg" class="mt-0.5 hidden sm:inline-flex" />
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+              <span class="rounded-full bg-mint-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary-dark dark:bg-primary/20 dark:text-link">
+                {t("dave.badge")}
+              </span>
+              <span class="inline-flex items-center gap-1 rounded-full border border-mint-200 bg-mint-50 px-2 py-0.5 text-[10px] font-bold text-primary-dark dark:border-primary/30 dark:bg-primary/20 dark:text-link">
+                <span class="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                <span>{t("common.local")}</span>
+              </span>
+            </div>
+            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight text-ink dark:text-on-primary truncate">
+              {t("dave.title")}
+            </h1>
+            <p class="mt-0.5 text-xs text-body dark:text-muted line-clamp-1 max-w-3xl" title={t("dave.subtitle")}>
+              {t("dave.subtitle")}
+            </p>
           </div>
-          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight text-ink dark:text-on-primary truncate">
-            {t("dave.title")}
-          </h1>
-          <p class="mt-0.5 text-xs text-body dark:text-muted line-clamp-1 max-w-3xl" title={t("dave.subtitle")}>
-            {t("dave.subtitle")}
-          </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5 shrink-0 print:hidden">
@@ -232,8 +246,8 @@ const webAppSchema = {
 
           <div class="rounded-lg border border-dashed border-primary/40 bg-primary/5 px-3 py-2">
             <div class="flex items-center justify-between mb-1">
-              <span class="text-[11px] font-bold text-ink dark:text-on-primary flex items-center gap-1">
-                <span>🛡️</span> {t("dave.rule_15")}
+              <span class="text-[11px] font-bold text-ink dark:text-on-primary">
+                {t("dave.rule_15")}
               </span>
               <span class="text-[10px] uppercase font-bold tracking-wider text-primary">{t("dave.baby_step_4")}</span>
             </div>
@@ -427,8 +441,8 @@ const webAppSchema = {
           </div>
 
           <div id="dave-panel-compare" role="tabpanel" aria-labelledby="dave-tab-compare" hidden class="flex-1 p-4 sm:p-5">
-            <h3 class="text-sm font-bold text-ink dark:text-on-primary mb-2 flex items-center gap-2">
-              <span>⚖️</span> {t("dave.reality_title")}
+            <h3 class="text-sm font-bold text-ink dark:text-on-primary mb-2">
+              {t("dave.reality_title")}
             </h3>
             <p class="text-xs text-body dark:text-muted mb-3 leading-relaxed">
               {t("dave.reality_desc")}
@@ -477,22 +491,9 @@ const webAppSchema = {
       </div>
     </div>
 
-    <!-- Featured Snippet Direct Target & Key Highlights (Below the Calculator) -->
-    <div class="mb-8 flex flex-wrap items-center justify-center gap-2">
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
-        <span>🔒</span> 100% Free &amp; Private — No Email, No Advisor Sales
-      </span>
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-primary/10 text-primary text-xs font-semibold">
-        <span>⚡</span> Dual Engine: Dave 10–12% vs Realistic 7%
-      </span>
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-blue-500/10 text-blue-700 dark:text-blue-300 text-xs font-semibold">
-        <span>🛡️</span> Trinity Study 4% Safe Withdrawal Mode
-      </span>
-    </div>
-
-    <aside class="mb-12 rounded-xl border border-primary/20 bg-gradient-to-r from-primary/10 via-primary/5 to-transparent p-4 sm:p-5 text-sm text-body dark:text-muted shadow-sm">
-      <div class="flex items-start gap-3">
-        <span class="text-2xl flex-shrink-0">💡</span>
+    <!-- Featured Snippet Direct Target (Below the Calculator) -->
+    <aside class="mb-12 rounded-xl border border-default border-l-4 border-l-primary bg-surface p-4 sm:p-5 text-sm text-body dark:text-muted shadow-sm">
+      <div>
         <div>
           <strong class="text-ink dark:text-on-primary text-sm sm:text-base block mb-1">
             What is Dave Ramsey's Retirement Formula? (Baby Step 4)
@@ -508,16 +509,16 @@ const webAppSchema = {
     <section class="rounded-2xl border border-hairline bg-canvas p-6 sm:p-8 shadow-sm dark:border-overlay-lighter dark:bg-surface mb-16" aria-labelledby="milestone-chart-heading">
       <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
-          <h2 id="milestone-chart-heading" class="text-2xl font-bold text-ink dark:text-on-primary flex items-center gap-2">
-            <span>📈</span> Dave Ramsey Investment Chart & Milestones
+          <h2 id="milestone-chart-heading" class="text-2xl font-bold text-ink dark:text-on-primary">
+            Dave Ramsey Investment Chart & Milestones
           </h2>
           <p class="text-sm text-body dark:text-muted mt-1">
             See the exact trajectory of your nest egg every 5 years as compound interest overtakes your out-of-pocket contributions.
           </p>
         </div>
         <div class="flex items-center gap-2">
-          <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-full">
-            <span>🚀</span> Compound Interest Snowball
+          <span class="inline-flex items-center text-xs font-medium text-ink dark:text-on-primary bg-surface-alt dark:bg-surface px-3 py-1.5 rounded-full border border-default">
+            Compound Growth Schedule
           </span>
           <button
             type="button"
@@ -555,7 +556,7 @@ const webAppSchema = {
     <!-- HUB-AND-SPOKE EDITORIAL GUIDES SHOWCASE -->
     <div class="mb-16">
       <div class="mb-4">
-        <span class="text-xs font-bold text-primary uppercase tracking-wider">📖 In-Depth Companion Research</span>
+        <span class="text-xs font-bold text-primary uppercase tracking-wider">Companion Reference</span>
         <h3 class="text-2xl font-bold text-ink dark:text-on-primary mt-1">Master Dave Ramsey's Retirement Methodology</h3>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -778,8 +779,8 @@ const webAppSchema = {
 
       <!-- Section 6: FAQ Section -->
       <section class="space-y-6 pt-6 border-t border-hairline dark:border-overlay-lighter" aria-labelledby="faq-heading">
-        <h2 id="faq-heading" class="text-2xl sm:text-3xl font-bold text-ink dark:text-on-primary flex items-center gap-2">
-          <span>❓</span> Frequently Asked Questions
+        <h2 id="faq-heading" class="text-2xl sm:text-3xl font-bold text-ink dark:text-on-primary">
+          Frequently Asked Questions
         </h2>
 
         <div class="space-y-4">
@@ -1076,7 +1077,7 @@ const webAppSchema = {
           'Calculate yours at: ' + window.location.href;
 
         navigator.clipboard.writeText(text).then(function() {
-          copyBtnText.textContent = 'Copied to Clipboard! ✓';
+          copyBtnText.textContent = 'Copied to Clipboard';
           setTimeout(function() {
             copyBtnText.textContent = 'Copy Retirement Summary';
           }, 2500);

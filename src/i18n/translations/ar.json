@@ -592,5 +592,6 @@
   "biz_acct.extracting_pdf": "جاري استخراج النص من {name}...",
   "biz_acct.could_not_read": "تعذرت قراءة {name}: {msg}",
   "biz_acct.loaded_sample": "تم تحميل كشف الحساب التجريبي",
-  "biz_acct.acct_meta": "الحساب: {acct} ({cur}) · {count} معاملة"
+  "biz_acct.acct_meta": "الحساب: {acct} ({cur}) · {count} معاملة",
+  "biz_ui.companion_links": "حاسبات وأدلة ذات صلة"
 }

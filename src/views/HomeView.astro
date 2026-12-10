@@ -1,9 +1,11 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import ToolSymbol from "../components/ToolSymbol.astro";
 import { countries } from "../data/countries";
 import { businessTools, type BusinessToolCategory } from "../data/businessTools";
 import { getBaseUrl } from "../utils/routing";
 import { getLangFromUrl, useTranslatedPath, useTranslations } from "../i18n/utils";
+import type { SymbolKey } from "../utils/toolSymbols";
 
 const baseUrl = getBaseUrl();
 const lang = getLangFromUrl(Astro.url);
@@ -12,6 +14,7 @@ const translatePath = useTranslatedPath(lang);
 
 interface HomeTool {
   name: string;
+  toolSlug: string;
   description: string;
   href: string;
   countryName: string;
@@ -53,6 +56,7 @@ const allCountryTools: HomeTool[] = countries.flatMap((country) =>
   country.taxCategories.flatMap((category) =>
     category.calculators.map((calc) => ({
       name: t(calc.name) || calc.name,
+      toolSlug: calc.slug,
       description: t(calc.description) || calc.description,
       href: translatePath(`/countries/${country.slug}/${category.slug}/${calc.slug}/`),
       countryName: localizeCountry(country.slug, country.name),
@@ -64,6 +68,7 @@ const allCountryTools: HomeTool[] = countries.flatMap((country) =>
 
 const daveRamseyTool: HomeTool = {
   name: t("Dave Ramsey Retirement Calculator"),
+  toolSlug: "dave-ramsey-retirement-calculator",
   description: t("dave.subtitle"),
   href: translatePath("/dave-ramsey-retirement-calculator/"),
   countryName: t("tools.retirement_wealth"),
@@ -86,6 +91,7 @@ const businessHomeTools: HomeTool[] = businessTools.map((bt) => {
   const themeKey = bizCatMap[bt.category];
   return {
     name: locName,
+    toolSlug: bt.slug,
     description: locDesc,
     href: translatePath(`/tools/${bt.slug}/`),
     countryName: t("tools.business_suite"),
@@ -96,6 +102,19 @@ const businessHomeTools: HomeTool[] = businessTools.map((bt) => {
 
 const allTools: HomeTool[] = [daveRamseyTool, ...businessHomeTools, ...allCountryTools];
 const totalCalculators = allTools.length;
+
+const dirSymbolMap: Record<string, SymbolKey> = {
+  "business-docs": "invoice",
+  "business-finance": "margin",
+  "personal-finance": "compound",
+  "accounting": "pdf-excel",
+  "income-tax": "income-tax",
+  "payroll": "payroll",
+  "gst-vat": "gst-vat",
+  "property": "property",
+  "corporate": "corporate",
+  "retirement": "retirement",
+};
 
 const categoryDirectories = [
   {
@@ -177,13 +196,13 @@ const categoryDirectories = [
   };
 });
 
-const mostUsedTools = [
-  { num: "01", name: t("Dave Ramsey Retirement Calculator"), tag: t("home.short_retirement"), href: translatePath("/dave-ramsey-retirement-calculator/") },
-  { num: "02", name: t("home.dir_income_tax"), tag: t("home.short_income"), href: translatePath("/tools/#cat-income-tax") },
-  { num: "03", name: t("home.dir_payroll"), tag: t("home.short_payroll"), href: translatePath("/tools/#cat-payroll") },
-  { num: "04", name: t("home.dir_gst"), tag: t("home.short_gst"), href: translatePath("/tools/#cat-gst-vat") },
-  { num: "05", name: t("home.dir_property"), tag: t("home.short_property"), href: translatePath("/tools/#cat-property") },
-  { num: "06", name: t("home.dir_corporate"), tag: t("home.short_corporate"), href: translatePath("/tools/#cat-corporate") },
+const mostUsedTools: Array<{ num: string; symbol: SymbolKey; name: string; tag: string; href: string }> = [
+  { num: "01", symbol: "retirement", name: t("Dave Ramsey Retirement Calculator"), tag: t("home.short_retirement"), href: translatePath("/dave-ramsey-retirement-calculator/") },
+  { num: "02", symbol: "income-tax", name: t("home.dir_income_tax"), tag: t("home.short_income"), href: translatePath("/tools/#cat-income-tax") },
+  { num: "03", symbol: "payroll", name: t("home.dir_payroll"), tag: t("home.short_payroll"), href: translatePath("/tools/#cat-payroll") },
+  { num: "04", symbol: "gst-vat", name: t("home.dir_gst"), tag: t("home.short_gst"), href: translatePath("/tools/#cat-gst-vat") },
+  { num: "05", symbol: "property", name: t("home.dir_property"), tag: t("home.short_property"), href: translatePath("/tools/#cat-property") },
+  { num: "06", symbol: "corporate", name: t("home.dir_corporate"), tag: t("home.short_corporate"), href: translatePath("/tools/#cat-corporate") },
 ];
 
 const commonTasks = [
@@ -343,28 +362,28 @@ const favEmptyHtml = `<p class="text-sm text-muted">${t("home.fav_empty")} (<a h
         </div>
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <a href={translatePath("/tools/")} class="card p-4 flex items-center gap-3 dark:border-overlay-lighter dark:bg-surface">
-            <span class="asli-icon-badge" aria-hidden="true">🧮</span>
+            <ToolSymbol symbol="income-tax" />
             <div class="min-w-0">
               <div class="text-sm font-bold text-ink dark:text-on-primary truncate">{t("home.all_calculators")}</div>
               <div class="text-xs text-muted truncate">{t("home.count_tools", { count: totalCalculators })}</div>
             </div>
           </a>
           <a href={translatePath("/dave-ramsey-retirement-calculator/")} class="card p-4 flex items-center gap-3 dark:border-overlay-lighter dark:bg-surface">
-            <span class="asli-icon-badge" aria-hidden="true">📈</span>
+            <ToolSymbol symbol="retirement" />
             <div class="min-w-0">
               <div class="text-sm font-bold text-ink dark:text-on-primary truncate">{t("home.retirement_rule")}</div>
               <div class="text-xs text-muted truncate">{t("home.baby_step_4")}</div>
             </div>
           </a>
           <a href={translatePath("/knowledge/")} class="card p-4 flex items-center gap-3 dark:border-overlay-lighter dark:bg-surface">
-            <span class="asli-icon-badge" aria-hidden="true">📚</span>
+            <ToolSymbol symbol="knowledge" />
             <div class="min-w-0">
               <div class="text-sm font-bold text-ink dark:text-on-primary truncate">{t("home.knowledge_glossary")}</div>
               <div class="text-xs text-muted truncate">{t("home.unified_hub")}</div>
             </div>
           </a>
           <a href={translatePath("/countries/")} class="card p-4 flex items-center gap-3 dark:border-overlay-lighter dark:bg-surface">
-            <span class="asli-icon-badge" aria-hidden="true">🌍</span>
+            <ToolSymbol symbol="globe" />
             <div class="min-w-0">
               <div class="text-sm font-bold text-ink dark:text-on-primary truncate">{t("home.country_hubs")}</div>
               <div class="text-xs text-muted truncate">{t("home.jurisdictions_count", { count: countries.length })}</div>
@@ -411,8 +430,8 @@ const favEmptyHtml = `<p class="text-sm text-muted">${t("home.fav_empty")} (<a h
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {mostUsedTools.map((item) => (
             <a href={item.href} class="card group p-4 flex items-center justify-between gap-3 dark:border-overlay-lighter dark:bg-surface">
-              <div class="flex items-center gap-3.5 min-w-0">
-                <span class="font-mono text-sm font-extrabold text-primary tabular-nums">{item.num}</span>
+              <div class="flex items-center gap-3 min-w-0">
+                <ToolSymbol symbol={item.symbol} size="sm" />
                 <div class="min-w-0">
                   <div class="text-sm font-bold text-ink dark:text-on-primary group-hover:text-primary transition truncate">{item.name}</div>
                   <div class="text-xs text-muted">{item.tag}</div>
@@ -452,9 +471,10 @@ const favEmptyHtml = `<p class="text-sm text-muted">${t("home.fav_empty")} (<a h
 
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             {categoryDirectories.map((cat) => (
-              <a href={`#home-cat-${cat.id}`} class="card p-3.5 text-center dark:border-overlay-lighter dark:bg-surface">
-                <div class="text-lg font-extrabold text-primary tabular-nums">{cat.count}</div>
-                <div class="text-xs font-bold text-ink dark:text-on-primary mt-0.5 truncate">{cat.shortName}</div>
+              <a href={`#home-cat-${cat.id}`} class="card p-3.5 text-center dark:border-overlay-lighter dark:bg-surface flex flex-col items-center">
+                <ToolSymbol symbol={dirSymbolMap[cat.id] || "income-tax"} size="sm" class="mb-1.5" />
+                <div class="text-base font-extrabold text-primary tabular-nums">{cat.count}</div>
+                <div class="text-xs font-bold text-ink dark:text-on-primary mt-0.5 truncate max-w-full">{cat.shortName}</div>
               </a>
             ))}
           </div>
@@ -463,7 +483,10 @@ const favEmptyHtml = `<p class="text-sm text-muted">${t("home.fav_empty")} (<a h
         {categoryDirectories.map((dir) => (
           <section id={`home-cat-${dir.id}`} class="scroll-mt-20">
             <div class="flex items-center justify-between gap-3 mb-4">
-              <h2 class="text-xl font-bold text-ink dark:text-on-primary">{dir.title}</h2>
+              <h2 class="text-xl font-bold text-ink dark:text-on-primary flex items-center gap-2.5">
+                <ToolSymbol symbol={dirSymbolMap[dir.id] || "income-tax"} size="sm" />
+                <span>{dir.title}</span>
+              </h2>
               <a href={dir.hashHref} class="text-xs font-bold text-link hover:underline">
                 {dir.count} {dir.count === 1 ? t("home.tool_singular") : t("home.tool_plural")} &rarr;
               </a>
@@ -473,10 +496,13 @@ const favEmptyHtml = `<p class="text-sm text-muted">${t("home.fav_empty")} (<a h
                 <a href={tool.href} class="card group p-5 flex flex-col justify-between dark:border-overlay-lighter dark:bg-surface">
                   <div>
                     <div class="flex items-center justify-between gap-2 mb-2.5">
-                      <span class="rounded-md bg-mint-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary-dark dark:bg-primary/20 dark:text-link">
-                        {tool.categoryName}
-                      </span>
-                      <span class="text-[11px] font-semibold text-muted">{tool.countryName}</span>
+                      <div class="flex items-center gap-2 min-w-0">
+                        <ToolSymbol slug={tool.toolSlug} category={tool.themeGroup} size="sm" />
+                        <span class="rounded-md bg-mint-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary-dark dark:bg-primary/20 dark:text-link truncate">
+                          {tool.categoryName}
+                        </span>
+                      </div>
+                      <span class="text-[11px] font-semibold text-muted shrink-0">{tool.countryName}</span>
                     </div>
                     <h3 class="text-sm font-bold text-ink dark:text-on-primary group-hover:text-primary transition">
                       {tool.name}

@@ -1,0 +1,56 @@
+---
+import { TOOL_SYMBOL_PATHS, resolveToolSymbol, type SymbolKey } from '../utils/toolSymbols';
+
+interface Props {
+  symbol?: SymbolKey;
+  slug?: string;
+  category?: string;
+  size?: 'sm' | 'md' | 'lg';
+  badge?: boolean;
+  class?: string;
+}
+
+const {
+  symbol,
+  slug = '',
+  category = '',
+  size = 'md',
+  badge = true,
+  class: extraClass = '',
+} = Astro.props;
+
+const key = symbol ?? resolveToolSymbol(slug, category);
+const paths = TOOL_SYMBOL_PATHS[key] || TOOL_SYMBOL_PATHS['income-tax'];
+
+const iconSize =
+  size === 'sm' ? 'h-4 w-4' : size === 'lg' ? 'h-6 w-6' : 'h-5 w-5';
+const badgeSize =
+  size === 'lg' ? '!w-11 !h-11 rounded-xl' : '';
+---
+
+{badge ? (
+  <span class={`asli-icon-badge ${badgeSize} ${extraClass}`} aria-hidden="true">
+    <svg
+      class={iconSize}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      set:html={paths}
+    />
+  </span>
+) : (
+  <svg
+    class={`inline-block shrink-0 ${iconSize} ${extraClass}`}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.75"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    set:html={paths}
+  />
+)}

@@ -592,5 +592,6 @@
   "biz_acct.extracting_pdf": "Extraindo texto de {name}...",
   "biz_acct.could_not_read": "Não foi possível ler {name}: {msg}",
   "biz_acct.loaded_sample": "Extrato modelo integrado carregado",
-  "biz_acct.acct_meta": "Conta: {acct} ({cur}) · {count} transações"
+  "biz_acct.acct_meta": "Conta: {acct} ({cur}) · {count} transações",
+  "biz_ui.companion_links": "Calculadoras e guias relacionados"
 }

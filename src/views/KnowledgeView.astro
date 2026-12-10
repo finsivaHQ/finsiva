@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import GuideCard from "../components/knowledge/GuideCard.astro";
 import GlossarySearch from "../components/knowledge/GlossarySearch.astro";
+import ToolSymbol from "../components/ToolSymbol.astro";
 import { getCollection } from "astro:content";
 import { countries } from "../data/countries";
 import { UNIVERSAL_GLOSSARY_IDS } from "../data/countryResources";
@@ -85,16 +86,16 @@ const knowledgeSchema = {
 
           <div class="mt-7 flex flex-wrap items-center justify-center gap-2.5" role="navigation" aria-label="Jump to section">
             <a href="#knowledge-center" class="asli-pill asli-pill-active">
-              <span>📚</span> {t("common.knowledge")} ({guides.length})
+              <ToolSymbol symbol="book-open" size="sm" badge={false} /> {t("common.knowledge")} ({guides.length})
             </a>
             <a href="#country-guides" class="asli-pill">
-              <span>🌍</span> {t("footer.all_guides")} ({countries.length})
+              <ToolSymbol symbol="globe" size="sm" badge={false} /> {t("footer.all_guides")} ({countries.length})
             </a>
             <a href="#glossary" class="asli-pill">
-              <span>📖</span> Glossary ({universalGlossaryTerms.length})
+              <ToolSymbol symbol="glossary" size="sm" badge={false} /> Glossary ({universalGlossaryTerms.length})
             </a>
             <a href={translatePath("/tools/")} class="asli-pill">
-              <span>🧮</span> {t("knowledge.open_all_tools")}
+              <ToolSymbol symbol="calculator" size="sm" badge={false} /> {t("knowledge.open_all_tools")}
             </a>
           </div>
         </div>
