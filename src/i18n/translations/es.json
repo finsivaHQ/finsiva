@@ -593,5 +593,11 @@
   "biz_acct.could_not_read": "No se pudo leer {name}: {msg}",
   "biz_acct.loaded_sample": "Extracto de muestra integrado cargado",
   "biz_acct.acct_meta": "Cuenta: {acct} ({cur}) · {count} transacciones",
-  "biz_ui.companion_links": "Calculadoras y guías relacionadas"
+  "biz_ui.companion_links": "Calculadoras y guías relacionadas",
+  "vote.question": "¿Te gusta este sitio?",
+  "vote.ok": "OK",
+  "vote.dismiss": "Ahora no",
+  "vote.close": "Cerrar ventana de opinión",
+  "vote.thanks": "¡Gracias por apoyar a Finsiva!",
+  "home.users_liked": "Usuarios que les gustó el sitio"
 }

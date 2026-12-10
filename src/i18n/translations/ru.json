@@ -593,5 +593,11 @@
   "biz_acct.could_not_read": "Не удалось прочитать {name}: {msg}",
   "biz_acct.loaded_sample": "Загружена встроенная выписка-пример",
   "biz_acct.acct_meta": "Счёт: {acct} ({cur}) · {count} операций",
-  "biz_ui.companion_links": "Похожие калькуляторы и руководства"
+  "biz_ui.companion_links": "Похожие калькуляторы и руководства",
+  "vote.question": "Вам нравится этот сайт?",
+  "vote.ok": "ОК",
+  "vote.dismiss": "Позже",
+  "vote.close": "Закрыть окно",
+  "vote.thanks": "Спасибо за вашу оценку Finsiva!",
+  "home.users_liked": "Пользователей оценили сайт"
 }

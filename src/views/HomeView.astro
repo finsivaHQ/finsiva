@@ -279,9 +279,21 @@ const favEmptyHtml = `<p class="text-sm text-muted">${t("home.fav_empty")} (<a h
       <section class="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-8">
         <div class="flex flex-col justify-between rounded-2xl border border-hairline bg-surface p-6 sm:p-8 dark:border-overlay-lighter dark:bg-surface shadow-xs">
           <div>
-            <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-primary mb-3">
-              <span class="h-2 w-2 rounded-full bg-success" aria-hidden="true"></span>
-              <span>{t("home.badge")}</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="inline-flex items-center gap-2 text-xs font-mono font-semibold text-primary">
+                <span class="h-2 w-2 rounded-full bg-success" aria-hidden="true"></span>
+                <span>{t("home.badge")}</span>
+              </div>
+              <div
+                id="home-site-likes-badge"
+                class="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-canvas-soft px-3 py-1 text-xs font-semibold text-ink dark:border-overlay-light dark:bg-canvas dark:text-on-primary"
+              >
+                <svg class="h-3.5 w-3.5 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" />
+                </svg>
+                <span id="home-site-likes-count" class="font-extrabold tabular-nums text-primary">0</span>
+                <span class="text-muted">{t("home.users_liked")}</span>
+              </div>
             </div>
             <h1 class="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight text-ink dark:text-on-primary leading-[1.12]">
               {t("home.hero_title")}
@@ -665,6 +677,40 @@ const favEmptyHtml = `<p class="text-sm text-muted">${t("home.fav_empty")} (<a h
 
       renderStrip('recent-list-container', recents, recentEmptyHtml);
       renderStrip('fav-list-container', readList('finsiva_favorite_tools'), favEmptyHtml);
+
+      var likesCountEl = document.getElementById('home-site-likes-count');
+      function updateLikesUI(val) {
+        if (!likesCountEl) return;
+        var num = Number(val);
+        if (Number.isFinite(num) && num >= 0) {
+          likesCountEl.textContent = num.toLocaleString();
+        }
+      }
+      try {
+        var cached = localStorage.getItem('finsiva_site_likes_cached');
+        if (cached) updateLikesUI(cached);
+      } catch (e) {}
+
+      fetch('/api/likes', { cache: 'no-store' })
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(data) {
+          if (data && typeof data.likes === 'number') {
+            var localCached = 0;
+            try { localCached = Number(localStorage.getItem('finsiva_site_likes_cached') || '0'); } catch (e) {}
+            var finalCount = data.persistent ? data.likes : Math.max(data.likes, localCached);
+            updateLikesUI(finalCount);
+            if (data.persistent) {
+              try { localStorage.setItem('finsiva_site_likes_cached', String(finalCount)); } catch (e) {}
+            }
+          }
+        })
+        .catch(function() {});
+
+      window.addEventListener('finsiva:likes-updated', function(ev) {
+        if (ev && ev.detail && typeof ev.detail.likes === 'number') {
+          updateLikesUI(ev.detail.likes);
+        }
+      });
     })();
   </script>
 </Layout>

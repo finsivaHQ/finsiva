@@ -3,6 +3,7 @@ import "../styles/global.css";
 import Sidebar from "../components/Sidebar.astro";
 import Header from "../components/Header.astro";
 import SearchModal from "../components/SearchModal.astro";
+import SiteVotePopup from "../components/SiteVotePopup.astro";
 import { htmlLangMap, ogLocaleMap } from "../i18n/ui";
 import {
   getClientDictionary,
@@ -162,21 +163,27 @@ const financialProductSchema = {
 ---
 
 <!doctype html>
-<html lang={htmlLang} dir={initialDir} class="bg-canvas text-ink dark:bg-canvas dark:text-on-primary">
+<html lang={htmlLang} dir={initialDir} class="dark bg-canvas text-ink dark:bg-canvas dark:text-on-primary">
   <head>
+    <meta name="color-scheme" content="dark light" />
     <script is:inline>
       (function() {
         function resolveTheme() {
           try {
-            var s = localStorage.getItem('theme') || 'light';
+            var s = localStorage.getItem('theme') || 'dark';
             var isDark = s === 'dark' || (s === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
             document.documentElement.classList.toggle('dark', isDark);
-          } catch (e) {}
+            var meta = document.querySelector('meta[name="color-scheme"]');
+            if (meta) meta.setAttribute('content', s === 'system' ? 'light dark' : (isDark ? 'dark' : 'light'));
+          } catch (e) {
+            document.documentElement.classList.add('dark');
+          }
         }
         resolveTheme();
         try {
           window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', resolveTheme);
           window.addEventListener('finsiva:settings-changed', resolveTheme);
+          window.addEventListener('storage', function(ev) { if (!ev.key || ev.key === 'theme') resolveTheme(); });
         } catch (e) {}
       })();
     </script>
@@ -214,9 +221,8 @@ const financialProductSchema = {
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
     <link rel="manifest" href="/manifest.json?v=3" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#b45309" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1c1917" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#b45309" media="(prefers-color-scheme: light)" />
     <meta name="robots" content={robots} />
     <meta name="description" content={description} />
     <meta name="author" content="Finsiva" />
@@ -402,5 +408,6 @@ const financialProductSchema = {
         }
       }
     </script>
+    <SiteVotePopup />
   </body>
 </html>

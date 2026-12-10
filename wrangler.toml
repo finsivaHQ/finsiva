@@ -1,0 +1,7 @@
+name = "personalityweb"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-01-01"
+
+[[kv_namespaces]]
+binding = "FINSIVA_LIKES"
+id = "d916f2ef4a47437985eb52fae07ac463"

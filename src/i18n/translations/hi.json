@@ -593,5 +593,11 @@
   "biz_acct.could_not_read": "{name} पढ़ा नहीं जा सका: {msg}",
   "biz_acct.loaded_sample": "अंतर्निहित सैंपल स्टेटमेंट लोड हो गया",
   "biz_acct.acct_meta": "खाता: {acct} ({cur}) · {count} लेन-देन",
-  "biz_ui.companion_links": "संबंधित कैलकुलेटर और गाइड"
+  "biz_ui.companion_links": "संबंधित कैलकुलेटर और गाइड",
+  "vote.question": "क्या आपको यह साइट पसंद आई?",
+  "vote.ok": "ठीक है",
+  "vote.dismiss": "अभी नहीं",
+  "vote.close": "फीडबैक पॉपअप बंद करें",
+  "vote.thanks": "Finsiva को पसंद करने के लिए धन्यवाद!",
+  "home.users_liked": "उपयोगकर्ताओं ने इस साइट को पसंद किया"
 }

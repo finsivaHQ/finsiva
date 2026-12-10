@@ -90,12 +90,25 @@
 }
 
 @layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="dark"]),
+  html.dark {
+    color-scheme: dark;
+  }
+
+  :root:has(> head > meta[name="color-scheme"][content="light"]),
+  html:not(.dark) {
+    color-scheme: light;
+  }
+
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
-    color-scheme: light dark;
   }
 
   body {

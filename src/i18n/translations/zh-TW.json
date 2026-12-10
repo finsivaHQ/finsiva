@@ -1055,5 +1055,11 @@
   "biz_acct.could_not_read": "無法讀取 {name}：{msg}",
   "biz_acct.loaded_sample": "已載入內建範例對帳單",
   "biz_acct.acct_meta": "帳戶：{acct} ({cur}) · {count} 筆交易",
-  "biz_ui.companion_links": "相關計算機與指南"
+  "biz_ui.companion_links": "相關計算機與指南",
+  "vote.question": "您喜歡這個網站嗎？",
+  "vote.ok": "好",
+  "vote.dismiss": "稍後再說",
+  "vote.close": "關閉回饋視窗",
+  "vote.thanks": "感謝您喜歡 Finsiva！",
+  "home.users_liked": "位使用者喜歡本網站"
 }

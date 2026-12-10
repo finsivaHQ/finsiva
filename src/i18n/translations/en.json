@@ -593,5 +593,11 @@
   "biz_acct.could_not_read": "Could not read {name}: {msg}",
   "biz_acct.loaded_sample": "Loaded built-in sample statement",
   "biz_acct.acct_meta": "Account: {acct} ({cur}) · {count} transactions",
-  "biz_ui.companion_links": "Related Calculators & Guides"
+  "biz_ui.companion_links": "Related Calculators & Guides",
+  "vote.question": "Do you like this site?",
+  "vote.ok": "OK",
+  "vote.dismiss": "Not now",
+  "vote.close": "Close feedback popup",
+  "vote.thanks": "Thank you for liking Finsiva!",
+  "home.users_liked": "Users liked this site"
 }

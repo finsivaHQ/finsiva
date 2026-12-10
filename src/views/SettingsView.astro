@@ -171,11 +171,11 @@ for (const l of Object.keys(languages) as UiLocale[]) {
       }
 
       function syncUI() {
-        var theme = 'light';
+        var theme = 'dark';
         var trackRecent = 'on';
         var sidebarMode = 'expanded';
         try {
-          theme = localStorage.getItem('theme') || 'light';
+          theme = localStorage.getItem('theme') || 'dark';
           trackRecent = localStorage.getItem('finsiva_track_recent') || 'on';
           sidebarMode = localStorage.getItem('finsiva_sidebar_mode') || 'expanded';
         } catch (e) {}
@@ -205,7 +205,7 @@ for (const l of Object.keys(languages) as UiLocale[]) {
 
       themeBtns.forEach(function(btn) {
         btn.addEventListener('click', function() {
-          var val = btn.getAttribute('data-theme-opt') || 'light';
+          var val = btn.getAttribute('data-theme-opt') || 'dark';
           try { localStorage.setItem('theme', val); } catch (e) {}
           window.dispatchEvent(new Event('finsiva:settings-changed'));
           syncUI();
@@ -275,6 +275,7 @@ for (const l of Object.keys(languages) as UiLocale[]) {
       }
 
       syncUI();
+      window.addEventListener('storage', syncUI);
     })();
   </script>
 </Layout>

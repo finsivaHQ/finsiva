@@ -593,5 +593,11 @@
   "biz_acct.could_not_read": "无法读取 {name}：{msg}",
   "biz_acct.loaded_sample": "已加载内置示例对账单",
   "biz_acct.acct_meta": "账户：{acct} ({cur}) · {count} 笔交易",
-  "biz_ui.companion_links": "相关计算器与指南"
+  "biz_ui.companion_links": "相关计算器与指南",
+  "vote.question": "你喜欢这个网站吗？",
+  "vote.ok": "好",
+  "vote.dismiss": "暂不",
+  "vote.close": "关闭反馈弹窗",
+  "vote.thanks": "感谢你喜欢 Finsiva！",
+  "home.users_liked": "位用户喜欢本网站"
 }

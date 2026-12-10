@@ -292,11 +292,11 @@ const canUseLocalizedUrls = isLocalizedCorePath(currentPath);
       }
 
       function syncQuickSettingsUI() {
-        var theme = 'light';
+        var theme = 'dark';
         var recentOn = true;
         var sidebarMode = 'expanded';
         try {
-          theme = localStorage.getItem('theme') || 'light';
+          theme = localStorage.getItem('theme') || 'dark';
           recentOn = (localStorage.getItem('finsiva_track_recent') || 'on') !== 'off';
           sidebarMode = localStorage.getItem('finsiva_sidebar_mode') || 'expanded';
         } catch (e) {}
@@ -348,7 +348,7 @@ const canUseLocalizedUrls = isLocalizedCorePath(currentPath);
 
       quickThemeBtns.forEach(function(btn) {
         btn.addEventListener('click', function() {
-          var val = btn.getAttribute('data-quick-theme') || 'light';
+          var val = btn.getAttribute('data-quick-theme') || 'dark';
           try { localStorage.setItem('theme', val); } catch (e) {}
           window.dispatchEvent(new Event('finsiva:settings-changed'));
           syncQuickSettingsUI();
@@ -376,6 +376,8 @@ const canUseLocalizedUrls = isLocalizedCorePath(currentPath);
           syncQuickSettingsUI();
         });
       }
+
+      window.addEventListener('storage', syncQuickSettingsUI);
 
       if (langBtn && langMenu) {
         langBtn.addEventListener('click', function(e) {
