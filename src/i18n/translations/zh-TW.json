@@ -962,5 +962,14 @@
   "dave.trinity_rule": "Trinity 4% 法則",
   "dave.ultra_safe": "極穩健",
   "dave.dave_caveat": "高度依賴長期股市超額表現。",
-  "dave.trinity_caveat": "通過歷史 30 年退休週期 95% 以上壓力測試。"
+  "dave.trinity_caveat": "通過歷史 30 年退休週期 95% 以上壓力測試。",
+  "cat.business_docs": "商業單據與發票",
+  "cat.business_finance": "商業與行銷財務",
+  "cat.personal_finance": "貸款、投資與理財",
+  "cat.accounting_converters": "會計與銀行對帳轉換",
+  "sidebar.cat_docs": "發票與商業單據",
+  "sidebar.cat_biz_finance": "利潤率與商業指標",
+  "sidebar.cat_loans": "貸款、定投與複利",
+  "sidebar.cat_accounting": "銀行帳單與會計轉換",
+  "tools.business_suite": "全球財務與商業工具套件"
 }

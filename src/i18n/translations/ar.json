@@ -497,5 +497,14 @@
   "dave.trinity_rule": "قاعدة 4% ترينيتي",
   "dave.ultra_safe": "فائق الأمان",
   "dave.dave_caveat": "يعتمد على تفوق مستمر للأسواق دون هبوط طويل.",
-  "dave.trinity_caveat": "مختبرة للصمود في >95% من فترات 30 سنة."
+  "dave.trinity_caveat": "مختبرة للصمود في >95% من فترات 30 سنة.",
+  "cat.business_docs": "المستندات والفواتير",
+  "cat.business_finance": "الأعمال والتسويق",
+  "cat.personal_finance": "القروض والاستثمار",
+  "cat.accounting_converters": "ملفات المحاسبة والبنوك",
+  "sidebar.cat_docs": "الفواتير والمستندات",
+  "sidebar.cat_biz_finance": "الهوامش ومؤشرات الأعمال",
+  "sidebar.cat_loans": "القروض والفائدة المركبة",
+  "sidebar.cat_accounting": "كشوف الحساب والمحاسبة",
+  "tools.business_suite": "مجموعة المال والأعمال العالمية"
 }

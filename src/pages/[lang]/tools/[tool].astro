@@ -1,0 +1,16 @@
+---
+import BusinessToolView from "../../../views/BusinessToolView.astro";
+import { nonDefaultLangs } from "../../../i18n/ui";
+import { businessTools } from "../../../data/businessTools";
+
+export function getStaticPaths() {
+  return nonDefaultLangs.flatMap((lang) =>
+    businessTools.map((tool) => ({
+      params: { lang, tool: tool.slug },
+    }))
+  );
+}
+
+const { tool } = Astro.params;
+---
+<BusinessToolView slug={tool} />

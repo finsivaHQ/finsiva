@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { countries } from "../data/countries";
+import { businessTools, type BusinessToolCategory } from "../data/businessTools";
 import { getBaseUrl } from "../utils/routing";
 import { getLangFromUrl, useTranslatedPath, useTranslations } from "../i18n/utils";
 
@@ -70,10 +71,59 @@ const daveRamseyTool: HomeTool = {
   themeGroup: "cat.retirement",
 };
 
-const allTools: HomeTool[] = [daveRamseyTool, ...allCountryTools];
+const bizCatMap: Record<BusinessToolCategory, string> = {
+  "business-docs": "cat.business_docs",
+  "business-finance": "cat.business_finance",
+  "personal-finance": "cat.personal_finance",
+  "accounting-converters": "cat.accounting_converters",
+};
+
+const businessHomeTools: HomeTool[] = businessTools.map((bt) => {
+  const nKey = `biz.${bt.slug}.name`;
+  const locName = t(nKey) !== nKey ? t(nKey) : bt.name;
+  const themeKey = bizCatMap[bt.category];
+  return {
+    name: locName,
+    description: bt.description,
+    href: translatePath(`/tools/${bt.slug}/`),
+    countryName: t("tools.business_suite"),
+    categoryName: t(themeKey),
+    themeGroup: themeKey,
+  };
+});
+
+const allTools: HomeTool[] = [daveRamseyTool, ...businessHomeTools, ...allCountryTools];
 const totalCalculators = allTools.length;
 
 const categoryDirectories = [
+  {
+    id: "business-docs",
+    title: t("cat.business_docs"),
+    shortName: t("cat.business_docs"),
+    hashHref: translatePath("/tools/#cat-business-docs"),
+    themeKey: "cat.business_docs",
+  },
+  {
+    id: "business-finance",
+    title: t("cat.business_finance"),
+    shortName: t("cat.business_finance"),
+    hashHref: translatePath("/tools/#cat-business-finance"),
+    themeKey: "cat.business_finance",
+  },
+  {
+    id: "personal-finance",
+    title: t("cat.personal_finance"),
+    shortName: t("cat.personal_finance"),
+    hashHref: translatePath("/tools/#cat-personal-finance"),
+    themeKey: "cat.personal_finance",
+  },
+  {
+    id: "accounting",
+    title: t("cat.accounting_converters"),
+    shortName: t("cat.accounting_converters"),
+    hashHref: translatePath("/tools/#cat-accounting"),
+    themeKey: "cat.accounting_converters",
+  },
   {
     id: "income-tax",
     title: t("home.dir_income_tax"),

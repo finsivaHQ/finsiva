@@ -497,5 +497,14 @@
   "dave.trinity_rule": "トリニティ4%ルール",
   "dave.ultra_safe": "安全重視",
   "dave.dave_caveat": "継続的な好相場が前提となります。",
-  "dave.trinity_caveat": "過去30年期間の95%以上で資産維持を確認。"
+  "dave.trinity_caveat": "過去30年期間の95%以上で資産維持を確認。",
+  "cat.business_docs": "請求書・ビジネス帳票",
+  "cat.business_finance": "ビジネス・マーケティング",
+  "cat.personal_finance": "ローン・投資・資産",
+  "cat.accounting_converters": "会計・銀行データ変換",
+  "sidebar.cat_docs": "請求書・帳票作成",
+  "sidebar.cat_biz_finance": "利益率・ビジネス指標",
+  "sidebar.cat_loans": "ローン・積立・複利",
+  "sidebar.cat_accounting": "明細・会計ファイル変換",
+  "tools.business_suite": "グローバル財務・ビジネスツール"
 }

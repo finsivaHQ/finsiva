@@ -497,5 +497,14 @@
   "dave.trinity_rule": "Trinity Study 4% Rule",
   "dave.ultra_safe": "Ultra-Safe",
   "dave.dave_caveat": "Relies on continuous stock market outperformance without sustained bear markets.",
-  "dave.trinity_caveat": "Tested to survive 95%+ of historical 30-year retirement windows, including 1929 and 2008."
+  "dave.trinity_caveat": "Tested to survive 95%+ of historical 30-year retirement windows, including 1929 and 2008.",
+  "cat.business_docs": "Business Docs & Invoices",
+  "cat.business_finance": "Business & Marketing",
+  "cat.personal_finance": "Loans, Investing & Wealth",
+  "cat.accounting_converters": "Accounting & Bank Files",
+  "sidebar.cat_docs": "Invoices & Business Docs",
+  "sidebar.cat_biz_finance": "Margins & Business KPIs",
+  "sidebar.cat_loans": "Loans, SIP & Compounding",
+  "sidebar.cat_accounting": "Bank Statement & Accounting",
+  "tools.business_suite": "Global Finance & Business Suite"
 }

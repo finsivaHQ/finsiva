@@ -497,5 +497,14 @@
   "dave.trinity_rule": "Regla del 4% Trinity",
   "dave.ultra_safe": "Ultra Seguro",
   "dave.dave_caveat": "Depende de rendimientos bursátiles altos continuos.",
-  "dave.trinity_caveat": "Probado para resistir >95% de períodos históricos de 30 años."
+  "dave.trinity_caveat": "Probado para resistir >95% de períodos históricos de 30 años.",
+  "cat.business_docs": "Documentos y Facturas",
+  "cat.business_finance": "Negocios y Marketing",
+  "cat.personal_finance": "Préstamos e Inversión",
+  "cat.accounting_converters": "Archivos Contables y Bancarios",
+  "sidebar.cat_docs": "Facturas y Documentos",
+  "sidebar.cat_biz_finance": "Márgenes y Finanzas",
+  "sidebar.cat_loans": "Préstamos e Interés Compuesto",
+  "sidebar.cat_accounting": "Extractos y Contabilidad",
+  "tools.business_suite": "Suite Global de Finanzas y Negocios"
 }

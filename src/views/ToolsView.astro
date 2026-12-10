@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Breadcrumbs from "../components/Breadcrumbs.astro";
 import { countries } from "../data/countries";
+import { businessTools, type BusinessToolCategory } from "../data/businessTools";
 import { getLangFromUrl, useTranslatedPath, useTranslations } from "../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
@@ -87,7 +88,34 @@ const countryTools: ToolItem[] = countries.flatMap((country) =>
   )
 );
 
-const allTools: ToolItem[] = [...standaloneTools, ...countryTools];
+const bizCategoryKeyMap: Record<BusinessToolCategory, string> = {
+  "business-docs": "cat.business_docs",
+  "business-finance": "cat.business_finance",
+  "personal-finance": "cat.personal_finance",
+  "accounting-converters": "cat.accounting_converters",
+};
+
+const businessToolItems: ToolItem[] = businessTools.map((bt) => {
+  const themeKey = bizCategoryKeyMap[bt.category];
+  const nKey = `biz.${bt.slug}.name`;
+  const locName = t(nKey) !== nKey ? t(nKey) : bt.name;
+  const bHref = `/tools/${bt.slug}/`;
+  return {
+    name: locName,
+    rawName: `biz.${bt.slug}.name`,
+    description: bt.description,
+    href: translatePath(bHref),
+    baseHref: bHref,
+    countrySlug: "business",
+    countryName: t("tools.business_suite"),
+    countryFlag: "💼",
+    categoryName: t(themeKey),
+    themeGroupKey: themeKey,
+    themeGroupLabel: t(themeKey),
+  };
+});
+
+const allTools: ToolItem[] = [...standaloneTools, ...businessToolItems, ...countryTools];
 
 const groups = [
   {
@@ -96,6 +124,13 @@ const groups = [
     portalHref: translatePath("/dave-ramsey-retirement-calculator/"),
     portalLabel: t("tools.open_calculator"),
     tools: standaloneTools,
+  },
+  {
+    slug: "business",
+    name: t("tools.business_suite"),
+    portalHref: translatePath("/tools/"),
+    portalLabel: t("tools.open_calculator"),
+    tools: businessToolItems,
   },
   ...countries.map((country) => {
     const cName = t(`countries.${country.slug.replace(/-/g, "_")}`) || country.name;
@@ -110,6 +145,10 @@ const groups = [
 ].filter((g) => g.tools.length > 0);
 
 const themeCategories = [
+  { key: "cat.business_docs", label: t("cat.business_docs") },
+  { key: "cat.business_finance", label: t("cat.business_finance") },
+  { key: "cat.personal_finance", label: t("cat.personal_finance") },
+  { key: "cat.accounting_converters", label: t("cat.accounting_converters") },
   { key: "cat.income_tax", label: t("cat.income_tax") },
   { key: "cat.payroll", label: t("cat.payroll") },
   { key: "cat.gst_vat", label: t("cat.gst_vat") },
@@ -120,6 +159,7 @@ const themeCategories = [
 
 const countryFlagsText: Record<string, string> = {
   "global": "📈",
+  "business": "💼",
   "united-states": "🇺🇸",
   "united-kingdom": "🇬🇧",
   "india": "🇮🇳",
@@ -279,7 +319,7 @@ const showingStatusTemplate = t("tools.showing_count");
                 {group.tools.length}
               </span>
             </h2>
-            {group.slug !== "global" && (
+            {group.slug !== "global" && group.slug !== "business" && (
               <a href={group.portalHref} class="text-sm font-bold text-link hover:underline">
                 {group.portalLabel} &rarr;
               </a>
@@ -579,6 +619,10 @@ const showingStatusTemplate = t("tools.showing_count");
       renderPinned();
 
       var hashMap = {
+        '#cat-business-docs': 'cat.business_docs',
+        '#cat-business-finance': 'cat.business_finance',
+        '#cat-personal-finance': 'cat.personal_finance',
+        '#cat-accounting': 'cat.accounting_converters',
         '#cat-income-tax': 'cat.income_tax',
         '#cat-payroll': 'cat.payroll',
         '#cat-gst-vat': 'cat.gst_vat',

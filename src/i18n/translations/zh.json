@@ -497,5 +497,14 @@
   "dave.trinity_rule": "Trinity 4% 法则",
   "dave.ultra_safe": "稳健安全",
   "dave.dave_caveat": "依赖长期股市高回报且避免长期熊市。",
-  "dave.trinity_caveat": "经历史回测可支撑 95% 以上 30 年退休周期。"
+  "dave.trinity_caveat": "经历史回测可支撑 95% 以上 30 年退休周期。",
+  "cat.business_docs": "商业单据与发票",
+  "cat.business_finance": "商业与营销财务",
+  "cat.personal_finance": "贷款、投资与理财",
+  "cat.accounting_converters": "会计与银行对账转换",
+  "sidebar.cat_docs": "发票与商业单据",
+  "sidebar.cat_biz_finance": "利润率与商业指标",
+  "sidebar.cat_loans": "贷款、定投与复利",
+  "sidebar.cat_accounting": "银行账单与会计转换",
+  "tools.business_suite": "全球财务与商业工具套件"
 }

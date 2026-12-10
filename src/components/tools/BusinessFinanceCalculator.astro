@@ -1,0 +1,430 @@
+---
+import type { BusinessToolDef } from '../../data/businessTools';
+import { CURRENCIES } from '../../utils/financeEngine';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
+interface Props {
+  tool: BusinessToolDef;
+  canonicalHref: string;
+}
+
+const { tool, canonicalHref } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const inputs = tool.inputs || [];
+---
+
+<div
+  id="biz-calc-root"
+  class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch"
+  data-tool-slug={tool.slug}
+  data-supports-currency={tool.supportsCurrency ? '1' : '0'}
+>
+  <!-- LEFT: Compact Inputs Pane -->
+  <div class="lg:col-span-5 rounded-xl border border-hairline bg-surface p-4 sm:p-5 shadow-xs dark:border-overlay-lighter flex flex-col justify-between">
+    <div>
+      <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-hairline dark:border-overlay-light">
+        <span class="text-xs font-bold uppercase tracking-wider text-ink dark:text-on-primary">{t('calculator.input')}</span>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="biz-pin-btn"
+            data-pin-href={canonicalHref}
+            data-pin-name={tool.name}
+            data-pin-country={t('common.tools')}
+            data-pin-unpinned={t('wb.pin_tool')}
+            data-pin-pinned={t('wb.pinned')}
+            class="inline-flex items-center gap-1 rounded-full border border-hairline bg-canvas-soft px-2.5 py-1 text-[11px] font-semibold text-ink hover:border-primary dark:border-overlay-light dark:text-on-primary cursor-pointer"
+          >
+            <span id="biz-pin-icon">☆</span>
+            <span id="biz-pin-label">{t('wb.pin_tool')}</span>
+          </button>
+          <button
+            type="button"
+            id="biz-reset-btn"
+            class="text-[11px] font-semibold text-muted hover:text-primary transition cursor-pointer"
+          >
+            {t('calculator.reset')}
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-3.5" id="biz-inputs-form">
+        {tool.supportsCurrency && (
+          <div>
+            <label for="biz-in-currency" class="block text-xs font-semibold text-ink dark:text-on-primary mb-1">
+              {t('country.currency')}
+            </label>
+            <select id="biz-in-currency" data-field="currency" class="form-input text-sm py-2">
+              {Object.entries(CURRENCIES).map(([code, meta]) => (
+                <option value={code}>{code} ({meta.symbol.trim()}) — {meta.name}</option>
+              ))}
+            </select>
+          </div>
+        )}
+
+        {inputs.map((inp) => (
+          <div>
+            <label for={`biz-in-${inp.id}`} class="block text-xs font-semibold text-ink dark:text-on-primary mb-1">
+              {inp.label}
+            </label>
+            {inp.type === 'select' ? (
+              <select id={`biz-in-${inp.id}`} data-field={inp.id} class="form-input text-sm py-2">
+                {(inp.options || []).map((opt) => (
+                  <option value={opt.value} selected={String(inp.defaultValue) === String(opt.value)}>{opt.label}</option>
+                ))}
+              </select>
+            ) : inp.type === 'date' ? (
+              <input
+                id={`biz-in-${inp.id}`}
+                data-field={inp.id}
+                type="date"
+                value={String(inp.defaultValue)}
+                class="form-input text-sm py-2"
+              />
+            ) : (
+              <div class="flex items-stretch rounded-lg border border-hairline bg-canvas dark:border-overlay-light overflow-hidden">
+                <button
+                  type="button"
+                  data-step-for={inp.id}
+                  data-step-dir="-1"
+                  data-step-val={inp.step ?? 1}
+                  class="px-3 text-sm font-bold text-muted hover:bg-canvas-soft hover:text-ink dark:hover:text-on-primary transition cursor-pointer select-none"
+                  aria-label={`Decrease ${inp.label}`}
+                >
+                  −
+                </button>
+                <input
+                  id={`biz-in-${inp.id}`}
+                  data-field={inp.id}
+                  type="number"
+                  value={inp.defaultValue}
+                  min={inp.min}
+                  max={inp.max}
+                  step={inp.step ?? 'any'}
+                  class="w-full bg-transparent px-2 py-2 text-center text-sm font-semibold tabular-nums text-ink dark:text-on-primary outline-none"
+                />
+                {inp.suffix && (
+                  <span class="self-center pr-2 text-xs font-medium text-muted select-none">{inp.suffix}</span>
+                )}
+                <button
+                  type="button"
+                  data-step-for={inp.id}
+                  data-step-dir="1"
+                  data-step-val={inp.step ?? 1}
+                  class="px-3 text-sm font-bold text-muted hover:bg-canvas-soft hover:text-ink dark:hover:text-on-primary transition cursor-pointer select-none"
+                  aria-label={`Increase ${inp.label}`}
+                >
+                  +
+                </button>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-4 pt-3 border-t border-hairline dark:border-overlay-light flex items-center justify-between text-[11px] text-muted">
+      <span class="inline-flex items-center gap-1.5">
+        <span class="h-1.5 w-1.5 rounded-full bg-success"></span>
+        <span>{t('wb.live_auto_calc')}</span>
+      </span>
+      <span>100% Client-Side</span>
+    </div>
+  </div>
+
+  <!-- RIGHT: Live Tabbed Results Workbench -->
+  <div class="lg:col-span-7 rounded-xl border border-hairline bg-surface shadow-xs overflow-hidden dark:border-overlay-lighter flex flex-col">
+    <div class="no-print flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-hairline dark:border-overlay-light bg-canvas-soft dark:bg-canvas">
+      <div class="flex items-center gap-1" role="tablist">
+        <button type="button" data-biz-tab="summary" class="biz-tab wb-tab wb-tab--active cursor-pointer">{t('wb.tab_summary')}</button>
+        <button type="button" id="biz-tab-btn-schedule" data-biz-tab="schedule" class="biz-tab wb-tab hidden cursor-pointer">Schedule</button>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button type="button" id="biz-copy-btn" data-copied={t('wb.copied')} data-copy={t('wb.copy')} class="wb-action-pill cursor-pointer">{t('wb.copy')}</button>
+        <button type="button" id="biz-csv-btn" class="wb-action-pill hidden cursor-pointer">CSV</button>
+        <button type="button" id="biz-print-btn" class="wb-action-pill cursor-pointer">{t('wb.print')}</button>
+      </div>
+    </div>
+
+    <!-- Summary Panel -->
+    <div id="biz-panel-summary" class="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-4">
+      <div class="space-y-4">
+        <div id="biz-text-output-box" class="hidden rounded-xl border border-brand-amber/40 bg-mint-50 dark:bg-primary/10 p-4">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-muted mb-1">Formatted Legal Cheque Words</p>
+          <p id="biz-text-output" class="text-base sm:text-lg font-bold text-ink dark:text-on-primary whitespace-pre-line leading-relaxed"></p>
+        </div>
+
+        <div id="biz-ratio-card" class="hidden rounded-lg border border-hairline bg-canvas p-3 dark:border-overlay-light">
+          <div class="flex items-center justify-between text-[11px] font-bold mb-1.5">
+            <span id="biz-ratio-title" class="text-ink dark:text-on-primary">Breakdown</span>
+            <span id="biz-ratio-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-mint-100 text-primary-dark dark:bg-primary/20 dark:text-link"></span>
+          </div>
+          <div class="h-2.5 w-full rounded-full bg-canvas-soft dark:bg-surface overflow-hidden flex border border-hairline dark:border-overlay-light">
+            <div id="biz-bar-primary" class="bg-emerald-600 transition-all duration-300" style="width: 60%;"></div>
+            <div id="biz-bar-secondary" class="bg-brand-amber transition-all duration-300" style="width: 40%;"></div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mt-1.5 text-[11px]">
+            <span class="text-muted"><span class="inline-block h-2 w-2 rounded-full bg-emerald-600 mr-1"></span><span id="biz-lbl-p"></span>: <strong id="biz-val-p" class="text-ink dark:text-on-primary tabular-nums"></strong></span>
+            <span class="text-muted"><span class="inline-block h-2 w-2 rounded-full bg-brand-amber mr-1"></span><span id="biz-lbl-s"></span>: <strong id="biz-val-s" class="text-primary tabular-nums"></strong></span>
+          </div>
+        </div>
+
+        <div id="biz-metrics-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div class="pt-3 border-t border-hairline dark:border-overlay-light flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted">
+        <span>{t('wb.ready_status')}</span>
+        <span>{t('wb.nothing_uploaded')}</span>
+      </div>
+    </div>
+
+    <!-- Schedule Panel -->
+    <div id="biz-panel-schedule" class="p-4 sm:p-5 hidden flex-1 overflow-auto max-h-[430px]">
+      <div class="overflow-x-auto rounded-lg border border-hairline dark:border-overlay-light">
+        <table class="min-w-full text-xs text-left">
+          <thead id="biz-sched-head" class="bg-canvas-soft dark:bg-canvas text-muted uppercase text-[10.5px] font-bold border-b border-hairline dark:border-overlay-light"></thead>
+          <tbody id="biz-sched-body" class="divide-y divide-hairline dark:divide-overlay-light tabular-nums"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { evaluateFinanceTool } from '../../utils/financeEngine';
+
+  function initBusinessFinanceCalc() {
+    const root = document.getElementById('biz-calc-root');
+    if (!root) return;
+    const slug = root.getAttribute('data-tool-slug') || '';
+    const form = document.getElementById('biz-inputs-form');
+    const metricsGrid = document.getElementById('biz-metrics-grid');
+    const ratioCard = document.getElementById('biz-ratio-card');
+    const textBox = document.getElementById('biz-text-output-box');
+    const textOut = document.getElementById('biz-text-output');
+    const schedTabBtn = document.getElementById('biz-tab-btn-schedule');
+    const csvBtn = document.getElementById('biz-csv-btn');
+    const schedHead = document.getElementById('biz-sched-head');
+    const schedBody = document.getElementById('biz-sched-body');
+
+    let latestHeaders: string[] = [];
+    let latestRows: (string | number)[][] = [];
+    const defaults: Record<string, string> = {};
+
+    form?.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-field]').forEach((el) => {
+      const key = el.getAttribute('data-field');
+      if (key) defaults[key] = el.value;
+    });
+
+    function collectInputs(): Record<string, unknown> {
+      const obj: Record<string, unknown> = {};
+      form?.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-field]').forEach((el) => {
+        const key = el.getAttribute('data-field');
+        if (!key) return;
+        obj[key] = el.type === 'number' ? parseFloat(el.value || '0') : el.value;
+      });
+      return obj;
+    }
+
+    function render() {
+      const res = evaluateFinanceTool(slug, collectInputs());
+
+      if (textBox && textOut) {
+        if (res.textOutput) {
+          textBox.classList.remove('hidden');
+          textOut.textContent = res.textOutput;
+        } else {
+          textBox.classList.add('hidden');
+        }
+      }
+
+      if (ratioCard) {
+        if (res.ratio) {
+          ratioCard.classList.remove('hidden');
+          const tEl = document.getElementById('biz-ratio-title');
+          const bEl = document.getElementById('biz-ratio-badge');
+          const bp = document.getElementById('biz-bar-primary');
+          const bs = document.getElementById('biz-bar-secondary');
+          const lp = document.getElementById('biz-lbl-p');
+          const vp = document.getElementById('biz-val-p');
+          const ls = document.getElementById('biz-lbl-s');
+          const vs = document.getElementById('biz-val-s');
+          if (tEl) tEl.textContent = res.ratio.title;
+          if (bEl) bEl.textContent = `${res.ratio.secondaryPct.toFixed(1)}% / ${res.ratio.primaryPct.toFixed(1)}%`;
+          if (bp) bp.style.width = `${Math.max(0, Math.min(100, res.ratio.primaryPct))}%`;
+          if (bs) bs.style.width = `${Math.max(0, Math.min(100, res.ratio.secondaryPct))}%`;
+          if (lp) lp.textContent = res.ratio.primaryLabel;
+          if (vp) vp.textContent = res.ratio.primaryValue;
+          if (ls) ls.textContent = res.ratio.secondaryLabel;
+          if (vs) vs.textContent = res.ratio.secondaryValue;
+        } else {
+          ratioCard.classList.add('hidden');
+        }
+      }
+
+      if (metricsGrid) {
+        metricsGrid.innerHTML = '';
+        res.metrics.forEach((m) => {
+          const card = document.createElement('div');
+          card.className = m.highlight
+            ? 'rounded-xl border border-brand-amber/45 bg-mint-50 dark:border-primary/30 dark:bg-primary/10 px-4 py-3'
+            : 'rounded-xl border border-hairline bg-canvas dark:border-overlay-light px-4 py-3';
+          const lbl = document.createElement('p');
+          lbl.className = 'text-[11px] font-bold uppercase tracking-wider text-muted truncate';
+          lbl.textContent = m.label;
+          const val = document.createElement('p');
+          val.className = m.highlight
+            ? 'mt-1 text-xl sm:text-2xl font-extrabold tabular-nums text-primary dark:text-link truncate'
+            : 'mt-1 text-lg sm:text-xl font-bold tabular-nums text-ink dark:text-on-primary truncate';
+          val.textContent = m.value;
+          card.appendChild(lbl);
+          card.appendChild(val);
+          if (m.hint) {
+            const h = document.createElement('p');
+            h.className = 'mt-0.5 text-[11px] text-muted';
+            h.textContent = m.hint;
+            card.appendChild(h);
+          }
+          metricsGrid.appendChild(card);
+        });
+      }
+
+      latestHeaders = res.scheduleHeaders || [];
+      latestRows = res.scheduleRows || [];
+      if (latestHeaders.length > 0 && latestRows.length > 0 && schedHead && schedBody) {
+        schedTabBtn?.classList.remove('hidden');
+        csvBtn?.classList.remove('hidden');
+        schedHead.innerHTML = `<tr>${latestHeaders.map((h) => `<th class="px-3 py-2">${h}</th>`).join('')}</tr>`;
+        schedBody.innerHTML = latestRows
+          .map(
+            (r) =>
+              `<tr class="hover:bg-canvas-soft dark:hover:bg-overlay-light/30">${r
+                .map((c) => `<td class="px-3 py-1.5 text-ink dark:text-on-primary whitespace-nowrap">${String(c)}</td>`)
+                .join('')}</tr>`
+          )
+          .join('');
+      } else {
+        schedTabBtn?.classList.add('hidden');
+        csvBtn?.classList.add('hidden');
+      }
+    }
+
+    form?.addEventListener('input', render);
+    form?.addEventListener('change', render);
+
+    root.querySelectorAll<HTMLButtonElement>('[data-step-for]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-step-for');
+        const dir = Number(btn.getAttribute('data-step-dir') || '1');
+        const stepAttr = Number(btn.getAttribute('data-step-val') || '1');
+        const inp = document.getElementById(`biz-in-${id}`) as HTMLInputElement | null;
+        if (!inp) return;
+        const cur = parseFloat(inp.value || '0');
+        const step = Number.isFinite(stepAttr) && stepAttr > 0 ? stepAttr : 1;
+        const next = Math.round((cur + dir * step) * 1000) / 1000;
+        const min = inp.min !== '' ? parseFloat(inp.min) : -Infinity;
+        const max = inp.max !== '' ? parseFloat(inp.max) : Infinity;
+        inp.value = String(Math.min(max, Math.max(min, next)));
+        render();
+      });
+    });
+
+    document.getElementById('biz-reset-btn')?.addEventListener('click', () => {
+      form?.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-field]').forEach((el) => {
+        const key = el.getAttribute('data-field');
+        if (key && defaults[key] !== undefined) el.value = defaults[key];
+      });
+      render();
+    });
+
+    // Tabs
+    root.querySelectorAll<HTMLButtonElement>('.biz-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-biz-tab');
+        root.querySelectorAll<HTMLButtonElement>('.biz-tab').forEach((b) => {
+          b.classList.toggle('wb-tab--active', b === btn);
+        });
+        document.getElementById('biz-panel-summary')?.classList.toggle('hidden', target !== 'summary');
+        document.getElementById('biz-panel-schedule')?.classList.toggle('hidden', target !== 'schedule');
+      });
+    });
+
+    // Copy / CSV / Print
+    const copyBtn = document.getElementById('biz-copy-btn');
+    copyBtn?.addEventListener('click', () => {
+      const txt = metricsGrid?.innerText || textOut?.textContent || '';
+      if (!txt) return;
+      navigator.clipboard?.writeText(txt).then(() => {
+        const done = copyBtn.getAttribute('data-copied') || 'Copied!';
+        const orig = copyBtn.getAttribute('data-copy') || 'Copy';
+        copyBtn.textContent = done;
+        setTimeout(() => { copyBtn.textContent = orig; }, 1800);
+      });
+    });
+
+    csvBtn?.addEventListener('click', () => {
+      if (!latestRows.length) return;
+      const esc = (v: string | number) => {
+        const s = String(v);
+        return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      };
+      const csv = [latestHeaders.map(esc).join(','), ...latestRows.map((r) => r.map(esc).join(','))].join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${slug}-schedule.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('biz-print-btn')?.addEventListener('click', () => window.print());
+
+    // Pin & Recent tracking
+    const pinBtn = document.getElementById('biz-pin-btn');
+    if (pinBtn) {
+      const href = pinBtn.getAttribute('data-pin-href') || location.pathname;
+      const name = pinBtn.getAttribute('data-pin-name') || slug;
+      const country = pinBtn.getAttribute('data-pin-country') || 'Tools';
+      const unpinnedLbl = pinBtn.getAttribute('data-pin-unpinned') || 'Pin tool';
+      const pinnedLbl = pinBtn.getAttribute('data-pin-pinned') || 'Pinned';
+      const pIcon = document.getElementById('biz-pin-icon');
+      const pLbl = document.getElementById('biz-pin-label');
+
+      const syncPin = () => {
+        try {
+          const favs = JSON.parse(localStorage.getItem('finsiva_favorite_tools') || '[]');
+          const isPinned = favs.some((f: { href: string }) => f.href === href);
+          if (pIcon) pIcon.textContent = isPinned ? '★' : '☆';
+          if (pLbl) pLbl.textContent = isPinned ? pinnedLbl : unpinnedLbl;
+        } catch {}
+      };
+      pinBtn.addEventListener('click', () => {
+        try {
+          const favs = JSON.parse(localStorage.getItem('finsiva_favorite_tools') || '[]');
+          const exists = favs.some((f: { href: string }) => f.href === href);
+          const next = exists
+            ? favs.filter((f: { href: string }) => f.href !== href)
+            : [{ href, name, country }, ...favs].slice(0, 12);
+          localStorage.setItem('finsiva_favorite_tools', JSON.stringify(next));
+          syncPin();
+        } catch {}
+      });
+      syncPin();
+
+      try {
+        if (localStorage.getItem('finsiva_track_recent') !== 'off') {
+          const rec = JSON.parse(localStorage.getItem('finsiva_recent_tools') || '[]')
+            .filter((r: { href: string }) => r.href !== href);
+          rec.unshift({ href, name, country });
+          localStorage.setItem('finsiva_recent_tools', JSON.stringify(rec.slice(0, 6)));
+        }
+      } catch {}
+    }
+
+    render();
+  }
+
+  initBusinessFinanceCalc();
+</script>

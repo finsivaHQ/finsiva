@@ -497,5 +497,14 @@
   "dave.trinity_rule": "Правило 4% Trinity",
   "dave.ultra_safe": "Сверхнадёжно",
   "dave.dave_caveat": "Требует стабильно высокой доходности акций.",
-  "dave.trinity_caveat": "Выдерживает >95% исторических 30-летних циклов."
+  "dave.trinity_caveat": "Выдерживает >95% исторических 30-летних циклов.",
+  "cat.business_docs": "Счета и документы",
+  "cat.business_finance": "Бизнес и маркетинг",
+  "cat.personal_finance": "Кредиты и инвестиции",
+  "cat.accounting_converters": "Банковские и учётные форматы",
+  "sidebar.cat_docs": "Счета и документы",
+  "sidebar.cat_biz_finance": "Маржа и показатели",
+  "sidebar.cat_loans": "Кредиты и сложный процент",
+  "sidebar.cat_accounting": "Выписки и бухгалтерия",
+  "tools.business_suite": "Финансовые и бизнес-инструменты"
 }

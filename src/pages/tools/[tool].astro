@@ -1,0 +1,13 @@
+---
+import BusinessToolView from "../../views/BusinessToolView.astro";
+import { businessTools } from "../../data/businessTools";
+
+export function getStaticPaths() {
+  return businessTools.map((tool) => ({
+    params: { tool: tool.slug },
+  }));
+}
+
+const { tool } = Astro.params;
+---
+<BusinessToolView slug={tool} />

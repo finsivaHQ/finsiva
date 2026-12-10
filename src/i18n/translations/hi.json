@@ -497,5 +497,14 @@
   "dave.trinity_rule": "ट्रिनिटी 4% नियम",
   "dave.ultra_safe": "अति-सुरक्षित",
   "dave.dave_caveat": "लगातार मजबूत शेयर बाजार प्रदर्शन पर निर्भर करता है।",
-  "dave.trinity_caveat": "1929 और 2008 सहित ऐतिहासिक 30-वर्षीय अवधि में 95%+ सुरक्षित परीक्षित।"
+  "dave.trinity_caveat": "1929 और 2008 सहित ऐतिहासिक 30-वर्षीय अवधि में 95%+ सुरक्षित परीक्षित।",
+  "cat.business_docs": "व्यापार दस्तावेज़ व चालान",
+  "cat.business_finance": "व्यापार और मार्केटिंग",
+  "cat.personal_finance": "ऋण, निवेश और संपत्ति",
+  "cat.accounting_converters": "अकाउंटिंग व बैंक फ़ाइलें",
+  "sidebar.cat_docs": "चालान व व्यापार दस्तावेज़",
+  "sidebar.cat_biz_finance": "मार्जिन और व्यापार KPI",
+  "sidebar.cat_loans": "ऋण, SIP व चक्रवृद्धि",
+  "sidebar.cat_accounting": "बैंक स्टेटमेंट व अकाउंटिंग",
+  "tools.business_suite": "वैश्विक वित्त और व्यापार सूट"
 }

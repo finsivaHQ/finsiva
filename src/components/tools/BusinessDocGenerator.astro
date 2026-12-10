@@ -1,0 +1,507 @@
+---
+import type { BusinessToolDef } from '../../data/businessTools';
+import { CURRENCIES } from '../../utils/financeEngine';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
+interface Props {
+  tool: BusinessToolDef;
+  canonicalHref: string;
+}
+
+const { tool, canonicalHref } = Astro.props;
+const cfg = tool.docConfig!;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const today = new Date().toISOString().slice(0, 10);
+---
+
+<div
+  id="doc-gen-root"
+  class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start"
+  data-doc-slug={tool.slug}
+  data-show-prices={cfg.showPrices ? '1' : '0'}
+  data-show-tax={cfg.showTaxAndDiscount ? '1' : '0'}
+  data-is-timesheet={cfg.isTimesheet ? '1' : '0'}
+  data-is-expense={cfg.isExpenseReport ? '1' : '0'}
+>
+  <!-- LEFT EDITOR (hidden on print) -->
+  <div class="no-print lg:col-span-5 rounded-xl border border-hairline bg-surface p-4 sm:p-5 shadow-xs dark:border-overlay-lighter space-y-4">
+    <div class="flex items-center justify-between gap-2 pb-3 border-b border-hairline dark:border-overlay-light">
+      <span class="text-xs font-bold uppercase tracking-wider text-ink dark:text-on-primary">{t('calculator.input')}</span>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="doc-pin-btn"
+          data-pin-href={canonicalHref}
+          data-pin-name={tool.name}
+          data-pin-country={t('common.tools')}
+          data-pin-unpinned={t('wb.pin_tool')}
+          data-pin-pinned={t('wb.pinned')}
+          class="inline-flex items-center gap-1 rounded-full border border-hairline bg-canvas-soft px-2.5 py-1 text-[11px] font-semibold text-ink hover:border-primary dark:border-overlay-light dark:text-on-primary cursor-pointer"
+        >
+          <span id="doc-pin-icon">☆</span>
+          <span id="doc-pin-label">{t('wb.pin_tool')}</span>
+        </button>
+        <button type="button" id="doc-reset-btn" class="text-[11px] font-semibold text-muted hover:text-primary cursor-pointer">{t('calculator.reset')}</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3">
+      <div>
+        <label for="doc-num" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">Document #</label>
+        <input id="doc-num" type="text" value={cfg.docPrefix} class="form-input text-sm py-1.5" />
+      </div>
+      <div>
+        <label for="doc-date" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">Issue Date</label>
+        <input id="doc-date" type="date" value={today} class="form-input text-sm py-1.5" />
+      </div>
+      {cfg.showPrices && (
+        <div>
+          <label for="doc-currency" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">{t('country.currency')}</label>
+          <select id="doc-currency" class="form-input text-sm py-1.5">
+            {Object.entries(CURRENCIES).map(([code, meta]) => (
+              <option value={code}>{code} ({meta.symbol.trim()})</option>
+            ))}
+          </select>
+        </div>
+      )}
+      <div>
+        <label for="doc-extra" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">{cfg.extraFieldLabel || 'Reference'}</label>
+        <input id="doc-extra" type="text" value={cfg.extraFieldDefault || ''} class="form-input text-sm py-1.5" />
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div>
+        <label for="doc-from" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">{cfg.partyFromLabel}</label>
+        <textarea id="doc-from" rows="3" class="form-input text-xs py-1.5">{cfg.defaultFromName}</textarea>
+      </div>
+      <div>
+        <label for="doc-to" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">{cfg.partyToLabel}</label>
+        <textarea id="doc-to" rows="3" class="form-input text-xs py-1.5">{cfg.defaultToName}</textarea>
+      </div>
+    </div>
+
+    <!-- Optional Logo Upload (client FileReader only) -->
+    <div class="flex items-center justify-between gap-2 rounded-lg border border-dashed border-hairline dark:border-overlay-light px-3 py-2 bg-canvas-soft dark:bg-canvas">
+      <label for="doc-logo-input" class="text-xs font-medium text-ink dark:text-on-primary cursor-pointer flex items-center gap-2">
+        <span>🖼️ Optional Logo (Local Only)</span>
+        <input id="doc-logo-input" type="file" accept="image/*" class="hidden" />
+      </label>
+      <button type="button" id="doc-logo-clear" class="hidden text-[11px] font-semibold text-danger cursor-pointer">Remove</button>
+    </div>
+
+    <!-- Line Items Editor -->
+    <div>
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-bold text-ink dark:text-on-primary">Line Items</span>
+        <button type="button" id="doc-add-row" class="rounded-md bg-primary/10 text-primary px-2.5 py-1 text-xs font-bold hover:bg-primary hover:text-white transition cursor-pointer">+ Add Item</button>
+      </div>
+      <div id="doc-items-editor" class="space-y-2 max-h-[260px] overflow-y-auto pr-1"></div>
+    </div>
+
+    {cfg.showTaxAndDiscount && (
+      <div class="grid grid-cols-3 gap-2.5">
+        <div>
+          <label for="doc-tax-pct" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">Tax (%)</label>
+          <input id="doc-tax-pct" type="number" value="10" min="0" max="100" step="0.5" class="form-input text-sm py-1.5" />
+        </div>
+        <div>
+          <label for="doc-discount-pct" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">Discount (%)</label>
+          <input id="doc-discount-pct" type="number" value="0" min="0" max="100" step="0.5" class="form-input text-sm py-1.5" />
+        </div>
+        <div>
+          <label for="doc-shipping" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">Shipping</label>
+          <input id="doc-shipping" type="number" value="0" min="0" step="1" class="form-input text-sm py-1.5" />
+        </div>
+      </div>
+    )}
+
+    <div>
+      <label for="doc-notes" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">Notes / Terms</label>
+      <textarea id="doc-notes" rows="2" class="form-input text-xs py-1.5">Thank you for your business. Please retain this document for your records.</textarea>
+    </div>
+  </div>
+
+  <!-- RIGHT LIVE DOCUMENT SHEET -->
+  <div class="lg:col-span-7 space-y-3">
+    <div class="no-print flex flex-wrap items-center justify-between gap-2 rounded-xl border border-hairline bg-surface px-4 py-2.5 dark:border-overlay-lighter">
+      <span class="text-xs font-semibold text-muted">Live Print-Ready Preview · Browser Local</span>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="doc-csv-btn" class="wb-action-pill cursor-pointer">Export CSV</button>
+        <button type="button" id="doc-xlsx-btn" class="wb-action-pill cursor-pointer">Export .XLSX</button>
+        <button type="button" id="doc-print-btn" class="rounded-lg bg-primary px-3.5 py-1.5 text-xs font-bold text-white hover:bg-primary/90 shadow-xs cursor-pointer">
+          {t('wb.print_pdf')}
+        </button>
+      </div>
+    </div>
+
+    <div
+      id="doc-print-sheet"
+      class="rounded-xl border border-hairline bg-white text-slate-900 p-6 sm:p-8 shadow-sm dark:border-overlay-light"
+    >
+      <!-- Header -->
+      <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-200">
+        <div class="flex items-start gap-3">
+          <img id="pv-logo" src="" alt="" class="hidden h-12 w-auto object-contain rounded" />
+          <div>
+            <h2 class="text-2xl font-extrabold tracking-tight text-slate-900">{cfg.docTitle}</h2>
+            {cfg.badgeText && (
+              <span class="inline-block mt-1 rounded border border-emerald-600 bg-emerald-50 px-2 py-0.5 text-[10px] font-extrabold tracking-wider text-emerald-700">
+                {cfg.badgeText}
+              </span>
+            )}
+          </div>
+        </div>
+        <div class="text-right text-xs space-y-1">
+          <p><span class="text-slate-500 font-semibold">No:</span> <strong id="pv-num" class="text-slate-900">{cfg.docPrefix}</strong></p>
+          <p><span class="text-slate-500 font-semibold">Date:</span> <span id="pv-date" class="text-slate-800">{today}</span></p>
+          <p><span class="text-slate-500 font-semibold">{cfg.extraFieldLabel || 'Ref'}:</span> <span id="pv-extra" class="text-slate-800">{cfg.extraFieldDefault}</span></p>
+        </div>
+      </div>
+
+      <!-- Parties -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 py-5 border-b border-slate-200 text-xs">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">{cfg.partyFromLabel}</p>
+          <p id="pv-from" class="whitespace-pre-line text-slate-800 leading-relaxed font-medium"></p>
+        </div>
+        <div class="sm:text-right">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1">{cfg.partyToLabel}</p>
+          <p id="pv-to" class="whitespace-pre-line text-slate-800 leading-relaxed font-medium"></p>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="py-5 overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead>
+            <tr class="border-b-2 border-slate-200 text-[10.5px] uppercase tracking-wider text-slate-500">
+              <th class="py-2 pr-3">{cfg.isExpenseReport ? 'Expense / Category' : 'Description'}</th>
+              <th class="py-2 px-2 text-right">{cfg.isTimesheet ? 'Hours' : 'Qty'}</th>
+              {cfg.showPrices && (
+                <>
+                  <th class="py-2 px-2 text-right">{cfg.isTimesheet ? 'Rate' : 'Unit Price'}</th>
+                  <th class="py-2 pl-2 text-right">Amount</th>
+                </>
+              )}
+            </tr>
+          </thead>
+          <tbody id="pv-items-body" class="divide-y divide-slate-100 tabular-nums"></tbody>
+        </table>
+      </div>
+
+      <!-- Totals -->
+      <div class="flex justify-end pt-3 border-t border-slate-200">
+        <div id="pv-totals-box" class="w-full max-w-xs space-y-1.5 text-xs tabular-nums"></div>
+      </div>
+
+      <!-- Notes -->
+      <div class="mt-6 pt-4 border-t border-slate-200 text-[11px] text-slate-600">
+        <p class="font-bold text-slate-700 mb-1">Notes &amp; Terms</p>
+        <p id="pv-notes" class="whitespace-pre-line leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  @media print {
+    body * {
+      visibility: hidden !important;
+    }
+    #doc-print-sheet,
+    #doc-print-sheet * {
+      visibility: visible !important;
+    }
+    #doc-print-sheet {
+      position: fixed !important;
+      left: 0 !important;
+      top: 0 !important;
+      width: 100% !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 20px !important;
+      background: #ffffff !important;
+      color: #0f172a !important;
+    }
+  }
+</style>
+
+<script>
+  import { fmtMoney } from '../../utils/financeEngine';
+  import { buildXlsxBytes } from '../../utils/accountingFormats';
+
+  interface DocRow {
+    desc: string;
+    qty: number;
+    rate: number;
+  }
+
+  function initDocGen() {
+    const root = document.getElementById('doc-gen-root');
+    if (!root) return;
+
+    const slug = root.getAttribute('data-doc-slug') || 'invoice';
+    const showPrices = root.getAttribute('data-show-prices') === '1';
+    const showTax = root.getAttribute('data-show-tax') === '1';
+    const isTimesheet = root.getAttribute('data-is-timesheet') === '1';
+    const isExpense = root.getAttribute('data-is-expense') === '1';
+
+    const defaultRows: DocRow[] = isTimesheet
+      ? [
+          { desc: 'Architecture & Backend Sprint', qty: 18, rate: 95 },
+          { desc: 'QA Review & Deployment Support', qty: 6, rate: 95 },
+        ]
+      : isExpense
+      ? [
+          { desc: 'Flight Ticket — Client Onsite (2026-10-04)', qty: 1, rate: 420 },
+          { desc: 'Hotel Lodging (2 Nights)', qty: 2, rate: 165 },
+          { desc: 'Team Working Lunch', qty: 1, rate: 84 },
+        ]
+      : !showPrices
+      ? [
+          { desc: 'SKU-101 · Ergonomic Desk Lamp (Box 1 of 2)', qty: 4, rate: 0 },
+          { desc: 'SKU-204 · USB-C Hub Adapter (Box 2 of 2)', qty: 10, rate: 0 },
+        ]
+      : [
+          { desc: 'Core Consulting / Deliverable Package', qty: 1, rate: 1200 },
+          { desc: 'Implementation & Support Add-on', qty: 2, rate: 250 },
+        ];
+
+    let rows: DocRow[] = defaultRows.map((r) => ({ ...r }));
+
+    const editorContainer = document.getElementById('doc-items-editor');
+    const pvBody = document.getElementById('pv-items-body');
+    const pvTotals = document.getElementById('pv-totals-box');
+
+    const val = (id: string) => (document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null)?.value || '';
+
+    function renderPreview() {
+      const cur = val('doc-currency') || 'USD';
+      const setTxt = (id: string, txt: string) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+      setTxt('pv-num', val('doc-num'));
+      setTxt('pv-date', val('doc-date'));
+      setTxt('pv-extra', val('doc-extra'));
+      setTxt('pv-from', val('doc-from'));
+      setTxt('pv-to', val('doc-to'));
+      setTxt('pv-notes', val('doc-notes'));
+
+      if (pvBody) {
+        pvBody.innerHTML = rows
+          .map((r) => {
+            const lineTotal = r.qty * r.rate;
+            if (!showPrices) {
+              return `<tr><td class="py-2 pr-3 font-medium text-slate-800">${escapeHtml(r.desc)}</td><td class="py-2 px-2 text-right font-bold text-slate-900">${r.qty}</td></tr>`;
+            }
+            return `<tr><td class="py-2 pr-3 font-medium text-slate-800">${escapeHtml(r.desc)}</td><td class="py-2 px-2 text-right text-slate-600">${r.qty}</td><td class="py-2 px-2 text-right text-slate-600">${fmtMoney(r.rate, cur)}</td><td class="py-2 pl-2 text-right font-semibold text-slate-900">${fmtMoney(lineTotal, cur)}</td></tr>`;
+          })
+          .join('');
+      }
+
+      if (pvTotals) {
+        if (!showPrices) {
+          const totalUnits = rows.reduce((s, r) => s + r.qty, 0);
+          pvTotals.innerHTML = `<div class="flex justify-between py-1 font-bold text-sm text-slate-900"><span>Total Packed Units:</span><span>${totalUnits}</span></div>`;
+        } else {
+          const sub = rows.reduce((s, r) => s + r.qty * r.rate, 0);
+          const discPct = showTax ? Math.max(0, parseFloat(val('doc-discount-pct') || '0')) : 0;
+          const taxPct = showTax ? Math.max(0, parseFloat(val('doc-tax-pct') || '0')) : 0;
+          const shipping = showTax ? Math.max(0, parseFloat(val('doc-shipping') || '0')) : 0;
+          const discAmt = sub * (discPct / 100);
+          const taxable = Math.max(0, sub - discAmt);
+          const taxAmt = taxable * (taxPct / 100);
+          const grand = taxable + taxAmt + shipping;
+
+          let html = `<div class="flex justify-between text-slate-600"><span>Subtotal:</span><span>${fmtMoney(sub, cur)}</span></div>`;
+          if (discAmt > 0) html += `<div class="flex justify-between text-emerald-700"><span>Discount (${discPct}%):</span><span>-${fmtMoney(discAmt, cur)}</span></div>`;
+          if (showTax && taxPct > 0) html += `<div class="flex justify-between text-slate-600"><span>Tax (${taxPct}%):</span><span>${fmtMoney(taxAmt, cur)}</span></div>`;
+          if (shipping > 0) html += `<div class="flex justify-between text-slate-600"><span>Shipping:</span><span>${fmtMoney(shipping, cur)}</span></div>`;
+          html += `<div class="flex justify-between pt-2 mt-1 border-t border-slate-300 text-base font-extrabold text-slate-900"><span>Total:</span><span>${fmtMoney(grand, cur)}</span></div>`;
+          pvTotals.innerHTML = html;
+        }
+      }
+    }
+
+    function escapeHtml(s: string) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderEditorRows() {
+      if (!editorContainer) return;
+      editorContainer.innerHTML = '';
+      rows.forEach((row, idx) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'grid grid-cols-12 gap-1.5 items-center';
+
+        const descInp = document.createElement('input');
+        descInp.type = 'text';
+        descInp.value = row.desc;
+        descInp.placeholder = 'Description';
+        descInp.className = showPrices ? 'col-span-6 form-input text-xs py-1.5' : 'col-span-9 form-input text-xs py-1.5';
+        descInp.addEventListener('input', () => {
+          rows[idx].desc = descInp.value;
+          renderPreview();
+        });
+
+        const qtyInp = document.createElement('input');
+        qtyInp.type = 'number';
+        qtyInp.value = String(row.qty);
+        qtyInp.min = '0';
+        qtyInp.step = 'any';
+        qtyInp.className = 'col-span-2 form-input text-xs py-1.5 text-center';
+        qtyInp.addEventListener('input', () => {
+          rows[idx].qty = parseFloat(qtyInp.value || '0') || 0;
+          renderPreview();
+        });
+
+        wrap.appendChild(descInp);
+        wrap.appendChild(qtyInp);
+
+        if (showPrices) {
+          const rateInp = document.createElement('input');
+          rateInp.type = 'number';
+          rateInp.value = String(row.rate);
+          rateInp.min = '0';
+          rateInp.step = 'any';
+          rateInp.className = 'col-span-3 form-input text-xs py-1.5 text-right';
+          rateInp.addEventListener('input', () => {
+            rows[idx].rate = parseFloat(rateInp.value || '0') || 0;
+            renderPreview();
+          });
+          wrap.appendChild(rateInp);
+        }
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.textContent = '×';
+        delBtn.title = 'Remove item';
+        delBtn.className = 'col-span-1 text-center text-sm font-bold text-muted hover:text-danger cursor-pointer';
+        delBtn.addEventListener('click', () => {
+          if (rows.length > 1) {
+            rows.splice(idx, 1);
+            renderEditorRows();
+            renderPreview();
+          }
+        });
+        wrap.appendChild(delBtn);
+
+        editorContainer.appendChild(wrap);
+      });
+    }
+
+    document.getElementById('doc-add-row')?.addEventListener('click', () => {
+      rows.push({ desc: 'New Line Item', qty: 1, rate: showPrices ? 100 : 0 });
+      renderEditorRows();
+      renderPreview();
+    });
+
+    ['doc-num', 'doc-date', 'doc-currency', 'doc-extra', 'doc-from', 'doc-to', 'doc-tax-pct', 'doc-discount-pct', 'doc-shipping', 'doc-notes'].forEach((id) => {
+      const el = document.getElementById(id);
+      el?.addEventListener('input', renderPreview);
+      el?.addEventListener('change', renderPreview);
+    });
+
+    document.getElementById('doc-reset-btn')?.addEventListener('click', () => {
+      rows = defaultRows.map((r) => ({ ...r }));
+      renderEditorRows();
+      renderPreview();
+    });
+
+    // Logo upload
+    const logoInput = document.getElementById('doc-logo-input') as HTMLInputElement | null;
+    const pvLogo = document.getElementById('pv-logo') as HTMLImageElement | null;
+    const logoClear = document.getElementById('doc-logo-clear');
+    logoInput?.addEventListener('change', () => {
+      const file = logoInput.files?.[0];
+      if (!file || !pvLogo) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        pvLogo.src = String(reader.result || '');
+        pvLogo.classList.remove('hidden');
+        logoClear?.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    });
+    logoClear?.addEventListener('click', () => {
+      if (pvLogo) {
+        pvLogo.src = '';
+        pvLogo.classList.add('hidden');
+      }
+      if (logoInput) logoInput.value = '';
+      logoClear.classList.add('hidden');
+    });
+
+    document.getElementById('doc-print-btn')?.addEventListener('click', () => window.print());
+
+    document.getElementById('doc-csv-btn')?.addEventListener('click', () => {
+      const hdr = showPrices ? ['Description', 'Qty', 'Unit Rate', 'Line Total'] : ['Description', 'Quantity'];
+      const esc = (v: string | number) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
+      const data = rows.map((r) => (showPrices ? [r.desc, r.qty, r.rate, (r.qty * r.rate).toFixed(2)] : [r.desc, r.qty]));
+      const csv = [hdr.map(esc).join(','), ...data.map((r) => r.map(esc).join(','))].join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${val('doc-num') || slug}.csv`;
+      a.click();
+    });
+
+    document.getElementById('doc-xlsx-btn')?.addEventListener('click', () => {
+      const sheetRows: (string | number)[][] = showPrices
+        ? [['Description', 'Qty', 'Unit Rate', 'Line Total'], ...rows.map((r) => [r.desc, r.qty, r.rate, Number((r.qty * r.rate).toFixed(2))])]
+        : [['Description', 'Quantity'], ...rows.map((r) => [r.desc, r.qty])];
+      const bytes = buildXlsxBytes(slug, sheetRows);
+      const blob = new Blob([new Uint8Array(bytes)], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${val('doc-num') || slug}.xlsx`;
+      a.click();
+    });
+
+    // Pin & Recent
+    const pinBtn = document.getElementById('doc-pin-btn');
+    if (pinBtn) {
+      const href = pinBtn.getAttribute('data-pin-href') || location.pathname;
+      const name = pinBtn.getAttribute('data-pin-name') || slug;
+      const country = pinBtn.getAttribute('data-pin-country') || 'Tools';
+      const unpinnedLbl = pinBtn.getAttribute('data-pin-unpinned') || 'Pin tool';
+      const pinnedLbl = pinBtn.getAttribute('data-pin-pinned') || 'Pinned';
+      const pIcon = document.getElementById('doc-pin-icon');
+      const pLbl = document.getElementById('doc-pin-label');
+      const syncPin = () => {
+        try {
+          const favs = JSON.parse(localStorage.getItem('finsiva_favorite_tools') || '[]');
+          const p = favs.some((f: { href: string }) => f.href === href);
+          if (pIcon) pIcon.textContent = p ? '★' : '☆';
+          if (pLbl) pLbl.textContent = p ? pinnedLbl : unpinnedLbl;
+        } catch {}
+      };
+      pinBtn.addEventListener('click', () => {
+        try {
+          const favs = JSON.parse(localStorage.getItem('finsiva_favorite_tools') || '[]');
+          const exists = favs.some((f: { href: string }) => f.href === href);
+          const next = exists ? favs.filter((f: { href: string }) => f.href !== href) : [{ href, name, country }, ...favs].slice(0, 12);
+          localStorage.setItem('finsiva_favorite_tools', JSON.stringify(next));
+          syncPin();
+        } catch {}
+      });
+      syncPin();
+
+      try {
+        if (localStorage.getItem('finsiva_track_recent') !== 'off') {
+          const rec = JSON.parse(localStorage.getItem('finsiva_recent_tools') || '[]').filter((r: { href: string }) => r.href !== href);
+          rec.unshift({ href, name, country });
+          localStorage.setItem('finsiva_recent_tools', JSON.stringify(rec.slice(0, 6)));
+        }
+      } catch {}
+    }
+
+    renderEditorRows();
+    renderPreview();
+  }
+
+  initDocGen();
+</script>

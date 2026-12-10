@@ -1,4 +1,5 @@
 import { countries } from "../data/countries";
+import { businessTools } from "../data/businessTools";
 import {
   defaultLang,
   hreflangMap,
@@ -24,6 +25,7 @@ const CORE_STATIC_PATHS = [
 
 const LOCALIZED_CORE_PATHS: Set<string> = new Set([
   ...CORE_STATIC_PATHS,
+  ...businessTools.map((bt) => `/tools/${bt.slug}/`),
   ...countries.map((c) => `/countries/${c.slug}/`),
   ...countries.flatMap((c) =>
     c.taxCategories.flatMap((cat) =>

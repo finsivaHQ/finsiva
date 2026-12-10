@@ -1,3 +1,5 @@
+import { businessTools } from "../data/businessTools";
+
 export interface SearchItem {
   id: string;
   title: string;
@@ -84,6 +86,17 @@ export function buildSearchItems(
     url: "/dave-ramsey-retirement-calculator/",
     keywords: ["dave ramsey", "retirement", "compound interest", "15% rule", "nest egg", "money guy", "investment chart", "401k", "roth ira"],
   });
+
+  for (const bt of businessTools) {
+    items.push({
+      id: `biz-${bt.slug}`,
+      title: `biz.${bt.slug}.name`,
+      category: "Calculator",
+      description: bt.description,
+      url: `/tools/${bt.slug}/`,
+      keywords: [bt.slug, bt.name.toLowerCase(), bt.category, ...bt.slug.split("-")],
+    });
+  }
 
   for (const country of countries) {
     items.push({

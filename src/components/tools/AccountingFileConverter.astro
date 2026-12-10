@@ -1,0 +1,468 @@
+---
+import type { BusinessToolDef } from '../../data/businessTools';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
+interface Props {
+  tool: BusinessToolDef;
+  canonicalHref: string;
+}
+
+const { tool, canonicalHref } = Astro.props;
+const cfg = tool.converterConfig!;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+---
+
+<div
+  id="acct-conv-root"
+  class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch"
+  data-conv-slug={tool.slug}
+  data-from-format={cfg.fromFormat}
+  data-to-format={cfg.toFormat}
+>
+  <!-- LEFT: File Dropzone & Options -->
+  <div class="no-print lg:col-span-5 rounded-xl border border-hairline bg-surface p-4 sm:p-5 shadow-xs dark:border-overlay-lighter space-y-4">
+    <div class="flex items-center justify-between gap-2 pb-3 border-b border-hairline dark:border-overlay-light">
+      <span class="text-xs font-bold uppercase tracking-wider text-ink dark:text-on-primary">
+        {cfg.fromFormat} → {cfg.toFormat}
+      </span>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="acct-pin-btn"
+          data-pin-href={canonicalHref}
+          data-pin-name={tool.name}
+          data-pin-country={t('common.tools')}
+          data-pin-unpinned={t('wb.pin_tool')}
+          data-pin-pinned={t('wb.pinned')}
+          class="inline-flex items-center gap-1 rounded-full border border-hairline bg-canvas-soft px-2.5 py-1 text-[11px] font-semibold text-ink hover:border-primary dark:border-overlay-light dark:text-on-primary cursor-pointer"
+        >
+          <span id="acct-pin-icon">☆</span>
+          <span id="acct-pin-label">{t('wb.pin_tool')}</span>
+        </button>
+        <button type="button" id="acct-load-sample" class="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+          Load Sample
+        </button>
+      </div>
+    </div>
+
+    <!-- Dropzone -->
+    <label
+      id="acct-dropzone"
+      for="acct-file-input"
+      class="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-hairline dark:border-overlay-light bg-canvas-soft dark:bg-canvas px-4 py-6 text-center cursor-pointer hover:border-primary transition"
+    >
+      <svg class="h-8 w-8 text-primary mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+      </svg>
+      <span class="text-sm font-bold text-ink dark:text-on-primary">Drop {cfg.fromFormat} file here or click to browse</span>
+      <span id="acct-file-status" class="mt-1 text-xs text-muted">100% browser-local parsing · Accepted: {cfg.acceptExt}</span>
+      <input id="acct-file-input" type="file" accept={cfg.acceptExt} class="hidden" />
+    </label>
+
+    <!-- Optional QBO/OFX metadata -->
+    <div class="grid grid-cols-3 gap-2.5">
+      <div>
+        <label for="acct-cur" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">Currency</label>
+        <input id="acct-cur" type="text" value="USD" maxlength="3" class="form-input text-xs py-1.5 uppercase" />
+      </div>
+      <div>
+        <label for="acct-bankid" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">Bank / BID</label>
+        <input id="acct-bankid" type="text" value="3000" class="form-input text-xs py-1.5" />
+      </div>
+      <div>
+        <label for="acct-acctid" class="block text-[11px] font-semibold text-ink dark:text-on-primary mb-1">Account #</label>
+        <input id="acct-acctid" type="text" value="CHECKING-001" class="form-input text-xs py-1.5" />
+      </div>
+    </div>
+
+    <!-- Raw Text Paste Area -->
+    <div>
+      <div class="flex items-center justify-between mb-1">
+        <label for="acct-raw-text" class="text-[11px] font-semibold text-ink dark:text-on-primary">Or paste raw {cfg.fromFormat} / statement text</label>
+        <button type="button" id="acct-clear-btn" class="text-[11px] text-muted hover:text-danger cursor-pointer">Clear</button>
+      </div>
+      <textarea
+        id="acct-raw-text"
+        rows="6"
+        class="form-input font-mono text-[11px] leading-relaxed"
+        placeholder={`Paste ${cfg.fromFormat} or transaction lines here...`}
+      >{cfg.sampleContent}</textarea>
+    </div>
+
+    <div class="text-[11px] text-muted flex items-center justify-between pt-1 border-t border-hairline dark:border-overlay-light">
+      <span>Zero files sent to servers</span>
+      <span>Instant client conversion</span>
+    </div>
+  </div>
+
+  <!-- RIGHT: Parsed Ledger Preview & Export Actions -->
+  <div id="acct-print-area" class="lg:col-span-7 rounded-xl border border-hairline bg-surface shadow-xs overflow-hidden dark:border-overlay-lighter flex flex-col">
+    <div class="no-print flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-hairline dark:border-overlay-light bg-canvas-soft dark:bg-canvas">
+      <div>
+        <h2 class="text-sm font-bold text-ink dark:text-on-primary">Parsed Transactions Preview</h2>
+        <p id="acct-sub-status" class="text-[11px] text-muted">Showing sample ledger — upload a file to convert yours</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button
+          type="button"
+          id="acct-primary-download"
+          class="rounded-lg bg-primary px-3.5 py-1.5 text-xs font-bold text-white hover:bg-primary/90 shadow-xs cursor-pointer"
+        >
+          Download {cfg.toFormat}
+        </button>
+        <button type="button" data-dl="CSV" class="acct-dl-alt wb-action-pill cursor-pointer">CSV</button>
+        <button type="button" data-dl="XLSX" class="acct-dl-alt wb-action-pill cursor-pointer">.XLSX</button>
+        <button type="button" data-dl="PDF" class="acct-dl-alt wb-action-pill cursor-pointer">Print / PDF</button>
+      </div>
+    </div>
+
+    <!-- Metrics Summary Bar -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 p-4 border-b border-hairline dark:border-overlay-light">
+      <div class="rounded-lg border border-hairline bg-canvas p-2.5 dark:border-overlay-light">
+        <p class="text-[10px] font-bold uppercase text-muted">Transactions</p>
+        <p id="acct-stat-count" class="text-base font-extrabold text-ink dark:text-on-primary tabular-nums">0</p>
+      </div>
+      <div class="rounded-lg border border-hairline bg-canvas p-2.5 dark:border-overlay-light">
+        <p class="text-[10px] font-bold uppercase text-muted">Inflows (+)</p>
+        <p id="acct-stat-in" class="text-base font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">$0.00</p>
+      </div>
+      <div class="rounded-lg border border-hairline bg-canvas p-2.5 dark:border-overlay-light">
+        <p class="text-[10px] font-bold uppercase text-muted">Outflows (-)</p>
+        <p id="acct-stat-out" class="text-base font-extrabold text-rose-600 dark:text-rose-400 tabular-nums">$0.00</p>
+      </div>
+      <div class="rounded-lg border border-brand-amber/40 bg-mint-50 dark:bg-primary/10 p-2.5">
+        <p class="text-[10px] font-bold uppercase text-muted">Net Change</p>
+        <p id="acct-stat-net" class="text-base font-extrabold text-primary tabular-nums">$0.00</p>
+      </div>
+    </div>
+
+    <!-- Print Header -->
+    <div class="hidden print:block px-4 pt-4 pb-2 border-b border-slate-200">
+      <h2 class="text-xl font-bold text-slate-900">{tool.name} — Transaction Ledger</h2>
+      <p id="acct-print-meta" class="text-xs text-slate-600"></p>
+    </div>
+
+    <!-- Table -->
+    <div class="flex-1 overflow-auto max-h-[420px]">
+      <table class="min-w-full text-xs text-left">
+        <thead class="bg-canvas-soft dark:bg-canvas text-muted uppercase text-[10.5px] font-bold border-b border-hairline dark:border-overlay-light sticky top-0">
+          <tr>
+            <th class="px-3 py-2">Date</th>
+            <th class="px-3 py-2">Description / Payee</th>
+            <th class="px-3 py-2">Type</th>
+            <th class="px-3 py-2 text-right">Amount</th>
+            <th class="px-3 py-2">Ref ID</th>
+          </tr>
+        </thead>
+        <tbody id="acct-tbody" class="divide-y divide-hairline dark:divide-overlay-light tabular-nums"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  @media print {
+    body * {
+      visibility: hidden !important;
+    }
+    #acct-print-area,
+    #acct-print-area * {
+      visibility: visible !important;
+    }
+    #acct-print-area {
+      position: fixed !important;
+      left: 0 !important;
+      top: 0 !important;
+      width: 100% !important;
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: none !important;
+      max-height: none !important;
+    }
+  }
+</style>
+
+<script>
+  import {
+    parseOfxFamily,
+    parseQif,
+    parseIif,
+    parseCsvToStatement,
+    parseBankStatementText,
+    serializeToCsv,
+    serializeToOfxFamily,
+    statementToXlsxBytes,
+    type ParsedStatement,
+  } from '../../utils/accountingFormats';
+
+  function initAccountingConverter() {
+    const root = document.getElementById('acct-conv-root');
+    if (!root) return;
+
+    const slug = root.getAttribute('data-conv-slug') || '';
+    const fromFmt = root.getAttribute('data-from-format') || 'CSV';
+    const toFmt = root.getAttribute('data-to-format') || 'XLSX';
+
+    const textArea = document.getElementById('acct-raw-text') as HTMLTextAreaElement | null;
+    const sampleDefault = textArea?.value || '';
+    const fileInput = document.getElementById('acct-file-input') as HTMLInputElement | null;
+    const dropzone = document.getElementById('acct-dropzone');
+    const fileStatus = document.getElementById('acct-file-status');
+    const subStatus = document.getElementById('acct-sub-status');
+    const tbody = document.getElementById('acct-tbody');
+
+    let currentStmt: ParsedStatement = {
+      accountName: 'Sample Account',
+      accountType: 'CHECKING',
+      currency: 'USD',
+      bankId: '3000',
+      accountId: 'CHECKING-001',
+      transactions: [],
+    };
+
+    function detectAndParse(raw: string): ParsedStatement {
+      const trimmed = raw.trim();
+      if (!trimmed) {
+        return { accountName: 'Empty', accountType: 'CHECKING', currency: 'USD', bankId: '3000', accountId: 'CHECKING-001', transactions: [] };
+      }
+      if (fromFmt === 'OFX' || fromFmt === 'QFX' || fromFmt === 'QBO' || /<OFX>|<STMTTRN>/i.test(trimmed)) {
+        return parseOfxFamily(trimmed);
+      }
+      if (fromFmt === 'QIF' || /^!Type:/im.test(trimmed)) {
+        return parseQif(trimmed);
+      }
+      if (fromFmt === 'IIF' || /^!TRNS\b/im.test(trimmed)) {
+        return parseIif(trimmed);
+      }
+      if (fromFmt === 'CSV' || (trimmed.split('\n')[0]?.includes(',') && !/^\d{4}-\d{2}-\d{2}\s+[A-Za-z]/.test(trimmed))) {
+        return parseCsvToStatement(trimmed);
+      }
+      return parseBankStatementText(trimmed);
+    }
+
+    function escapeHtml(s: string) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function applyOverrides(stmt: ParsedStatement): ParsedStatement {
+      const curEl = document.getElementById('acct-cur') as HTMLInputElement | null;
+      const bidEl = document.getElementById('acct-bankid') as HTMLInputElement | null;
+      const aidEl = document.getElementById('acct-acctid') as HTMLInputElement | null;
+      return {
+        ...stmt,
+        currency: (curEl?.value || stmt.currency || 'USD').toUpperCase(),
+        bankId: bidEl?.value || stmt.bankId || '3000',
+        accountId: aidEl?.value || stmt.accountId || 'CHECKING-001',
+      };
+    }
+
+    function render() {
+      const raw = textArea?.value || '';
+      currentStmt = applyOverrides(detectAndParse(raw));
+      const txns = currentStmt.transactions;
+
+      let inflows = 0;
+      let outflows = 0;
+      txns.forEach((t) => {
+        if (t.amount >= 0) inflows += t.amount;
+        else outflows += Math.abs(t.amount);
+      });
+      const net = inflows - outflows;
+
+      const cEl = document.getElementById('acct-stat-count');
+      const iEl = document.getElementById('acct-stat-in');
+      const oEl = document.getElementById('acct-stat-out');
+      const nEl = document.getElementById('acct-stat-net');
+      const pMeta = document.getElementById('acct-print-meta');
+
+      if (cEl) cEl.textContent = String(txns.length);
+      if (iEl) iEl.textContent = `+${inflows.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      if (oEl) oEl.textContent = `-${outflows.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      if (nEl) nEl.textContent = `${net >= 0 ? '' : '-'}${Math.abs(net).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      if (pMeta) pMeta.textContent = `Account: ${currentStmt.accountId} (${currentStmt.currency}) · ${txns.length} transactions`;
+
+      if (tbody) {
+        if (txns.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" class="px-4 py-8 text-center text-muted">No transactions parsed yet. Drop a valid file or paste lines on the left.</td></tr>';
+        } else {
+          tbody.innerHTML = txns
+            .map(
+              (tx) => `<tr>
+                <td class="px-3 py-2 text-ink dark:text-on-primary whitespace-nowrap">${escapeHtml(tx.date || '-')}</td>
+                <td class="px-3 py-2 text-ink dark:text-on-primary font-medium">${escapeHtml(tx.description)}</td>
+                <td class="px-3 py-2"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                  tx.amount >= 0 ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
+                }">${tx.type}</span></td>
+                <td class="px-3 py-2 text-right font-bold whitespace-nowrap ${tx.amount >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${tx.amount.toFixed(2)}</td>
+                <td class="px-3 py-2 text-muted font-mono text-[10.5px]">${escapeHtml(tx.fitid)}</td>
+              </tr>`
+            )
+            .join('');
+        }
+      }
+    }
+
+    async function extractPdfLines(file: File): Promise<string> {
+      const pdfjsUrl = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs';
+      const pdfjs = await import(/* @vite-ignore */ pdfjsUrl);
+      pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs';
+      const buf = await file.arrayBuffer();
+      const doc = await pdfjs.getDocument({ data: buf }).promise;
+      const allLines: string[] = [];
+      for (let p = 1; p <= doc.numPages; p++) {
+        const page = await doc.getPage(p);
+        const tc = await page.getTextContent();
+        const rowsMap = new Map<number, { x: number; str: string }[]>();
+        for (const item of tc.items as Array<{ str?: string; transform?: number[] }>) {
+          if (!item.str || !item.transform) continue;
+          const yKey = Math.round(item.transform[5] / 3) * 3;
+          const arr = rowsMap.get(yKey) || [];
+          arr.push({ x: item.transform[4], str: item.str });
+          rowsMap.set(yKey, arr);
+        }
+        const sortedYs = [...rowsMap.keys()].sort((a, b) => b - a);
+        for (const y of sortedYs) {
+          const line = (rowsMap.get(y) || [])
+            .sort((a, b) => a.x - b.x)
+            .map((i) => i.str)
+            .join(' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+          if (line) allLines.push(line);
+        }
+      }
+      return allLines.join('\n');
+    }
+
+    async function handleFile(file: File) {
+      if (fileStatus) fileStatus.textContent = `Loaded: ${file.name} (${Math.round(file.size / 1024)} KB)`;
+      if (subStatus) subStatus.textContent = `Parsed locally from ${file.name}`;
+      try {
+        if (file.name.toLowerCase().endsWith('.pdf')) {
+          if (subStatus) subStatus.textContent = `Extracting text from ${file.name}...`;
+          const text = await extractPdfLines(file);
+          if (textArea) textArea.value = text || '';
+          if (subStatus) {
+            subStatus.textContent = text
+              ? `Extracted locally from ${file.name}`
+              : `No selectable text found in ${file.name} (scanned PDF — paste CSV/statement text instead)`;
+          }
+        } else {
+          const text = await file.text();
+          if (textArea) textArea.value = text;
+        }
+      } catch (err) {
+        if (subStatus) subStatus.textContent = `Could not read ${file.name}: ${(err as Error).message}`;
+      }
+      render();
+    }
+
+    fileInput?.addEventListener('change', () => {
+      const f = fileInput.files?.[0];
+      if (f) handleFile(f);
+    });
+
+    dropzone?.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('border-primary');
+    });
+    dropzone?.addEventListener('dragleave', () => dropzone.classList.remove('border-primary'));
+    dropzone?.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('border-primary');
+      const f = e.dataTransfer?.files?.[0];
+      if (f) handleFile(f);
+    });
+
+    textArea?.addEventListener('input', render);
+    ['acct-cur', 'acct-bankid', 'acct-acctid'].forEach((id) => {
+      document.getElementById(id)?.addEventListener('input', render);
+    });
+
+    document.getElementById('acct-load-sample')?.addEventListener('click', () => {
+      if (textArea) textArea.value = sampleDefault;
+      if (subStatus) subStatus.textContent = 'Loaded built-in sample statement';
+      render();
+    });
+
+    document.getElementById('acct-clear-btn')?.addEventListener('click', () => {
+      if (textArea) textArea.value = '';
+      render();
+    });
+
+    function triggerDownload(fmt: string) {
+      const stmt = applyOverrides(currentStmt);
+      if (fmt === 'PDF') {
+        window.print();
+        return;
+      }
+      if (stmt.transactions.length === 0) return;
+
+      let blob: Blob;
+      let ext = fmt.toLowerCase();
+      if (fmt === 'CSV') {
+        blob = new Blob([serializeToCsv(stmt)], { type: 'text/csv;charset=utf-8;' });
+      } else if (fmt === 'XLSX') {
+        const bytes = statementToXlsxBytes(stmt);
+        blob = new Blob([new Uint8Array(bytes)], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      } else {
+        const target = fmt === 'QBO' ? 'QBO' : fmt === 'QFX' ? 'QFX' : 'OFX';
+        blob = new Blob([serializeToOfxFamily(stmt, target, stmt.bankId || '3000')], { type: 'application/x-ofx;charset=utf-8;' });
+      }
+
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${slug}-export.${ext}`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    document.getElementById('acct-primary-download')?.addEventListener('click', () => triggerDownload(toFmt));
+    root.querySelectorAll<HTMLButtonElement>('.acct-dl-alt').forEach((btn) => {
+      btn.addEventListener('click', () => triggerDownload(btn.getAttribute('data-dl') || 'CSV'));
+    });
+
+    // Pin & Recent
+    const pinBtn = document.getElementById('acct-pin-btn');
+    if (pinBtn) {
+      const href = pinBtn.getAttribute('data-pin-href') || location.pathname;
+      const name = pinBtn.getAttribute('data-pin-name') || slug;
+      const country = pinBtn.getAttribute('data-pin-country') || 'Tools';
+      const unpinnedLbl = pinBtn.getAttribute('data-pin-unpinned') || 'Pin tool';
+      const pinnedLbl = pinBtn.getAttribute('data-pin-pinned') || 'Pinned';
+      const pIcon = document.getElementById('acct-pin-icon');
+      const pLbl = document.getElementById('acct-pin-label');
+      const syncPin = () => {
+        try {
+          const favs = JSON.parse(localStorage.getItem('finsiva_favorite_tools') || '[]');
+          const p = favs.some((f: { href: string }) => f.href === href);
+          if (pIcon) pIcon.textContent = p ? '★' : '☆';
+          if (pLbl) pLbl.textContent = p ? pinnedLbl : unpinnedLbl;
+        } catch {}
+      };
+      pinBtn.addEventListener('click', () => {
+        try {
+          const favs = JSON.parse(localStorage.getItem('finsiva_favorite_tools') || '[]');
+          const exists = favs.some((f: { href: string }) => f.href === href);
+          const next = exists ? favs.filter((f: { href: string }) => f.href !== href) : [{ href, name, country }, ...favs].slice(0, 12);
+          localStorage.setItem('finsiva_favorite_tools', JSON.stringify(next));
+          syncPin();
+        } catch {}
+      });
+      syncPin();
+
+      try {
+        if (localStorage.getItem('finsiva_track_recent') !== 'off') {
+          const rec = JSON.parse(localStorage.getItem('finsiva_recent_tools') || '[]').filter((r: { href: string }) => r.href !== href);
+          rec.unshift({ href, name, country });
+          localStorage.setItem('finsiva_recent_tools', JSON.stringify(rec.slice(0, 6)));
+        }
+      } catch {}
+    }
+
+    render();
+  }
+
+  initAccountingConverter();
+</script>

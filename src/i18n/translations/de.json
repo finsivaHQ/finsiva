@@ -497,5 +497,14 @@
   "dave.trinity_rule": "Trinity 4%-Regel",
   "dave.ultra_safe": "Sehr sicher",
   "dave.dave_caveat": "Setzt dauerhaft überdurchschnittliche Aktienrenditen voraus.",
-  "dave.trinity_caveat": "Übersteht historisch >95% aller 30-Jahres-Rentenphasen."
+  "dave.trinity_caveat": "Übersteht historisch >95% aller 30-Jahres-Rentenphasen.",
+  "cat.business_docs": "Dokumente & Rechnungen",
+  "cat.business_finance": "Unternehmen & Marketing",
+  "cat.personal_finance": "Kredite & Geldanlage",
+  "cat.accounting_converters": "Buchhaltung & Bankformate",
+  "sidebar.cat_docs": "Rechnungen & Belege",
+  "sidebar.cat_biz_finance": "Margen & Kennzahlen",
+  "sidebar.cat_loans": "Kredite & Zinseszins",
+  "sidebar.cat_accounting": "Kontoauszüge & Buchhaltung",
+  "tools.business_suite": "Globale Finanz- & Business-Suite"
 }

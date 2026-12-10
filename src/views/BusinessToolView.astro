@@ -1,0 +1,167 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import BusinessFinanceCalculator from '../components/tools/BusinessFinanceCalculator.astro';
+import BusinessDocGenerator from '../components/tools/BusinessDocGenerator.astro';
+import AccountingFileConverter from '../components/tools/AccountingFileConverter.astro';
+import { businessTools, getBusinessToolBySlug } from '../data/businessTools';
+import { getBaseUrl } from '../utils/routing';
+import { getLangFromUrl, useTranslatedPath, useTranslations } from '../i18n/utils';
+
+interface Props {
+  slug?: string;
+}
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+
+const toolSlug = Astro.props.slug || Astro.params.tool || '';
+const tool = getBusinessToolBySlug(toolSlug);
+
+if (!tool) {
+  return Astro.redirect(translatePath('/tools/'));
+}
+
+const baseUrl = getBaseUrl();
+const canonicalHref = translatePath(`/tools/${tool.slug}/`);
+const canonicalFull = `${baseUrl}${canonicalHref}`;
+const localName = t(`biz.${tool.slug}.name`) !== `biz.${tool.slug}.name` ? t(`biz.${tool.slug}.name`) : tool.name;
+const localDesc = t(`biz.${tool.slug}.desc`) !== `biz.${tool.slug}.desc` ? t(`biz.${tool.slug}.desc`) : tool.description;
+
+const relatedTools = businessTools
+  .filter((bt) => bt.category === tool.category && bt.slug !== tool.slug)
+  .slice(0, 6);
+
+const catLabelMap: Record<string, string> = {
+  'business-docs': t('cat.business_docs') !== 'cat.business_docs' ? t('cat.business_docs') : 'Business Docs & Invoices',
+  'business-finance': t('cat.business_finance') !== 'cat.business_finance' ? t('cat.business_finance') : 'Business & Marketing',
+  'personal-finance': t('cat.personal_finance') !== 'cat.personal_finance' ? t('cat.personal_finance') : 'Loans, Investing & Wealth',
+  'accounting-converters': t('cat.accounting_converters') !== 'cat.accounting_converters' ? t('cat.accounting_converters') : 'Accounting & Bank Files',
+};
+---
+
+<Layout
+  title={`${localName} | Free Browser Tool | Finsiva`}
+  description={localDesc}
+  canonical={canonicalFull}
+>
+  <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <div class="no-print mb-3">
+      <Breadcrumbs
+        items={[
+          { label: t('common.home'), href: translatePath('/') },
+          { label: t('common.tools'), href: translatePath('/tools/') },
+          { label: localName },
+        ]}
+      />
+    </div>
+
+    <!-- Compact Top Title Strip -->
+    <div class="no-print mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-bold text-primary">
+            {catLabelMap[tool.category]}
+          </span>
+          <span class="text-[11px] font-medium text-muted">100% Browser-Local · Free</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink dark:text-on-primary">
+          {localName}
+        </h1>
+        <p class="mt-1 text-sm text-body dark:text-muted max-w-3xl">{localDesc}</p>
+      </div>
+    </div>
+
+    <!-- Interactive Workbench -->
+    <div class="mb-10">
+      {tool.kind === 'calculator' && <BusinessFinanceCalculator tool={tool} canonicalHref={`/tools/${tool.slug}/`} />}
+      {tool.kind === 'document' && <BusinessDocGenerator tool={tool} canonicalHref={`/tools/${tool.slug}/`} />}
+      {tool.kind === 'converter' && <AccountingFileConverter tool={tool} canonicalHref={`/tools/${tool.slug}/`} />}
+    </div>
+
+    <!-- Methodology, How-To & FAQs (hidden on print) -->
+    <div class="no-print grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+      <section class="rounded-xl border border-hairline bg-surface p-5 sm:p-6 dark:border-overlay-lighter">
+        <h2 class="text-lg font-bold text-ink dark:text-on-primary mb-3">How to Use {localName}</h2>
+        <ol class="list-decimal pl-5 space-y-2 text-sm text-body dark:text-muted">
+          {tool.howToUse.map((step) => (
+            <li>{step}</li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="rounded-xl border border-hairline bg-surface p-5 sm:p-6 dark:border-overlay-lighter">
+        <h2 class="text-lg font-bold text-ink dark:text-on-primary mb-3">Formula &amp; Privacy</h2>
+        <p class="text-sm text-body dark:text-muted leading-relaxed mb-3">{tool.formulaSummary}</p>
+        <p class="text-xs text-muted">{t('header.local_desc')}</p>
+      </section>
+    </div>
+
+    {tool.faqs.length > 0 && (
+      <section class="no-print mb-10 rounded-xl border border-hairline bg-surface p-5 sm:p-6 dark:border-overlay-lighter">
+        <h2 class="text-lg font-bold text-ink dark:text-on-primary mb-4">Frequently Asked Questions</h2>
+        <div class="space-y-4">
+          {tool.faqs.map((faq) => (
+            <details class="group border-b border-hairline last:border-0 pb-3 dark:border-overlay-light">
+              <summary class="cursor-pointer font-semibold text-sm text-ink dark:text-on-primary">{faq.question}</summary>
+              <p class="mt-2 text-sm text-body dark:text-muted leading-relaxed">{faq.answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {relatedTools.length > 0 && (
+      <section class="no-print mb-8">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-bold text-ink dark:text-on-primary">Related Tools in {catLabelMap[tool.category]}</h2>
+          <a href={translatePath('/tools/')} class="text-xs font-semibold text-primary hover:underline">{t('home.all_calculators')} →</a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {relatedTools.map((rt) => {
+            const rtName = t(`biz.${rt.slug}.name`) !== `biz.${rt.slug}.name` ? t(`biz.${rt.slug}.name`) : rt.name;
+            const rtDesc = t(`biz.${rt.slug}.desc`) !== `biz.${rt.slug}.desc` ? t(`biz.${rt.slug}.desc`) : rt.description;
+            return (
+              <a
+                href={translatePath(`/tools/${rt.slug}/`)}
+                class="rounded-xl border border-hairline bg-surface p-4 hover:border-primary transition dark:border-overlay-lighter"
+              >
+                <h3 class="text-sm font-bold text-ink dark:text-on-primary">{rtName}</h3>
+                <p class="mt-1 text-xs text-muted line-clamp-2">{rtDesc}</p>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    )}
+  </div>
+
+  <script
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: localName,
+      url: canonicalFull,
+      applicationCategory: 'FinanceApplication',
+      operatingSystem: 'All',
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      description: localDesc,
+    })}
+  />
+  {tool.faqs.length > 0 && (
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: tool.faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: { '@type': 'Answer', text: f.answer },
+        })),
+      })}
+    />
+  )}
+</Layout>

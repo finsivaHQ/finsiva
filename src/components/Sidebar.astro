@@ -1,5 +1,6 @@
 ---
 import { countries } from "../data/countries";
+import { businessTools } from "../data/businessTools";
 import { getLangFromUrl, stripLocalePrefix, useTranslatedPath, useTranslations } from "../i18n/utils";
 
 const lang = getLangFromUrl(Astro.url);
@@ -17,7 +18,7 @@ const totalCountryTools = countries.reduce(
   (sum, c) => sum + c.taxCategories.reduce((cs, cat) => cs + cat.calculators.length, 0),
   0
 );
-const totalTools = totalCountryTools + 1;
+const totalTools = totalCountryTools + 1 + businessTools.length;
 
 const flagEmoji: Record<string, string> = {
   "united-states": "🇺🇸",
@@ -46,6 +47,10 @@ const countryKeyMap: Record<string, string> = {
 };
 
 const categoryShortcuts = [
+  { label: t("sidebar.cat_docs"), href: translatePath("/tools/#cat-business-docs"), count: businessTools.filter((b) => b.category === "business-docs").length },
+  { label: t("sidebar.cat_biz_finance"), href: translatePath("/tools/#cat-business-finance"), count: businessTools.filter((b) => b.category === "business-finance").length },
+  { label: t("sidebar.cat_loans"), href: translatePath("/tools/#cat-personal-finance"), count: businessTools.filter((b) => b.category === "personal-finance").length },
+  { label: t("sidebar.cat_accounting"), href: translatePath("/tools/#cat-accounting"), count: businessTools.filter((b) => b.category === "accounting-converters").length },
   { label: t("sidebar.cat_income"), href: translatePath("/tools/#cat-income-tax"), count: 19 },
   { label: t("sidebar.cat_payroll"), href: translatePath("/tools/#cat-payroll"), count: 14 },
   { label: t("sidebar.cat_gst"), href: translatePath("/tools/#cat-gst-vat"), count: 10 },
