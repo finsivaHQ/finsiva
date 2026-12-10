@@ -485,7 +485,7 @@
   "dave.safe_monthly": "Presupuesto mensual estimado",
   "dave.pretax_annual": "Retiro anual antes de impuestos",
   "dave.principal_vs_growth": "Aportes vs Crecimiento Compuesto",
-  "dave.free_growth": "Crecimiento Compuesto",
+  "dave.free_growth": "{pct}% crecimiento compuesto",
   "dave.contributed": "Aportado:",
   "dave.growth": "Crecimiento:",
   "dave.copy_summary": "Copiar Resumen",
@@ -599,5 +599,10 @@
   "vote.dismiss": "Ahora no",
   "vote.close": "Cerrar ventana de opinión",
   "vote.thanks": "¡Gracias por apoyar a Finsiva!",
-  "home.users_liked": "Usuarios que les gustó el sitio"
+  "home.users_liked": "Usuarios que les gustó el sitio",
+  "wb.item": "Concepto",
+  "dave.per_mo": "/ mes",
+  "dave.per_yr": "/ año",
+  "dave.per_year": "/ año",
+  "dave.at_draw": "al {rate}% de retiro"
 }

@@ -485,7 +485,7 @@
   "dave.safe_monthly": "Monatliches Budget",
   "dave.pretax_annual": "Vorsteuer-Entnahme/Jahr",
   "dave.principal_vs_growth": "Einzahlung vs. Zinseszins",
-  "dave.free_growth": "Zinseszins",
+  "dave.free_growth": "{pct}% Zinseszinsertrag",
   "dave.contributed": "Eingezahlt:",
   "dave.growth": "Wachstum:",
   "dave.copy_summary": "Zusammenfassung kopieren",
@@ -599,5 +599,10 @@
   "vote.dismiss": "Später",
   "vote.close": "Feedback-Fenster schließen",
   "vote.thanks": "Vielen Dank für Ihr Feedback!",
-  "home.users_liked": "Nutzer mögen diese Website"
+  "home.users_liked": "Nutzer mögen diese Website",
+  "wb.item": "Posten",
+  "dave.per_mo": "/ Monat",
+  "dave.per_yr": "/ Jahr",
+  "dave.per_year": "/ Jahr",
+  "dave.at_draw": "bei {rate}% Entnahme"
 }

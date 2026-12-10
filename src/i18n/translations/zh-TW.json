@@ -950,7 +950,7 @@
   "dave.safe_monthly": "每月退休預算",
   "dave.pretax_annual": "稅前年度提領額",
   "dave.principal_vs_growth": "投入本金 vs 複利成長",
-  "dave.free_growth": "複利獲利佔比",
+  "dave.free_growth": "{pct}% 複利成長",
   "dave.contributed": "累積投入：",
   "dave.growth": "複利成長：",
   "dave.copy_summary": "複製試算摘要",
@@ -1061,5 +1061,10 @@
   "vote.dismiss": "稍後再說",
   "vote.close": "關閉回饋視窗",
   "vote.thanks": "感謝您喜歡 Finsiva！",
-  "home.users_liked": "位使用者喜歡本網站"
+  "home.users_liked": "位使用者喜歡本網站",
+  "wb.item": "項目",
+  "dave.per_mo": "/ 月",
+  "dave.per_yr": "/ 年",
+  "dave.per_year": "/ 年",
+  "dave.at_draw": "按 {rate}% 提領"
 }

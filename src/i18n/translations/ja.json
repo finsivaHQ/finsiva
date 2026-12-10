@@ -485,7 +485,7 @@
   "dave.safe_monthly": "月間想定生活費",
   "dave.pretax_annual": "税引前年間引出額",
   "dave.principal_vs_growth": "元本 vs 複利運用益",
-  "dave.free_growth": "運用益比率",
+  "dave.free_growth": "{pct}% 複利成長",
   "dave.contributed": "元本累計:",
   "dave.growth": "運用益:",
   "dave.copy_summary": "結果をコピー",
@@ -599,5 +599,10 @@
   "vote.dismiss": "あとで",
   "vote.close": "フィードバックを閉じる",
   "vote.thanks": "Finsivaをご評価いただきありがとうございます！",
-  "home.users_liked": "人がこのサイトを評価"
+  "home.users_liked": "人がこのサイトを評価",
+  "wb.item": "項目",
+  "dave.per_mo": "/ 月",
+  "dave.per_yr": "/ 年",
+  "dave.per_year": "/ 年",
+  "dave.at_draw": "引出率 {rate}%"
 }

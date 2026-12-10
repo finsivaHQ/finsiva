@@ -485,7 +485,7 @@
   "dave.safe_monthly": "每月退休预算",
   "dave.pretax_annual": "税前年度提取额",
   "dave.principal_vs_growth": "本金投入 vs 复利增长",
-  "dave.free_growth": "复利收益占比",
+  "dave.free_growth": "{pct}% 复利增长",
   "dave.contributed": "累计投入：",
   "dave.growth": "复利增长：",
   "dave.copy_summary": "复制退休方案",
@@ -599,5 +599,10 @@
   "vote.dismiss": "暂不",
   "vote.close": "关闭反馈弹窗",
   "vote.thanks": "感谢你喜欢 Finsiva！",
-  "home.users_liked": "位用户喜欢本网站"
+  "home.users_liked": "位用户喜欢本网站",
+  "wb.item": "项目",
+  "dave.per_mo": "/ 月",
+  "dave.per_yr": "/ 年",
+  "dave.per_year": "/ 年",
+  "dave.at_draw": "按 {rate}% 提取"
 }

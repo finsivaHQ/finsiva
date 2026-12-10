@@ -485,7 +485,7 @@
   "dave.safe_monthly": "सुरक्षित मासिक खर्च बजट",
   "dave.pretax_annual": "कर-पूर्व वार्षिक निकासी",
   "dave.principal_vs_growth": "मूलधन बनाम चक्रवृद्धि वृद्धि",
-  "dave.free_growth": "चक्रवृद्धि लाभ",
+  "dave.free_growth": "{pct}% चक्रवृद्धि वृद्धि",
   "dave.contributed": "योगदान:",
   "dave.growth": "वृद्धि:",
   "dave.copy_summary": "सारांश कॉपी करें",
@@ -599,5 +599,10 @@
   "vote.dismiss": "अभी नहीं",
   "vote.close": "फीडबैक पॉपअप बंद करें",
   "vote.thanks": "Finsiva को पसंद करने के लिए धन्यवाद!",
-  "home.users_liked": "उपयोगकर्ताओं ने इस साइट को पसंद किया"
+  "home.users_liked": "उपयोगकर्ताओं ने इस साइट को पसंद किया",
+  "wb.item": "मद",
+  "dave.per_mo": "/ माह",
+  "dave.per_yr": "/ वर्ष",
+  "dave.per_year": "/ वर्ष",
+  "dave.at_draw": "{rate}% निकासी पर"
 }

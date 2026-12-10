@@ -804,6 +804,10 @@ const breadcrumbSchema = {
   <!-- Client-Side Reactive Script -->
   <script is:inline>
     (function initDaveRamseyCalculator() {
+      var tr = window.finsivaT || function(k, vars) {
+        if (!vars) return k;
+        return String(k).replace(/\{(\w+)\}/g, function(_, p) { return vars[p] !== undefined ? String(vars[p]) : '{' + p + '}'; });
+      };
       // Inputs
       var curAgeInput = document.getElementById('current-age');
       var retAgeInput = document.getElementById('retire-age');
@@ -886,20 +890,20 @@ const breadcrumbSchema = {
         // Update DOM
         totalNestEggEl.textContent = formatMoney(totalNestEgg);
         summaryRetireAgeEl.textContent = retAge;
-        yearsToInvestEl.textContent = years + ' Years of Compounding';
-        monthlyIncomeEl.textContent = formatMoney(monthlyIncome) + ' / mo';
-        annualIncomeEl.textContent = formatMoney(annualIncome) + ' / yr';
-        labelMonthlyRate.textContent = 'at ' + (withdrawalRate * 100).toFixed(1) + '% draw';
-        labelAnnualRate.textContent = 'at ' + (withdrawalRate * 100).toFixed(1) + '% draw';
+        yearsToInvestEl.textContent = years + ' ' + tr('dave.years_compounding');
+        monthlyIncomeEl.textContent = formatMoney(monthlyIncome) + ' ' + tr('dave.per_mo');
+        annualIncomeEl.textContent = formatMoney(annualIncome) + ' ' + tr('dave.per_yr');
+        labelMonthlyRate.textContent = tr('dave.at_draw', { rate: (withdrawalRate * 100).toFixed(1) });
+        labelAnnualRate.textContent = tr('dave.at_draw', { rate: (withdrawalRate * 100).toFixed(1) });
 
         totalContribEl.textContent = formatMoney(totalContributed);
         totalGrowthEl.textContent = formatMoney(totalGrowth);
-        growthPercentEl.textContent = growthRatio.toFixed(1) + '% Free Growth';
+        growthPercentEl.textContent = tr('dave.free_growth', { pct: growthRatio.toFixed(1) });
 
         barContributions.style.width = Math.min(100, Math.max(2, contribRatio)) + '%';
         barGrowth.style.width = Math.min(100, Math.max(2, growthRatio)) + '%';
 
-        contribAnnualDisplay.textContent = formatMoney(monthlyContrib * 12) + ' / year';
+        contribAnnualDisplay.textContent = formatMoney(monthlyContrib * 12) + ' ' + tr('dave.per_year');
 
         // Update Reality Check Comparison
         var daveAnnualDraw = totalNestEgg * 0.08;
@@ -907,10 +911,10 @@ const breadcrumbSchema = {
         var trinityAnnualDraw = totalNestEgg * 0.04;
         var trinityMonthlyDraw = trinityAnnualDraw / 12;
 
-        compDaveMonthly.textContent = formatMoney(daveMonthlyDraw) + ' / mo';
-        compDaveAnnual.textContent = formatMoney(daveAnnualDraw) + ' / year';
-        compTrinityMonthly.textContent = formatMoney(trinityMonthlyDraw) + ' / mo';
-        compTrinityAnnual.textContent = formatMoney(trinityAnnualDraw) + ' / year';
+        compDaveMonthly.textContent = formatMoney(daveMonthlyDraw) + ' ' + tr('dave.per_mo');
+        compDaveAnnual.textContent = formatMoney(daveAnnualDraw) + ' ' + tr('dave.per_year');
+        compTrinityMonthly.textContent = formatMoney(trinityMonthlyDraw) + ' ' + tr('dave.per_mo');
+        compTrinityAnnual.textContent = formatMoney(trinityAnnualDraw) + ' ' + tr('dave.per_year');
 
         // Build Milestones Table (5-year intervals)
         var tableHtml = '';

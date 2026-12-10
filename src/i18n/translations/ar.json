@@ -485,7 +485,7 @@
   "dave.safe_monthly": "الميزانية الشهرية الآمنة",
   "dave.pretax_annual": "السحب السنوي قبل الضريبة",
   "dave.principal_vs_growth": "المساهمات مقابل النمو المركب",
-  "dave.free_growth": "نمو مركب",
+  "dave.free_growth": "{pct}% نمو مركب",
   "dave.contributed": "المساهمات:",
   "dave.growth": "النمو:",
   "dave.copy_summary": "نسخ الملخص",
@@ -599,5 +599,10 @@
   "vote.dismiss": "لاحقاً",
   "vote.close": "إغلاق نافذة التقييم",
   "vote.thanks": "شكراً لإعجابك بموقع Finsiva!",
-  "home.users_liked": "مستخدمين أعجبهم هذا الموقع"
+  "home.users_liked": "مستخدمين أعجبهم هذا الموقع",
+  "wb.item": "البند",
+  "dave.per_mo": "/ شهر",
+  "dave.per_yr": "/ سنة",
+  "dave.per_year": "/ سنة",
+  "dave.at_draw": "بمعدل سحب {rate}%"
 }

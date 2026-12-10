@@ -586,7 +586,7 @@ const calcWebAppSchema = {
                             class="stepper-btn px-2.5 text-sm font-bold text-muted hover:bg-canvas-soft hover:text-ink dark:hover:bg-surface dark:hover:text-on-primary transition cursor-pointer select-none border-e border-hairline dark:border-overlay-light"
                             data-step-target={input.id}
                             data-step-dir="-1"
-                            aria-label={`Decrease ${localInputLabel}`}
+                            aria-label={`${t("biz_ui.decrease_label")} ${localInputLabel}`}
                           >
                             −
                           </button>
@@ -604,7 +604,7 @@ const calcWebAppSchema = {
                             class="stepper-btn px-2.5 text-sm font-bold text-muted hover:bg-canvas-soft hover:text-ink dark:hover:bg-surface dark:hover:text-on-primary transition cursor-pointer select-none border-s border-hairline dark:border-overlay-light"
                             data-step-target={input.id}
                             data-step-dir="1"
-                            aria-label={`Increase ${localInputLabel}`}
+                            aria-label={`${t("biz_ui.increase_label")} ${localInputLabel}`}
                           >
                             +
                           </button>
@@ -1103,7 +1103,7 @@ const calcWebAppSchema = {
         if (ledgerRows) {
           container.innerHTML = '<table class="min-w-full text-xs">' +
             '<thead class="bg-canvas-soft/60 dark:bg-canvas text-[11px] font-semibold uppercase tracking-wider text-muted border-b border-hairline dark:border-overlay-light">' +
-              '<tr><th class="px-3.5 py-2 text-left">Item</th><th class="px-3.5 py-2 text-right">' + tr('wb.annual_view') + '</th><th class="px-3.5 py-2 text-right">' + tr('wb.monthly') + '</th></tr>' +
+              '<tr><th class="px-3.5 py-2 text-left">' + tr('wb.item') + '</th><th class="px-3.5 py-2 text-right">' + tr('wb.annual_view') + '</th><th class="px-3.5 py-2 text-right">' + tr('wb.monthly') + '</th></tr>' +
             '</thead>' +
             '<tbody class="divide-y divide-hairline dark:divide-overlay-light">' + ledgerRows + '</tbody>' +
           '</table>';

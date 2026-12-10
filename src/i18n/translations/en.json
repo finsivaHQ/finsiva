@@ -485,7 +485,7 @@
   "dave.safe_monthly": "Safe monthly spending budget",
   "dave.pretax_annual": "Pre-tax annual withdrawal",
   "dave.principal_vs_growth": "Principal vs Compound Growth",
-  "dave.free_growth": "Free Growth",
+  "dave.free_growth": "{pct}% Compound Growth",
   "dave.contributed": "Contributed:",
   "dave.growth": "Growth:",
   "dave.copy_summary": "Copy Retirement Summary",
@@ -599,5 +599,10 @@
   "vote.dismiss": "Not now",
   "vote.close": "Close feedback popup",
   "vote.thanks": "Thank you for liking Finsiva!",
-  "home.users_liked": "Users liked this site"
+  "home.users_liked": "Users liked this site",
+  "wb.item": "Item",
+  "dave.per_mo": "/ mo",
+  "dave.per_yr": "/ yr",
+  "dave.per_year": "/ year",
+  "dave.at_draw": "at {rate}% draw"
 }

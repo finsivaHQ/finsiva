@@ -485,7 +485,7 @@
   "dave.safe_monthly": "Budget mensuel estimé",
   "dave.pretax_annual": "Retrait annuel brut",
   "dave.principal_vs_growth": "Apports vs Intérêts Composés",
-  "dave.free_growth": "Croissance Composée",
+  "dave.free_growth": "{pct}% intérêts composés",
   "dave.contributed": "Versé :",
   "dave.growth": "Intérêts :",
   "dave.copy_summary": "Copier le Résumé",
@@ -599,5 +599,10 @@
   "vote.dismiss": "Plus tard",
   "vote.close": "Fermer la fenêtre",
   "vote.thanks": "Merci pour votre avis sur Finsiva !",
-  "home.users_liked": "Utilisateurs ont aimé ce site"
+  "home.users_liked": "Utilisateurs ont aimé ce site",
+  "wb.item": "Poste",
+  "dave.per_mo": "/ mois",
+  "dave.per_yr": "/ an",
+  "dave.per_year": "/ an",
+  "dave.at_draw": "à {rate}% de retrait"
 }

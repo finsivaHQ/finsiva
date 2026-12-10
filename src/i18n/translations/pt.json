@@ -485,7 +485,7 @@
   "dave.safe_monthly": "Orçamento mensal seguro",
   "dave.pretax_annual": "Saque anual bruto",
   "dave.principal_vs_growth": "Aportes vs Juros Compostos",
-  "dave.free_growth": "Crescimento",
+  "dave.free_growth": "{pct}% rendimento composto",
   "dave.contributed": "Investido:",
   "dave.growth": "Rendimento:",
   "dave.copy_summary": "Copiar Resumo",
@@ -599,5 +599,10 @@
   "vote.dismiss": "Agora não",
   "vote.close": "Fechar janela",
   "vote.thanks": "Obrigado por curtir o Finsiva!",
-  "home.users_liked": "Usuários gostaram deste site"
+  "home.users_liked": "Usuários gostaram deste site",
+  "wb.item": "Item",
+  "dave.per_mo": "/ mês",
+  "dave.per_yr": "/ ano",
+  "dave.per_year": "/ ano",
+  "dave.at_draw": "a {rate}% de saque"
 }

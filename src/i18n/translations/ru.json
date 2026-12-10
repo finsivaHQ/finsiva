@@ -485,7 +485,7 @@
   "dave.safe_monthly": "Месячный бюджет",
   "dave.pretax_annual": "Изъятие до налога/год",
   "dave.principal_vs_growth": "Взносы vs Сложный процент",
-  "dave.free_growth": "Сложный рост",
+  "dave.free_growth": "{pct}% сложный рост",
   "dave.contributed": "Вложено:",
   "dave.growth": "Рост:",
   "dave.copy_summary": "Копировать",
@@ -599,5 +599,10 @@
   "vote.dismiss": "Позже",
   "vote.close": "Закрыть окно",
   "vote.thanks": "Спасибо за вашу оценку Finsiva!",
-  "home.users_liked": "Пользователей оценили сайт"
+  "home.users_liked": "Пользователей оценили сайт",
+  "wb.item": "Статья",
+  "dave.per_mo": "/ мес",
+  "dave.per_yr": "/ год",
+  "dave.per_year": "/ год",
+  "dave.at_draw": "при ставке {rate}%"
 }
