@@ -679,6 +679,14 @@ const favEmptyHtml = `<p class="text-sm text-muted">${t("home.fav_empty")} (<a h
       renderStrip('fav-list-container', readList('finsiva_favorite_tools'), favEmptyHtml);
 
       var likesCountEl = document.getElementById('home-site-likes-count');
+      var HOURLY_EPOCH_MS = 1796926380000;
+      var ONE_HOUR_MS = 3600000;
+      var nextHourTimer = null;
+
+      function getFallbackAutoLikes() {
+        return Math.max(0, Math.floor((Date.now() - HOURLY_EPOCH_MS) / ONE_HOUR_MS));
+      }
+
       function updateLikesUI(val) {
         if (!likesCountEl) return;
         var num = Number(val);
@@ -686,25 +694,43 @@ const favEmptyHtml = `<p class="text-sm text-muted">${t("home.fav_empty")} (<a h
           likesCountEl.textContent = num.toLocaleString();
         }
       }
-      try {
-        var cached = localStorage.getItem('finsiva_site_likes_cached');
-        if (cached) updateLikesUI(cached);
-      } catch (e) {}
 
-      fetch('/api/likes/', { cache: 'no-store' })
-        .then(function(r) { return r.ok ? r.json() : null; })
-        .then(function(data) {
-          if (data && typeof data.likes === 'number') {
-            var localCached = 0;
-            try { localCached = Number(localStorage.getItem('finsiva_site_likes_cached') || '0'); } catch (e) {}
-            var finalCount = data.persistent ? data.likes : Math.max(data.likes, localCached);
-            updateLikesUI(finalCount);
-            if (data.persistent) {
-              try { localStorage.setItem('finsiva_site_likes_cached', String(finalCount)); } catch (e) {}
+      function scheduleNextHourTick(delayMs) {
+        if (nextHourTimer) clearTimeout(nextHourTimer);
+        var wait = Number(delayMs);
+        if (!Number.isFinite(wait) || wait < 1000) wait = ONE_HOUR_MS;
+        nextHourTimer = setTimeout(refreshLikes, Math.min(wait + 500, ONE_HOUR_MS + 1000));
+      }
+
+      function refreshLikes() {
+        fetch('/api/likes/', { cache: 'no-store' })
+          .then(function(r) { return r.ok ? r.json() : null; })
+          .then(function(data) {
+            if (data && typeof data.likes === 'number') {
+              var localCached = 0;
+              try { localCached = Number(localStorage.getItem('finsiva_site_likes_cached') || '0'); } catch (e) {}
+              var finalCount = data.persistent ? data.likes : Math.max(data.likes, localCached);
+              updateLikesUI(finalCount);
+              if (data.persistent) {
+                try { localStorage.setItem('finsiva_site_likes_cached', String(finalCount)); } catch (e) {}
+              }
+              scheduleNextHourTick(data.nextTickInMs);
             }
-          }
-        })
-        .catch(function() {});
+          })
+          .catch(function() {
+            var elapsed = Math.max(0, Date.now() - HOURLY_EPOCH_MS);
+            scheduleNextHourTick(ONE_HOUR_MS - (elapsed % ONE_HOUR_MS));
+          });
+      }
+
+      try {
+        var cached = Number(localStorage.getItem('finsiva_site_likes_cached') || '0');
+        updateLikesUI(Math.max(cached, getFallbackAutoLikes()));
+      } catch (e) {
+        updateLikesUI(getFallbackAutoLikes());
+      }
+
+      refreshLikes();
 
       window.addEventListener('finsiva:likes-updated', function(ev) {
         if (ev && ev.detail && typeof ev.detail.likes === 'number') {
