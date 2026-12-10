@@ -112,7 +112,7 @@ const t = useTranslations(lang);
       okBtn.disabled = true;
       try { localStorage.setItem('finsiva_site_voted', 'liked'); } catch (e) {}
 
-      fetch('/api/likes', { method: 'POST', headers: { 'Content-Type': 'application/json' } })
+      fetch('/api/likes/', { method: 'POST', headers: { 'Content-Type': 'application/json' } })
         .then(function(res) {
           if (!res.ok) throw new Error('API unavailable');
           return res.json();

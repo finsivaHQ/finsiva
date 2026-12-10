@@ -691,7 +691,7 @@ const favEmptyHtml = `<p class="text-sm text-muted">${t("home.fav_empty")} (<a h
         if (cached) updateLikesUI(cached);
       } catch (e) {}
 
-      fetch('/api/likes', { cache: 'no-store' })
+      fetch('/api/likes/', { cache: 'no-store' })
         .then(function(r) { return r.ok ? r.json() : null; })
         .then(function(data) {
           if (data && typeof data.likes === 'number') {
