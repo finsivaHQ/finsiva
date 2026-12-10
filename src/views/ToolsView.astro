@@ -248,24 +248,31 @@ const showingStatusTemplate = t("tools.showing_count");
         <label for="tools-search" class="block text-xs font-bold uppercase tracking-wider text-muted mb-1.5">
           {t("tools.search_label")}
         </label>
-        <div class="relative">
+        <div id="tools-search-wrap" class="relative w-full">
           <input
             type="search"
             id="tools-search"
             placeholder={t("tools.search_placeholder")}
             class="form-input !pl-10 w-full"
             autocomplete="off"
+            aria-controls="tools-search-dropdown"
+            aria-expanded="false"
           />
           <svg class="pointer-events-none absolute left-3 top-1/2 h-5 w-5 text-muted -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
+          <div
+            id="tools-search-dropdown"
+            role="listbox"
+            class="hidden absolute left-0 right-0 top-full z-40 mt-1.5 max-h-72 overflow-y-auto overflow-x-hidden rounded-xl border border-hairline bg-surface shadow-lg divide-y divide-hairline dark:border-overlay-light dark:divide-overlay-light"
+          ></div>
         </div>
       </div>
 
       <!-- Tax Category Pills -->
       <div class="mb-4">
         <div class="text-[11px] font-bold uppercase tracking-wider text-muted mb-2 text-center">{t("tools.filter_category")}</div>
-        <div class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-1" role="group" aria-label={t("tools.filter_category")}>
+        <div class="flex flex-wrap items-center justify-center gap-2 pb-1" role="group" aria-label={t("tools.filter_category")}>
           <button type="button" class="cat-filter-btn asli-pill asli-pill-active" data-cat="all" aria-pressed="true">
             {t("tools.all_categories")}
           </button>
@@ -280,7 +287,7 @@ const showingStatusTemplate = t("tools.showing_count");
       <!-- Country Pills -->
       <div>
         <div class="text-[11px] font-bold uppercase tracking-wider text-muted mb-2 text-center">{t("tools.filter_jurisdiction")}</div>
-        <div class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-1" role="group" aria-label={t("tools.filter_jurisdiction")}>
+        <div class="flex flex-wrap items-center justify-center gap-2 pb-1" role="group" aria-label={t("tools.filter_jurisdiction")}>
           <button
             type="button"
             class="tool-filter-btn asli-pill asli-pill-active"
@@ -333,7 +340,10 @@ const showingStatusTemplate = t("tools.showing_count");
                 data-country={tool.countrySlug}
                 data-theme-cat={tool.themeGroupKey}
                 data-href={tool.baseHref}
+                data-localized-href={tool.href}
                 data-name={tool.rawName}
+                data-display-title={tool.name}
+                data-category-label={tool.categoryName}
                 data-country-name={tool.countryName}
                 data-search={`${tool.name} ${tool.rawName} ${tool.description} ${tool.countryName} ${tool.categoryName} ${tool.themeGroupLabel}`.toLowerCase()}
               >
@@ -536,6 +546,70 @@ const showingStatusTemplate = t("tools.showing_count");
         });
       });
 
+      var searchWrap = document.getElementById('tools-search-wrap');
+      var searchDropdown = document.getElementById('tools-search-dropdown');
+
+      function updateSearchDropdown(openIfEmpty) {
+        if (!searchInput || !searchDropdown) return;
+        var q = searchInput.value.trim().toLowerCase();
+        if (!q && !openIfEmpty) {
+          searchDropdown.classList.add('hidden');
+          searchInput.setAttribute('aria-expanded', 'false');
+          return;
+        }
+
+        var allCards = Array.prototype.slice.call(document.querySelectorAll('.tool-card'));
+        var scored = [];
+        allCards.forEach(function(card) {
+          var cardCountry = card.getAttribute('data-country') || '';
+          var cardCat = card.getAttribute('data-theme-cat') || '';
+          if (activeCountry !== 'all' && cardCountry !== activeCountry) return;
+          if (activeCat !== 'all' && cardCat !== activeCat) return;
+          var title = card.getAttribute('data-display-title') || '';
+          var haystack = card.getAttribute('data-search') || '';
+          if (q && haystack.indexOf(q) === -1) return;
+          var titleMatch = !q || title.toLowerCase().indexOf(q) !== -1;
+          var startsMatch = !q || title.toLowerCase().indexOf(q) === 0;
+          scored.push({
+            score: startsMatch ? 3 : titleMatch ? 2 : 1,
+            title: title,
+            category: card.getAttribute('data-category-label') || '',
+            country: card.getAttribute('data-country-name') || '',
+            href: card.getAttribute('data-localized-href') || localizeHref(card.getAttribute('data-href') || '#')
+          });
+        });
+
+        scored.sort(function(a, b) { return b.score - a.score; });
+        var top = scored.slice(0, 12);
+
+        searchDropdown.innerHTML = '';
+        if (top.length === 0) {
+          var emptyRow = document.createElement('div');
+          emptyRow.className = 'px-4 py-3 text-xs text-muted';
+          emptyRow.textContent = 'No matching calculators found';
+          searchDropdown.appendChild(emptyRow);
+        } else {
+          top.forEach(function(item) {
+            var a = document.createElement('a');
+            a.href = item.href;
+            a.setAttribute('role', 'option');
+            a.className = 'flex flex-col gap-0.5 px-4 py-2.5 text-left hover:bg-canvas-soft dark:hover:bg-canvas transition-colors';
+            var titleRow = document.createElement('span');
+            titleRow.className = 'text-sm font-semibold text-ink dark:text-on-primary truncate';
+            titleRow.textContent = item.title;
+            var metaRow = document.createElement('span');
+            metaRow.className = 'text-[11px] text-muted truncate';
+            metaRow.textContent = item.country + (item.category ? ' · ' + item.category : '');
+            a.appendChild(titleRow);
+            a.appendChild(metaRow);
+            searchDropdown.appendChild(a);
+          });
+        }
+
+        searchDropdown.classList.remove('hidden');
+        searchInput.setAttribute('aria-expanded', 'true');
+      }
+
       function applyFilters() {
         var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
         var visibleCount = 0;
@@ -594,12 +668,32 @@ const showingStatusTemplate = t("tools.showing_count");
       });
 
       if (searchInput) {
-        searchInput.addEventListener('input', applyFilters);
+        searchInput.addEventListener('input', function() {
+          applyFilters();
+          updateSearchDropdown(false);
+        });
+        searchInput.addEventListener('focus', function() {
+          updateSearchDropdown(true);
+        });
+        searchInput.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && searchDropdown) {
+            searchDropdown.classList.add('hidden');
+            searchInput.setAttribute('aria-expanded', 'false');
+          }
+        });
       }
+
+      document.addEventListener('click', function(e) {
+        if (searchWrap && searchDropdown && !searchWrap.contains(e.target)) {
+          searchDropdown.classList.add('hidden');
+          if (searchInput) searchInput.setAttribute('aria-expanded', 'false');
+        }
+      });
 
       if (resetBtn) {
         resetBtn.addEventListener('click', function() {
           if (searchInput) searchInput.value = '';
+          if (searchDropdown) searchDropdown.classList.add('hidden');
           activeCountry = 'all';
           activeCat = 'all';
           filterBtns.forEach(function(b) {
