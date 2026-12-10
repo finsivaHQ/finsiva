@@ -464,3 +464,5 @@
 
 /404 /404.html 200
 /404/ /404.html 200
+/blogs/uk-capital-gains-tax-rental-property-guide /blogs/uk-capital-gains-tax-rental-income-property-guide/ 301
+/blogs/uk-capital-gains-tax-rental-property-guide/ /blogs/uk-capital-gains-tax-rental-income-property-guide/ 301

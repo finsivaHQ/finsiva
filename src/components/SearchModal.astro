@@ -431,14 +431,14 @@ const searchItems = rawSearchItems.map((item) => ({
           a.className = 'flex items-start gap-3 px-3 py-2.5 rounded-lg border border-transparent transition-colors ' + (index === selectedIndex ? 'bg-mint-50/80 dark:bg-overlay-light border-mint-200/70 dark:border-hairline' : 'hover:bg-canvas-soft dark:hover:bg-overlay-light');
           a.innerHTML =
             '<div class="flex-shrink-0 mt-0.5">' +
-              '<span class="inline-flex items-center justify-center h-8 w-8 rounded-lg ' + getCategoryColorClass(item.category)">' +
+              '<span class="inline-flex items-center justify-center h-8 w-8 rounded-lg ' + getCategoryColorClass(item.category) + '">' +
                 '<svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">' + getCategoryIcon(item.category) + '</svg>' +
               '</span>' +
             '</div>' +
             '<div class="flex-1 min-w-0">' +
               '<div class="flex items-center gap-2">' +
                 '<span class="text-sm font-semibold text-ink dark:text-on-primary truncate">' + highlightText(item.title, query) + '</span>' +
-                '<span class="search-result-badge inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider ' + getCategoryColorClass(item.category)">' + item.category + '</span>' +
+                '<span class="search-result-badge inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold uppercase tracking-wider ' + getCategoryColorClass(item.category) + '">' + item.category + '</span>' +
               '</div>' +
               '<p class="mt-0.5 text-xs text-muted line-clamp-1">' + highlightText(item.description, query) + '</p>' +
             '</div>' +

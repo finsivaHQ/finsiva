@@ -32,7 +32,7 @@ export default defineConfig({
     priority: 0.5,
     lastmod: new Date(),
     filter: (page) => {
-      if (page.includes('/405') || page.includes('/404')) return false;
+      if (page.includes('/405') || page.includes('/404') || page.includes('/settings')) return false;
       const isNoIndex = noIndexPages.some(noIndexPage => page.includes(noIndexPage));
       if (isNoIndex) return false;
       return true;
