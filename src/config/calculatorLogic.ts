@@ -7,43 +7,39 @@ export function calcUSFederalIncomeTax(inputs: Record<string, any>) {
 
   let deduction = itemized;
   if (stdDedType === "standard") {
-    if (status === "married_joint") deduction = year >= 2025 ? 30000 : year >= 2024 ? 29200 : 27700;
-    else if (status === "head_of_household") deduction = year >= 2025 ? 22500 : year >= 2024 ? 21900 : 20800;
-    else if (status === "married_separate") deduction = year >= 2025 ? 15000 : year >= 2024 ? 14600 : 13850;
-    else deduction = year >= 2025 ? 15000 : year >= 2024 ? 14600 : 13850;
+    if (year >= 2026) {
+      deduction = status === "married_joint" ? 32200 : status === "head_of_household" ? 24150 : 16100;
+    } else if (year >= 2025) {
+      deduction = status === "married_joint" ? 31500 : status === "head_of_household" ? 23625 : 15750;
+    } else if (year >= 2024) {
+      deduction = status === "married_joint" ? 29200 : status === "head_of_household" ? 21900 : 14600;
+    } else {
+      deduction = status === "married_joint" ? 27700 : status === "head_of_household" ? 20800 : 13850;
+    }
   }
 
   const taxable = Math.max(0, income - deduction);
-  let tax = 0;
-
-  if (status === "single") {
-    if (year >= 2025) {
-      tax = pTax(taxable, [[11925, 0.10], [48475, 0.12], [103350, 0.22], [197300, 0.24], [250525, 0.32], [626350, 0.35], [100000000, 0.37]]);
-    } else {
-      tax = pTax(taxable, [[11600, 0.10], [47150, 0.12], [100525, 0.22], [191950, 0.24], [243725, 0.32], [609350, 0.35], [100000000, 0.37]]);
-    }
-  } else if (status === "married_joint") {
-    if (year >= 2025) {
-      tax = pTax(taxable, [[23850, 0.10], [96950, 0.12], [206700, 0.22], [394600, 0.24], [501050, 0.32], [751600, 0.35], [100000000, 0.37]]);
-    } else {
-      tax = pTax(taxable, [[23200, 0.10], [94300, 0.12], [201050, 0.22], [383900, 0.24], [487450, 0.32], [731200, 0.35], [100000000, 0.37]]);
-    }
-  } else if (status === "head_of_household") {
-    if (year >= 2025) {
-      tax = pTax(taxable, [[17000, 0.10], [64850, 0.12], [103350, 0.22], [197300, 0.24], [250500, 0.32], [626350, 0.35], [100000000, 0.37]]);
-    } else {
-      tax = pTax(taxable, [[16550, 0.10], [63100, 0.12], [100500, 0.22], [191950, 0.24], [243700, 0.32], [609350, 0.35], [100000000, 0.37]]);
-    }
-  } else if (status === "married_separate") {
-    if (year >= 2025) {
-      tax = pTax(taxable, [[11925, 0.10], [48475, 0.12], [103350, 0.22], [197300, 0.24], [250525, 0.32], [375800, 0.35], [100000000, 0.37]]);
-    } else {
-      tax = pTax(taxable, [[11600, 0.10], [47150, 0.12], [100525, 0.22], [191950, 0.24], [243725, 0.32], [365600, 0.35], [100000000, 0.37]]);
-    }
+  let brackets: number[][] = [];
+  if (year >= 2026) {
+    if (status === "married_joint") brackets = [[24800, 0.10], [100800, 0.12], [211400, 0.22], [403550, 0.24], [512450, 0.32], [768700, 0.35], [100000000, 0.37]];
+    else if (status === "head_of_household") brackets = [[17700, 0.10], [67450, 0.12], [105700, 0.22], [201750, 0.24], [256200, 0.32], [640600, 0.35], [100000000, 0.37]];
+    else if (status === "married_separate") brackets = [[12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [384350, 0.35], [100000000, 0.37]];
+    else brackets = [[12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [640600, 0.35], [100000000, 0.37]];
+  } else if (year >= 2025) {
+    if (status === "married_joint") brackets = [[23850, 0.10], [96950, 0.12], [206700, 0.22], [394600, 0.24], [501050, 0.32], [751600, 0.35], [100000000, 0.37]];
+    else if (status === "head_of_household") brackets = [[17000, 0.10], [64850, 0.12], [103350, 0.22], [197300, 0.24], [250500, 0.32], [626350, 0.35], [100000000, 0.37]];
+    else if (status === "married_separate") brackets = [[11925, 0.10], [48475, 0.12], [103350, 0.22], [197300, 0.24], [250525, 0.32], [375800, 0.35], [100000000, 0.37]];
+    else brackets = [[11925, 0.10], [48475, 0.12], [103350, 0.22], [197300, 0.24], [250525, 0.32], [626350, 0.35], [100000000, 0.37]];
+  } else {
+    if (status === "married_joint") brackets = [[23200, 0.10], [94300, 0.12], [201050, 0.22], [383900, 0.24], [487450, 0.32], [731200, 0.35], [100000000, 0.37]];
+    else if (status === "head_of_household") brackets = [[16550, 0.10], [63100, 0.12], [100500, 0.22], [191950, 0.24], [243700, 0.32], [609350, 0.35], [100000000, 0.37]];
+    else if (status === "married_separate") brackets = [[11600, 0.10], [47150, 0.12], [100525, 0.22], [191950, 0.24], [243725, 0.32], [365600, 0.35], [100000000, 0.37]];
+    else brackets = [[11600, 0.10], [47150, 0.12], [100525, 0.22], [191950, 0.24], [243725, 0.32], [609350, 0.35], [100000000, 0.37]];
   }
-
+  const tax = pTax(taxable, brackets);
+  const marginalRate = taxable > 0 ? (brackets.find(([lim]) => taxable <= lim)?.[1] ?? 0.37) * 100 : 0;
   const effective = income > 0 ? (tax / income) * 100 : 0;
-  return { taxableIncome: taxable, federalTax: tax, effectiveRate: effective, takeHomePay: income - tax };
+  return { taxableIncome: taxable, federalTax: tax, effectiveRate: effective, marginalRate, takeHomePay: income - tax };
 }
 
 export function calcStateTax(inputs: Record<string, any>) {
@@ -72,14 +68,20 @@ export function calcFICA(inputs: Record<string, any>) {
   const type = inputs.employmentType || "employed";
   const pretax = inputs.pretaxBenefits ? parseFloat(inputs.pretaxBenefits) : 0;
   const year = inputs.taxYear ? parseInt(inputs.taxYear) : 2025;
-  const ssWageBase = year >= 2025 ? 176100 : year >= 2024 ? 168600 : 160200;
+  const ssWageBase = year >= 2026 ? 184500 : year >= 2025 ? 176100 : 168600;
   const taxableForSS = Math.max(0, income - pretax);
-  const ss = Math.min(taxableForSS, ssWageBase) * (type === "self_employed" ? 0.124 : 0.062);
-  const medicare = taxableForSS * (type === "self_employed" ? 0.029 : 0.0145);
-  const additionalMedicare = type === "employed" && taxableForSS > 200000 ? (taxableForSS - 200000) * 0.009 : type === "self_employed" && taxableForSS > 200000 ? (taxableForSS - 200000) * 0.018 : 0;
+  if (type === "self_employed") {
+    const netSE = taxableForSS * 0.9235;
+    const ss = netSE >= 400 ? Math.min(netSE, ssWageBase) * 0.124 : 0;
+    const medicare = netSE >= 400 ? netSE * 0.029 : 0;
+    const additionalMedicare = netSE > 200000 ? (netSE - 200000) * 0.009 : 0;
+    return { socialSecurity: ss, medicare, additionalMedicare, totalFICA: ss + medicare + additionalMedicare, employerMatch: 0 };
+  }
+  const ss = Math.min(taxableForSS, ssWageBase) * 0.062;
+  const medicare = taxableForSS * 0.0145;
+  const additionalMedicare = taxableForSS > 200000 ? (taxableForSS - 200000) * 0.009 : 0;
   const totalFICA = ss + medicare + additionalMedicare;
-  const employerMatch = type === "employed" ? totalFICA : 0;
-  return { socialSecurity: ss, medicare, additionalMedicare, totalFICA, employerMatch };
+  return { socialSecurity: ss, medicare, additionalMedicare, totalFICA, employerMatch: ss + medicare };
 }
 
 export function calcCorporate(inputs: Record<string, any>) {
@@ -98,21 +100,21 @@ export function calcCapitalGains(inputs: Record<string, any>) {
   const status = inputs.filingStatus || "single";
   const holding = inputs.holdingPeriod || "long_term";
   const asset = inputs.assetType || "stock";
+  const year = inputs.taxYear ? parseInt(inputs.taxYear) : 2025;
   let tax = 0;
   if (holding === "short_term") {
-    tax = gain * 0.37;
+    const res1 = calcUSFederalIncomeTax({ annualIncome: ordinary + gain, filingStatus: status, standardDeduction: "itemized", itemizedAmount: 0, taxYear: year });
+    const res0 = calcUSFederalIncomeTax({ annualIncome: ordinary, filingStatus: status, standardDeduction: "itemized", itemizedAmount: 0, taxYear: year });
+    tax = Math.max(0, res1.federalTax - res0.federalTax);
   } else if (asset === "collectibles") {
     tax = gain * 0.28;
   } else {
-    if (status === "single") {
-      if (ordinary + gain <= 47025) tax = 0;
-      else if (ordinary + gain <= 518900) tax = gain * 0.15;
-      else tax = gain * 0.20;
-    } else {
-      if (ordinary + gain <= 94300) tax = 0;
-      else if (ordinary + gain <= 584750) tax = gain * 0.15;
-      else tax = gain * 0.20;
-    }
+    const cgBrackets = year >= 2026
+      ? (status === "married_joint" ? [[98900, 0], [613700, 0.15], [100000000, 0.20]] : [[49450, 0], [545500, 0.15], [100000000, 0.20]])
+      : year >= 2025
+        ? (status === "married_joint" ? [[96700, 0], [600050, 0.15], [100000000, 0.20]] : [[48350, 0], [533400, 0.15], [100000000, 0.20]])
+        : (status === "married_joint" ? [[94050, 0], [583750, 0.15], [100000000, 0.20]] : [[47025, 0], [518900, 0.15], [100000000, 0.20]]);
+    tax = Math.max(0, pTax(ordinary + gain, cgBrackets) - pTax(ordinary, cgBrackets));
   }
   const effectiveRate = gain > 0 ? (tax / gain) * 100 : 0;
   return { capitalGainsTax: tax, effectiveRate, afterTaxGain: gain - tax };
@@ -121,6 +123,7 @@ export function calcCapitalGains(inputs: Record<string, any>) {
 export function calcIndiaIncomeTax(inputs: Record<string, any>) {
   const regime = inputs.regime || "new";
   const ageGroup = inputs.ageGroup || "below_60";
+  const taxYear = String(inputs.taxYear || "2025-26");
   const salary = inputs.annualSalary || 0;
   const otherIncome = inputs.otherIncome ? parseFloat(inputs.otherIncome) : 0;
   const hra = inputs.hraReceived ? parseFloat(inputs.hraReceived) : 0;
@@ -131,28 +134,32 @@ export function calcIndiaIncomeTax(inputs: Record<string, any>) {
   const grossIncome = salary + otherIncome;
   let totalDeductions = 0;
   let taxableIncome = 0;
-
-  if (regime === "new") {
-    totalDeductions = 75000;
-    taxableIncome = Math.max(0, grossIncome - totalDeductions);
-  } else {
-    const standardDeduction = 50000;
-    let ageExemption = ageGroup === "below_60" ? 250000 : ageGroup === "senior" ? 300000 : 500000;
-    totalDeductions = standardDeduction + Math.min(section80C, 150000) + Math.min(section80D, 25000) + Math.min(homeLoanInterest, 200000) + hra;
-    taxableIncome = Math.max(0, grossIncome - totalDeductions - ageExemption);
-  }
-
   let incomeTax = 0;
+
   if (regime === "new") {
-    incomeTax = pTax(taxableIncome, [[300000, 0], [700000, 0.05], [1000000, 0.10], [1200000, 0.15], [1500000, 0.20], [100000000, 0.30]]);
-    if (taxableIncome <= 700000) {
-      incomeTax = 0;
+    totalDeductions = salary > 0 ? Math.min(salary, 75000) : 0;
+    taxableIncome = Math.max(0, grossIncome - totalDeductions);
+    if (taxYear === "2024-25") {
+      incomeTax = pTax(taxableIncome, [[300000, 0], [700000, 0.05], [1000000, 0.10], [1200000, 0.15], [1500000, 0.20], [100000000, 0.30]]);
+      if (taxableIncome <= 700000) incomeTax = 0;
+      else incomeTax = Math.min(incomeTax, taxableIncome - 700000);
+    } else {
+      incomeTax = pTax(taxableIncome, [[400000, 0], [800000, 0.05], [1200000, 0.10], [1600000, 0.15], [2000000, 0.20], [2400000, 0.25], [100000000, 0.30]]);
+      if (taxableIncome <= 1200000) incomeTax = 0;
+      else incomeTax = Math.min(incomeTax, taxableIncome - 1200000);
     }
   } else {
-    incomeTax = pTax(taxableIncome, [[250000, 0], [500000, 0.05], [1000000, 0.20], [100000000, 0.30]]);
-    if (taxableIncome <= 500000) {
-      incomeTax = 0;
-    }
+    const standardDeduction = salary > 0 ? Math.min(salary, 50000) : 0;
+    const max80D = ageGroup === "below_60" ? 25000 : 50000;
+    totalDeductions = standardDeduction + Math.min(section80C, 150000) + Math.min(section80D, max80D) + Math.min(homeLoanInterest, 200000) + hra;
+    taxableIncome = Math.max(0, grossIncome - totalDeductions);
+    const oldSlabs = ageGroup === "super_senior"
+      ? [[500000, 0], [1000000, 0.20], [100000000, 0.30]]
+      : ageGroup === "senior"
+        ? [[300000, 0], [500000, 0.05], [1000000, 0.20], [100000000, 0.30]]
+        : [[250000, 0], [500000, 0.05], [1000000, 0.20], [100000000, 0.30]];
+    incomeTax = pTax(taxableIncome, oldSlabs);
+    if (taxableIncome <= 500000) incomeTax = 0;
   }
 
   const cess = incomeTax * 0.04;
@@ -236,19 +243,16 @@ export function calcUKIncomeTax(inputs: Record<string, any>) {
 export function calcNIContributions(inputs: Record<string, any>) {
   const income = inputs.annualIncome || 0;
   const type = inputs.employmentType || "employed";
-  const year = inputs.taxYear ? parseInt(inputs.taxYear.split("-")[0]) : 2024;
-
-  const primaryThreshold = year >= 2025 ? 13000 : 12570;
-  const upperThreshold = year >= 2025 ? 52300 : 50270;
+  const primaryThreshold = 12570;
+  const upperThreshold = 50270;
 
   let ni = 0;
   if (type === "employed") {
-    if (income <= primaryThreshold) ni = 0;
-    else ni = Math.min(income - primaryThreshold, upperThreshold - primaryThreshold) * 0.08 + Math.max(0, income - upperThreshold) * 0.02;
-  } else {
-    const class2 = 52 * 3.45;
-    const class4 = Math.max(0, income - primaryThreshold) * 0.06 + Math.max(0, income - upperThreshold) * 0.02;
-    ni = class2 + class4;
+    if (income > primaryThreshold) {
+      ni = Math.min(income - primaryThreshold, upperThreshold - primaryThreshold) * 0.08 + Math.max(0, income - upperThreshold) * 0.02;
+    }
+  } else if (income > primaryThreshold) {
+    ni = Math.min(income - primaryThreshold, upperThreshold - primaryThreshold) * 0.06 + Math.max(0, income - upperThreshold) * 0.02;
   }
   const rate = income > 0 ? (ni / income) * 100 : 0;
   return { niContributions: ni, effectiveRate: rate };
@@ -256,8 +260,8 @@ export function calcNIContributions(inputs: Record<string, any>) {
 
 export function calcHKSalariesTax(inputs: Record<string, any>) {
   const income = inputs.annualIncome || 0;
-  const mpfInput = inputs.mpfContributions ? parseFloat(inputs.mpfContributions) : (income * 0.05);
-  const mpf = Math.min(mpfInput, 18000);
+  const mpfInput = inputs.mpfContributions !== undefined && inputs.mpfContributions !== "" ? parseFloat(inputs.mpfContributions) : (income * 0.05);
+  const mpf = Math.min(Math.max(0, mpfInput), 18000);
   const marital = inputs.maritalStatus || "single";
   const children = inputs.dependentChildren ? parseInt(inputs.dependentChildren) : 0;
 
@@ -270,7 +274,7 @@ export function calcHKSalariesTax(inputs: Record<string, any>) {
   const netIncome = Math.max(0, income - mpf);
   const standard = Math.min(netIncome, 5000000) * 0.15 + Math.max(0, netIncome - 5000000) * 0.16;
   let salariesTax = Math.min(progressive, standard);
-  salariesTax = Math.max(0, salariesTax - 3000); // IRD 100% Tax reduction capped at HK$3,000
+  salariesTax = Math.max(0, salariesTax - 3000);
 
   const effectiveRate = income > 0 ? (salariesTax / income) * 100 : 0;
   return { totalIncome: income, mpf, allowances: totalAllowances, netChargeableIncome, salariesTax, effectiveRate, takeHomePay: income - salariesTax };
@@ -284,7 +288,7 @@ export function calcHKProfitsTax(inputs: Record<string, any>) {
   const profits = inputs.assessableProfits || 0;
   const businessType = inputs.businessType || "corporation";
   let profitsTax = 0;
-  if (businessType === "corporation") {
+  if (businessType === "corporation" || businessType === "c_corp") {
     profitsTax = Math.min(profits, 2000000) * 0.0825 + Math.max(0, profits - 2000000) * 0.165;
   } else {
     profitsTax = Math.min(profits, 2000000) * 0.075 + Math.max(0, profits - 2000000) * 0.15;
@@ -303,27 +307,27 @@ export function calcSGIncomeTax(inputs: Record<string, any>) {
     taxableIncome = Math.max(0, income - donations * 2.5);
   }
 
+  const irasBrackets = [
+    [20000, 0],
+    [30000, 0.02],
+    [40000, 0.035],
+    [80000, 0.07],
+    [120000, 0.115],
+    [160000, 0.15],
+    [200000, 0.18],
+    [240000, 0.19],
+    [280000, 0.195],
+    [320000, 0.20],
+    [500000, 0.22],
+    [1000000, 0.23],
+    [100000000, 0.24]
+  ];
   let incomeTax = 0;
   if (resident) {
-    incomeTax = pTax(taxableIncome, [
-      [20000, 0],
-      [30000, 0.02],
-      [40000, 0.035],
-      [80000, 0.07],
-      [120000, 0.115],
-      [160000, 0.15],
-      [200000, 0.18],
-      [240000, 0.19],
-      [280000, 0.195],
-      [320000, 0.20],
-      [500000, 0.22],
-      [1000000, 0.23],
-      [100000000, 0.24]
-    ]);
-    // IRAS 50% Tax Rebate capped at S$200
+    incomeTax = pTax(taxableIncome, irasBrackets);
     incomeTax = Math.max(0, incomeTax - Math.min(incomeTax * 0.50, 200));
   } else {
-    incomeTax = taxableIncome * 0.24;
+    incomeTax = Math.max(taxableIncome * 0.15, pTax(taxableIncome, irasBrackets));
   }
 
   const effectiveRate = income > 0 ? (incomeTax / income) * 100 : 0;
@@ -360,12 +364,13 @@ export function calcSGStampDuty(inputs: Record<string, any>) {
 export function calcMYIncomeTax(inputs: Record<string, any>) {
   const income = inputs.annualIncome || 0;
   const resident = inputs.residentStatus !== "non_resident";
+  const married = inputs.maritalStatus === "married";
 
   let taxableIncome = income;
   let incomeTax = 0;
 
   if (resident) {
-    const personalRelief = 9000;
+    const personalRelief = 9000 + (married ? 4000 : 0);
     taxableIncome = Math.max(0, income - personalRelief);
 
     incomeTax = pTax(taxableIncome, [
@@ -409,15 +414,20 @@ export function calcNZIncomeTax(inputs: Record<string, any>) {
 
 export function calcPKIncomeTax(inputs: Record<string, any>) {
   const income = inputs.annualIncome || 0;
+  const taxYear = String(inputs.taxYear || "2025-26");
+  const isBusiness = inputs.employmentType === "self_employed" || Boolean(inputs.businessType);
 
-  const tax = pTax(income, [
-    [600000, 0.00],
-    [1200000, 0.05],
-    [2200000, 0.15],
-    [3200000, 0.25],
-    [4100000, 0.30],
-    [100000000, 0.35]
-  ]);
+  let tax = 0;
+  if (isBusiness) {
+    tax = pTax(income, [[600000, 0.00], [1200000, 0.15], [1600000, 0.20], [3200000, 0.30], [5600000, 0.40], [100000000, 0.45]]);
+    if (income > 10000000) tax *= 1.10;
+  } else if (taxYear === "2024-25") {
+    tax = pTax(income, [[600000, 0.00], [1200000, 0.05], [2200000, 0.15], [3200000, 0.25], [4100000, 0.30], [100000000, 0.35]]);
+    if (income > 10000000) tax *= 1.10;
+  } else {
+    tax = pTax(income, [[600000, 0.00], [1200000, 0.01], [2200000, 0.11], [3200000, 0.23], [4100000, 0.30], [100000000, 0.35]]);
+    if (income > 10000000) tax *= 1.09;
+  }
 
   const effectiveRate = income > 0 ? (tax / income) * 100 : 0;
   return { taxableIncome: income, incomeTax: tax, effectiveRate, takeHomePay: income - tax };
@@ -425,8 +435,9 @@ export function calcPKIncomeTax(inputs: Record<string, any>) {
 
 export function calcPHIncomeTax(inputs: Record<string, any>) {
   const income = inputs.annualIncome || 0;
+  const empType = inputs.employmentType || "employed";
 
-  const tax = pTax(income, [
+  const grad = pTax(income, [
     [250000, 0.00],
     [400000, 0.15],
     [800000, 0.20],
@@ -434,6 +445,9 @@ export function calcPHIncomeTax(inputs: Record<string, any>) {
     [8000000, 0.30],
     [100000000, 0.35]
   ]);
+  const tax = empType === "self_employed" && income <= 3000000
+    ? Math.min(grad, Math.max(0, income - 250000) * 0.08)
+    : grad;
 
   const effectiveRate = income > 0 ? (tax / income) * 100 : 0;
   return { taxableIncome: income, incomeTax: tax, effectiveRate, takeHomePay: income - tax };
@@ -503,6 +517,3 @@ export const calculatorLogic = {
 };
 
 export type CalculatorFunction = keyof typeof calculatorLogic;
-
-
-

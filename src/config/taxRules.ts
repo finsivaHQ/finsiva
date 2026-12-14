@@ -128,8 +128,8 @@ export const taxRules: TaxRule[] = [
       {
         title: "Single Filer, $75,000 Income, 2025",
         inputs: { annualIncome: 75000, filingStatus: "single", standardDeduction: "standard", taxYear: "2025" },
-        outputs: { taxableIncome: 60000, federalTax: 8966, effectiveRate: 12.0, marginalRate: 12, takeHomePay: 66034 },
-        explanation: "Standard deduction of $15,000 applied for 2025. Tax calculated using 2025 single filer brackets. This is an estimate; actual tax may vary."
+        outputs: { taxableIncome: 59250, federalTax: 7949, effectiveRate: 10.6, marginalRate: 22, takeHomePay: 67051 },
+        explanation: "2025 OBBBA standard deduction of $15,750 applied. Progressive brackets (10%, 12%, 22%) applied to $59,250 taxable income."
       },
     ],
   },
@@ -199,8 +199,8 @@ export const taxRules: TaxRule[] = [
       {
         title: "Resident, RM 80,000 Annual Income, Single, 2024",
         inputs: { residentStatus: "resident", maritalStatus: "single", annualIncome: 80000, taxYear: "2024" },
-        outputs: { taxableIncome: 80000, incomeTax: 4100, effectiveRate: 5.1 },
-        explanation: "Progressive rates with reliefs applied. First RM50k at 0%, next RM10k at 1%, next RM10k at 3%, next RM10k at 6%."
+        outputs: { taxableIncome: 71000, incomeTax: 3890, effectiveRate: 4.9 },
+        explanation: "After RM 9,000 personal relief, RM 71,000 chargeable income yields RM 3,890 tax under progressive LHDN slabs."
       },
     ],
   },
@@ -864,8 +864,8 @@ export const taxRules: TaxRule[] = [
       {
         title: "PHP 500,000 Annual Income, 2024",
         inputs: { annualIncome: 500000, employmentType: "employed", taxYear: "2024" },
-        outputs: { taxableIncome: 500000, incomeTax: 102500, effectiveRate: 20.5 },
-        explanation: "Graduated rates applied for compensation income."
+        outputs: { taxableIncome: 500000, incomeTax: 42500, effectiveRate: 8.5 },
+        explanation: "TRAIN Law graduated rates: ₱250k exempt, ₱150k at 15% (₱22,500), plus ₱100k at 20% (₱20,000) = ₱42,500."
       },
     ],
   },
@@ -1079,14 +1079,14 @@ export const taxRules: TaxRule[] = [
     ],
     formulas: [
       { id: "class1", name: "Class 1 NI (Employed)", formula: "8% on earnings between £12,570 and £50,270, then 2% above", description: "For employees earning above primary threshold" },
-      { id: "class2_4", name: "Class 2/4 NI (Self-Employed)", formula: "Class 2: £3.45/week, Class 4: 6% on profits between £12,570 and £50,270, then 2%", description: "For self-employed individuals" },
+      { id: "class2_4", name: "Class 4 NI (Self-Employed)", formula: "6% on profits between £12,570 and £50,270, then 2% above £50,270 (mandatory Class 2 abolished from April 2024)", description: "For self-employed individuals" },
     ],
     examples: [
       {
-        title: "Employed, £30,000 Annual Income, 2024-25",
-        inputs: { annualIncome: 30000, employmentType: "employed", taxYear: "2024-25" },
-        outputs: { niContributions: 2296, effectiveRate: 7.7 },
-        explanation: "NI calculated on earnings between £12,570 and £50,270 at 8%."
+        title: "Employed, £30,000 Annual Income, 2025-26",
+        inputs: { annualIncome: 30000, employmentType: "employed", taxYear: "2025-26" },
+        outputs: { niContributions: 1394.4, effectiveRate: 4.6 },
+        explanation: "8% on £17,430 (£30,000 - £12,570) = £1,394.40."
       },
     ],
   },
@@ -1166,15 +1166,15 @@ export const taxRules: TaxRule[] = [
       { id: "employerNI", label: "Employer Class 1A NI", format: "currency", description: "Employer National Insurance liability" },
     ],
     formulas: [
-      { id: "ved_rules", name: "VED Road Tax Rules", formula: "From April 2025: BEV First Year £10, Standard £190/yr. Expensive Car Supplement £410/yr if list price > £40,000.", description: "UK Vehicle Excise Duty regulations for zero-emission and low-emission cars" },
+      { id: "ved_rules", name: "VED Road Tax Rules", formula: "From April 2025: BEV First Year £10, Standard £195/yr. Expensive Car Supplement £425/yr if list price > £40,000.", description: "UK Vehicle Excise Duty regulations for zero-emission and low-emission cars" },
       { id: "bik_rules", name: "Company Car BiK Tax", formula: "BiK Tax = P11D Value × BiK% × Employee Tax Band. BEV BiK rate: 3% (2025/26).", description: "HMRC Benefit-in-Kind taxation for company cars" },
     ],
     examples: [
       {
         title: "£45,000 Electric Car (BEV), Company Car, 40% Taxpayer (2025/26)",
         inputs: { vehiclePrice: 45000, vehicleType: "bev", registrationYear: "post_2025", ownershipType: "company_car", taxBand: "higher" },
-        outputs: { vedFirstYear: 10, vedStandardYear: 190, luxuryCarSupplement: 410, totalAnnualVED: 600, bikRate: 3.0, bikTaxableValue: 1350, annualBiKTax: 540, employerNI: 202.50 },
-        explanation: "First year VED is £10. Year 2+ VED is £190 + £410 luxury surcharge = £600/yr. BiK taxable value is £45,000 x 3% = £1,350. At 40% tax rate, annual BiK tax is £540."
+        outputs: { vedFirstYear: 10, vedStandardYear: 195, luxuryCarSupplement: 425, totalAnnualVED: 620, bikRate: 3.0, bikTaxableValue: 1350, annualBiKTax: 540, employerNI: 202.50 },
+        explanation: "First year VED is £10. Year 2+ VED is £195 + £425 luxury surcharge = £620/yr. BiK taxable value is £45,000 x 3% = £1,350. At 40% tax rate, annual BiK tax is £540."
       },
     ],
   },
@@ -2194,10 +2194,10 @@ export const taxRules: TaxRule[] = [
       { id: "effectiveRate", label: "Effective Rate", format: "percentage", description: "FRT as percentage of vehicle value" }
     ],
     formulas: [
-      { id: "hk_frt", name: "First Registration Tax", formula: "Passenger cars: tiered by value. Electric vehicles may qualify for full or partial waiver.", description: "FRT discourages vehicle ownership and high-emission vehicles" }
+      { id: "hk_frt", name: "First Registration Tax", formula: "Private cars: 46% on first HK$150k, 86% on next HK$150k, 115% on next HK$200k, 132% above HK$500k.", description: "Official Hong Kong Transport Department FRT bands" }
     ],
     examples: [
-      { title: "HK$300,000 Petrol Passenger Car", inputs: { vehicleValue: 300000, fuelType: "petrol", vehicleType: "passenger" }, outputs: { firstRegistrationTax: 20000, effectiveRate: 6.67 }, explanation: "Tiered FRT: first $200k at 5%, next $100k at 10% = $10,000 + $10,000 = $20,000." }
+      { title: "HK$300,000 Petrol Passenger Car", inputs: { vehicleValue: 300000, fuelType: "petrol", vehicleType: "passenger" }, outputs: { firstRegistrationTax: 198000, effectiveRate: 66.0 }, explanation: "Tiered FRT: first HK$150k at 46% (HK$69,000) + next HK$150k at 86% (HK$129,000) = HK$198,000." }
     ]
   },
   // United States - Effective Tax Rate
@@ -2245,10 +2245,10 @@ export const taxRules: TaxRule[] = [
       { id: "effectiveRate", label: "Effective Rate", format: "percentage", description: "Tax as percentage of total estate" }
     ],
     formulas: [
-      { id: "estate_exempt", name: "Estate Tax Exemption", formula: "$13,610,000 exemption (2025). 40% rate on amount above exemption.", description: "Only estates above exemption pay federal estate tax" }
+      { id: "estate_exempt", name: "Estate Tax Exemption", formula: "$13,990,000 exemption (2025) / $15,000,000 (2026). 40% rate on amount above exemption.", description: "Only estates above exemption pay federal estate tax" }
     ],
     examples: [
-      { title: "$20,000,000 Estate, Single, 2025", inputs: { estateValue: 20000000, maritalStatus: "single", taxYear: "2025" }, outputs: { taxableEstate: 6390000, estateTax: 2556000, effectiveRate: 12.78 }, explanation: "Exemption = $13.61M. Taxable = $20M - $13.61M = $6.39M. Tax = 40% x $6.39M = $2.556M." }
+      { title: "$20,000,000 Estate, Single, 2025", inputs: { estateValue: 20000000, maritalStatus: "single", taxYear: "2025" }, outputs: { taxableEstate: 6010000, estateTax: 2404000, effectiveRate: 12.02 }, explanation: "2025 Exemption = $13.99M. Taxable = $20M - $13.99M = $6.01M. Tax = 40% x $6.01M = $2,404,000." }
     ]
   },
 
@@ -2515,7 +2515,7 @@ export const taxRules: TaxRule[] = [
       { id: "se_tax", name: "Self-Employment Tax", formula: "Net Earnings x 92.35% x 15.3%", description: "Combined SS and Medicare for self-employed" }
     ],
     examples: [
-      { title: "$100,000 Net Self-Employment Income, 2025", inputs: { netSelfEmploymentIncome: 100000, taxYear: "2025" }, outputs: { seTax: 14007, deductiblePortion: 7003.5, effectiveRate: 14.01 }, explanation: "Adjusted net earnings = $100,000 x 92.35% = $92,350. SE tax = $92,350 x 15.3% = $14,130 (approx)." }
+      { title: "$100,000 Net Self-Employment Income, 2025", inputs: { netSelfEmploymentIncome: 100000, taxYear: "2025" }, outputs: { seTax: 14129.55, deductiblePortion: 7064.78, effectiveRate: 14.13 }, explanation: "Adjusted net earnings = $100,000 x 92.35% = $92,350. SE tax = $92,350 x 15.3% = $14,129.55." }
     ]
   },
   // United States - Small Business Tax
@@ -2593,7 +2593,7 @@ export const taxRules: TaxRule[] = [
       { id: "pk_rates", name: "Pakistan Tax Rates", formula: "Progressive rates from 0% to 35% for salaried individuals", description: "2025-26 tax brackets for salaried persons" }
     ],
     examples: [
-      { title: "PKR 1,200,000 Annual Salary, 2025-26", inputs: { annualIncome: 1200000, employmentType: "employed", taxYear: "2025-26" }, outputs: { taxableIncome: 1200000, incomeTax: 75000, effectiveRate: 6.25 }, explanation: "Progressive rates applied." }
+      { title: "PKR 1,200,000 Annual Salary, 2025-26", inputs: { annualIncome: 1200000, employmentType: "employed", taxYear: "2025-26" }, outputs: { taxableIncome: 1200000, incomeTax: 6000, effectiveRate: 0.5 }, explanation: "Finance Act 2025 salaried slabs: first PKR 600,000 exempt, next PKR 600,000 taxed at 1% = PKR 6,000." }
     ]
   },
   // Pakistan - Business Income Tax Calculator
@@ -2615,10 +2615,10 @@ export const taxRules: TaxRule[] = [
       { id: "effectiveRate", label: "Effective Rate", format: "percentage", description: "Tax as percentage of gross" }
     ],
     formulas: [
-      { id: "pk_biz_rates", name: "Pakistan Business Tax Rates", formula: "Progressive rates from 0% to 35%", description: "Applicable to business and freelance income" }
+      { id: "pk_biz_rates", name: "Pakistan Business Tax Rates", formula: "Non-salaried progressive slabs from 0% to 45%", description: "Applicable to sole proprietors, AOPs, and non-exempt business income" }
     ],
     examples: [
-      { title: "PKR 2,000,000 Business Income, 2025-26", inputs: { annualIncome: 2000000, businessType: "freelancer", taxYear: "2025-26" }, outputs: { taxableIncome: 2000000, incomeTax: 180000, effectiveRate: 9.0 }, explanation: "Progressive rates applied." }
+      { title: "PKR 2,000,000 Business Income, 2025-26", inputs: { annualIncome: 2000000, businessType: "freelancer", taxYear: "2025-26" }, outputs: { taxableIncome: 2000000, incomeTax: 290000, effectiveRate: 14.5 }, explanation: "Non-salaried slabs: 0-600k exempt, 600k-1.2M at 15% (90,000), 1.2M-1.6M at 20% (80,000), 1.6M-2M at 30% (120,000)." }
     ]
   },
   // Pakistan - Capital Gain Tax Calculator
@@ -2740,7 +2740,7 @@ export const taxRules: TaxRule[] = [
       { id: "pk_token", name: "Token Tax", formula: "Vehicle token based on engine capacity. Flat fees vary by province.", description: "Provincial token tax for registration" }
     ],
     examples: [
-      { title: "1300cc Vehicle, Punjab", inputs: { tokenType: "vehicle", engineCapacity: 1300, vehicleValue: 0 }, outputs: { tokenTax: 100 }, explanation: "Vehicle token for 800-1300cc is PKR 100." }
+      { title: "1300cc Vehicle, Punjab", inputs: { tokenType: "vehicle", engineCapacity: 1300, vehicleValue: 0 }, outputs: { tokenTax: 2500 }, explanation: "Annual vehicle token for 1001-1300cc in Punjab is PKR 2,500 (or 0.3% of invoice value if entered)." }
     ]
   },
   // Pakistan - Rental Income Tax Calculator
@@ -2765,7 +2765,7 @@ export const taxRules: TaxRule[] = [
       { id: "pk_rent", name: "Rental Income Tax", formula: "Net rental income taxed at applicable slab rates", description: "Same as normal income tax" }
     ],
     examples: [
-      { title: "PKR 600,000 Rental Income, PKR 50,000 Expenses", inputs: { annualIncome: 600000, propertyExpenses: 50000, taxYear: "2025-26" }, outputs: { taxableIncome: 550000, incomeTax: 38750, effectiveRate: 6.46 }, explanation: "Net rental = PKR 550,000. Tax calculated at applicable slab." }
+      { title: "PKR 1,500,000 Rental Income, PKR 150,000 Expenses", inputs: { annualIncome: 1500000, propertyExpenses: 150000, taxYear: "2025-26" }, outputs: { taxableIncome: 1350000, incomeTax: 120000, effectiveRate: 8.0 }, explanation: "Net rental = PKR 1,350,000. First 600k exempt, next 600k at 15% (90,000), remaining 150k at 20% (30,000) = PKR 120,000." }
     ]
   },
   // Pakistan - Vehicle Tax Calculator
@@ -2788,7 +2788,7 @@ export const taxRules: TaxRule[] = [
       { id: "pk_veh", name: "Vehicle Token Tax", formula: "Based on engine capacity and vehicle type", description: "Annual token tax varies by province" }
     ],
     examples: [
-      { title: "1300cc Car, Punjab", inputs: { engineCapacity: 1300, province: "punjab", vehicleType: "car" }, outputs: { vehicleTax: 100 }, explanation: "Token tax for 800-1300cc vehicle in Punjab." }
+      { title: "1300cc Car, Punjab", inputs: { engineCapacity: 1300, province: "punjab", vehicleType: "car" }, outputs: { vehicleTax: 2500 }, explanation: "Annual token tax for 1001-1300cc car in Punjab is PKR 2,500." }
     ]
   },
   // Pakistan - Sindh Vehicle Tax Calculator
@@ -2811,7 +2811,7 @@ export const taxRules: TaxRule[] = [
       { id: "pk_sindh_veh", name: "Sindh Vehicle Tax", formula: "Progressive token tax based on engine capacity", description: "Sindh province rates" }
     ],
     examples: [
-      { title: "1300cc Vehicle, 2 years old, Sindh", inputs: { engineCapacity: 1300, vehicleAge: 2 }, outputs: { vehicleTax: 100, transferFee: 5000 }, explanation: "Token tax for 1300cc vehicle in Sindh." }
+      { title: "1300cc Vehicle, 2 years old, Sindh", inputs: { engineCapacity: 1300, vehicleAge: 2 }, outputs: { vehicleTax: 3000, transferFee: 6000 }, explanation: "Annual token tax for 1300cc vehicle in Sindh is PKR 3,000 plus transfer fee estimate." }
     ]
   },
   // Pakistan - Islamabad Vehicle Tax Calculator
@@ -2833,7 +2833,7 @@ export const taxRules: TaxRule[] = [
       { id: "pk_isb_veh", name: "Islamabad Vehicle Tax", formula: "Based on engine capacity", description: "ICT token tax" }
     ],
     examples: [
-      { title: "1300cc Car, Islamabad", inputs: { engineCapacity: 1300, vehicleType: "car" }, outputs: { vehicleTax: 100 }, explanation: "Token tax for 1300cc vehicle in Islamabad." }
+      { title: "1300cc Car, Islamabad", inputs: { engineCapacity: 1300, vehicleType: "car" }, outputs: { vehicleTax: 2500 }, explanation: "Annual token tax for 1300cc vehicle in Islamabad is PKR 2,500." }
     ]
   },
 

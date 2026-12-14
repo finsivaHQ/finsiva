@@ -852,12 +852,9 @@ const breadcrumbSchema = {
       }
 
       function calculate() {
-        var curAge = parseInt(curAgeInput.value, 10) || 30;
-        var retAge = parseInt(retAgeInput.value, 10) || 65;
-        if (retAge <= curAge) {
-          retAge = curAge + 1;
-          retAgeInput.value = retAge;
-        }
+        var curAge = Math.max(18, Math.min(80, parseInt(curAgeInput.value, 10) || 30));
+        var rawRetAge = parseInt(retAgeInput.value, 10);
+        var retAge = Number.isFinite(rawRetAge) && rawRetAge > curAge ? Math.min(95, rawRetAge) : curAge + 1;
 
         var curSavings = parseFloat(savingsInput.value) || 0;
         var monthlyContrib = parseFloat(contribInput.value) || 0;
@@ -956,6 +953,14 @@ const breadcrumbSchema = {
       // Event Listeners
       [curAgeInput, retAgeInput, savingsInput, contribInput].forEach(function(el) {
         el.addEventListener('input', calculate);
+      });
+      retAgeInput.addEventListener('blur', function() {
+        var curAge = parseInt(curAgeInput.value, 10) || 30;
+        var retAge = parseInt(retAgeInput.value, 10) || 0;
+        if (retAge <= curAge) {
+          retAgeInput.value = String(curAge + 1);
+          calculate();
+        }
       });
 
       returnRateSlider.addEventListener('input', function() {

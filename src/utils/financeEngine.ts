@@ -168,27 +168,44 @@ export function evaluateFinanceTool(
       const contrib = pos(rawInputs.contribution, 500);
       const rate = pos(rawInputs.rate, 8) / 100;
       const years = Math.min(80, Math.max(1, Math.round(n(rawInputs.years, 10))));
-      const compFreq = Math.max(1, n(rawInputs.compounding, 12));
-      const contribFreq = Math.max(1, n(rawInputs.contribFreq, 12));
+      const compFreq = Math.max(1, Math.round(n(rawInputs.compounding, 12)));
+      const contribFreq = Math.max(1, Math.round(n(rawInputs.contribFreq, 12)));
 
       let bal = p;
       let totalContrib = p;
       const rows: (string | number)[][] = [];
       const bars: { label: string; base: number; gain: number }[] = [];
-      const stepsPerYear = 12;
-      const effectiveMonthly = Math.pow(1 + rate / compFreq, compFreq / 12) - 1;
-      const monthlyContrib = (contrib * contribFreq) / 12;
+
+      // Step at exact compounding periods when compounding >= contribution frequency (or at common step)
+      const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+      const lcm = (a: number, b: number): number => Math.min(365, Math.round((a * b) / gcd(a, b)));
+      const stepsPerYear = compFreq === contribFreq ? compFreq : Math.max(12, lcm(compFreq, contribFreq));
 
       for (let y = 1; y <= years; y++) {
-        let yearInterest = 0;
-        let yearContrib = 0;
-        for (let m = 0; m < stepsPerYear; m++) {
-          const interest = bal * effectiveMonthly;
-          bal += interest + monthlyContrib;
-          yearInterest += interest;
-          yearContrib += monthlyContrib;
+        if (compFreq === contribFreq) {
+          const rStep = rate / compFreq;
+          for (let s = 1; s <= compFreq; s++) {
+            bal = bal * (1 + rStep) + contrib;
+            totalContrib += contrib;
+          }
+        } else {
+          let prevCompIdx = 0;
+          let prevContribIdx = 0;
+          for (let s = 1; s <= stepsPerYear; s++) {
+            const curCompIdx = Math.floor((s * compFreq) / stepsPerYear);
+            if (curCompIdx > prevCompIdx) {
+              bal *= Math.pow(1 + rate / compFreq, curCompIdx - prevCompIdx);
+              prevCompIdx = curCompIdx;
+            }
+            const curContribIdx = Math.floor((s * contribFreq) / stepsPerYear);
+            if (curContribIdx > prevContribIdx) {
+              const deposit = contrib * (curContribIdx - prevContribIdx);
+              bal += deposit;
+              totalContrib += deposit;
+              prevContribIdx = curContribIdx;
+            }
+          }
         }
-        totalContrib += yearContrib;
         const cumInterest = Math.max(0, bal - totalContrib);
         rows.push([
           tr('Year {n}', { n: y }),
