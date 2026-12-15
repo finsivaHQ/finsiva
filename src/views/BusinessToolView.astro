@@ -5,6 +5,9 @@ import ToolSymbol from '../components/ToolSymbol.astro';
 import BusinessFinanceCalculator from '../components/tools/BusinessFinanceCalculator.astro';
 import BusinessDocGenerator from '../components/tools/BusinessDocGenerator.astro';
 import AccountingFileConverter from '../components/tools/AccountingFileConverter.astro';
+import InvoiceExtractorTool from '../components/tools/InvoiceExtractorTool.astro';
+import CreditCardValidatorTool from '../components/tools/CreditCardValidatorTool.astro';
+import CurrencyConverterTool from '../components/tools/CurrencyConverterTool.astro';
 import { businessTools, getBusinessToolBySlug } from '../data/businessTools';
 import { businessToolsSeo } from '../data/businessToolsSeo';
 import { getBaseUrl } from '../utils/routing';
@@ -102,6 +105,9 @@ const catLabelMap: Record<string, string> = {
       {tool.kind === 'calculator' && <BusinessFinanceCalculator tool={tool} canonicalHref={`/tools/${tool.slug}/`} />}
       {tool.kind === 'document' && <BusinessDocGenerator tool={tool} canonicalHref={`/tools/${tool.slug}/`} />}
       {tool.kind === 'converter' && <AccountingFileConverter tool={tool} canonicalHref={`/tools/${tool.slug}/`} />}
+      {tool.kind === 'utility' && tool.slug === 'invoice-extractor' && <InvoiceExtractorTool tool={tool} canonicalHref={`/tools/${tool.slug}/`} />}
+      {tool.kind === 'utility' && tool.slug === 'credit-card-validator' && <CreditCardValidatorTool tool={tool} canonicalHref={`/tools/${tool.slug}/`} />}
+      {tool.kind === 'utility' && tool.slug === 'currency-calculator' && <CurrencyConverterTool tool={tool} canonicalHref={`/tools/${tool.slug}/`} />}
     </div>
 
     <!-- Methodology, How-To & FAQs (hidden on print) -->

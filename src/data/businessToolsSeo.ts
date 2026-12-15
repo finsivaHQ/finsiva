@@ -624,5 +624,184 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
       { label: 'QIF to CSV Converter', href: '/tools/qif-to-csv/' },
       { label: 'QIF to Excel (.xlsx)', href: '/tools/qif-to-excel/' }
     ]
+  },
+  'invoice-extractor': {
+    seoTitle: 'Free Invoice Data Extractor | PDF & Text to Excel/CSV | Finsiva',
+    seoDescription: 'Extract invoice numbers, dates, vendor tax IDs, line items, and totals from PDF or text invoices directly in your browser with CSV, Excel, and JSON export.',
+    extraFaqs: [
+      { question: 'Does Finsiva upload my PDF invoices to an external server?', answer: 'No. PDF rendering and regex line-item extraction run 100% locally in browser memory, making it safe for confidential client and supplier bills.' },
+      { question: 'What invoice fields are extracted automatically?', answer: 'The parser identifies invoice numbers, issue dates, payment due dates, vendor names, EIN/VAT/GST IDs, currency symbols, subtotals, tax amounts, grand totals, and itemized table rows.' }
+    ],
+    crossLinks: [
+      { label: 'PDF Bank Statement to Excel', href: '/tools/pdf-bank-statement-to-excel/' },
+      { label: 'Invoice Generator', href: '/tools/invoice-generator/' },
+      { label: 'Payment Due Date Calculator', href: '/tools/payment-due-date-calculator/' }
+    ]
+  },
+  'credit-card-validator': {
+    seoTitle: 'Credit Card Validator | Luhn Algorithm & BIN Checker | Finsiva',
+    seoDescription: 'Validate credit or debit card formats locally using the Luhn mod-10 checksum algorithm, detect Visa, Mastercard, Amex, Discover, RuPay, JCB, and generate QA test numbers.',
+    extraFaqs: [
+      { question: 'Does a valid Luhn check confirm a card has funds or is active?', answer: 'No. The Luhn checksum verifies structural digit accuracy and detects typing mistakes. Live authorization, expiration, and balance verification can only be done by the issuing bank through a payment gateway.' },
+      { question: 'Are entered card digits stored or transmitted anywhere?', answer: 'Never. All checksum math and BIN prefix matching occur strictly client-side with zero network requests, logging, or storage.' }
+    ],
+    crossLinks: [
+      { label: 'PayPal Fee Calculator', href: '/tools/paypal-fee-calculator/' },
+      { label: 'Sales Tax Calculator', href: '/tools/sales-tax-calculator/' }
+    ]
+  },
+  'currency-calculator': {
+    seoTitle: 'Currency Converter Calculator | Live Exchange Rates | Finsiva',
+    seoDescription: 'Convert 30+ global currencies using mid-market exchange rates, reverse conversions, and optional bank FX spread fees to see true net payouts.',
+    extraFaqs: [
+      { question: 'Why does the converter include a Bank FX Markup field?', answer: 'Retail banks and payment apps commonly add a 1% to 4% hidden spread over the interbank rate. Adding your provider markup shows what actually lands in your destination account.' },
+      { question: 'Where do live exchange rates come from?', answer: 'Mid-market USD cross-rates refresh from open public FX feeds and cache locally for fast offline access if your connection drops.' }
+    ],
+    crossLinks: [
+      { label: 'PayPal Fee Calculator', href: '/tools/paypal-fee-calculator/' },
+      { label: 'Inflation Calculator', href: '/tools/inflation-calculator/' }
+    ]
+  },
+  'payment-due-date-calculator': {
+    seoTitle: 'Invoice Payment Due Date Calculator | Net 15, 30, EOM | Finsiva',
+    seoDescription: 'Calculate exact invoice due dates for Net 7, Net 15, Net 30, Net 45, Net 60, EOM terms, early-payment discounts like 2/10 Net 30, and weekend rollovers.',
+    extraFaqs: [
+      { question: 'How does 2/10 Net 30 work on an invoice?', answer: 'A 2/10 Net 30 term lets the buyer take a 2% discount if paid within 10 calendar days of the invoice date; otherwise, the full net balance is due by Day 30.' },
+      { question: 'What happens if an invoice due date lands on a weekend?', answer: 'Most B2B contracts roll Saturday or Sunday due dates forward to the next Monday business day, which you can toggle alongside Friday rollbacks or exact calendar days.' }
+    ],
+    crossLinks: [
+      { label: 'Working Days Calculator', href: '/tools/working-days/' },
+      { label: 'Invoice Generator', href: '/tools/invoice-generator/' },
+      { label: 'Invoice Data Extractor', href: '/tools/invoice-extractor/' }
+    ]
+  },
+  'split-bill-calculator': {
+    seoTitle: 'Split Bill & Tip Calculator | Equal & Custom Guest Split | Finsiva',
+    seoDescription: 'Split restaurant bills, sales tax, and tips fairly among 2 to 50 people using either equal shares or weighted primary-payer splits with full guest breakdown.',
+    extraFaqs: [
+      { question: 'Should you tip on pre-tax subtotal or after-tax total?', answer: 'Etiquette standards calculate gratuity percentage on the pre-tax subtotal, though you can switch the Tip Basis option to post-tax anytime.' },
+      { question: 'How do uneven weighted group splits work?', answer: 'Switch Split Mode to Custom Primary Payer % when one guest covers a larger share (such as ordering bottles or hosting) and divide the remaining balance evenly across all other guests.' }
+    ],
+    crossLinks: [
+      { label: 'Tip Calculator', href: '/tools/tip-calculator/' },
+      { label: 'Sales Tax Calculator', href: '/tools/sales-tax-calculator/' }
+    ]
+  },
+  'paypal-fee-calculator': {
+    seoTitle: 'PayPal Fee Calculator | Domestic, International & Reverse | Finsiva',
+    seoDescription: 'Calculate exact PayPal Checkout, Card, Pay Later, QR, and international merchant fees—or reverse-calculate how much to bill so you receive an exact net payout.',
+    extraFaqs: [
+      { question: 'How do I calculate what to charge a client to receive an exact net payout?', answer: 'Switch Mode to Charge Needed for Exact Net. The calculator solves Gross = (Target Net + Fixed Fee) / (1 - Rate %) so PayPal deducts its fee from the buyer surcharge and leaves your exact invoice amount.' },
+      { question: 'Why is the international fee higher than domestic US PayPal Checkout?', answer: 'Cross-border payments add an international commercial surcharge (+1.50%) plus currency conversion spreads (+3.00% above base exchange rate) on top of the standard percentage and fixed transaction fee.' }
+    ],
+    crossLinks: [
+      { label: 'Currency Converter', href: '/tools/currency-calculator/' },
+      { label: 'Profit Margin Calculator', href: '/tools/profit-margin/' },
+      { label: 'Freelance Rate Calculator', href: '/tools/freelance-rate-calculator/' }
+    ]
+  },
+  '401k-calculator': {
+    seoTitle: '401(k) Retirement Calculator | IRS Limits & Employer Match | Finsiva',
+    seoDescription: 'Project your 401(k) balance with employer matching, compounding returns, pre-tax federal tax savings, and automatic 2025/2026 IRS catch-up & SECURE 2.0 age 60-63 limits.',
+    extraFaqs: [
+      { question: 'What are the 2025 and 2026 IRS 401(k) contribution limits?', answer: 'Employee elective deferrals are capped at $23,500 in 2025 and $24,500 in 2026. Workers aged 50+ receive catch-up space ($7,500 in 2025; $8,000 in 2026), while ages 60 to 63 qualify for an enhanced $11,250 SECURE 2.0 super catch-up.' },
+      { question: 'Do employer matching contributions count toward the individual IRS deferral cap?', answer: 'No. Your employer match sits outside your personal employee elective cap (subject instead to the much higher combined Section 415(c) total plan limit).' }
+    ],
+    crossLinks: [
+      { label: 'Retirement Calculator', href: '/tools/retirement-calculator/' },
+      { label: 'Dave Ramsey Retirement Calculator', href: '/dave-ramsey-retirement-calculator/' },
+      { label: 'US Federal Income Tax', href: '/countries/united-states/income-tax/federal-income-tax/' }
+    ]
+  },
+  'sales-tax-calculator': {
+    seoTitle: 'Sales Tax Calculator | Inclusive & Reverse Tax Breakdown | Finsiva',
+    seoDescription: 'Calculate sales tax amounts and tax-inclusive retail totals—or reverse-calculate pre-tax net price and collected tax from any gross receipt.',
+    extraFaqs: [
+      { question: 'How do I remove sales tax from a tax-inclusive total price?', answer: 'Set Mode to Reverse from Total Receipt and divide Total Receipt by (1 + Combined Tax Rate). For example, at 8.25% tax, divide $108.25 by 1.0825 to recover the exact $100.00 net base.' },
+      { question: 'Can I combine state and city/county local rates?', answer: 'Yes. Enter the base state rate and any local district/county surcharge to see the exact combined percentage, tax collected, and multi-unit receipt schedule.' }
+    ],
+    crossLinks: [
+      { label: 'US State Sales Tax Calculator', href: '/countries/united-states/sales-tax/sales-tax-calculator/' },
+      { label: 'Price Markup Calculator', href: '/tools/markup-calculator/' },
+      { label: 'Discount Calculator', href: '/tools/discount-calculator/' }
+    ]
+  },
+  'amortization-calculator': {
+    seoTitle: 'Loan Amortization Calculator | Extra Payments & Schedule | Finsiva',
+    seoDescription: 'Build complete monthly or annual loan amortization schedules showing exact interest saved and months shaved off payoff via extra monthly or annual payments.',
+    extraFaqs: [
+      { question: 'How much interest do extra monthly principal payments save?', answer: 'Every dollar applied directly to principal immediately stops accruing future compounding interest over the remaining loan term, frequently cutting years off 30-year mortgages and saving tens of thousands.' },
+      { question: 'Can I toggle between monthly and annual amortization tables?', answer: 'Yes. Switch Schedule Granularity between Annual Summary and full Month-by-Month rows, and download either view directly as CSV or Excel (.xlsx).' }
+    ],
+    crossLinks: [
+      { label: 'Mortgage Calculator', href: '/tools/mortgage-calculator/' },
+      { label: 'Loan Calculator', href: '/tools/loan-calculator/' },
+      { label: 'Payment Calculator', href: '/tools/payment-calculator/' }
+    ]
+  },
+  'retirement-calculator': {
+    seoTitle: 'Retirement Calculator | Inflation-Adjusted Nest Egg & Income | Finsiva',
+    seoDescription: 'Estimate your future retirement balance, inflation-adjusted purchasing power in today\'s dollars, and sustainable monthly retirement income using customizable withdrawal rates.',
+    extraFaqs: [
+      { question: 'Why show both nominal balance and today’s purchasing power?', answer: 'Inflation erodes purchasing power over decades. Adjusting projected wealth back to today’s dollars lets you judge whether projected retirement income actually covers today’s lifestyle costs.' },
+      { question: 'What is a standard safe withdrawal rate (SWR)?', answer: 'Many retirement planners model a 4% initial annual withdrawal rate adjusted for inflation, though early retirees often test conservative 3.25% to 3.5% benchmarks.' }
+    ],
+    crossLinks: [
+      { label: '401(k) Calculator', href: '/tools/401k-calculator/' },
+      { label: 'Dave Ramsey Retirement Calculator', href: '/dave-ramsey-retirement-calculator/' },
+      { label: 'Investment Calculator', href: '/tools/investment-calculator/' }
+    ]
+  },
+  'payment-calculator': {
+    seoTitle: 'Payment Calculator | Solve Monthly Payment or Payoff Time | Finsiva',
+    seoDescription: 'Dual-mode installment payment calculator: compute required monthly payments for a fixed term or find exact payoff duration for a chosen monthly payment budget.',
+    extraFaqs: [
+      { question: 'What happens if my chosen monthly payment is lower than monthly interest?', answer: 'If your payment does not exceed the first month’s accrued interest (Principal × APR / 12), the balance can never amortize. Increase your monthly budget above interest cost to pay down principal.' },
+      { question: 'Can I see year-by-year principal reduction?', answer: 'Yes. Both solver modes output a complete annual principal, interest, and remaining balance schedule exportable to CSV or Excel.' }
+    ],
+    crossLinks: [
+      { label: 'Amortization Calculator', href: '/tools/amortization-calculator/' },
+      { label: 'Loan Calculator', href: '/tools/loan-calculator/' },
+      { label: 'Auto Loan Calculator', href: '/tools/auto-loan-calculator/' }
+    ]
+  },
+  'investment-calculator': {
+    seoTitle: 'Investment Calculator | Periodic Contributions & Real Return | Finsiva',
+    seoDescription: 'Forecast investment growth with initial capital, monthly/quarterly/annual contributions, compounding return rates, and inflation-adjusted real purchasing power.',
+    extraFaqs: [
+      { question: 'How does contribution frequency affect long-term wealth?', answer: 'Contributing monthly gets cash invested sooner than waiting for an annual lump sum, allowing each paycheck deposit to compound longer.' },
+      { question: 'How is the real inflation-adjusted value computed?', answer: 'Projected nominal balance is discounted by (1 + Inflation Rate)^Years so you can compare projected portfolio size directly against today’s cost of living.' }
+    ],
+    crossLinks: [
+      { label: 'Compound Interest Calculator', href: '/tools/compound-interest/' },
+      { label: 'CAGR Calculator', href: '/tools/cagr-calculator/' },
+      { label: 'SIP Investment Calculator', href: '/tools/sip-calculator/' }
+    ]
+  },
+  'savings-calculator': {
+    seoTitle: 'Savings Calculator | Future Balance & Target Goal Solver | Finsiva',
+    seoDescription: 'Calculate future savings with daily, monthly, or annual APY compounding—or reverse-solve the exact monthly deposit needed to reach a savings target on schedule.',
+    extraFaqs: [
+      { question: 'How does Target Goal Solver mode work?', answer: 'Switch Mode to Find Monthly Deposit for Target Goal, enter your desired savings target and timeline, and the calculator computes the exact monthly deposit needed given your starting balance and APY.' },
+      { question: 'Does compounding frequency noticeably change savings growth?', answer: 'Daily vs. monthly compounding yields slight differences on identical nominal rates, while APY represents the true annualized effective yield after compounding.' }
+    ],
+    crossLinks: [
+      { label: 'Compound Interest Calculator', href: '/tools/compound-interest/' },
+      { label: 'Simple Interest Calculator', href: '/tools/simple-interest/' },
+      { label: 'Investment Calculator', href: '/tools/investment-calculator/' }
+    ]
+  },
+  'auto-loan-calculator': {
+    seoTitle: 'Auto Loan Calculator | Monthly Car Payment, Tax & Trade-In | Finsiva',
+    seoDescription: 'Calculate monthly car loan payments with down payment, vehicle trade-in value, dealer fees, state sales tax credit rules, total interest, and out-the-door cost.',
+    extraFaqs: [
+      { question: 'Does a trade-in reduce vehicle sales tax?', answer: 'In most US states, sales tax applies only to the net difference between vehicle purchase price and trade-in credit. States such as California charge tax on the full purchase price—toggle Trade-In Tax Reduction accordingly.' },
+      { question: 'How does choosing a 72-month or 84-month auto loan affect cost?', answer: 'Longer terms lower the monthly payment but dramatically increase cumulative loan interest and keep you upside-down (owing more than the car’s value) longer.' }
+    ],
+    crossLinks: [
+      { label: 'Loan Calculator', href: '/tools/loan-calculator/' },
+      { label: 'Amortization Calculator', href: '/tools/amortization-calculator/' },
+      { label: 'US Vehicle & EV Tax', href: '/countries/united-states/' }
+    ]
   }
 };

@@ -1,0 +1,378 @@
+---
+import type { BusinessToolDef } from '../../data/businessTools';
+import { SANDBOX_TEST_CARDS } from '../../utils/cardValidator';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
+interface Props {
+  tool: BusinessToolDef;
+  canonicalHref: string;
+}
+
+const { tool, canonicalHref } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const localName = t(`biz.${tool.slug}.name`) !== `biz.${tool.slug}.name` ? t(`biz.${tool.slug}.name`) : tool.name;
+---
+
+<div id="cc-val-root" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start" data-tool-slug={tool.slug}>
+  <!-- LEFT: Card Number Input & Sandbox Quick Test Presets -->
+  <div class="lg:col-span-5 rounded-xl border border-hairline bg-surface p-4 sm:p-5 shadow-xs dark:border-overlay-lighter space-y-4">
+    <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-hairline dark:border-overlay-light">
+      <span class="text-xs font-semibold text-muted">{t('calculator.input_heading')}</span>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="cc-pin-btn"
+          data-pin-href={canonicalHref}
+          data-pin-name={localName}
+          data-pin-country={t('common.tools')}
+          data-pin-unpinned={t('wb.pin_tool')}
+          data-pin-pinned={t('wb.pinned')}
+          class="inline-flex items-center gap-1 rounded-md border border-hairline bg-canvas-soft px-2 py-0.5 text-[11px] font-medium text-ink hover:border-primary dark:border-overlay-light dark:text-on-primary cursor-pointer"
+        >
+          <span id="cc-pin-icon" aria-hidden="true">☆</span>
+          <span id="cc-pin-label">{t('wb.pin_tool')}</span>
+        </button>
+        <button type="button" id="cc-clear-btn" class="text-[11px] font-medium text-muted hover:text-ink dark:hover:text-on-primary cursor-pointer">
+          {t('biz_acct.clear')}
+        </button>
+      </div>
+    </div>
+
+    <form id="cc-val-form" novalidate class="space-y-4">
+      <div>
+        <label for="cc-number-input" class="block text-xs font-semibold text-ink dark:text-on-primary mb-1">
+          {t('biz_cc.input_label')}
+        </label>
+        <span id="cc-format-hint" class="block text-[11px] text-muted mb-1.5">
+          {t('biz_cc.input_hint')}
+        </span>
+        <input
+          id="cc-number-input"
+          name="cc_number"
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="none"
+          spellcheck="false"
+          enterkeyhint="done"
+          maxlength="24"
+          required
+          pattern="[0-9\s\-]{12,24}"
+          aria-invalid="false"
+          aria-describedby="cc-format-hint"
+          data-error="cc-input-error"
+          value="4242 4242 4242 4242"
+          class="form-input font-mono text-base tracking-wider py-2.5"
+        />
+        <p id="cc-input-error" class="cc-error-msg hidden mt-1.5 text-xs text-danger">
+          <span role="img" aria-label="Error">!</span> {t('biz_cc.error_min_digits')}
+        </p>
+      </div>
+
+      <div>
+        <span class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-2">
+          {t('biz_cc.sandbox_presets')}
+        </span>
+        <div class="grid grid-cols-2 gap-2">
+          {SANDBOX_TEST_CARDS.map((card) => (
+            <button
+              type="button"
+              data-cc-preset={card.number}
+              class="rounded-lg border border-hairline bg-canvas-soft px-2.5 py-1.5 text-left text-[11px] font-medium text-ink hover:border-primary dark:border-overlay-light dark:bg-canvas dark:text-on-primary transition cursor-pointer"
+            >
+              {card.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-hairline dark:border-overlay-light flex flex-wrap items-center justify-between gap-2">
+        <span class="text-[11px] font-semibold text-muted">{t('biz_cc.generate_synthetic')}</span>
+        <div class="flex flex-wrap gap-1.5">
+          {(['visa', 'mastercard', 'amex', 'discover'] as const).map((net) => (
+            <button
+              type="button"
+              data-cc-gen={net}
+              class="wb-action-pill uppercase text-[10px] cursor-pointer"
+            >
+              {net}
+            </button>
+          ))}
+        </div>
+      </div>
+    </form>
+
+    <div class="text-[11px] text-muted pt-1 border-t border-hairline dark:border-overlay-light">
+      {t('biz_cc.local_privacy_note')}
+    </div>
+  </div>
+
+  <!-- RIGHT: Luhn Checksum, Network BIN & Security Readout -->
+  <div class="lg:col-span-7 space-y-4">
+    <!-- Hero Verdict Banner -->
+    <div id="cc-verdict-card" class="rounded-xl border border-hairline bg-surface p-4 sm:p-5 shadow-xs dark:border-overlay-lighter">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-muted">{t('biz_cc.status_heading')}</span>
+          <div id="cc-verdict-title" role="status" class="mt-0.5 text-2xl sm:text-3xl font-extrabold text-ink dark:text-on-primary">
+            —
+          </div>
+          <p id="cc-verdict-sub" class="mt-1 text-xs text-muted">—</p>
+        </div>
+        <div class="text-right">
+          <span id="cc-network-badge" class="inline-flex items-center rounded-md border border-hairline bg-canvas-soft px-3 py-1.5 text-xs font-bold text-ink dark:border-overlay-light dark:bg-canvas dark:text-on-primary">
+            —
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detail Metrics Grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+      <div class="rounded-xl border border-hairline bg-surface p-3.5 dark:border-overlay-lighter">
+        <div class="text-[11px] font-medium text-muted">{t('biz_cc.metric_luhn')}</div>
+        <div id="cc-m-luhn" class="mt-1 text-base font-bold text-ink dark:text-on-primary">—</div>
+      </div>
+      <div class="rounded-xl border border-hairline bg-surface p-3.5 dark:border-overlay-lighter">
+        <div class="text-[11px] font-medium text-muted">{t('biz_cc.metric_length')}</div>
+        <div id="cc-m-length" class="mt-1 text-base font-bold text-ink dark:text-on-primary tabular-nums">—</div>
+      </div>
+      <div class="rounded-xl border border-hairline bg-surface p-3.5 dark:border-overlay-lighter">
+        <div class="text-[11px] font-medium text-muted">{t('biz_cc.metric_cvv')}</div>
+        <div id="cc-m-cvv" class="mt-1 text-base font-bold text-ink dark:text-on-primary tabular-nums">—</div>
+      </div>
+      <div class="rounded-xl border border-hairline bg-surface p-3.5 dark:border-overlay-lighter">
+        <div class="text-[11px] font-medium text-muted">{t('biz_cc.metric_bin')}</div>
+        <div id="cc-m-bin" class="mt-1 text-base font-bold text-ink dark:text-on-primary font-mono">—</div>
+      </div>
+      <div class="rounded-xl border border-hairline bg-surface p-3.5 dark:border-overlay-lighter">
+        <div class="text-[11px] font-medium text-muted">{t('biz_cc.metric_mii')}</div>
+        <div id="cc-m-mii" class="mt-1 text-sm font-bold text-ink dark:text-on-primary">—</div>
+      </div>
+      <div class="rounded-xl border border-hairline bg-surface p-3.5 dark:border-overlay-lighter">
+        <div class="text-[11px] font-medium text-muted">{t('biz_cc.metric_masked')}</div>
+        <div id="cc-m-masked" class="mt-1 text-sm font-bold text-ink dark:text-on-primary font-mono truncate">—</div>
+      </div>
+    </div>
+
+    <!-- Copy Formatted Number Bar -->
+    <div class="rounded-xl border border-hairline bg-surface px-4 py-3 flex flex-wrap items-center justify-between gap-2 dark:border-overlay-lighter">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="text-xs text-muted">{t('biz_cc.formatted_label')}</span>
+        <code id="cc-formatted-code" class="text-xs font-mono font-semibold text-ink dark:text-on-primary">—</code>
+      </div>
+      <span class="inline-flex items-center gap-2">
+        <button type="button" id="cc-copy-btn" class="wb-action-pill cursor-pointer">{t('wb.copy_value')}</button>
+        <span id="cc-copy-status" role="status" class="text-xs font-medium text-primary"></span>
+      </span>
+    </div>
+  </div>
+</div>
+
+<style>
+  #cc-number-input:user-invalid,
+  #cc-number-input.user-invalid-fallback {
+    border-color: var(--color-danger, #dc2626);
+  }
+  #cc-number-input:user-invalid + .cc-error-msg,
+  #cc-number-input.user-invalid-fallback + .cc-error-msg {
+    display: block;
+  }
+</style>
+
+<script>
+  import { validateCardNumber, generateTestCardNumber } from '../../utils/cardValidator';
+
+  function initCreditCardValidator() {
+    const root = document.getElementById('cc-val-root');
+    if (!root) return;
+
+    const form = document.getElementById('cc-val-form') as HTMLFormElement | null;
+    const input = document.getElementById('cc-number-input') as HTMLInputElement | null;
+    const verdictTitle = document.getElementById('cc-verdict-title');
+    const verdictSub = document.getElementById('cc-verdict-sub');
+    const networkBadge = document.getElementById('cc-network-badge');
+    const mLuhn = document.getElementById('cc-m-luhn');
+    const mLen = document.getElementById('cc-m-length');
+    const mCvv = document.getElementById('cc-m-cvv');
+    const mBin = document.getElementById('cc-m-bin');
+    const mMii = document.getElementById('cc-m-mii');
+    const mMasked = document.getElementById('cc-m-masked');
+    const fmtCode = document.getElementById('cc-formatted-code');
+    const copyBtn = document.getElementById('cc-copy-btn');
+    const copyStatus = document.getElementById('cc-copy-status');
+
+    function tr(key: string, vars?: Record<string, string | number>): string {
+      const fn = (window as unknown as { finsivaT?: (k: string, v?: Record<string, string | number>) => string }).finsivaT;
+      if (typeof fn === 'function') {
+        const res = fn(key, vars);
+        if (res !== key) return res;
+      }
+      if (!vars) return key;
+      return key.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : `{${k}}`));
+    }
+
+    let hasBlurred = false;
+
+    function syncAria(showError: boolean) {
+      if (!input) return;
+      const errId = input.dataset.error || 'cc-input-error';
+      const isInvalid = showError && !input.validity.valid;
+      input.classList.toggle('user-invalid-fallback', isInvalid);
+      input.setAttribute('aria-invalid', isInvalid ? 'true' : 'false');
+      const ids = (input.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== errId);
+      if (isInvalid) ids.push(errId);
+      input.setAttribute('aria-describedby', ids.join(' '));
+    }
+
+    function render() {
+      const val = input?.value || '';
+      const res = validateCardNumber(val);
+
+      if (res.digitCount === 0) {
+        if (verdictTitle) verdictTitle.textContent = tr('biz_cc.awaiting_input');
+        if (verdictSub) verdictSub.textContent = tr('biz_cc.input_hint');
+        if (networkBadge) networkBadge.textContent = '—';
+      } else if (res.isValid) {
+        if (verdictTitle) verdictTitle.textContent = tr('biz_cc.valid_checksum');
+        if (verdictSub) {
+          verdictSub.textContent = res.isKnownTestCard
+            ? res.testNote
+            : tr('biz_cc.valid_network_note', { net: res.network ? res.network.name : tr('biz_cc.standard_iso') });
+        }
+        if (networkBadge) networkBadge.textContent = res.network ? res.network.name : tr('biz_cc.unknown_network');
+      } else {
+        if (verdictTitle) verdictTitle.textContent = tr('biz_cc.invalid_checksum');
+        if (verdictSub) {
+          verdictSub.textContent = !res.luhnValid && res.digitCount >= 12
+            ? tr('biz_cc.check_digit_hint', { digit: res.expectedCheckDigit })
+            : tr('biz_cc.length_mismatch_hint');
+        }
+        if (networkBadge) networkBadge.textContent = res.network ? res.network.name : tr('biz_cc.unknown_network');
+      }
+
+      if (mLuhn) mLuhn.textContent = res.digitCount >= 12 ? (res.luhnValid ? tr('biz_cc.passed') : tr('biz_cc.failed')) : '—';
+      if (mLen) {
+        const expected = res.network ? res.network.lengths.join('/') : '13-19';
+        mLen.textContent = `${res.digitCount} (${expected})`;
+      }
+      if (mCvv) mCvv.textContent = res.network ? tr('{n} digits', { n: res.network.cvvLength }) : '3 digits';
+      if (mBin) mBin.textContent = res.rawDigits.length >= 6 ? res.rawDigits.slice(0, 6) : res.rawDigits || '—';
+      if (mMii) mMii.textContent = res.rawDigits ? res.miiCategory : '—';
+      if (mMasked) mMasked.textContent = res.masked || '—';
+      if (fmtCode) fmtCode.textContent = res.formatted || '—';
+    }
+
+    input?.addEventListener('input', () => {
+      if (hasBlurred) syncAria(true);
+      render();
+    });
+    input?.addEventListener('blur', () => {
+      hasBlurred = true;
+      syncAria(true);
+    });
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      hasBlurred = true;
+      syncAria(true);
+      render();
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-cc-preset]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (input) {
+          const num = btn.getAttribute('data-cc-preset') || '';
+          input.value = validateCardNumber(num).formatted;
+          syncAria(true);
+          render();
+        }
+      });
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-cc-gen]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (input) {
+          const net = btn.getAttribute('data-cc-gen') || 'visa';
+          const num = generateTestCardNumber(net);
+          input.value = validateCardNumber(num).formatted;
+          syncAria(true);
+          render();
+        }
+      });
+    });
+
+    document.getElementById('cc-clear-btn')?.addEventListener('click', () => {
+      if (input) {
+        input.value = '';
+        hasBlurred = false;
+        syncAria(false);
+        render();
+        input.focus();
+      }
+    });
+
+    let copyTimer: number | undefined;
+    let lastMsg = '';
+    copyBtn?.addEventListener('click', async () => {
+      const txt = fmtCode?.textContent?.trim() || '';
+      if (!txt || txt === '—') return;
+      try {
+        await navigator.clipboard.writeText(txt.replace(/\s+/g, ''));
+        let msg = tr('wb.copied');
+        if (msg === lastMsg) msg += '\u00A0';
+        lastMsg = msg;
+        if (copyStatus) {
+          copyStatus.textContent = '';
+          requestAnimationFrame(() => {
+            if (copyStatus) copyStatus.textContent = msg;
+          });
+        }
+        clearTimeout(copyTimer);
+        copyTimer = window.setTimeout(() => {
+          if (copyStatus) copyStatus.textContent = '';
+        }, 2000);
+      } catch {}
+    });
+
+    const pinBtn = document.getElementById('cc-pin-btn');
+    const pinIcon = document.getElementById('cc-pin-icon');
+    const pinLabel = document.getElementById('cc-pin-label');
+    if (pinBtn) {
+      const href = pinBtn.getAttribute('data-pin-href') || '';
+      const name = pinBtn.getAttribute('data-pin-name') || '';
+      const country = pinBtn.getAttribute('data-pin-country') || '';
+      const unpinnedTxt = pinBtn.getAttribute('data-pin-unpinned') || 'Pin';
+      const pinnedTxt = pinBtn.getAttribute('data-pin-pinned') || 'Pinned';
+      const loadPins = () => {
+        try {
+          return JSON.parse(localStorage.getItem('finsiva_pinned_v1') || '[]');
+        } catch {
+          return [];
+        }
+      };
+      const syncPin = () => {
+        const pinned = loadPins().some((p: { href: string }) => p.href === href);
+        if (pinIcon) pinIcon.textContent = pinned ? '★' : '☆';
+        if (pinLabel) pinLabel.textContent = pinned ? pinnedTxt : unpinnedTxt;
+      };
+      syncPin();
+      pinBtn.addEventListener('click', () => {
+        const pins = loadPins().filter((p: { href: string }) => p.href !== href);
+        if (!loadPins().some((p: { href: string }) => p.href === href)) {
+          pins.unshift({ href, name, country });
+        }
+        try {
+          localStorage.setItem('finsiva_pinned_v1', JSON.stringify(pins.slice(0, 12)));
+        } catch {}
+        syncPin();
+      });
+    }
+
+    render();
+  }
+
+  initCreditCardValidator();
+  document.addEventListener('astro:page-load', initCreditCardValidator);
+</script>

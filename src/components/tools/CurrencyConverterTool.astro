@@ -1,0 +1,372 @@
+---
+import type { BusinessToolDef } from '../../data/businessTools';
+import { FX_CURRENCIES } from '../../utils/fxRates';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
+interface Props {
+  tool: BusinessToolDef;
+  canonicalHref: string;
+}
+
+const { tool, canonicalHref } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const localName = t(`biz.${tool.slug}.name`) !== `biz.${tool.slug}.name` ? t(`biz.${tool.slug}.name`) : tool.name;
+---
+
+<div id="fx-calc-root" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start" data-tool-slug={tool.slug}>
+  <!-- LEFT: Converter Form -->
+  <div class="lg:col-span-5 rounded-xl border border-hairline bg-surface p-4 sm:p-5 shadow-xs dark:border-overlay-lighter space-y-4">
+    <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-hairline dark:border-overlay-light">
+      <span class="text-xs font-semibold text-muted">{t('calculator.input_heading')}</span>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="fx-pin-btn"
+          data-pin-href={canonicalHref}
+          data-pin-name={localName}
+          data-pin-country={t('common.tools')}
+          data-pin-unpinned={t('wb.pin_tool')}
+          data-pin-pinned={t('wb.pinned')}
+          class="inline-flex items-center gap-1 rounded-md border border-hairline bg-canvas-soft px-2 py-0.5 text-[11px] font-medium text-ink hover:border-primary dark:border-overlay-light dark:text-on-primary cursor-pointer"
+        >
+          <span id="fx-pin-icon" aria-hidden="true">☆</span>
+          <span id="fx-pin-label">{t('wb.pin_tool')}</span>
+        </button>
+        <button type="button" id="fx-refresh-btn" class="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+          {t('biz_fx.refresh_rates')}
+        </button>
+      </div>
+    </div>
+
+    <form id="fx-form" class="space-y-3.5" onsubmit="return false;">
+      <div>
+        <label for="fx-amount" class="block text-xs font-medium text-ink dark:text-on-primary mb-1">
+          {t('biz_fx.amount_label')}
+        </label>
+        <input id="fx-amount" type="number" step="any" min="0" value="1000" class="form-input text-base font-semibold py-2" />
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-11 gap-2 items-end">
+        <div class="sm:col-span-5">
+          <label for="fx-from" class="block text-xs font-medium text-ink dark:text-on-primary mb-1">
+            {t('biz_fx.from_label')}
+          </label>
+          <select id="fx-from" class="form-input text-sm py-2">
+            {FX_CURRENCIES.map((c) => (
+              <option value={c.code} selected={c.code === 'USD'}>
+                {c.code} — {c.name}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div class="sm:col-span-1 flex justify-center pb-1">
+          <button
+            type="button"
+            id="fx-swap-btn"
+            aria-label={t('biz_fx.swap_aria')}
+            class="h-9 w-9 inline-flex items-center justify-center rounded-lg border border-hairline bg-canvas-soft text-ink hover:border-primary dark:border-overlay-light dark:bg-canvas dark:text-on-primary cursor-pointer transition"
+          >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="sm:col-span-5">
+          <label for="fx-to" class="block text-xs font-medium text-ink dark:text-on-primary mb-1">
+            {t('biz_fx.to_label')}
+          </label>
+          <select id="fx-to" class="form-input text-sm py-2">
+            {FX_CURRENCIES.map((c) => (
+              <option value={c.code} selected={c.code === 'EUR'}>
+                {c.code} — {c.name}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="fx-markup" class="block text-xs font-medium text-ink dark:text-on-primary mb-1">
+          {t('biz_fx.markup_label')}
+        </label>
+        <span id="fx-markup-hint" class="block text-[11px] text-muted mb-1">
+          {t('biz_fx.markup_hint')}
+        </span>
+        <div class="flex items-stretch rounded-lg border border-hairline bg-canvas dark:border-overlay-light overflow-hidden">
+          <input id="fx-markup" type="number" step="0.1" min="0" max="25" value="0" aria-describedby="fx-markup-hint" class="w-full bg-transparent px-3 py-2 text-sm text-ink dark:text-on-primary focus:outline-none tabular-nums" />
+          <span class="px-2.5 flex items-center text-xs text-muted select-none">%</span>
+        </div>
+      </div>
+    </form>
+
+    <div class="pt-2 border-t border-hairline dark:border-overlay-light flex items-center justify-between text-[11px] text-muted">
+      <span id="fx-rate-status" role="status">{t('biz_fx.status_loading')}</span>
+      <span>{t('wb.nothing_uploaded')}</span>
+    </div>
+  </div>
+
+  <!-- RIGHT: Conversion Output + Global Reference Matrix -->
+  <div class="lg:col-span-7 space-y-4">
+    <div class="rounded-xl border border-hairline bg-surface p-4 sm:p-5 shadow-xs dark:border-overlay-lighter">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span id="fx-hero-sub" class="text-xs font-medium text-muted">—</span>
+          <div id="fx-hero-value" class="mt-0.5 text-3xl sm:text-4xl font-extrabold text-primary tabular-nums">—</div>
+          <p id="fx-unit-rate" class="mt-1 text-xs text-ink dark:text-on-primary tabular-nums">—</p>
+        </div>
+        <div class="flex flex-col items-end gap-1.5">
+          <span class="inline-flex items-center gap-1.5">
+            <button type="button" id="fx-copy-btn" class="wb-action-pill cursor-pointer">{t('wb.copy_value')}</button>
+            <span id="fx-copy-status" role="status" class="text-[11px] font-medium text-primary"></span>
+          </span>
+          <span id="fx-inverse-rate" class="text-[11px] text-muted tabular-nums">—</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 mt-4 pt-4 border-t border-hairline dark:border-overlay-light text-xs">
+        <div>
+          <span class="block text-[11px] text-muted">{t('biz_fx.mid_market_total')}</span>
+          <span id="fx-m-mid" class="font-bold text-ink dark:text-on-primary tabular-nums">—</span>
+        </div>
+        <div>
+          <span class="block text-[11px] text-muted">{t('biz_fx.spread_fee')}</span>
+          <span id="fx-m-fee" class="font-bold text-ink dark:text-on-primary tabular-nums">—</span>
+        </div>
+        <div>
+          <span class="block text-[11px] text-muted">{t('biz_fx.net_payout')}</span>
+          <span id="fx-m-net" class="font-bold text-ink dark:text-on-primary tabular-nums">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Popular Global Cross-Rates Table -->
+    <div class="rounded-xl border border-hairline bg-surface overflow-hidden shadow-xs dark:border-overlay-lighter">
+      <div class="px-4 py-2.5 border-b border-hairline dark:border-overlay-light bg-canvas-soft/60 dark:bg-canvas flex items-center justify-between">
+        <h3 id="fx-matrix-heading" class="text-xs font-semibold uppercase tracking-wider text-ink dark:text-on-primary">
+          {t('biz_fx.cross_rates_heading')}
+        </h3>
+        <span id="fx-matrix-base" class="text-[11px] text-muted">—</span>
+      </div>
+      <div tabindex="0" role="region" aria-labelledby="fx-matrix-heading" class="overflow-x-auto max-h-[290px]">
+        <table class="min-w-full text-xs">
+          <thead class="bg-canvas-soft/50 dark:bg-canvas text-[11px] font-semibold uppercase tracking-wider text-muted border-b border-hairline dark:border-overlay-light sticky top-0">
+            <tr>
+              <th class="px-3.5 py-2 text-left">{t('biz_fx.col_currency')}</th>
+              <th class="px-3.5 py-2 text-right">{t('biz_fx.col_rate')}</th>
+              <th class="px-3.5 py-2 text-right">{t('biz_fx.col_converted')}</th>
+            </tr>
+          </thead>
+          <tbody id="fx-matrix-body" class="divide-y divide-hairline dark:divide-overlay-light tabular-nums"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import {
+    FX_CURRENCIES,
+    FX_STORAGE_KEY,
+    FX_CACHE_TTL_MS,
+    buildDefaultRateMap,
+    convertFx,
+    formatFxValue,
+  } from '../../utils/fxRates';
+
+  function initCurrencyConverter() {
+    const root = document.getElementById('fx-calc-root');
+    if (!root) return;
+
+    const amtInput = document.getElementById('fx-amount') as HTMLInputElement | null;
+    const fromSelect = document.getElementById('fx-from') as HTMLSelectElement | null;
+    const toSelect = document.getElementById('fx-to') as HTMLSelectElement | null;
+    const markupInput = document.getElementById('fx-markup') as HTMLInputElement | null;
+    const swapBtn = document.getElementById('fx-swap-btn');
+    const refreshBtn = document.getElementById('fx-refresh-btn');
+    const rateStatus = document.getElementById('fx-rate-status');
+
+    const heroSub = document.getElementById('fx-hero-sub');
+    const heroVal = document.getElementById('fx-hero-value');
+    const unitRateEl = document.getElementById('fx-unit-rate');
+    const invRateEl = document.getElementById('fx-inverse-rate');
+    const mMid = document.getElementById('fx-m-mid');
+    const mFee = document.getElementById('fx-m-fee');
+    const mNet = document.getElementById('fx-m-net');
+    const matrixBase = document.getElementById('fx-matrix-base');
+    const matrixBody = document.getElementById('fx-matrix-body');
+    const copyBtn = document.getElementById('fx-copy-btn');
+    const copyStatus = document.getElementById('fx-copy-status');
+
+    function tr(key: string, vars?: Record<string, string | number>): string {
+      const fn = (window as unknown as { finsivaT?: (k: string, v?: Record<string, string | number>) => string }).finsivaT;
+      if (typeof fn === 'function') {
+        const res = fn(key, vars);
+        if (res !== key) return res;
+      }
+      if (!vars) return key;
+      return key.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : `{${k}}`));
+    }
+
+    let ratesMap: Record<string, number> = buildDefaultRateMap();
+
+    function render() {
+      const amount = parseFloat(amtInput?.value || '0') || 0;
+      const fromCode = fromSelect?.value || 'USD';
+      const toCode = toSelect?.value || 'EUR';
+      const markupPct = parseFloat(markupInput?.value || '0') || 0;
+
+      const res = convertFx(amount, fromCode, toCode, markupPct, ratesMap);
+      const fromMeta = FX_CURRENCIES.find((c) => c.code === fromCode);
+      const toMeta = FX_CURRENCIES.find((c) => c.code === toCode);
+
+      if (heroSub) heroSub.textContent = `${formatFxValue(res.amount, fromCode)} ${fromMeta ? fromMeta.name : fromCode} =`;
+      if (heroVal) heroVal.textContent = `${toMeta?.symbol || ''}${formatFxValue(res.netReceived, toCode)} ${toCode}`;
+      if (unitRateEl) unitRateEl.textContent = `1 ${fromCode} = ${res.midMarketUnitRate.toFixed(6).replace(/0+$/, '').replace(/\.$/, '')} ${toCode}`;
+      if (invRateEl) invRateEl.textContent = `1 ${toCode} = ${res.inverseUnitRate.toFixed(6).replace(/0+$/, '').replace(/\.$/, '')} ${fromCode}`;
+      if (mMid) mMid.textContent = `${formatFxValue(res.midMarketTotal, toCode)} ${toCode}`;
+      if (mFee) mFee.textContent = `${formatFxValue(res.feeAmount, toCode)} ${toCode}`;
+      if (mNet) mNet.textContent = `${formatFxValue(res.netReceived, toCode)} ${toCode}`;
+      if (matrixBase) matrixBase.textContent = `${formatFxValue(res.amount, fromCode)} ${fromCode}`;
+
+      if (matrixBody) {
+        const featured = ['USD', 'EUR', 'GBP', 'INR', 'JPY', 'CAD', 'AUD', 'SGD', 'HKD', 'CHF', 'CNY', 'AED'];
+        matrixBody.innerHTML = '';
+        for (const code of featured) {
+          if (code === fromCode) continue;
+          const meta = FX_CURRENCIES.find((c) => c.code === code);
+          if (!meta) continue;
+          const conv = convertFx(res.amount, fromCode, code, markupPct, ratesMap);
+          const row = document.createElement('tr');
+          const c1 = document.createElement('td');
+          c1.className = 'px-3.5 py-2 font-medium text-ink dark:text-on-primary';
+          c1.textContent = `${meta.code} — ${meta.name}`;
+          const c2 = document.createElement('td');
+          c2.className = 'px-3.5 py-2 text-right text-muted';
+          c2.textContent = conv.midMarketUnitRate.toFixed(4);
+          const c3 = document.createElement('td');
+          c3.className = 'px-3.5 py-2 text-right font-semibold text-ink dark:text-on-primary';
+          c3.textContent = `${meta.symbol}${formatFxValue(conv.netReceived, code)}`;
+          row.append(c1, c2, c3);
+          matrixBody.appendChild(row);
+        }
+      }
+    }
+
+    async function loadLiveRates(force = false) {
+      if (!force) {
+        try {
+          const cachedRaw = localStorage.getItem(FX_STORAGE_KEY);
+          if (cachedRaw) {
+            const cached = JSON.parse(cachedRaw);
+            if (cached?.rates && Date.now() - (cached.ts || 0) < FX_CACHE_TTL_MS) {
+              ratesMap = { ...buildDefaultRateMap(), ...cached.rates };
+              if (rateStatus) rateStatus.textContent = tr('biz_fx.status_live', { updated: cached.updated || 'Recent' });
+              render();
+              return;
+            }
+          }
+        } catch {}
+      }
+
+      if (rateStatus) rateStatus.textContent = tr('biz_fx.status_loading');
+      try {
+        const resp = await fetch('https://open.er-api.com/v6/latest/USD');
+        if (!resp.ok) throw new Error('HTTP ' + resp.status);
+        const json = await resp.json();
+        if (json?.result === 'success' && json?.rates) {
+          ratesMap = { ...buildDefaultRateMap(), ...json.rates };
+          const updatedDate = String(json.time_last_update_utc || '').slice(0, 16) || 'Live';
+          try {
+            localStorage.setItem(FX_STORAGE_KEY, JSON.stringify({ ts: Date.now(), updated: updatedDate, rates: ratesMap }));
+          } catch {}
+          if (rateStatus) rateStatus.textContent = tr('biz_fx.status_live', { updated: updatedDate });
+        } else {
+          if (rateStatus) rateStatus.textContent = tr('biz_fx.status_fallback');
+        }
+      } catch {
+        if (rateStatus) rateStatus.textContent = tr('biz_fx.status_fallback');
+      }
+      render();
+    }
+
+    [amtInput, fromSelect, toSelect, markupInput].forEach((el) => el?.addEventListener('input', render));
+    [fromSelect, toSelect].forEach((el) => el?.addEventListener('change', render));
+
+    swapBtn?.addEventListener('click', () => {
+      if (fromSelect && toSelect) {
+        const tmp = fromSelect.value;
+        fromSelect.value = toSelect.value;
+        toSelect.value = tmp;
+        render();
+      }
+    });
+
+    refreshBtn?.addEventListener('click', () => loadLiveRates(true));
+
+    let copyTimer: number | undefined;
+    let lastMsg = '';
+    copyBtn?.addEventListener('click', async () => {
+      const txt = heroVal?.textContent?.trim() || '';
+      if (!txt || txt === '—') return;
+      try {
+        await navigator.clipboard.writeText(txt);
+        let msg = tr('wb.copied');
+        if (msg === lastMsg) msg += '\u00A0';
+        lastMsg = msg;
+        if (copyStatus) {
+          copyStatus.textContent = '';
+          requestAnimationFrame(() => {
+            if (copyStatus) copyStatus.textContent = msg;
+          });
+        }
+        clearTimeout(copyTimer);
+        copyTimer = window.setTimeout(() => {
+          if (copyStatus) copyStatus.textContent = '';
+        }, 2000);
+      } catch {}
+    });
+
+    const pinBtn = document.getElementById('fx-pin-btn');
+    const pinIcon = document.getElementById('fx-pin-icon');
+    const pinLabel = document.getElementById('fx-pin-label');
+    if (pinBtn) {
+      const href = pinBtn.getAttribute('data-pin-href') || '';
+      const name = pinBtn.getAttribute('data-pin-name') || '';
+      const country = pinBtn.getAttribute('data-pin-country') || '';
+      const unpinnedTxt = pinBtn.getAttribute('data-pin-unpinned') || 'Pin';
+      const pinnedTxt = pinBtn.getAttribute('data-pin-pinned') || 'Pinned';
+      const loadPins = () => {
+        try {
+          return JSON.parse(localStorage.getItem('finsiva_pinned_v1') || '[]');
+        } catch {
+          return [];
+        }
+      };
+      const syncPin = () => {
+        const pinned = loadPins().some((p: { href: string }) => p.href === href);
+        if (pinIcon) pinIcon.textContent = pinned ? '★' : '☆';
+        if (pinLabel) pinLabel.textContent = pinned ? pinnedTxt : unpinnedTxt;
+      };
+      syncPin();
+      pinBtn.addEventListener('click', () => {
+        const pins = loadPins().filter((p: { href: string }) => p.href !== href);
+        if (!loadPins().some((p: { href: string }) => p.href === href)) {
+          pins.unshift({ href, name, country });
+        }
+        try {
+          localStorage.setItem('finsiva_pinned_v1', JSON.stringify(pins.slice(0, 12)));
+        } catch {}
+        syncPin();
+      });
+    }
+
+    render();
+    loadLiveRates(false);
+  }
+
+  initCurrencyConverter();
+  document.addEventListener('astro:page-load', initCurrencyConverter);
+</script>

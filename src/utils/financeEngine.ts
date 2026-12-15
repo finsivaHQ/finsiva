@@ -935,6 +935,913 @@ export function evaluateFinanceTool(
       };
     }
 
+    case 'payment-due-date-calculator': {
+      const isoStart = String(rawInputs.invoiceDate || '2026-12-01');
+      const terms = String(rawInputs.terms || 'net30');
+      const customDays = Math.min(365, Math.max(0, Math.round(pos(rawInputs.customDays, 30))));
+      const discountDays = Math.min(90, Math.max(0, Math.round(pos(rawInputs.earlyDiscountDays, 10))));
+      const weekendRule = String(rawInputs.weekendRule || 'next_monday');
+
+      const parseIsoUtc = (iso: string): Date => {
+        const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (m) return new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+        return new Date(Date.UTC(2026, 11, 1));
+      };
+      const addDaysUtc = (d: Date, days: number): Date =>
+        new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + days));
+      const endOfMonthUtc = (d: Date): Date =>
+        new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0));
+      const adjustWeekend = (d: Date): { date: Date; shifted: number } => {
+        const dow = d.getUTCDay();
+        if (weekendRule === 'next_monday') {
+          if (dow === 6) return { date: addDaysUtc(d, 2), shifted: 2 };
+          if (dow === 0) return { date: addDaysUtc(d, 1), shifted: 1 };
+        } else if (weekendRule === 'prev_friday') {
+          if (dow === 6) return { date: addDaysUtc(d, -1), shifted: -1 };
+          if (dow === 0) return { date: addDaysUtc(d, -2), shifted: -2 };
+        }
+        return { date: d, shifted: 0 };
+      };
+      const computeDueForTerm = (inv: Date, termCode: string): Date => {
+        if (termCode === 'eom') return endOfMonthUtc(inv);
+        if (termCode === 'eom30') return addDaysUtc(endOfMonthUtc(inv), 30);
+        const daysMap: Record<string, number> = {
+          net7: 7,
+          net10: 10,
+          net15: 15,
+          net30: 30,
+          net45: 45,
+          net60: 60,
+          net90: 90,
+          custom: customDays,
+        };
+        return addDaysUtc(inv, daysMap[termCode] ?? 30);
+      };
+      const fmtIso = (d: Date): string => d.toISOString().slice(0, 10);
+      const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+      const invDate = parseIsoUtc(isoStart);
+      const rawDue = computeDueForTerm(invDate, terms);
+      const { date: finalDue, shifted } = adjustWeekend(rawDue);
+      const effDays = Math.round((finalDue.getTime() - invDate.getTime()) / 86400000);
+      const discRaw = addDaysUtc(invDate, discountDays);
+      const discAdj = adjustWeekend(discRaw).date;
+      const shiftHint =
+        shifted === 0
+          ? tr('Falls on {day}', { day: tr(dayNames[finalDue.getUTCDay()]) })
+          : tr('Rolled {days}d off weekend ({day})', {
+              days: Math.abs(shifted),
+              day: tr(dayNames[finalDue.getUTCDay()]),
+            });
+
+      const presets: [string, string][] = [
+        ['net7', tr('Net 7')],
+        ['net15', tr('Net 15')],
+        ['net30', tr('Net 30')],
+        ['net45', tr('Net 45')],
+        ['net60', tr('Net 60')],
+        ['net90', tr('Net 90')],
+        ['eom', tr('End of Month (EOM)')],
+      ];
+
+      return {
+        metrics: [
+          { id: 'dueDate', label: 'Payment Due Date', value: fmtIso(finalDue), highlight: true, hint: shiftHint },
+          { id: 'netDays', label: 'Effective Payment Window', value: tr('{n} days', { n: effDays }), highlight: true },
+          {
+            id: 'discountDeadline',
+            label: 'Early Discount Deadline',
+            value: discountDays > 0 ? fmtIso(discAdj) : tr('None'),
+            hint: discountDays > 0 ? tr('{n} days from invoice', { n: discountDays }) : '',
+          },
+          { id: 'weekday', label: 'Due Day of Week', value: tr(dayNames[finalDue.getUTCDay()]) },
+        ],
+        scheduleHeaders: ['Term Preset', 'Calendar Date', 'Adjusted Due Date', 'Total Days'],
+        scheduleRows: presets.map(([code, lbl]) => {
+          const cal = computeDueForTerm(invDate, code);
+          const adj = adjustWeekend(cal).date;
+          const totalD = Math.round((adj.getTime() - invDate.getTime()) / 86400000);
+          return [lbl, fmtIso(cal), fmtIso(adj), tr('{n} days', { n: totalD })];
+        }),
+      };
+    }
+
+    case 'split-bill-calculator': {
+      const subtotal = pos(rawInputs.subtotal, 180);
+      const taxPct = pos(rawInputs.taxPct, 8.5);
+      const tipPct = pos(rawInputs.tipPct, 18);
+      const people = Math.min(50, Math.max(1, Math.round(pos(rawInputs.people, 4))));
+      const tipBasis = String(rawInputs.tipOnTax || 'pre_tax');
+      const splitMode = String(rawInputs.splitMode || 'equal');
+      const primaryPct = Math.min(100, Math.max(0, pos(rawInputs.primarySharePct, 40)));
+
+      const taxAmt = subtotal * (taxPct / 100);
+      const tipBase = tipBasis === 'post_tax' ? subtotal + taxAmt : subtotal;
+      const tipAmt = tipBase * (tipPct / 100);
+      const grandTotal = subtotal + taxAmt + tipAmt;
+
+      const equalShare = grandTotal / people;
+      const primaryShare = splitMode === 'weighted' && people > 1 ? grandTotal * (primaryPct / 100) : equalShare;
+      const otherShare = splitMode === 'weighted' && people > 1 ? (grandTotal - primaryShare) / (people - 1) : equalShare;
+
+      const rows: (string | number)[][] = [];
+      for (let i = 1; i <= people; i++) {
+        const weight = i === 1 ? primaryShare / (grandTotal || 1) : otherShare / (grandTotal || 1);
+        const shareTotal = i === 1 ? primaryShare : otherShare;
+        rows.push([
+          tr('Guest {n}', { n: i }),
+          fmtPct(weight * 100, 1),
+          fmtMoney(subtotal * weight, cur),
+          fmtMoney((taxAmt + tipAmt) * weight, cur),
+          fmtMoney(shareTotal, cur),
+        ]);
+      }
+
+      const subShare = grandTotal > 0 ? (subtotal / grandTotal) * 100 : 100;
+      return {
+        metrics: [
+          {
+            id: 'perPerson',
+            label: splitMode === 'weighted' && people > 1 ? 'Primary Payer Share' : 'Total Per Person',
+            value: fmtMoney(primaryShare, cur),
+            highlight: true,
+            hint:
+              splitMode === 'weighted' && people > 1
+                ? tr('Remaining {n} pay {amt} each', { n: people - 1, amt: fmtMoney(otherShare, cur) })
+                : undefined,
+          },
+          { id: 'grandTotal', label: 'Grand Total Bill', value: fmtMoney(grandTotal, cur), highlight: true },
+          { id: 'tipAmount', label: 'Total Tip Amount', value: fmtMoney(tipAmt, cur), hint: tr('{pct} effective', { pct: fmtPct(tipPct, 1) }) },
+          { id: 'taxAmount', label: 'Sales Tax Included', value: fmtMoney(taxAmt, cur) },
+        ],
+        ratio: {
+          title: 'Bill Composition',
+          primaryLabel: 'Base Bill',
+          primaryValue: fmtMoney(subtotal, cur),
+          primaryPct: subShare,
+          secondaryLabel: 'Tax & Tip',
+          secondaryValue: fmtMoney(taxAmt + tipAmt, cur),
+          secondaryPct: 100 - subShare,
+        },
+        scheduleHeaders: ['Guest', 'Share %', 'Subtotal Share', 'Tax + Tip Share', 'Amount Due'],
+        scheduleRows: rows,
+      };
+    }
+
+    case 'paypal-fee-calculator': {
+      const mode = String(rawInputs.mode || 'forward');
+      const amount = pos(rawInputs.amount, 250);
+      const feeTier = String(rawInputs.feeTier || 'checkout');
+      const intlPct = pos(rawInputs.internationalPct, 0);
+
+      const tierRates: Record<string, { pct: number; fixed: number; label: string }> = {
+        checkout: { pct: 3.49, fixed: 0.49, label: 'PayPal Checkout / Venmo (3.49% + $0.49)' },
+        card_std: { pct: 2.99, fixed: 0.49, label: 'Standard Card Checkout (2.99% + $0.49)' },
+        card_api: { pct: 2.89, fixed: 0.29, label: 'Advanced Card API (2.89% + $0.29)' },
+        pay_later: { pct: 4.99, fixed: 0.49, label: 'PayPal Pay Later (4.99% + $0.49)' },
+        qr_over10: { pct: 1.9, fixed: 0.1, label: 'QR Code > $10 (1.90% + $0.10)' },
+        qr_under10: { pct: 2.4, fixed: 0.05, label: 'QR Code <= $10 (2.40% + $0.05)' },
+        charity: { pct: 1.99, fixed: 0.49, label: 'Registered Charity (1.99% + $0.49)' },
+      };
+      const tier = tierRates[feeTier] || tierRates.checkout;
+      const totalPctRate = (tier.pct + intlPct) / 100;
+
+      let grossCharge = 0;
+      let totalFee = 0;
+      let netPayout = 0;
+
+      if (mode === 'reverse') {
+        netPayout = amount;
+        grossCharge = amount > 0 && totalPctRate < 0.99 ? (netPayout + tier.fixed) / (1 - totalPctRate) : 0;
+        totalFee = Math.max(0, grossCharge - netPayout);
+      } else {
+        grossCharge = amount;
+        totalFee = amount > 0 ? Math.min(amount, grossCharge * totalPctRate + tier.fixed) : 0;
+        netPayout = Math.max(0, grossCharge - totalFee);
+      }
+
+      const effFeePct = grossCharge > 0 ? (totalFee / grossCharge) * 100 : 0;
+      const netSharePct = grossCharge > 0 ? (netPayout / grossCharge) * 100 : 100;
+
+      const sampleTiers = [50, 100, 250, 500, 1000, 5000];
+      const rows = sampleTiers.map((g) => {
+        const f = g * totalPctRate + tier.fixed;
+        const nOut = Math.max(0, g - f);
+        const revCharge = (g + tier.fixed) / (1 - totalPctRate);
+        return [fmtMoney(g, cur), fmtMoney(f, cur), fmtMoney(nOut, cur), fmtMoney(revCharge, cur)];
+      });
+
+      return {
+        metrics: [
+          {
+            id: 'primaryResult',
+            label: mode === 'reverse' ? 'Amount to Invoice / Charge' : 'Net Payout Received',
+            value: fmtMoney(mode === 'reverse' ? grossCharge : netPayout, cur),
+            highlight: true,
+          },
+          { id: 'paypalFee', label: 'Total PayPal Fee', value: fmtMoney(totalFee, cur), highlight: true },
+          { id: 'effectiveRate', label: 'Effective Fee Percentage', value: fmtPct(effFeePct, 2) },
+          {
+            id: 'counterpartAmount',
+            label: mode === 'reverse' ? 'Target Net Kept' : 'Ask If Passing Fee to Buyer',
+            value: fmtMoney(mode === 'reverse' ? netPayout : (amount + tier.fixed) / (1 - totalPctRate), cur),
+          },
+        ],
+        ratio: {
+          title: 'Gross Payment Split',
+          primaryLabel: 'Net Payout',
+          primaryValue: fmtMoney(netPayout, cur),
+          primaryPct: netSharePct,
+          secondaryLabel: 'PayPal Fees',
+          secondaryValue: fmtMoney(totalFee, cur),
+          secondaryPct: 100 - netSharePct,
+        },
+        scheduleHeaders: ['Reference Amount', 'Fee Deducted', 'Net Received', 'Charge to Net Amount'],
+        scheduleRows: rows,
+      };
+    }
+
+    case '401k-calculator': {
+      const currentAge = Math.min(75, Math.max(18, Math.round(pos(rawInputs.currentAge, 32))));
+      const retireAge = Math.min(80, Math.max(currentAge + 1, Math.round(pos(rawInputs.retireAge, 65))));
+      const startBalance = pos(rawInputs.currentBalance, 45000);
+      const salary = pos(rawInputs.annualSalary, 95000);
+      const contribPct = Math.min(100, pos(rawInputs.contribPct, 10));
+      const matchRatePct = pos(rawInputs.employerMatchPct, 100);
+      const matchCapPct = pos(rawInputs.employerMatchCapPct, 4);
+      const annualReturn = pos(rawInputs.annualReturn, 7.5);
+      const taxYear = String(rawInputs.taxYear || '2026');
+      const marginalTax = Math.min(50, pos(rawInputs.marginalTax, 22));
+
+      const baseLimit = taxYear === '2025' ? 23500 : 24500;
+      const catchUp50 = taxYear === '2025' ? 7500 : 8000;
+      const catchUp60to63 = 11250; // SECURE 2.0 super catch-up limit
+      const getIrsLimit = (age: number) => {
+        if (age >= 60 && age <= 63) return baseLimit + catchUp60to63;
+        if (age >= 50) return baseLimit + catchUp50;
+        return baseLimit;
+      };
+
+      const totalYears = retireAge - currentAge;
+      const rMonthly = annualReturn / 100 / 12;
+      let balance = startBalance;
+      let totalEmployee = 0;
+      let totalEmployer = 0;
+      const rows: (string | number)[][] = [];
+      const bars: { label: string; base: number; gain: number }[] = [];
+
+      const yr1Cap = getIrsLimit(currentAge);
+      const yr1EmpContrib = Math.min(salary * (contribPct / 100), yr1Cap);
+      const annualTaxSaved = yr1EmpContrib * (marginalTax / 100);
+
+      for (let yr = 1; yr <= totalYears; yr++) {
+        const ageAtYear = currentAge + yr - 1;
+        const annualCap = getIrsLimit(ageAtYear);
+        const empAnnual = Math.min(salary * (contribPct / 100), annualCap);
+        const matchAnnual = salary * (Math.min(contribPct, matchCapPct) / 100) * (matchRatePct / 100);
+        const monthlyEmp = empAnnual / 12;
+        const monthlyMatch = matchAnnual / 12;
+
+        let yrInterest = 0;
+        for (let m = 0; m < 12; m++) {
+          const interest = balance * rMonthly;
+          yrInterest += interest;
+          balance = balance + interest + monthlyEmp + monthlyMatch;
+        }
+        totalEmployee += empAnnual;
+        totalEmployer += matchAnnual;
+
+        const totalPrincipal = startBalance + totalEmployee + totalEmployer;
+        const totalGrowth = Math.max(0, balance - totalPrincipal);
+        rows.push([
+          tr('Age {n}', { n: ageAtYear + 1 }),
+          fmtMoney(empAnnual, cur, 0),
+          fmtMoney(matchAnnual, cur, 0),
+          fmtMoney(yrInterest, cur, 0),
+          fmtMoney(balance, cur, 0),
+        ]);
+        bars.push({ label: `${ageAtYear + 1}`, base: totalPrincipal, gain: totalGrowth });
+      }
+
+      const totalPrincipalAll = startBalance + totalEmployee + totalEmployer;
+      const totalGrowthAll = Math.max(0, balance - totalPrincipalAll);
+      const principalPct = balance > 0 ? (totalPrincipalAll / balance) * 100 : 100;
+
+      return {
+        metrics: [
+          { id: 'projectedBalance', label: 'Projected 401(k) Balance', value: fmtMoney(balance, cur, 0), highlight: true },
+          { id: 'totalMatch', label: 'Total Employer Match', value: fmtMoney(totalEmployer, cur, 0), highlight: true },
+          { id: 'employeeContrib', label: 'Your Total Contributions', value: fmtMoney(totalEmployee, cur, 0) },
+          {
+            id: 'taxSavingsYr1',
+            label: 'Year 1 Pre-Tax Savings',
+            value: fmtMoney(annualTaxSaved, cur, 0),
+            hint: tr('Annual IRS cap: {cap}', { cap: fmtMoney(yr1Cap, cur, 0) }),
+          },
+        ],
+        ratio: {
+          title: 'Retirement Nest Egg Composition',
+          primaryLabel: 'Principal + Employer Match',
+          primaryValue: fmtMoney(totalPrincipalAll, cur, 0),
+          primaryPct: principalPct,
+          secondaryLabel: 'Compound Growth',
+          secondaryValue: fmtMoney(totalGrowthAll, cur, 0),
+          secondaryPct: 100 - principalPct,
+        },
+        chartSeries: {
+          title: '401(k) Balance Growth by Age',
+          baseLabel: 'Contributions + Match',
+          gainLabel: 'Investment Growth',
+          bars,
+        },
+        scheduleHeaders: ['Age', 'Your Contribution', 'Employer Match', 'Annual Growth', 'Ending Balance'],
+        scheduleRows: rows,
+      };
+    }
+
+    case 'sales-tax-calculator': {
+      const mode = String(rawInputs.mode || 'exclusive');
+      const amount = pos(rawInputs.amount, 250);
+      const stateRate = pos(rawInputs.taxRate, 8.25);
+      const localRate = pos(rawInputs.localSurcharge, 0);
+      const combinedRatePct = stateRate + localRate;
+      const tRate = combinedRatePct / 100;
+
+      const netPrice = mode === 'inclusive' ? amount / (1 + tRate) : amount;
+      const taxAmt = mode === 'inclusive' ? amount - netPrice : netPrice * tRate;
+      const totalPrice = netPrice + taxAmt;
+      const netShare = totalPrice > 0 ? (netPrice / totalPrice) * 100 : 100;
+
+      const qtys = [1, 2, 5, 10, 25, 100];
+      return {
+        metrics: [
+          {
+            id: 'primaryOut',
+            label: mode === 'inclusive' ? 'Pre-Tax Base Price' : 'Total Tax-Included Price',
+            value: fmtMoney(mode === 'inclusive' ? netPrice : totalPrice, cur),
+            highlight: true,
+          },
+          { id: 'salesTax', label: 'Sales Tax Amount', value: fmtMoney(taxAmt, cur), highlight: true },
+          { id: 'combinedRate', label: 'Combined Tax Rate', value: fmtPct(combinedRatePct, 3) },
+          {
+            id: 'counterpartOut',
+            label: mode === 'inclusive' ? 'Total Receipt Amount' : 'Pre-Tax Net Price',
+            value: fmtMoney(mode === 'inclusive' ? totalPrice : netPrice, cur),
+          },
+        ],
+        ratio: {
+          title: 'Receipt Breakdown',
+          primaryLabel: 'Pre-Tax Subtotal',
+          primaryValue: fmtMoney(netPrice, cur),
+          primaryPct: netShare,
+          secondaryLabel: 'Sales Tax',
+          secondaryValue: fmtMoney(taxAmt, cur),
+          secondaryPct: 100 - netShare,
+        },
+        scheduleHeaders: ['Quantity', 'Pre-Tax Subtotal', 'Sales Tax', 'Grand Total'],
+        scheduleRows: qtys.map((q) => [
+          tr('{n} units', { n: q }),
+          fmtMoney(netPrice * q, cur),
+          fmtMoney(taxAmt * q, cur),
+          fmtMoney(totalPrice * q, cur),
+        ]),
+      };
+    }
+
+    case 'amortization-calculator': {
+      const principal = pos(rawInputs.principal, 300000);
+      const annualRate = pos(rawInputs.rate, 6.5);
+      const years = Math.min(40, Math.max(1, Math.round(pos(rawInputs.years, 30))));
+      const extraMonthly = pos(rawInputs.extraMonthly, 200);
+      const extraAnnual = pos(rawInputs.extraAnnual, 0);
+      const viewMode = String(rawInputs.scheduleView || 'yearly');
+
+      const maxMonths = years * 12;
+      const r = annualRate / 100 / 12;
+      const baseMonthly =
+        r > 0 ? (principal * r * Math.pow(1 + r, maxMonths)) / (Math.pow(1 + r, maxMonths) - 1) : principal / maxMonths;
+      const baseTotalInterest = Math.max(0, baseMonthly * maxMonths - principal);
+
+      let bal = principal;
+      let totalPaid = 0;
+      let totalInt = 0;
+      let actualMonths = 0;
+      const monthlyRows: (string | number)[][] = [];
+      const yearlyRows: (string | number)[][] = [];
+      const bars: { label: string; base: number; gain: number }[] = [];
+
+      let yrPaid = 0;
+      let yrPrin = 0;
+      let yrInt = 0;
+
+      for (let m = 1; m <= maxMonths && bal > 0.005; m++) {
+        actualMonths = m;
+        const interest = bal * r;
+        const scheduledTotal = baseMonthly + extraMonthly + (m % 12 === 0 ? extraAnnual : 0);
+        const payment = Math.min(bal + interest, scheduledTotal);
+        const prinPaid = Math.max(0, payment - interest);
+        bal = Math.max(0, bal - prinPaid);
+
+        totalPaid += payment;
+        totalInt += interest;
+        yrPaid += payment;
+        yrPrin += prinPaid;
+        yrInt += interest;
+
+        if (viewMode === 'monthly') {
+          monthlyRows.push([
+            tr('Month {n}', { n: m }),
+            fmtMoney(payment, cur),
+            fmtMoney(prinPaid, cur),
+            fmtMoney(interest, cur),
+            fmtMoney(bal, cur),
+          ]);
+        }
+
+        if (m % 12 === 0 || bal <= 0.005) {
+          const yrIdx = Math.ceil(m / 12);
+          yearlyRows.push([
+            tr('Year {n}', { n: yrIdx }),
+            fmtMoney(yrPaid, cur, 0),
+            fmtMoney(yrPrin, cur, 0),
+            fmtMoney(yrInt, cur, 0),
+            fmtMoney(bal, cur, 0),
+          ]);
+          bars.push({ label: `${yrIdx}`, base: principal - bal, gain: totalInt });
+          yrPaid = 0;
+          yrPrin = 0;
+          yrInt = 0;
+        }
+      }
+
+      const monthsSaved = Math.max(0, maxMonths - actualMonths);
+      const interestSaved = Math.max(0, baseTotalInterest - totalInt);
+      const prinPct = totalPaid > 0 ? (principal / totalPaid) * 100 : 100;
+      const payoffYrs = (actualMonths / 12).toFixed(1);
+
+      return {
+        metrics: [
+          {
+            id: 'monthlyPayment',
+            label: 'Base Monthly P&I',
+            value: fmtMoney(baseMonthly, cur),
+            highlight: true,
+            hint: extraMonthly > 0 ? tr('Total monthly: {amt}', { amt: fmtMoney(baseMonthly + extraMonthly, cur) }) : undefined,
+          },
+          { id: 'interestSaved', label: 'Interest Saved by Extras', value: fmtMoney(interestSaved, cur, 0), highlight: true },
+          { id: 'totalInterest', label: 'Total Interest Paid', value: fmtMoney(totalInt, cur, 0) },
+          {
+            id: 'payoffTime',
+            label: 'Actual Payoff Time',
+            value: tr('{yrs} yrs ({mos} mos)', { yrs: payoffYrs, mos: actualMonths }),
+            hint: monthsSaved > 0 ? tr('{n} months faster', { n: monthsSaved }) : tr('On schedule'),
+          },
+        ],
+        ratio: {
+          title: 'Loan Payoff Ratio',
+          primaryLabel: 'Principal',
+          primaryValue: fmtMoney(principal, cur, 0),
+          primaryPct: prinPct,
+          secondaryLabel: 'Total Interest',
+          secondaryValue: fmtMoney(totalInt, cur, 0),
+          secondaryPct: 100 - prinPct,
+        },
+        chartSeries: {
+          title: 'Principal Paid vs Cumulative Interest',
+          baseLabel: 'Principal Repaid',
+          gainLabel: 'Cumulative Interest',
+          bars,
+        },
+        scheduleHeaders: [viewMode === 'monthly' ? 'Month' : 'Year', 'Total Payment', 'Principal', 'Interest', 'Remaining Balance'],
+        scheduleRows: viewMode === 'monthly' ? monthlyRows : yearlyRows,
+      };
+    }
+
+    case 'retirement-calculator': {
+      const currentAge = Math.min(80, Math.max(18, Math.round(pos(rawInputs.currentAge, 35))));
+      const retireAge = Math.min(85, Math.max(currentAge + 1, Math.round(pos(rawInputs.retireAge, 65))));
+      const currentSavings = pos(rawInputs.currentSavings, 50000);
+      const monthlyContrib = pos(rawInputs.monthlyContrib, 1200);
+      const annualReturn = pos(rawInputs.annualReturn, 7.5);
+      const inflationRate = pos(rawInputs.inflationRate, 2.5);
+      const swr = Math.max(1, Math.min(12, pos(rawInputs.withdrawalRate, 4)));
+
+      const years = retireAge - currentAge;
+      const rMonthly = annualReturn / 100 / 12;
+      const inflFactor = 1 + inflationRate / 100;
+
+      let nominalBal = currentSavings;
+      let totalContrib = currentSavings;
+      const rows: (string | number)[][] = [];
+      const bars: { label: string; base: number; gain: number }[] = [];
+
+      for (let yr = 1; yr <= years; yr++) {
+        for (let m = 0; m < 12; m++) {
+          nominalBal = nominalBal * (1 + rMonthly) + monthlyContrib;
+        }
+        totalContrib += monthlyContrib * 12;
+        const realBal = nominalBal / Math.pow(inflFactor, yr);
+        const growthOnly = Math.max(0, nominalBal - totalContrib);
+        rows.push([
+          tr('Age {n}', { n: currentAge + yr }),
+          fmtMoney(totalContrib, cur, 0),
+          fmtMoney(growthOnly, cur, 0),
+          fmtMoney(nominalBal, cur, 0),
+          fmtMoney(realBal, cur, 0),
+        ]);
+        bars.push({ label: `${currentAge + yr}`, base: totalContrib, gain: growthOnly });
+      }
+
+      const finalRealBal = nominalBal / Math.pow(inflFactor, years);
+      const monthlyIncomeToday = (finalRealBal * (swr / 100)) / 12;
+      const monthlyIncomeNominal = (nominalBal * (swr / 100)) / 12;
+      const contribShare = nominalBal > 0 ? (totalContrib / nominalBal) * 100 : 100;
+
+      return {
+        metrics: [
+          {
+            id: 'realNestEgg',
+            label: 'Nest Egg (Today’s Purchasing Power)',
+            value: fmtMoney(finalRealBal, cur, 0),
+            highlight: true,
+            hint: tr('Nominal future balance: {amt}', { amt: fmtMoney(nominalBal, cur, 0) }),
+          },
+          {
+            id: 'monthlyIncomeToday',
+            label: 'Safe Monthly Income (Today’s Dollars)',
+            value: fmtMoney(monthlyIncomeToday, cur, 0),
+            highlight: true,
+            hint: tr('{pct} withdrawal rate', { pct: fmtPct(swr, 1) }),
+          },
+          { id: 'monthlyIncomeNominal', label: 'Future Nominal Monthly Income', value: fmtMoney(monthlyIncomeNominal, cur, 0) },
+          { id: 'totalContributions', label: 'Total Cash Contributed', value: fmtMoney(totalContrib, cur, 0) },
+        ],
+        ratio: {
+          title: 'Future Balance Composition',
+          primaryLabel: 'Total Contributions',
+          primaryValue: fmtMoney(totalContrib, cur, 0),
+          primaryPct: contribShare,
+          secondaryLabel: 'Compound Growth',
+          secondaryValue: fmtMoney(Math.max(0, nominalBal - totalContrib), cur, 0),
+          secondaryPct: 100 - contribShare,
+        },
+        chartSeries: {
+          title: 'Retirement Accumulation vs Contributions',
+          baseLabel: 'Contributions',
+          gainLabel: 'Compound Growth',
+          bars,
+        },
+        scheduleHeaders: ['Age', 'Total Contributed', 'Investment Growth', 'Nominal Balance', 'Today’s Dollars'],
+        scheduleRows: rows,
+      };
+    }
+
+    case 'payment-calculator': {
+      const mode = String(rawInputs.mode || 'solve_payment');
+      const principal = pos(rawInputs.principal, 25000);
+      const rate = pos(rawInputs.rate, 6.9);
+      const termYears = Math.min(40, Math.max(0.5, pos(rawInputs.termYears, 5)));
+      const targetMonthly = Math.max(1, pos(rawInputs.monthlyPayment, 550));
+
+      const r = rate / 100 / 12;
+      let monthlyPay = 0;
+      let totalMonths = 0;
+      let cannotAmortize = false;
+
+      if (mode === 'solve_term') {
+        monthlyPay = targetMonthly;
+        if (r === 0) {
+          totalMonths = Math.ceil(principal / monthlyPay);
+        } else if (monthlyPay <= principal * r) {
+          cannotAmortize = true;
+          totalMonths = 0;
+        } else {
+          const exactMonths = -Math.log(1 - (principal * r) / monthlyPay) / Math.log(1 + r);
+          totalMonths = Math.max(1, Math.ceil(exactMonths - 1e-3));
+        }
+      } else {
+        totalMonths = Math.max(1, Math.round(termYears * 12));
+        monthlyPay = r > 0 ? (principal * r * Math.pow(1 + r, totalMonths)) / (Math.pow(1 + r, totalMonths) - 1) : principal / totalMonths;
+      }
+
+      let bal = principal;
+      let totalInt = 0;
+      let totalPaid = 0;
+      const rows: (string | number)[][] = [];
+      const bars: { label: string; base: number; gain: number }[] = [];
+      let yrPrin = 0;
+      let yrInt = 0;
+
+      if (!cannotAmortize && totalMonths > 0) {
+        const capMonths = Math.min(480, totalMonths);
+        for (let m = 1; m <= capMonths && bal > 0.005; m++) {
+          const interest = bal * r;
+          const pay = Math.min(bal + interest, monthlyPay);
+          const prin = Math.max(0, pay - interest);
+          bal = Math.max(0, bal - prin);
+          totalPaid += pay;
+          totalInt += interest;
+          yrPrin += prin;
+          yrInt += interest;
+          if (m % 12 === 0 || bal <= 0.005) {
+            const yr = Math.ceil(m / 12);
+            rows.push([tr('Year {n}', { n: yr }), fmtMoney(yrPrin, cur, 0), fmtMoney(yrInt, cur, 0), fmtMoney(bal, cur, 0)]);
+            bars.push({ label: `${yr}`, base: principal - bal, gain: totalInt });
+            yrPrin = 0;
+            yrInt = 0;
+          }
+        }
+      }
+
+      const prinPct = totalPaid > 0 ? (principal / totalPaid) * 100 : 100;
+      const yrPart = Math.floor(totalMonths / 12);
+      const moPart = totalMonths % 12;
+
+      return {
+        metrics: [
+          {
+            id: 'monthlyPayment',
+            label: mode === 'solve_term' ? 'Monthly Payment Entered' : 'Required Monthly Payment',
+            value: fmtMoney(monthlyPay, cur),
+            highlight: true,
+          },
+          {
+            id: 'payoffTerm',
+            label: 'Payoff Time',
+            value: cannotAmortize
+              ? tr('Payment <= Monthly Interest')
+              : tr('{yrs} yrs {mos} mos ({total} mos)', { yrs: yrPart, mos: moPart, total: totalMonths }),
+            highlight: true,
+          },
+          { id: 'totalInterest', label: 'Total Interest Cost', value: cannotAmortize ? '∞' : fmtMoney(totalInt, cur) },
+          { id: 'totalCost', label: 'Total Amount Paid', value: cannotAmortize ? '∞' : fmtMoney(totalPaid, cur) },
+        ],
+        ratio: cannotAmortize
+          ? undefined
+          : {
+              title: 'Principal vs Interest',
+              primaryLabel: 'Loan Principal',
+              primaryValue: fmtMoney(principal, cur, 0),
+              primaryPct: prinPct,
+              secondaryLabel: 'Total Interest',
+              secondaryValue: fmtMoney(totalInt, cur, 0),
+              secondaryPct: 100 - prinPct,
+            },
+        chartSeries: cannotAmortize
+          ? undefined
+          : {
+              title: 'Principal Repaid vs Interest Cost',
+              baseLabel: 'Principal Repaid',
+              gainLabel: 'Cumulative Interest',
+              bars,
+            },
+        scheduleHeaders: ['Year', 'Principal Paid', 'Interest Paid', 'Ending Balance'],
+        scheduleRows: rows,
+      };
+    }
+
+    case 'investment-calculator': {
+      const initial = pos(rawInputs.initial, 10000);
+      const contrib = pos(rawInputs.contribution, 500);
+      const freq = Math.max(1, Math.round(pos(rawInputs.frequency, 12))); // 12=monthly, 4=quarterly, 1=annual
+      const annualReturn = pos(rawInputs.annualReturn, 8);
+      const inflationRate = pos(rawInputs.inflationRate, 2.5);
+      const years = Math.min(50, Math.max(1, Math.round(pos(rawInputs.years, 15))));
+
+      const rPeriod = annualReturn / 100 / freq;
+      const inflFactor = 1 + inflationRate / 100;
+      let balance = initial;
+      let contributed = initial;
+      const rows: (string | number)[][] = [];
+      const bars: { label: string; base: number; gain: number }[] = [];
+
+      for (let yr = 1; yr <= years; yr++) {
+        for (let p = 0; p < freq; p++) {
+          balance = balance * (1 + rPeriod) + contrib;
+          contributed += contrib;
+        }
+        const gain = Math.max(0, balance - contributed);
+        const realVal = balance / Math.pow(inflFactor, yr);
+        rows.push([
+          tr('Year {n}', { n: yr }),
+          fmtMoney(contributed, cur, 0),
+          fmtMoney(gain, cur, 0),
+          fmtMoney(balance, cur, 0),
+          fmtMoney(realVal, cur, 0),
+        ]);
+        bars.push({ label: `${yr}`, base: contributed, gain });
+      }
+
+      const finalGain = Math.max(0, balance - contributed);
+      const realValueEnd = balance / Math.pow(inflFactor, years);
+      const contribShare = balance > 0 ? (contributed / balance) * 100 : 100;
+
+      return {
+        metrics: [
+          { id: 'endingValue', label: 'Projected Portfolio Value', value: fmtMoney(balance, cur, 0), highlight: true },
+          { id: 'realValue', label: 'Inflation-Adjusted Value', value: fmtMoney(realValueEnd, cur, 0), highlight: true },
+          { id: 'totalInvested', label: 'Total Capital Invested', value: fmtMoney(contributed, cur, 0) },
+          {
+            id: 'totalGain',
+            label: 'Total Investment Profit',
+            value: fmtMoney(finalGain, cur, 0),
+            hint: contributed > 0 ? tr('{n}x return multiple', { n: (balance / contributed).toFixed(2) }) : undefined,
+          },
+        ],
+        ratio: {
+          title: 'Portfolio Breakdown',
+          primaryLabel: 'Capital Invested',
+          primaryValue: fmtMoney(contributed, cur, 0),
+          primaryPct: contribShare,
+          secondaryLabel: 'Investment Gain',
+          secondaryValue: fmtMoney(finalGain, cur, 0),
+          secondaryPct: 100 - contribShare,
+        },
+        chartSeries: {
+          title: 'Portfolio Growth by Year',
+          baseLabel: 'Total Invested',
+          gainLabel: 'Compound Return',
+          bars,
+        },
+        scheduleHeaders: ['Year', 'Total Invested', 'Total Gain', 'Nominal Balance', 'Today’s Purchasing Power'],
+        scheduleRows: rows,
+      };
+    }
+
+    case 'savings-calculator': {
+      const mode = String(rawInputs.mode || 'future_value');
+      const startBal = pos(rawInputs.startBalance, 5000);
+      const inputMonthly = pos(rawInputs.monthlyDeposit, 400);
+      const targetGoal = pos(rawInputs.targetGoal, 50000);
+      const apyPct = pos(rawInputs.apy, 4.5);
+      const years = Math.min(50, Math.max(1, Math.round(pos(rawInputs.years, 5))));
+      const compFreq = Math.max(1, Math.round(pos(rawInputs.compounding, 12)));
+
+      // Effective monthly rate equivalent for selected compounding frequency
+      const rNominal = apyPct / 100;
+      const rMonthly = rNominal > 0 ? Math.pow(1 + rNominal / compFreq, compFreq / 12) - 1 : 0;
+      const totalMonths = years * 12;
+
+      let monthlyDeposit = inputMonthly;
+      if (mode === 'goal_seek') {
+        const grownStart = startBal * Math.pow(1 + rMonthly, totalMonths);
+        const remainingNeeded = Math.max(0, targetGoal - grownStart);
+        if (rMonthly === 0) {
+          monthlyDeposit = remainingNeeded / totalMonths;
+        } else {
+          const annuityFactor = (Math.pow(1 + rMonthly, totalMonths) - 1) / rMonthly;
+          monthlyDeposit = annuityFactor > 0 ? remainingNeeded / annuityFactor : 0;
+        }
+      }
+
+      let balance = startBal;
+      let totalDeposited = startBal;
+      const rows: (string | number)[][] = [];
+      const bars: { label: string; base: number; gain: number }[] = [];
+
+      for (let yr = 1; yr <= years; yr++) {
+        let yrInterest = 0;
+        for (let m = 0; m < 12; m++) {
+          const intr = balance * rMonthly;
+          yrInterest += intr;
+          balance = balance + intr + monthlyDeposit;
+          totalDeposited += monthlyDeposit;
+        }
+        const totalInterest = Math.max(0, balance - totalDeposited);
+        rows.push([
+          tr('Year {n}', { n: yr }),
+          fmtMoney(monthlyDeposit * 12, cur, 0),
+          fmtMoney(yrInterest, cur, 0),
+          fmtMoney(totalDeposited, cur, 0),
+          fmtMoney(balance, cur, 0),
+        ]);
+        bars.push({ label: `${yr}`, base: totalDeposited, gain: totalInterest });
+      }
+
+      const interestEarned = Math.max(0, balance - totalDeposited);
+      const depShare = balance > 0 ? (totalDeposited / balance) * 100 : 100;
+
+      return {
+        metrics: [
+          {
+            id: 'primaryResult',
+            label: mode === 'goal_seek' ? 'Required Monthly Savings' : 'Total Future Savings',
+            value: fmtMoney(mode === 'goal_seek' ? monthlyDeposit : balance, cur),
+            highlight: true,
+          },
+          {
+            id: 'secondaryResult',
+            label: mode === 'goal_seek' ? 'Projected Final Balance' : 'Total Interest Earned',
+            value: fmtMoney(mode === 'goal_seek' ? balance : interestEarned, cur),
+            highlight: true,
+          },
+          { id: 'totalDeposited', label: 'Total Principal Deposited', value: fmtMoney(totalDeposited, cur) },
+          { id: 'interestShare', label: 'Interest Share of Balance', value: fmtPct(100 - depShare, 1) },
+        ],
+        ratio: {
+          title: 'Savings Growth Breakdown',
+          primaryLabel: 'Total Deposits',
+          primaryValue: fmtMoney(totalDeposited, cur, 0),
+          primaryPct: depShare,
+          secondaryLabel: 'Interest Earned',
+          secondaryValue: fmtMoney(interestEarned, cur, 0),
+          secondaryPct: 100 - depShare,
+        },
+        chartSeries: {
+          title: 'Savings Balance Projection',
+          baseLabel: 'Principal Deposited',
+          gainLabel: 'Compound Interest',
+          bars,
+        },
+        scheduleHeaders: ['Year', 'Annual Deposits', 'Interest Earned', 'Cumulative Principal', 'Ending Balance'],
+        scheduleRows: rows,
+      };
+    }
+
+    case 'auto-loan-calculator': {
+      const vehiclePrice = pos(rawInputs.vehiclePrice, 35000);
+      const downPayment = pos(rawInputs.downPayment, 5000);
+      const tradeIn = pos(rawInputs.tradeIn, 3000);
+      const salesTaxPct = pos(rawInputs.salesTaxPct, 7);
+      const dealerFees = pos(rawInputs.dealerFees, 650);
+      const apr = pos(rawInputs.apr, 6.2);
+      const months = Math.min(96, Math.max(12, Math.round(pos(rawInputs.months, 60))));
+      const tradeTaxCredit = String(rawInputs.tradeInTaxCredit || 'yes') === 'yes';
+
+      const taxablePrice = tradeTaxCredit ? Math.max(0, vehiclePrice - tradeIn) : vehiclePrice;
+      const salesTax = taxablePrice * (salesTaxPct / 100);
+      const outTheDoorVehicle = vehiclePrice + salesTax + dealerFees;
+      const loanPrincipal = Math.max(0, outTheDoorVehicle - downPayment - tradeIn);
+
+      const r = apr / 100 / 12;
+      const monthlyPayment =
+        loanPrincipal > 0
+          ? r > 0
+            ? (loanPrincipal * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1)
+            : loanPrincipal / months
+          : 0;
+
+      const totalLoanPayments = monthlyPayment * months;
+      const totalInterest = Math.max(0, totalLoanPayments - loanPrincipal);
+      const totalOwnershipCost = outTheDoorVehicle + totalInterest;
+
+      let bal = loanPrincipal;
+      const rows: (string | number)[][] = [];
+      const bars: { label: string; base: number; gain: number }[] = [];
+      let yrPrin = 0;
+      let yrInt = 0;
+      let cumInt = 0;
+
+      for (let m = 1; m <= months && bal > 0.005; m++) {
+        const interest = bal * r;
+        const pay = Math.min(bal + interest, monthlyPayment);
+        const prin = Math.max(0, pay - interest);
+        bal = Math.max(0, bal - prin);
+        yrPrin += prin;
+        yrInt += interest;
+        cumInt += interest;
+        if (m % 12 === 0 || m === months || bal <= 0.005) {
+          const yrIdx = Math.ceil(m / 12);
+          rows.push([tr('Year {n}', { n: yrIdx }), fmtMoney(yrPrin, cur, 0), fmtMoney(yrInt, cur, 0), fmtMoney(bal, cur, 0)]);
+          bars.push({ label: `${yrIdx}`, base: loanPrincipal - bal, gain: cumInt });
+          yrPrin = 0;
+          yrInt = 0;
+        }
+      }
+
+      const prinShare = totalLoanPayments > 0 ? (loanPrincipal / totalLoanPayments) * 100 : 100;
+      return {
+        metrics: [
+          { id: 'monthlyPayment', label: 'Estimated Monthly Payment', value: fmtMoney(monthlyPayment, cur), highlight: true },
+          { id: 'loanAmount', label: 'Total Amount Financed', value: fmtMoney(loanPrincipal, cur), highlight: true },
+          { id: 'totalInterest', label: 'Total Loan Interest', value: fmtMoney(totalInterest, cur) },
+          {
+            id: 'outTheDoor',
+            label: 'Total Cost (Price + Tax + Interest)',
+            value: fmtMoney(totalOwnershipCost, cur),
+            hint: tr('Sales tax: {amt}', { amt: fmtMoney(salesTax, cur) }),
+          },
+        ],
+        ratio: {
+          title: 'Loan Principal vs Interest',
+          primaryLabel: 'Financed Principal',
+          primaryValue: fmtMoney(loanPrincipal, cur, 0),
+          primaryPct: prinShare,
+          secondaryLabel: 'Total Interest',
+          secondaryValue: fmtMoney(totalInterest, cur, 0),
+          secondaryPct: 100 - prinShare,
+        },
+        chartSeries: {
+          title: 'Auto Loan Payoff by Year',
+          baseLabel: 'Principal Paid',
+          gainLabel: 'Cumulative Interest',
+          bars,
+        },
+        scheduleHeaders: ['Year', 'Principal Paid', 'Interest Paid', 'Ending Balance'],
+        scheduleRows: rows,
+      };
+    }
+
     default:
       return { metrics: [] };
   }

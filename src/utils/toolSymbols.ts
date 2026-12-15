@@ -50,7 +50,14 @@ export type SymbolKey =
   | 'vehicle'
   | 'retirement'
   | 'knowledge'
-  | 'globe';
+  | 'globe'
+  | 'invoice-extract'
+  | 'credit-card'
+  | 'fx-currency'
+  | 'paypal-fee'
+  | 'amortization'
+  | 'savings'
+  | 'payment';
 
 export const TOOL_SYMBOL_PATHS: Record<SymbolKey, string> = {
   invoice:
@@ -157,6 +164,20 @@ export const TOOL_SYMBOL_PATHS: Record<SymbolKey, string> = {
     '<path d="M4 5.5A2.5 2.5 0 016.5 3H12v16.5H6.5A2.5 2.5 0 004 22V5.5z" fill="currentColor" fill-opacity="0.11"/><path d="M20 5.5A2.5 2.5 0 0017.5 3H12v16.5h5.5A2.5 2.5 0 0120 22V5.5z"/>',
   globe:
     '<circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.09" stroke="none"/><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.2" ry="9"/><path d="M3.5 12h17"/>',
+  'invoice-extract':
+    '<path d="M5 4h9l4 4v12a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1z" fill="currentColor" fill-opacity="0.1" stroke="none"/><path d="M5 4h9l4 4v12a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1z"/><path d="M14 4v4h4"/><path d="M7.5 12h9" stroke-dasharray="2 2"/><path d="M8 15.5h5"/><path d="M8 8.5h3"/>',
+  'credit-card':
+    '<rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="currentColor" fill-opacity="0.11" stroke="none"/><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19"/><path d="M6 14.5h4.5"/><path d="M15 14.5l1.3 1.3 2.5-2.6"/>',
+  'fx-currency':
+    '<circle cx="8" cy="12" r="5" fill="currentColor" fill-opacity="0.12"/><circle cx="16" cy="12" r="5" fill="currentColor" fill-opacity="0.08"/><path d="M9.5 4.5l3 2.5-3 2.5"/><path d="M14.5 19.5l-3-2.5 3-2.5"/><path d="M7.5 10.5v3"/><path d="M16.5 10.5v3"/>',
+  'paypal-fee':
+    '<rect x="4" y="4" width="16" height="16" rx="2.5" fill="currentColor" fill-opacity="0.1" stroke="none"/><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M9 17V7h3.5a2.5 2.5 0 010 5H9"/><path d="M15.5 15.5h3.5"/><path d="M17.2 13.8v3.4"/>',
+  amortization:
+    '<rect x="4" y="13" width="3.5" height="7" rx="0.8" fill="currentColor" fill-opacity="0.14"/><rect x="10.2" y="10" width="3.5" height="10" rx="0.8" fill="currentColor" fill-opacity="0.16"/><rect x="16.5" y="6" width="3.5" height="14" rx="0.8"/><path d="M4 6l16 6"/><path d="M17 13l3-1-1-3"/>',
+  savings:
+    '<ellipse cx="12" cy="13.5" rx="7.5" ry="5.5" fill="currentColor" fill-opacity="0.12"/><ellipse cx="12" cy="13.5" rx="7.5" ry="5.5"/><path d="M9.5 5.5a2.5 2.5 0 015 0"/><path d="M10 10h4"/><circle cx="15.5" cy="12" r="0.8" fill="currentColor"/><path d="M8.5 18.5v2M15.5 18.5v2"/>',
+  payment:
+    '<rect x="3.5" y="4" width="17" height="16" rx="2.5" fill="currentColor" fill-opacity="0.1" stroke="none"/><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M7.5 9h9"/><path d="M7.5 13h5"/><path d="M15 14l2 2 3-3"/>',
 };
 
 const SLUG_SYMBOL_MAP: Record<string, SymbolKey> = {
@@ -212,6 +233,20 @@ const SLUG_SYMBOL_MAP: Record<string, SymbolKey> = {
   'qif-to-excel': 'pdf-excel',
   'qif-to-pdf': 'report-pdf',
   'dave-ramsey-retirement-calculator': 'retirement',
+  'invoice-extractor': 'invoice-extract',
+  'credit-card-validator': 'credit-card',
+  'currency-calculator': 'fx-currency',
+  'payment-due-date-calculator': 'calendar',
+  'split-bill-calculator': 'tip',
+  'paypal-fee-calculator': 'paypal-fee',
+  '401k-calculator': 'retirement',
+  'sales-tax-calculator': 'gst-vat',
+  'amortization-calculator': 'amortization',
+  'retirement-calculator': 'retirement',
+  'payment-calculator': 'payment',
+  'investment-calculator': 'cagr',
+  'savings-calculator': 'savings',
+  'auto-loan-calculator': 'vehicle',
 };
 
 export function resolveToolSymbol(slug = '', category = ''): SymbolKey {

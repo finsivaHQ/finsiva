@@ -1,0 +1,455 @@
+---
+import type { BusinessToolDef } from '../../data/businessTools';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
+interface Props {
+  tool: BusinessToolDef;
+  canonicalHref: string;
+}
+
+const { tool, canonicalHref } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const localName = t(`biz.${tool.slug}.name`) !== `biz.${tool.slug}.name` ? t(`biz.${tool.slug}.name`) : tool.name;
+---
+
+<div
+  id="inv-ext-root"
+  class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch"
+  data-tool-slug={tool.slug}
+>
+  <!-- LEFT: File Upload & Raw Invoice Text -->
+  <div class="no-print lg:col-span-5 rounded-xl border border-hairline bg-surface p-4 sm:p-5 shadow-xs dark:border-overlay-lighter space-y-4">
+    <div class="flex items-center justify-between gap-2 pb-3 border-b border-hairline dark:border-overlay-light">
+      <span class="text-xs font-bold uppercase tracking-wider text-ink dark:text-on-primary">
+        {t('biz_inv.source_heading')}
+      </span>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="inv-pin-btn"
+          data-pin-href={canonicalHref}
+          data-pin-name={localName}
+          data-pin-country={t('common.tools')}
+          data-pin-unpinned={t('wb.pin_tool')}
+          data-pin-pinned={t('wb.pinned')}
+          class="inline-flex items-center gap-1 rounded-full border border-hairline bg-canvas-soft px-2.5 py-1 text-[11px] font-semibold text-ink hover:border-primary dark:border-overlay-light dark:text-on-primary cursor-pointer"
+        >
+          <span id="inv-pin-icon" aria-hidden="true">☆</span>
+          <span id="inv-pin-label">{t('wb.pin_tool')}</span>
+        </button>
+        <button type="button" id="inv-load-sample" class="text-[11px] font-semibold text-primary hover:underline cursor-pointer">
+          {t('biz_acct.load_sample')}
+        </button>
+      </div>
+    </div>
+
+    <label
+      id="inv-dropzone"
+      for="inv-file-input"
+      class="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-hairline dark:border-overlay-light bg-canvas-soft dark:bg-canvas px-4 py-6 text-center cursor-pointer hover:border-primary transition focus-within:outline-2 focus-within:outline-primary"
+    >
+      <svg class="h-8 w-8 text-primary mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+      </svg>
+      <span class="text-sm font-bold text-ink dark:text-on-primary">{t('biz_inv.drop_invoice')}</span>
+      <span id="inv-file-status" class="mt-1 text-xs text-muted">{t('biz_inv.accepted_formats')}</span>
+      <input id="inv-file-input" type="file" accept=".pdf,.txt,.csv,.tsv" class="sr-only" />
+    </label>
+
+    <div>
+      <div class="flex items-center justify-between mb-1">
+        <label for="inv-raw-text" class="text-xs font-semibold text-ink dark:text-on-primary">
+          {t('biz_inv.paste_label')}
+        </label>
+        <button type="button" id="inv-clear-btn" class="text-[11px] text-muted hover:text-danger cursor-pointer">
+          {t('biz_acct.clear')}
+        </button>
+      </div>
+      <span id="inv-raw-hint" class="block text-[11px] text-muted mb-1.5">
+        {t('biz_inv.paste_hint')}
+      </span>
+      <textarea
+        id="inv-raw-text"
+        rows="9"
+        aria-describedby="inv-raw-hint"
+        class="form-input font-mono text-[11px] leading-relaxed"
+      ></textarea>
+    </div>
+
+    <div class="text-[11px] text-muted flex items-center justify-between pt-2 border-t border-hairline dark:border-overlay-light">
+      <span>{t('biz_acct.zero_uploads')}</span>
+      <span>{t('biz_acct.instant_conv')}</span>
+    </div>
+  </div>
+
+  <!-- RIGHT: Extracted Structured Invoice Data -->
+  <div class="lg:col-span-7 flex flex-col gap-4">
+    <div class="rounded-xl border border-hairline bg-surface p-4 sm:p-5 shadow-xs dark:border-overlay-lighter flex-1 flex flex-col justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-hairline dark:border-overlay-light">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-ink dark:text-on-primary">
+              {t('biz_inv.extracted_heading')}
+            </span>
+            <p id="inv-parse-status" role="status" class="text-[11px] text-muted mt-0.5">—</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="inv-dl-csv" class="wb-action-pill cursor-pointer">{t('biz_ui.export_csv')}</button>
+            <button type="button" id="inv-dl-xlsx" class="wb-action-pill cursor-pointer">{t('biz_ui.export_xlsx')}</button>
+            <span class="relative inline-flex items-center gap-1.5">
+              <button type="button" id="inv-copy-json" class="wb-action-pill cursor-pointer">
+                {t('biz_inv.copy_json')}
+              </button>
+              <span id="inv-copy-status" role="status" class="text-[11px] font-medium text-primary"></span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Extracted Metadata Grid -->
+        <dl class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-4">
+          <div class="rounded-lg border border-hairline bg-canvas-soft p-2.5 dark:border-overlay-light dark:bg-canvas">
+            <dt class="text-[10px] font-semibold uppercase tracking-wider text-muted">{t('biz_inv.field_number')}</dt>
+            <dd id="inv-val-number" class="mt-0.5 text-sm font-bold text-ink dark:text-on-primary tabular-nums truncate">—</dd>
+          </div>
+          <div class="rounded-lg border border-hairline bg-canvas-soft p-2.5 dark:border-overlay-light dark:bg-canvas">
+            <dt class="text-[10px] font-semibold uppercase tracking-wider text-muted">{t('biz_inv.field_vendor')}</dt>
+            <dd id="inv-val-vendor" class="mt-0.5 text-sm font-bold text-ink dark:text-on-primary truncate">—</dd>
+          </div>
+          <div class="rounded-lg border border-hairline bg-canvas-soft p-2.5 dark:border-overlay-light dark:bg-canvas">
+            <dt class="text-[10px] font-semibold uppercase tracking-wider text-muted">{t('biz_inv.field_tax_id')}</dt>
+            <dd id="inv-val-taxid" class="mt-0.5 text-sm font-semibold text-ink dark:text-on-primary tabular-nums truncate">—</dd>
+          </div>
+          <div class="rounded-lg border border-hairline bg-canvas-soft p-2.5 dark:border-overlay-light dark:bg-canvas">
+            <dt class="text-[10px] font-semibold uppercase tracking-wider text-muted">{t('biz_inv.field_issue_date')}</dt>
+            <dd id="inv-val-issued" class="mt-0.5 text-sm font-semibold text-ink dark:text-on-primary tabular-nums">—</dd>
+          </div>
+          <div class="rounded-lg border border-hairline bg-canvas-soft p-2.5 dark:border-overlay-light dark:bg-canvas">
+            <dt class="text-[10px] font-semibold uppercase tracking-wider text-muted">{t('biz_inv.field_due_date')}</dt>
+            <dd id="inv-val-due" class="mt-0.5 text-sm font-semibold text-ink dark:text-on-primary tabular-nums">—</dd>
+          </div>
+          <div class="rounded-lg border border-primary/30 bg-primary/5 p-2.5">
+            <dt class="text-[10px] font-semibold uppercase tracking-wider text-primary">{t('biz_inv.field_total')}</dt>
+            <dd id="inv-val-total" class="mt-0.5 text-base font-extrabold text-primary tabular-nums">—</dd>
+          </div>
+        </dl>
+
+        <!-- Totals Sub-row -->
+        <div class="grid grid-cols-3 gap-2.5 mb-4 text-xs">
+          <div class="rounded-md border border-hairline px-3 py-2 flex items-center justify-between dark:border-overlay-light">
+            <span class="text-muted">{t('biz_inv.field_subtotal')}</span>
+            <span id="inv-val-subtotal" class="font-semibold text-ink dark:text-on-primary tabular-nums">—</span>
+          </div>
+          <div class="rounded-md border border-hairline px-3 py-2 flex items-center justify-between dark:border-overlay-light">
+            <span class="text-muted">{t('biz_inv.field_tax')}</span>
+            <span id="inv-val-tax" class="font-semibold text-ink dark:text-on-primary tabular-nums">—</span>
+          </div>
+          <div class="rounded-md border border-hairline px-3 py-2 flex items-center justify-between dark:border-overlay-light">
+            <span class="text-muted">{t('biz_inv.field_currency')}</span>
+            <span id="inv-val-currency" class="font-semibold text-ink dark:text-on-primary">—</span>
+          </div>
+        </div>
+
+        <!-- Line Items Responsive Table -->
+        <h3 id="inv-items-heading" class="text-xs font-semibold uppercase tracking-wider text-muted mb-2">
+          {t('biz_inv.line_items_heading')}
+        </h3>
+        <div tabindex="0" role="region" aria-labelledby="inv-items-heading" class="overflow-x-auto max-h-[260px] rounded-lg border border-hairline dark:border-overlay-light">
+          <table class="min-w-full text-xs">
+            <thead class="bg-canvas-soft dark:bg-canvas text-[11px] font-semibold uppercase tracking-wider text-muted border-b border-hairline dark:border-overlay-light sticky top-0">
+              <tr>
+                <th class="px-3 py-2 text-left">{t('biz_inv.col_desc')}</th>
+                <th class="px-3 py-2 text-right">{t('biz_inv.col_qty')}</th>
+                <th class="px-3 py-2 text-right">{t('biz_inv.col_unit')}</th>
+                <th class="px-3 py-2 text-right">{t('biz_inv.col_amount')}</th>
+              </tr>
+            </thead>
+            <tbody id="inv-items-body" class="divide-y divide-hairline dark:divide-overlay-light tabular-nums"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="text-[11px] text-muted flex items-center justify-between pt-2 border-t border-hairline dark:border-overlay-light">
+        <span id="inv-footer-count">—</span>
+        <span>{t('wb.nothing_uploaded')}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { extractInvoiceData, invoiceToCsv, SAMPLE_INVOICE_TEXT, type ExtractedInvoiceData } from '../../utils/invoiceParser';
+  import { buildXlsxBytes } from '../../utils/accountingFormats';
+
+  function initInvoiceExtractor() {
+    const root = document.getElementById('inv-ext-root');
+    if (!root) return;
+
+    const textArea = document.getElementById('inv-raw-text') as HTMLTextAreaElement | null;
+    const fileInput = document.getElementById('inv-file-input') as HTMLInputElement | null;
+    const dropzone = document.getElementById('inv-dropzone');
+    const fileStatus = document.getElementById('inv-file-status');
+    const parseStatus = document.getElementById('inv-parse-status');
+    const copyBtn = document.getElementById('inv-copy-json') as HTMLButtonElement | null;
+    const copyStatus = document.getElementById('inv-copy-status');
+    const itemsBody = document.getElementById('inv-items-body');
+    const footerCount = document.getElementById('inv-footer-count');
+
+    const elNum = document.getElementById('inv-val-number');
+    const elVendor = document.getElementById('inv-val-vendor');
+    const elTaxId = document.getElementById('inv-val-taxid');
+    const elIssued = document.getElementById('inv-val-issued');
+    const elDue = document.getElementById('inv-val-due');
+    const elTotal = document.getElementById('inv-val-total');
+    const elSub = document.getElementById('inv-val-subtotal');
+    const elTax = document.getElementById('inv-val-tax');
+    const elCur = document.getElementById('inv-val-currency');
+
+    function tr(key: string, vars?: Record<string, string | number>): string {
+      const fn = (window as unknown as { finsivaT?: (k: string, v?: Record<string, string | number>) => string }).finsivaT;
+      if (typeof fn === 'function') {
+        const res = fn(key, vars);
+        if (res !== key) return res;
+      }
+      if (!vars) return key;
+      return key.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : `{${k}}`));
+    }
+
+    let currentData: ExtractedInvoiceData = extractInvoiceData(SAMPLE_INVOICE_TEXT);
+    if (textArea && !textArea.value.trim()) {
+      textArea.value = SAMPLE_INVOICE_TEXT;
+    }
+
+    function fmtAmt(v: number | null, cur: string): string {
+      if (v === null || !Number.isFinite(v)) return '—';
+      return `${cur} ${v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function render() {
+      const raw = textArea?.value || '';
+      currentData = extractInvoiceData(raw);
+      const d = currentData;
+
+      if (elNum) elNum.textContent = d.invoiceNumber || '—';
+      if (elVendor) elVendor.textContent = d.vendorName || '—';
+      if (elTaxId) elTaxId.textContent = d.taxId || '—';
+      if (elIssued) elIssued.textContent = d.issueDate || '—';
+      if (elDue) elDue.textContent = d.dueDate || '—';
+      if (elTotal) elTotal.textContent = fmtAmt(d.totalAmount, d.currency);
+      if (elSub) elSub.textContent = fmtAmt(d.subtotal, d.currency);
+      if (elTax) {
+        const pctNote = d.taxRatePct !== null ? ` (${d.taxRatePct}%)` : '';
+        elTax.textContent = d.taxAmount !== null ? `${fmtAmt(d.taxAmount, d.currency)}${pctNote}` : '—';
+      }
+      if (elCur) elCur.textContent = d.currency;
+
+      if (itemsBody) {
+        itemsBody.innerHTML = '';
+        if (d.lineItems.length === 0) {
+          const trEl = document.createElement('tr');
+          const td = document.createElement('td');
+          td.colSpan = 4;
+          td.className = 'px-3 py-5 text-center text-muted';
+          td.textContent = tr('biz_inv.no_items');
+          trEl.appendChild(td);
+          itemsBody.appendChild(trEl);
+        } else {
+          for (const item of d.lineItems) {
+            const row = document.createElement('tr');
+            const c1 = document.createElement('td');
+            c1.className = 'px-3 py-2 font-medium text-ink dark:text-on-primary';
+            c1.textContent = item.description;
+
+            const c2 = document.createElement('td');
+            c2.className = 'px-3 py-2 text-right text-body dark:text-muted';
+            c2.textContent = String(item.qty);
+
+            const c3 = document.createElement('td');
+            c3.className = 'px-3 py-2 text-right text-body dark:text-muted';
+            c3.textContent = item.unitPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+            const c4 = document.createElement('td');
+            c4.className = 'px-3 py-2 text-right font-semibold text-ink dark:text-on-primary';
+            c4.textContent = item.amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+            row.append(c1, c2, c3, c4);
+            itemsBody.appendChild(row);
+          }
+        }
+      }
+
+      const itemCountMsg = tr('biz_inv.items_detected', { items: d.lineItems.length, lines: d.rawLineCount });
+      if (parseStatus) parseStatus.textContent = itemCountMsg;
+      if (footerCount) footerCount.textContent = itemCountMsg;
+    }
+
+    async function extractPdfText(file: File): Promise<string> {
+      const pdfjsUrl = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs';
+      const pdfjs = await import(/* @vite-ignore */ pdfjsUrl);
+      pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs';
+      const buf = await file.arrayBuffer();
+      const doc = await pdfjs.getDocument({ data: buf }).promise;
+      const allLines: string[] = [];
+      for (let p = 1; p <= doc.numPages; p++) {
+        const page = await doc.getPage(p);
+        const tc = await page.getTextContent();
+        const rowsMap = new Map<number, { x: number; str: string }[]>();
+        for (const item of tc.items as Array<{ str?: string; transform?: number[] }>) {
+          if (!item.str || !item.transform) continue;
+          const yKey = Math.round(item.transform[5] / 3) * 3;
+          const arr = rowsMap.get(yKey) || [];
+          arr.push({ x: item.transform[4], str: item.str });
+          rowsMap.set(yKey, arr);
+        }
+        const sortedYs = [...rowsMap.keys()].sort((a, b) => b - a);
+        for (const y of sortedYs) {
+          const line = (rowsMap.get(y) || [])
+            .sort((a, b) => a.x - b.x)
+            .map((i) => i.str)
+            .join('  ')
+            .replace(/\s{3,}/g, '  ')
+            .trim();
+          if (line) allLines.push(line);
+        }
+      }
+      return allLines.join('\n');
+    }
+
+    async function handleFile(file: File) {
+      if (fileStatus) fileStatus.textContent = tr('biz_acct.loaded_file', { name: file.name, kb: Math.max(1, Math.round(file.size / 1024)) });
+      try {
+        if (file.name.toLowerCase().endsWith('.pdf')) {
+          if (parseStatus) parseStatus.textContent = tr('biz_acct.extracting_pdf', { name: file.name });
+          const text = await extractPdfText(file);
+          if (textArea) textArea.value = text || '';
+        } else {
+          const text = await file.text();
+          if (textArea) textArea.value = text;
+        }
+      } catch (err) {
+        if (parseStatus) parseStatus.textContent = tr('biz_acct.could_not_read', { name: file.name, msg: (err as Error).message });
+      }
+      render();
+    }
+
+    fileInput?.addEventListener('change', () => {
+      const f = fileInput.files?.[0];
+      if (f) handleFile(f);
+    });
+
+    dropzone?.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('border-primary');
+    });
+    dropzone?.addEventListener('dragleave', () => dropzone.classList.remove('border-primary'));
+    dropzone?.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('border-primary');
+      const f = e.dataTransfer?.files?.[0];
+      if (f) handleFile(f);
+    });
+
+    textArea?.addEventListener('input', render);
+
+    document.getElementById('inv-load-sample')?.addEventListener('click', () => {
+      if (textArea) textArea.value = SAMPLE_INVOICE_TEXT;
+      render();
+    });
+
+    document.getElementById('inv-clear-btn')?.addEventListener('click', () => {
+      if (textArea) textArea.value = '';
+      render();
+    });
+
+    document.getElementById('inv-dl-csv')?.addEventListener('click', () => {
+      const csv = invoiceToCsv(currentData);
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `finsiva-invoice-${currentData.invoiceNumber || 'extracted'}.csv`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    document.getElementById('inv-dl-xlsx')?.addEventListener('click', () => {
+      const d = currentData;
+      const rows: (string | number)[][] = [
+        ['Invoice Number', 'Issue Date', 'Due Date', 'Vendor', 'Currency', 'Description', 'Qty', 'Unit Price', 'Amount'],
+        ...(d.lineItems.length > 0
+          ? d.lineItems.map((it) => [d.invoiceNumber, d.issueDate, d.dueDate, d.vendorName, d.currency, it.description, it.qty, it.unitPrice, it.amount])
+          : [[d.invoiceNumber, d.issueDate, d.dueDate, d.vendorName, d.currency, 'Invoice Total', 1, d.totalAmount ?? 0, d.totalAmount ?? 0]]),
+      ];
+      const bytes = buildXlsxBytes('Invoice', rows);
+      const blob = new Blob([new Uint8Array(bytes)], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `finsiva-invoice-${d.invoiceNumber || 'extracted'}.xlsx`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    let copyTimer: number | undefined;
+    let lastMsg = '';
+    copyBtn?.addEventListener('click', async () => {
+      const payload = JSON.stringify(currentData, null, 2);
+      try {
+        await navigator.clipboard.writeText(payload);
+        let msg = tr('wb.copied');
+        if (msg === lastMsg) msg += '\u00A0';
+        lastMsg = msg;
+        if (copyStatus) {
+          copyStatus.textContent = '';
+          requestAnimationFrame(() => {
+            if (copyStatus) copyStatus.textContent = msg;
+          });
+        }
+        clearTimeout(copyTimer);
+        copyTimer = window.setTimeout(() => {
+          if (copyStatus) copyStatus.textContent = '';
+        }, 2000);
+      } catch {
+        if (copyStatus) copyStatus.textContent = tr('biz_inv.copy_failed');
+      }
+    });
+
+    // Pin support
+    const pinBtn = document.getElementById('inv-pin-btn');
+    const pinIcon = document.getElementById('inv-pin-icon');
+    const pinLabel = document.getElementById('inv-pin-label');
+    if (pinBtn) {
+      const href = pinBtn.getAttribute('data-pin-href') || '';
+      const name = pinBtn.getAttribute('data-pin-name') || '';
+      const country = pinBtn.getAttribute('data-pin-country') || '';
+      const unpinnedTxt = pinBtn.getAttribute('data-pin-unpinned') || 'Pin';
+      const pinnedTxt = pinBtn.getAttribute('data-pin-pinned') || 'Pinned';
+      const loadPins = () => {
+        try {
+          return JSON.parse(localStorage.getItem('finsiva_pinned_v1') || '[]');
+        } catch {
+          return [];
+        }
+      };
+      const syncPin = () => {
+        const pinned = loadPins().some((p: { href: string }) => p.href === href);
+        if (pinIcon) pinIcon.textContent = pinned ? '★' : '☆';
+        if (pinLabel) pinLabel.textContent = pinned ? pinnedTxt : unpinnedTxt;
+      };
+      syncPin();
+      pinBtn.addEventListener('click', () => {
+        const pins = loadPins().filter((p: { href: string }) => p.href !== href);
+        if (!loadPins().some((p: { href: string }) => p.href === href)) {
+          pins.unshift({ href, name, country });
+        }
+        try {
+          localStorage.setItem('finsiva_pinned_v1', JSON.stringify(pins.slice(0, 12)));
+        } catch {}
+        syncPin();
+      });
+    }
+
+    render();
+  }
+
+  initInvoiceExtractor();
+  document.addEventListener('astro:page-load', initInvoiceExtractor);
+</script>
