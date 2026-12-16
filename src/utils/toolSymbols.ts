@@ -249,6 +249,77 @@ const SLUG_SYMBOL_MAP: Record<string, SymbolKey> = {
   'auto-loan-calculator': 'vehicle',
 };
 
+export type SymbolTone =
+  | 'docs'
+  | 'biz'
+  | 'loans'
+  | 'accounting'
+  | 'income'
+  | 'payroll'
+  | 'gst'
+  | 'property'
+  | 'corporate'
+  | 'retirement'
+  | 'knowledge'
+  | 'globe';
+
+export const TONE_BADGE_CLASSES: Record<SymbolTone, string> = {
+  docs: 'bg-indigo-500/12 text-indigo-700 border-indigo-500/25 dark:bg-indigo-400/15 dark:text-indigo-300 dark:border-indigo-400/25',
+  biz: 'bg-amber-500/15 text-amber-800 border-amber-500/30 dark:bg-amber-400/15 dark:text-amber-300 dark:border-amber-400/25',
+  loans: 'bg-emerald-500/12 text-emerald-700 border-emerald-500/25 dark:bg-emerald-400/15 dark:text-emerald-300 dark:border-emerald-400/25',
+  accounting: 'bg-sky-500/12 text-sky-700 border-sky-500/25 dark:bg-sky-400/15 dark:text-sky-300 dark:border-sky-400/25',
+  income: 'bg-blue-500/12 text-blue-700 border-blue-500/25 dark:bg-blue-400/15 dark:text-blue-300 dark:border-blue-400/25',
+  payroll: 'bg-teal-500/12 text-teal-700 border-teal-500/25 dark:bg-teal-400/15 dark:text-teal-300 dark:border-teal-400/25',
+  gst: 'bg-rose-500/12 text-rose-700 border-rose-500/25 dark:bg-rose-400/15 dark:text-rose-300 dark:border-rose-400/25',
+  property: 'bg-orange-500/12 text-orange-700 border-orange-500/25 dark:bg-orange-400/15 dark:text-orange-300 dark:border-orange-400/25',
+  corporate: 'bg-violet-500/12 text-violet-700 border-violet-500/25 dark:bg-violet-400/15 dark:text-violet-300 dark:border-violet-400/25',
+  retirement: 'bg-yellow-500/15 text-yellow-800 border-yellow-500/30 dark:bg-yellow-400/15 dark:text-yellow-300 dark:border-yellow-400/25',
+  knowledge: 'bg-cyan-500/12 text-cyan-700 border-cyan-500/25 dark:bg-cyan-400/15 dark:text-cyan-300 dark:border-cyan-400/25',
+  globe: 'bg-blue-500/12 text-blue-700 border-blue-500/25 dark:bg-blue-400/15 dark:text-blue-300 dark:border-blue-400/25',
+};
+
+export const TONE_PILL_CLASSES: Record<SymbolTone, string> = {
+  docs: 'bg-indigo-500/12 text-indigo-700 dark:bg-indigo-400/15 dark:text-indigo-300',
+  biz: 'bg-amber-500/15 text-amber-800 dark:bg-amber-400/15 dark:text-amber-300',
+  loans: 'bg-emerald-500/12 text-emerald-700 dark:bg-emerald-400/15 dark:text-emerald-300',
+  accounting: 'bg-sky-500/12 text-sky-700 dark:bg-sky-400/15 dark:text-sky-300',
+  income: 'bg-blue-500/12 text-blue-700 dark:bg-blue-400/15 dark:text-blue-300',
+  payroll: 'bg-teal-500/12 text-teal-700 dark:bg-teal-400/15 dark:text-teal-300',
+  gst: 'bg-rose-500/12 text-rose-700 dark:bg-rose-400/15 dark:text-rose-300',
+  property: 'bg-orange-500/12 text-orange-700 dark:bg-orange-400/15 dark:text-orange-300',
+  corporate: 'bg-violet-500/12 text-violet-700 dark:bg-violet-400/15 dark:text-violet-300',
+  retirement: 'bg-yellow-500/15 text-yellow-800 dark:bg-yellow-400/15 dark:text-yellow-300',
+  knowledge: 'bg-cyan-500/12 text-cyan-700 dark:bg-cyan-400/15 dark:text-cyan-300',
+  globe: 'bg-blue-500/12 text-blue-700 dark:bg-blue-400/15 dark:text-blue-300',
+};
+
+const SYMBOL_TONE_MAP: Record<SymbolKey, SymbolTone> = {
+  invoice: 'docs', receipt: 'docs', quote: 'docs', bill: 'docs', expense: 'docs',
+  timesheet: 'docs', po: 'docs', proforma: 'docs', 'credit-note': 'docs', 'packing-slip': 'docs',
+  cheque: 'docs', 'invoice-extract': 'docs',
+  margin: 'biz', markup: 'biz', 'break-even': 'biz', revenue: 'biz', commission: 'biz',
+  freelance: 'biz', salary: 'biz', roi: 'biz', funnel: 'biz', ctr: 'biz', cpm: 'biz', cpc: 'biz',
+  'paypal-fee': 'biz',
+  compound: 'loans', 'simple-int': 'loans', loan: 'loans', mortgage: 'loans', sip: 'loans',
+  cagr: 'loans', inflation: 'loans', rule72: 'loans', discount: 'loans', 'unit-price': 'loans',
+  tip: 'loans', calendar: 'loans', zakat: 'loans', amortization: 'loans', savings: 'loans',
+  payment: 'loans',
+  'pdf-excel': 'accounting', 'data-sync': 'accounting', 'report-pdf': 'accounting',
+  'credit-card': 'accounting', 'fx-currency': 'accounting',
+  'income-tax': 'income', credits: 'income', refund: 'income',
+  payroll: 'payroll',
+  'gst-vat': 'gst',
+  property: 'property', vehicle: 'property',
+  corporate: 'corporate', 'cap-gains': 'corporate', estate: 'corporate',
+  retirement: 'retirement',
+  knowledge: 'knowledge',
+  globe: 'globe',
+};
+
+export function resolveSymbolTone(key: SymbolKey): SymbolTone {
+  return SYMBOL_TONE_MAP[key] || 'income';
+}
+
 export function resolveToolSymbol(slug = '', category = ''): SymbolKey {
   const s = slug.toLowerCase();
   if (SLUG_SYMBOL_MAP[s]) return SLUG_SYMBOL_MAP[s];

@@ -5,7 +5,13 @@ import { countries } from "../data/countries";
 import { businessTools, type BusinessToolCategory } from "../data/businessTools";
 import { getBaseUrl } from "../utils/routing";
 import { getLangFromUrl, useTranslatedPath, useTranslations } from "../i18n/utils";
-import type { SymbolKey } from "../utils/toolSymbols";
+import {
+  TONE_BADGE_CLASSES,
+  TONE_PILL_CLASSES,
+  resolveSymbolTone,
+  resolveToolSymbol,
+  type SymbolKey,
+} from "../utils/toolSymbols";
 
 const baseUrl = getBaseUrl();
 const lang = getLangFromUrl(Astro.url);
@@ -205,13 +211,20 @@ const mostUsedTools: Array<{ num: string; symbol: SymbolKey; name: string; tag: 
   { num: "06", symbol: "corporate", name: t("home.dir_corporate"), tag: t("home.short_corporate"), href: translatePath("/tools/#cat-corporate") },
 ];
 
-const commonTasks = [
-  { label: t("home.task_net_salary"), href: translatePath("/tools/#cat-payroll") },
-  { label: t("home.task_income_tax"), href: translatePath("/tools/#cat-income-tax") },
-  { label: t("home.task_gst_vat"), href: translatePath("/tools/#cat-gst-vat") },
-  { label: t("home.task_stamp_duty"), href: translatePath("/tools/#cat-property") },
-  { label: t("home.task_capital_gains"), href: translatePath("/tools/#cat-corporate") },
-  { label: t("home.task_retirement"), href: translatePath("/dave-ramsey-retirement-calculator/") },
+const launcherShortcuts: Array<{ label: string; href: string; symbol: SymbolKey }> = [
+  { label: t("home.short_income"), href: translatePath("/tools/#cat-income-tax"), symbol: "income-tax" },
+  { label: t("home.short_payroll"), href: translatePath("/tools/#cat-payroll"), symbol: "payroll" },
+  { label: t("home.short_gst"), href: translatePath("/tools/#cat-gst-vat"), symbol: "gst-vat" },
+  { label: t("home.retirement_15"), href: translatePath("/dave-ramsey-retirement-calculator/"), symbol: "retirement" },
+];
+
+const commonTasks: Array<{ label: string; href: string; symbol: SymbolKey }> = [
+  { label: t("home.task_net_salary"), href: translatePath("/tools/#cat-payroll"), symbol: "payroll" },
+  { label: t("home.task_income_tax"), href: translatePath("/tools/#cat-income-tax"), symbol: "income-tax" },
+  { label: t("home.task_gst_vat"), href: translatePath("/tools/#cat-gst-vat"), symbol: "gst-vat" },
+  { label: t("home.task_stamp_duty"), href: translatePath("/tools/#cat-property"), symbol: "property" },
+  { label: t("home.task_capital_gains"), href: translatePath("/tools/#cat-corporate"), symbol: "cap-gains" },
+  { label: t("home.task_retirement"), href: translatePath("/dave-ramsey-retirement-calculator/"), symbol: "retirement" },
 ];
 
 const universalGuides = [
@@ -350,18 +363,20 @@ const favEmptyHtml = `<p class="text-sm text-muted">${t("home.fav_empty")} (<a h
           </div>
 
           <div class="mt-5 grid grid-cols-2 gap-2.5">
-            <a href={translatePath("/tools/#cat-income-tax")} class="rounded-xl border border-hairline bg-surface px-3 py-2.5 text-xs font-bold text-ink hover:border-brand-amber transition flex items-center justify-between dark:border-overlay-light dark:bg-canvas dark:text-on-primary">
-              <span>{t("home.short_income")}</span><span class="text-primary">&rarr;</span>
-            </a>
-            <a href={translatePath("/tools/#cat-payroll")} class="rounded-xl border border-hairline bg-surface px-3 py-2.5 text-xs font-bold text-ink hover:border-brand-amber transition flex items-center justify-between dark:border-overlay-light dark:bg-canvas dark:text-on-primary">
-              <span>{t("home.short_payroll")}</span><span class="text-primary">&rarr;</span>
-            </a>
-            <a href={translatePath("/tools/#cat-gst-vat")} class="rounded-xl border border-hairline bg-surface px-3 py-2.5 text-xs font-bold text-ink hover:border-brand-amber transition flex items-center justify-between dark:border-overlay-light dark:bg-canvas dark:text-on-primary">
-              <span>{t("home.short_gst")}</span><span class="text-primary">&rarr;</span>
-            </a>
-            <a href={translatePath("/dave-ramsey-retirement-calculator/")} class="rounded-xl border border-hairline bg-surface px-3 py-2.5 text-xs font-bold text-ink hover:border-brand-amber transition flex items-center justify-between dark:border-overlay-light dark:bg-canvas dark:text-on-primary">
-              <span>{t("home.retirement_15")}</span><span class="text-primary">&rarr;</span>
-            </a>
+            {launcherShortcuts.map((item) => {
+              const badgeClass = TONE_BADGE_CLASSES[resolveSymbolTone(item.symbol)];
+              return (
+                <a href={item.href} class="rounded-xl border border-hairline bg-surface px-3 py-2.5 text-xs font-bold text-ink hover:border-brand-amber transition flex items-center justify-between gap-2 dark:border-overlay-light dark:bg-canvas dark:text-on-primary">
+                  <span class="flex items-center gap-2 min-w-0">
+                    <span class={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] border ${badgeClass}`} aria-hidden="true">
+                      <ToolSymbol symbol={item.symbol} badge={false} class="!h-3 !w-3" />
+                    </span>
+                    <span class="truncate">{item.label}</span>
+                  </span>
+                  <span class="text-primary shrink-0">&rarr;</span>
+                </a>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -459,12 +474,18 @@ const favEmptyHtml = `<p class="text-sm text-muted">${t("home.fav_empty")} (<a h
       <section class="pt-4 border-t border-hairline dark:border-overlay-light" aria-labelledby="common-tasks-heading">
         <h2 id="common-tasks-heading" class="text-lg font-bold text-ink dark:text-on-primary mb-3">{t("home.common_tasks")}</h2>
         <div class="flex flex-wrap gap-2">
-          {commonTasks.map((task) => (
-            <a href={task.href} class="asli-pill">
-              <span>{task.label}</span>
-              <span class="text-primary" aria-hidden="true">&rarr;</span>
-            </a>
-          ))}
+          {commonTasks.map((task) => {
+            const badgeClass = TONE_BADGE_CLASSES[resolveSymbolTone(task.symbol)];
+            return (
+              <a href={task.href} class="asli-pill !pl-2">
+                <span class={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${badgeClass}`} aria-hidden="true">
+                  <ToolSymbol symbol={task.symbol} badge={false} class="!h-3 !w-3" />
+                </span>
+                <span>{task.label}</span>
+                <span class="text-primary" aria-hidden="true">&rarr;</span>
+              </a>
+            );
+          })}
         </div>
       </section>
 
@@ -485,7 +506,7 @@ const favEmptyHtml = `<p class="text-sm text-muted">${t("home.fav_empty")} (<a h
             {categoryDirectories.map((cat) => (
               <a href={`#home-cat-${cat.id}`} class="card p-3.5 text-center dark:border-overlay-lighter dark:bg-surface flex flex-col items-center">
                 <ToolSymbol symbol={dirSymbolMap[cat.id] || "income-tax"} size="sm" class="mb-1.5" />
-                <div class="text-base font-extrabold text-primary tabular-nums">{cat.count}</div>
+                <div class="text-base font-extrabold text-ink dark:text-on-primary tabular-nums">{cat.count}</div>
                 <div class="text-xs font-bold text-ink dark:text-on-primary mt-0.5 truncate max-w-full">{cat.shortName}</div>
               </a>
             ))}
@@ -507,15 +528,13 @@ const favEmptyHtml = `<p class="text-sm text-muted">${t("home.fav_empty")} (<a h
               {dir.previewTools.map((tool) => (
                 <a href={tool.href} class="card group p-5 flex flex-col justify-between dark:border-overlay-lighter dark:bg-surface">
                   <div>
-                    <div class="flex items-center justify-between gap-2 mb-2.5">
-                      <div class="flex items-center gap-2 min-w-0">
-                        <ToolSymbol slug={tool.toolSlug} category={tool.themeGroup} size="sm" />
-                        <span class="rounded-md bg-mint-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary-dark dark:bg-primary/20 dark:text-link truncate">
-                          {tool.categoryName}
-                        </span>
-                      </div>
-                      <span class="text-[11px] font-semibold text-muted shrink-0">{tool.countryName}</span>
+                    <div class="flex items-center justify-between gap-2.5 mb-3">
+                      <ToolSymbol slug={tool.toolSlug} category={tool.themeGroup} size="sm" />
+                      <span class={`rounded-md px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider truncate max-w-[calc(100%-3rem)] ${TONE_PILL_CLASSES[resolveSymbolTone(resolveToolSymbol(tool.toolSlug, tool.themeGroup))]}`}>
+                        {tool.categoryName}
+                      </span>
                     </div>
+                    <div class="text-[11px] font-medium text-muted mb-1 truncate">{tool.countryName}</div>
                     <h3 class="text-sm font-bold text-ink dark:text-on-primary group-hover:text-primary transition">
                       {tool.name}
                     </h3>

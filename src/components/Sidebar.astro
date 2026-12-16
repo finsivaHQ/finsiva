@@ -1,4 +1,6 @@
 ---
+import ToolSymbol from "./ToolSymbol.astro";
+import { TONE_BADGE_CLASSES, resolveSymbolTone, type SymbolKey } from "../utils/toolSymbols";
 import { countries } from "../data/countries";
 import { businessTools } from "../data/businessTools";
 import { getLangFromUrl, stripLocalePrefix, useTranslatedPath, useTranslations } from "../i18n/utils";
@@ -46,17 +48,17 @@ const countryKeyMap: Record<string, string> = {
   "new-zealand": "countries.new_zealand",
 };
 
-const categoryShortcuts = [
-  { label: t("sidebar.cat_docs"), href: translatePath("/tools/#cat-business-docs"), count: businessTools.filter((b) => b.category === "business-docs").length },
-  { label: t("sidebar.cat_biz_finance"), href: translatePath("/tools/#cat-business-finance"), count: businessTools.filter((b) => b.category === "business-finance").length },
-  { label: t("sidebar.cat_loans"), href: translatePath("/tools/#cat-personal-finance"), count: businessTools.filter((b) => b.category === "personal-finance").length },
-  { label: t("sidebar.cat_accounting"), href: translatePath("/tools/#cat-accounting"), count: businessTools.filter((b) => b.category === "accounting-converters").length },
-  { label: t("sidebar.cat_income"), href: translatePath("/tools/#cat-income-tax"), count: 19 },
-  { label: t("sidebar.cat_payroll"), href: translatePath("/tools/#cat-payroll"), count: 14 },
-  { label: t("sidebar.cat_gst"), href: translatePath("/tools/#cat-gst-vat"), count: 10 },
-  { label: t("sidebar.cat_property"), href: translatePath("/tools/#cat-property"), count: 13 },
-  { label: t("sidebar.cat_corporate"), href: translatePath("/tools/#cat-corporate"), count: 10 },
-  { label: t("sidebar.cat_retirement"), href: translatePath("/dave-ramsey-retirement-calculator/"), count: 1 },
+const categoryShortcuts: { label: string; href: string; count: number; symbol: SymbolKey }[] = [
+  { label: t("sidebar.cat_docs"), href: translatePath("/tools/#cat-business-docs"), count: businessTools.filter((b) => b.category === "business-docs").length, symbol: "invoice" },
+  { label: t("sidebar.cat_biz_finance"), href: translatePath("/tools/#cat-business-finance"), count: businessTools.filter((b) => b.category === "business-finance").length, symbol: "margin" },
+  { label: t("sidebar.cat_loans"), href: translatePath("/tools/#cat-personal-finance"), count: businessTools.filter((b) => b.category === "personal-finance").length, symbol: "compound" },
+  { label: t("sidebar.cat_accounting"), href: translatePath("/tools/#cat-accounting"), count: businessTools.filter((b) => b.category === "accounting-converters").length, symbol: "pdf-excel" },
+  { label: t("sidebar.cat_income"), href: translatePath("/tools/#cat-income-tax"), count: 19, symbol: "income-tax" },
+  { label: t("sidebar.cat_payroll"), href: translatePath("/tools/#cat-payroll"), count: 14, symbol: "payroll" },
+  { label: t("sidebar.cat_gst"), href: translatePath("/tools/#cat-gst-vat"), count: 10, symbol: "gst-vat" },
+  { label: t("sidebar.cat_property"), href: translatePath("/tools/#cat-property"), count: 13, symbol: "property" },
+  { label: t("sidebar.cat_corporate"), href: translatePath("/tools/#cat-corporate"), count: 10, symbol: "corporate" },
+  { label: t("sidebar.cat_retirement"), href: translatePath("/dave-ramsey-retirement-calculator/"), count: 1, symbol: "retirement" },
 ];
 ---
 
@@ -168,15 +170,23 @@ const categoryShortcuts = [
     <div>
       <div class="px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-wider text-muted">{t("sidebar.tool_categories")}</div>
       <div class="space-y-0.5">
-        {categoryShortcuts.map((cat) => (
-          <a
-            href={cat.href}
-            class="flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[13px] font-medium text-body hover:bg-surface hover:text-ink transition dark:text-muted dark:hover:bg-canvas/60 dark:hover:text-on-primary"
-          >
-            <span class="truncate">{cat.label}</span>
-            <span class="text-[11px] font-semibold text-muted tabular-nums">{cat.count}</span>
-          </a>
-        ))}
+        {categoryShortcuts.map((cat) => {
+          const badgeClass = TONE_BADGE_CLASSES[resolveSymbolTone(cat.symbol)];
+          return (
+            <a
+              href={cat.href}
+              class="flex items-center justify-between gap-1.5 rounded-lg px-2 py-1.5 text-[12.5px] font-medium text-body hover:bg-surface hover:text-ink transition dark:text-muted dark:hover:bg-canvas/60 dark:hover:text-on-primary"
+            >
+              <span class="flex items-center gap-2 min-w-0">
+                <span class={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] border ${badgeClass}`} aria-hidden="true">
+                  <ToolSymbol symbol={cat.symbol} badge={false} class="!h-3 !w-3" />
+                </span>
+                <span class="truncate">{cat.label}</span>
+              </span>
+              <span class="text-[11px] font-semibold text-muted tabular-nums shrink-0">{cat.count}</span>
+            </a>
+          );
+        })}
       </div>
     </div>
 

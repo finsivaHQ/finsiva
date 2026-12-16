@@ -1,5 +1,5 @@
 ---
-import { TOOL_SYMBOL_PATHS, resolveToolSymbol, type SymbolKey } from '../utils/toolSymbols';
+import { TOOL_SYMBOL_PATHS, TONE_BADGE_CLASSES, resolveSymbolTone, resolveToolSymbol, type SymbolKey } from '../utils/toolSymbols';
 
 interface Props {
   symbol?: SymbolKey;
@@ -21,15 +21,16 @@ const {
 
 const key = symbol ?? resolveToolSymbol(slug, category);
 const paths = TOOL_SYMBOL_PATHS[key] || TOOL_SYMBOL_PATHS['income-tax'];
+const toneClass = TONE_BADGE_CLASSES[resolveSymbolTone(key)];
 
 const iconSize =
   size === 'sm' ? 'h-4 w-4' : size === 'lg' ? 'h-6 w-6' : 'h-5 w-5';
 const badgeSize =
-  size === 'lg' ? '!w-11 !h-11 rounded-xl' : '';
+  size === 'lg' ? 'w-11 h-11 rounded-xl' : 'w-10 h-10 rounded-lg';
 ---
 
 {badge ? (
-  <span class={`asli-icon-badge ${badgeSize} ${extraClass}`} aria-hidden="true">
+  <span class={`inline-flex items-center justify-center shrink-0 border ${badgeSize} ${toneClass} ${extraClass}`} aria-hidden="true">
     <svg
       class={iconSize}
       viewBox="0 0 24 24"
