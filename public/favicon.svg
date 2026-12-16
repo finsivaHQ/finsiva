@@ -1,5 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" rx="112" fill="#e59326"/>
-  <path d="M148 118 H372 L338 190 H224 V394 H148 Z" fill="#1c1917"/>
-  <path d="M252 226 H342 L312 294 H252 Z" fill="#1c1917"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#141210"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="120" fill="url(#bg)"/>
+  <path d="M192 96 H368 L312 176 H192 Z" fill="#faf8f5"/>
+  <path d="M416 192 V368 L336 312 V192 Z" fill="url(#gold)"/>
+  <path d="M320 416 H144 L200 336 H320 Z" fill="#93c5fd"/>
+  <path d="M96 320 V144 L176 200 V320 Z" fill="#38bdf8"/>
 </svg>
