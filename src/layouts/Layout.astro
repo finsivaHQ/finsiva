@@ -300,49 +300,54 @@ const financialProductSchema = {
         <main id="main-content" class="flex-1">
           <slot />
         </main>
-        <footer class="border-t border-hairline/80 bg-canvas dark:border-overlay-light dark:bg-canvas">
-          <div class="mx-auto max-w-6xl px-4 py-8 pb-24 sm:px-6 lg:px-8 md:pb-10 space-y-3.5">
-            <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-              <div class="flex flex-wrap items-baseline gap-x-3.5 gap-y-1">
-                <a href={translatePath("/")} class="font-heading text-[22px] font-extrabold tracking-tight text-ink dark:text-on-primary leading-none" translate="no">
+        <footer class="border-t-2 border-hairline-strong bg-canvas-soft/75 dark:border-white/15 dark:bg-surface/45">
+          <div class="mx-auto max-w-6xl px-4 pt-10 pb-24 sm:px-6 lg:px-8 md:pb-12 space-y-5">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2.5">
+              <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1">
+                <a href={translatePath("/")} class="font-heading text-2xl font-extrabold tracking-tight text-ink dark:text-on-primary leading-none" translate="no">
                   Finsiva.
                 </a>
-                <span class="text-xs font-medium text-muted">Nothing leaves your device.</span>
+                <span class="text-[13px] sm:text-sm font-semibold text-ink/80 dark:text-on-primary/80 leading-none" data-i18n="footer.tagline">{t("footer.tagline")}</span>
               </div>
-
-              <nav class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px] font-medium text-muted" aria-label={t("footer.platform")}>
-                <a href={translatePath("/countries/")} class="hover:text-ink dark:hover:text-on-primary transition whitespace-nowrap">{t("common.countries")}</a>
-                <a href={translatePath("/knowledge/")} class="hover:text-ink dark:hover:text-on-primary transition whitespace-nowrap">{t("common.knowledge")}</a>
-                <a href={translatePath("/tools/#cat-income-tax")} class="hover:text-ink dark:hover:text-on-primary transition whitespace-nowrap">{t("home.short_income")}</a>
-                <a href={translatePath("/tools/#cat-payroll")} class="hover:text-ink dark:hover:text-on-primary transition whitespace-nowrap">{t("home.short_payroll")}</a>
-                <a href={translatePath("/tools/#cat-gst-vat")} class="hover:text-ink dark:hover:text-on-primary transition whitespace-nowrap">{t("home.short_gst")}</a>
-                <a href={translatePath("/tools/#cat-property")} class="hover:text-ink dark:hover:text-on-primary transition whitespace-nowrap">{t("home.short_property")}</a>
-                <a href={translatePath("/tools/#cat-corporate")} class="hover:text-ink dark:hover:text-on-primary transition whitespace-nowrap">{t("home.short_corporate")}</a>
-                <a href={translatePath("/dave-ramsey-retirement-calculator/")} class="hover:text-ink dark:hover:text-on-primary transition whitespace-nowrap">{t("home.short_retirement")}</a>
-              </nav>
+              <a
+                href={translatePath("/contact/")}
+                class="inline-flex items-center gap-1.5 rounded-lg bg-brand-amber px-3.5 py-2 text-xs font-bold text-brand-amber-ink shadow-xs hover:opacity-95 transition"
+              >
+                <svg class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                </svg>
+                <span data-i18n="footer.feedback_cta">{t("footer.feedback_cta")}</span>
+              </a>
             </div>
+
+            <nav class="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-xs font-medium text-muted lg:flex-nowrap lg:justify-end" aria-label={t("footer.platform")}>
+              <a href={translatePath("/countries/")} class="hover:text-ink dark:hover:text-on-primary transition whitespace-nowrap">{t("common.countries")}</a>
+              <a href={translatePath("/knowledge/")} class="hover:text-ink dark:hover:text-on-primary transition whitespace-nowrap">Knowledge</a>
+              <a href={translatePath("/tools/#cat-income-tax")} class="hover:text-ink dark:hover:text-on-primary transition whitespace-nowrap">{t("home.short_income")}</a>
+              <a href={translatePath("/tools/#cat-payroll")} class="hover:text-ink dark:hover:text-on-primary transition whitespace-nowrap">Payroll</a>
+              <a href={translatePath("/tools/#cat-gst-vat")} class="hover:text-ink dark:hover:text-on-primary transition whitespace-nowrap">{t("home.short_gst")}</a>
+              <a href={translatePath("/tools/#cat-property")} class="hover:text-ink dark:hover:text-on-primary transition whitespace-nowrap">Property</a>
+              <a href={translatePath("/tools/#cat-business-finance")} class="hover:text-ink dark:hover:text-on-primary transition whitespace-nowrap">Business</a>
+              <a href={translatePath("/dave-ramsey-retirement-calculator/")} class="hover:text-ink dark:hover:text-on-primary transition whitespace-nowrap">{t("home.short_retirement")}</a>
+            </nav>
 
             <div class="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs text-muted">
-              <span>&copy; {new Date().getFullYear()} Finsiva</span>
+              <span class="whitespace-nowrap">&copy; {new Date().getFullYear()} Finsiva</span>
               <span aria-hidden="true" class="text-faint">&middot;</span>
-              <a href="mailto:support@finsiva.com" class="font-semibold text-ink dark:text-on-primary underline underline-offset-4 decoration-hairline-strong dark:decoration-white/25 hover:text-primary transition">support@finsiva.com</a>
+              <a href="mailto:support@finsiva.com" class="font-medium text-body dark:text-body underline underline-offset-4 decoration-hairline-strong dark:decoration-white/25 hover:text-ink dark:hover:text-on-primary transition whitespace-nowrap">support@finsiva.com</a>
               <span aria-hidden="true" class="text-faint">&middot;</span>
-              <a href={translatePath("/contact/")} class="font-semibold text-ink dark:text-on-primary underline underline-offset-4 decoration-hairline-strong dark:decoration-white/25 hover:text-primary transition">{t("common.contact")}</a>
+              <a href={translatePath("/contact/")} class="font-medium text-body dark:text-body underline underline-offset-4 decoration-hairline-strong dark:decoration-white/25 hover:text-ink dark:hover:text-on-primary transition whitespace-nowrap">{t("common.contact")}</a>
               <span aria-hidden="true" class="text-faint">&middot;</span>
-              <a href={translatePath("/about/")} class="font-semibold text-ink dark:text-on-primary underline underline-offset-4 decoration-hairline-strong dark:decoration-white/25 hover:text-primary transition">{t("common.about")}</a>
+              <a href={translatePath("/about/")} class="font-medium text-body dark:text-body underline underline-offset-4 decoration-hairline-strong dark:decoration-white/25 hover:text-ink dark:hover:text-on-primary transition whitespace-nowrap">{t("common.about")}</a>
               <span aria-hidden="true" class="text-faint">&middot;</span>
-              <a href={translatePath("/tools/")} class="font-semibold text-ink dark:text-on-primary underline underline-offset-4 decoration-hairline-strong dark:decoration-white/25 hover:text-primary transition">{t("footer.all_tools")}</a>
+              <a href={translatePath("/tools/")} class="font-medium text-body dark:text-body underline underline-offset-4 decoration-hairline-strong dark:decoration-white/25 hover:text-ink dark:hover:text-on-primary transition whitespace-nowrap">All Tools</a>
               <span aria-hidden="true" class="text-faint">&middot;</span>
-              <a href={translatePath("/editorial-policy/")} class="font-semibold text-ink dark:text-on-primary underline underline-offset-4 decoration-hairline-strong dark:decoration-white/25 hover:text-primary transition">{t("common.editorial_policy")}</a>
+              <a href={translatePath("/privacy/")} class="font-medium text-body dark:text-body underline underline-offset-4 decoration-hairline-strong dark:decoration-white/25 hover:text-ink dark:hover:text-on-primary transition whitespace-nowrap">{t("common.privacy")}</a>
               <span aria-hidden="true" class="text-faint">&middot;</span>
-              <a href={translatePath("/methodology/")} class="font-semibold text-ink dark:text-on-primary underline underline-offset-4 decoration-hairline-strong dark:decoration-white/25 hover:text-primary transition">{t("common.methodology")}</a>
-              <span aria-hidden="true" class="text-faint">&middot;</span>
-              <a href={translatePath("/privacy/")} class="font-semibold text-ink dark:text-on-primary underline underline-offset-4 decoration-hairline-strong dark:decoration-white/25 hover:text-primary transition">{t("common.privacy")}</a>
-              <span aria-hidden="true" class="text-faint">&middot;</span>
-              <a href={translatePath("/terms/")} class="font-semibold text-ink dark:text-on-primary underline underline-offset-4 decoration-hairline-strong dark:decoration-white/25 hover:text-primary transition">{t("common.terms_of_service")}</a>
+              <a href={translatePath("/terms/")} class="font-medium text-body dark:text-body underline underline-offset-4 decoration-hairline-strong dark:decoration-white/25 hover:text-ink dark:hover:text-on-primary transition whitespace-nowrap">{t("common.terms")}</a>
             </div>
 
-            <p class="text-[11px] text-faint leading-relaxed" data-i18n="footer.disclaimer">{t("footer.disclaimer")}</p>
+            <p class="text-[11px] text-faint leading-relaxed" data-i18n="footer.short_disclaimer">{t("footer.short_disclaimer")}</p>
           </div>
         </footer>
       </div>
