@@ -234,6 +234,29 @@ const universalGuides = [
   { title: t("home.knowledge_glossary"), tag: "Glossary", href: translatePath("/knowledge/#glossary") },
 ];
 
+const faqItems = [
+  {
+    q: t("home.faq_what_q"),
+    a: t("home.faq_what_a", { count: totalCalculators, countries: countries.length }),
+  },
+  {
+    q: t("home.faq_free_q"),
+    a: t("home.faq_free_a"),
+  },
+  {
+    q: t("home.faq_upload_q"),
+    a: t("home.faq_upload_a"),
+  },
+  {
+    q: t("home.faq_q2", { count: totalCalculators }),
+    a: t("home.faq_a2"),
+  },
+  {
+    q: t("home.faq_q3"),
+    a: t("home.faq_a3"),
+  },
+];
+
 const homepageSchema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -245,28 +268,11 @@ const homepageSchema = {
     },
     {
       "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": t("home.faq_q1"),
-          "acceptedAnswer": { "@type": "Answer", "text": t("home.faq_a1") },
-        },
-        {
-          "@type": "Question",
-          "name": t("home.faq_q2", { count: totalCalculators }),
-          "acceptedAnswer": { "@type": "Answer", "text": t("home.faq_a2") },
-        },
-        {
-          "@type": "Question",
-          "name": t("home.faq_q3"),
-          "acceptedAnswer": { "@type": "Answer", "text": t("home.faq_a3") },
-        },
-        {
-          "@type": "Question",
-          "name": t("home.faq_q4"),
-          "acceptedAnswer": { "@type": "Answer", "text": t("home.faq_a4") },
-        },
-      ],
+      "mainEntity": faqItems.map((item) => ({
+        "@type": "Question",
+        "name": item.q,
+        "acceptedAnswer": { "@type": "Answer", "text": item.a },
+      })),
     },
   ],
 };
@@ -600,38 +606,20 @@ const favEmptyHtml = `<p class="text-sm text-muted">${t("home.fav_empty")} (<a h
       </section>
 
       <!-- 9. FREQUENTLY ASKED QUESTIONS -->
-      <section class="pt-4 border-t border-hairline dark:border-overlay-light" aria-labelledby="faq-heading">
-        <h2 id="faq-heading" class="text-2xl font-bold text-ink dark:text-on-primary mb-5">{t("home.faq_heading")}</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <details class="group card p-4 dark:border-overlay-lighter dark:bg-surface">
-            <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-bold text-ink dark:text-on-primary">
-              <span>{t("home.faq_q1")}</span>
-              <span class="text-muted transition-transform group-open:rotate-180">▾</span>
-            </summary>
-            <p class="mt-2.5 text-xs text-body dark:text-muted leading-relaxed">{t("home.faq_a1")}</p>
-          </details>
-          <details class="group card p-4 dark:border-overlay-lighter dark:bg-surface">
-            <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-bold text-ink dark:text-on-primary">
-              <span>{t("home.faq_q2", { count: totalCalculators })}</span>
-              <span class="text-muted transition-transform group-open:rotate-180">▾</span>
-            </summary>
-            <p class="mt-2.5 text-xs text-body dark:text-muted leading-relaxed">{t("home.faq_a2")}</p>
-          </details>
-          <details class="group card p-4 dark:border-overlay-lighter dark:bg-surface">
-            <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-bold text-ink dark:text-on-primary">
-              <span>{t("home.faq_q3")}</span>
-              <span class="text-muted transition-transform group-open:rotate-180">▾</span>
-            </summary>
-            <p class="mt-2.5 text-xs text-body dark:text-muted leading-relaxed">{t("home.faq_a3")}</p>
-          </details>
-          <details class="group card p-4 dark:border-overlay-lighter dark:bg-surface">
-            <summary class="flex cursor-pointer list-none items-center justify-between text-sm font-bold text-ink dark:text-on-primary">
-              <span>{t("home.faq_q4")}</span>
-              <span class="text-muted transition-transform group-open:rotate-180">▾</span>
-            </summary>
-            <p class="mt-2.5 text-xs text-body dark:text-muted leading-relaxed">{t("home.faq_a4")}</p>
-          </details>
-        </div>
+      <section class="pt-6 border-t border-hairline dark:border-overlay-light" aria-labelledby="faq-heading">
+        <h2 id="faq-heading" class="text-xl sm:text-2xl font-bold text-ink dark:text-on-primary mb-3">{t("home.faq_heading")}</h2>
+        <dl class="divide-y divide-hairline dark:divide-overlay-light">
+          {faqItems.map((item) => (
+            <div class="py-4 first:pt-1.5 last:pb-1">
+              <dt class="text-sm font-bold text-ink dark:text-on-primary leading-snug">
+                {item.q}
+              </dt>
+              <dd class="mt-1 max-w-2xl text-[13px] text-body dark:text-muted leading-relaxed">
+                {item.a}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
     </div>
