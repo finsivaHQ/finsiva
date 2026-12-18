@@ -1784,7 +1784,7 @@
   "Paper Tax Return Mailed (6 - 8 Weeks)": "紙面申告書郵送（6〜8週間）",
   "Days Since IRS Accepted Return": "IRSが申告を受理してからの経過日数",
   "e.g. 14": "例：14",
-  "Claimed EITC or Child Tax Credit (PATH Act)?": "EITCまたは児童税額控除（PATH法）を請求しましたか？",
+  "Claimed EITC or Additional Child Tax Credit (PATH Act)?": "EITCまたは追加児童税額控除（PATH法）を請求しましたか？",
   "No (Standard 21-day timeline)": "いいえ（標準21日間のスケジュール）",
   "Yes (Mandatory hold until mid-to-late February)": "はい（2月中旬〜下旬まで強制保留）",
   "By federal law, the IRS cannot issue refunds claiming EITC or ACTC before mid-February.": "連邦法により、IRSは2月中旬より前にEITCまたはACTCを含む還付金を発行できません。",

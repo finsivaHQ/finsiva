@@ -3349,7 +3349,7 @@ export const taxRules: TaxRule[] = [
       },
       {
         id: "claimEITC",
-        label: "Claimed EITC or Child Tax Credit (PATH Act)?",
+        label: "Claimed EITC or Additional Child Tax Credit (PATH Act)?",
         type: "select",
         required: true,
         defaultValue: "no",
