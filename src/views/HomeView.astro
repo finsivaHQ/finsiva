@@ -559,13 +559,13 @@ const favEmptyHtml = `<p class="text-sm text-muted">${t("home.fav_empty")} (<a h
         ))}
       </section>
 
-      <!-- 7. UNIVERSAL KNOWLEDGE STRIP -->
+      <!-- 7. UNIVERSAL KNOWLEDGE & COUNTRY HUBS STRIP -->
       <section class="pt-6 border-t border-hairline dark:border-overlay-light" aria-labelledby="universal-hub-heading">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <h2 id="universal-hub-heading" class="text-lg font-bold text-ink dark:text-on-primary">{t("home.knowledge_country_hubs")}</h2>
           <a href={translatePath("/knowledge/")} class="text-xs font-bold text-link hover:underline">{t("home.unified_knowledge_hub")}</a>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
           {universalGuides.map((g) => (
             <a href={g.href} class="card p-4 flex items-center justify-between dark:border-overlay-lighter dark:bg-surface">
               <div class="min-w-0">
@@ -575,6 +575,18 @@ const favEmptyHtml = `<p class="text-sm text-muted">${t("home.fav_empty")} (<a h
               <span class="text-xs font-bold text-primary">&rarr;</span>
             </a>
           ))}
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+          {countries.map((c) => {
+            const cKey = `countries.${c.slug.replace(/-/g, "_")}`;
+            const cLabel = t(cKey) !== cKey ? t(cKey) : c.name;
+            return (
+              <a href={translatePath(`/countries/${c.slug}/`)} class="card px-3.5 py-2.5 flex items-center justify-between gap-2 dark:border-overlay-lighter dark:bg-surface">
+                <span class="text-xs font-bold text-ink dark:text-on-primary truncate">{cLabel}</span>
+                <span class="text-xs font-bold text-primary shrink-0">&rarr;</span>
+              </a>
+            );
+          })}
         </div>
       </section>
 

@@ -1,6 +1,9 @@
 ---
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
 interface Props {
   country: {
+    slug?: string;
     name: string;
     standardDeductions: string;
     majorDeductions: Array<{ name: string; description: string }>;
@@ -8,17 +11,20 @@ interface Props {
 }
 
 const { country } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const cName = country.slug ? (t(`countries.${country.slug.replace(/-/g, '_')}`) !== `countries.${country.slug.replace(/-/g, '_')}` ? t(`countries.${country.slug.replace(/-/g, '_')}`) : country.name) : country.name;
 ---
 
 <section class="country-section" aria-labelledby="deductions-heading">
-  <h2 id="deductions-heading" class="section-title">Common Deductions in {country.name}</h2>
+  <h2 id="deductions-heading" class="section-title">{t("country_ui.common_deductions", { country: cName })}</h2>
   <p class="section-description mb-6">
-    Deductions reduce your taxable income. Here are the most common deductions available to {country.name} taxpayers.
+    {t("country_ui.common_deductions_sub", { country: cName })}
   </p>
 
   {country.standardDeductions && (
     <div class="callout callout-success mb-6">
-      <p class="text-sm font-semibold text-ink dark:text-on-primary mb-1">Standard Deduction</p>
+      <p class="text-sm font-semibold text-ink dark:text-on-primary mb-1">{t("country_ui.standard_deduction")}</p>
       <p class="text-sm text-body dark:text-muted">{country.standardDeductions}</p>
     </div>
   )}
@@ -36,10 +42,4 @@ const { country } = Astro.props;
       </div>
     ))}
   </div>
-
-  {country.majorDeductions.length === 0 && (
-    <div class="callout callout-warning">
-      <p class="text-sm text-body dark:text-muted">Common deductions for this country are currently being researched. Please consult a tax professional for the most up-to-date information.</p>
-    </div>
-  )}
 </section>

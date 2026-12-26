@@ -708,7 +708,7 @@
   "home.page_title": "Finsiva | 瀏覽器內的稅務與財務工作台",
   "home.page_description": "存取橫跨 {countries} 個國家/地區的 {count} 款瀏覽器本地稅務計算器。",
   "home.badge": "Finsiva · 100% 本地執行",
-  "home.hero_title": "所需工具，盡在瀏覽器中。",
+  "home.hero_title": "免費全球稅務與財務計算器 — 100% 本地瀏覽器運行",
   "home.hero_subtitle": "在您的裝置本地完成所得稅、實得薪資、GST/VAT、印花稅與退休計算—免帳號、免資料庫、零上傳。",
   "home.browse_tools": "瀏覽 {count} 款工具",
   "home.knowledge_glossary": "知識與詞彙表",
@@ -1066,5 +1066,6 @@
   "dave.per_mo": "/ 月",
   "dave.per_yr": "/ 年",
   "dave.per_year": "/ 年",
-  "dave.at_draw": "按 {rate}% 提領"
+  "dave.at_draw": "按 {rate}% 提領",
+  "biz_ui.free_browser_tool": "免費瀏覽器工具"
 }

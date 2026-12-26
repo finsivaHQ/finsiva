@@ -243,7 +243,7 @@
   "home.page_title": "Finsiva | Налоги и финансы прямо в браузере",
   "home.page_description": "{count} локальных налоговых калькуляторов для {countries} стран.",
   "home.badge": "Finsiva · 100% Локально",
-  "home.hero_title": "Всё нужное. Прямо в вашем браузере.",
+  "home.hero_title": "Бесплатные калькуляторы налогов и финансов — 100% в браузере",
   "home.hero_subtitle": "Рассчитывайте подоходный налог, чистую зарплату, НДС/GST, гербовый сбор и пенсию локально—без регистрации и отправки данных.",
   "home.browse_tools": "Все {count} инструментов",
   "home.knowledge_glossary": "Знания и глоссарий",
@@ -604,5 +604,6 @@
   "dave.per_mo": "/ мес",
   "dave.per_yr": "/ год",
   "dave.per_year": "/ год",
-  "dave.at_draw": "при ставке {rate}%"
+  "dave.at_draw": "при ставке {rate}%",
+  "biz_ui.free_browser_tool": "Бесплатный веб-инструмент"
 }

@@ -243,7 +243,7 @@
   "home.page_title": "Finsiva | ブラウザで完結する税務・金融計算ツール",
   "home.page_description": "{countries}カ国の{count}種類のローカル税務・金融計算ツールを提供。",
   "home.badge": "Finsiva · 100% ローカル処理",
-  "home.hero_title": "必要な計算を、すべてブラウザ内で。",
+  "home.hero_title": "無料の税金・資産運用計算ツール — すべてブラウザ上で完結",
   "home.hero_subtitle": "所得税、手取り給与、GST/VAT、印紙税、キャピタルゲイン、老後資金をお使いの端末で直接計算。登録もアップロードも不要です。",
   "home.browse_tools": "{count} ツールを見る",
   "home.knowledge_glossary": "知識・用語集",
@@ -604,5 +604,6 @@
   "dave.per_mo": "/ 月",
   "dave.per_yr": "/ 年",
   "dave.per_year": "/ 年",
-  "dave.at_draw": "引出率 {rate}%"
+  "dave.at_draw": "引出率 {rate}%",
+  "biz_ui.free_browser_tool": "無料ブラウザツール"
 }

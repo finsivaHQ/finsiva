@@ -1,53 +1,13 @@
 ---
-import { buildSearchItems } from "../utils/search";
-import { taxRules } from "../config/taxRules";
-import { countries } from "../countries/index";
-import { getCollection } from "astro:content";
-import { getLangFromUrl, useTranslatedPath, useTranslations } from "../i18n/utils";
-
-const guides = await getCollection("guides");
-const glossaryItems = await getCollection("glossary");
-
-function mapCountries() {
-  return countries.map((c) => {
-    return { slug: c.slug, name: c.name, overview: c.overview };
-  });
-}
-
-function mapGuides() {
-  return guides.map((g) => {
-    return { id: g.id, data: { title: g.data.title, description: g.data.description, category: g.data.category } };
-  });
-}
-
-function mapGlossary() {
-  return glossaryItems.map((g) => {
-    return { id: g.id, data: { term: g.data.term, definition: g.data.definition, category: g.data.category } };
-  });
-}
+import { getLangFromUrl, useTranslations } from "../i18n/utils";
 
 const currentLang = getLangFromUrl(Astro.url);
 const t = useTranslations(currentLang);
-const translatePath = useTranslatedPath(currentLang);
-
-const rawSearchItems = buildSearchItems(
-  taxRules,
-  mapCountries(),
-  mapGuides(),
-  mapGlossary()
-);
-const searchItems = rawSearchItems.map((item) => ({
-  ...item,
-  url: translatePath(item.url),
-  title: t(item.title) || item.title,
-  description: t(item.description) || item.description,
-}));
 ---
-
-<script type="application/json" id="search-data" set:html={JSON.stringify(searchItems)} />
 
 <div
   id="search-modal"
+  data-search-lang={currentLang}
   class="hidden"
   role="dialog"
   aria-modal="true"
@@ -196,9 +156,9 @@ const searchItems = rawSearchItems.map((item) => ({
             />
           </svg>
           <p class="mt-3 text-sm font-medium text-ink dark:text-on-primary">
-            No results found
+            {t("common.no_results")}
           </p>
-          <p class="text-xs text-muted">Try a different search term</p>
+          <p class="text-xs text-muted">{t("tools.no_match_desc")}</p>
         </div>
       </div>
 
@@ -243,17 +203,35 @@ const searchItems = rawSearchItems.map((item) => ({
 
 <script is:inline>
   (function() {
-    var raw = document.getElementById('search-data');
-    if (!raw) return;
-    var searchItems = [];
-    try { searchItems = JSON.parse(raw.textContent || '[]'); } catch(e) { return; }
-
     var modal = document.getElementById('search-modal');
+    if (!modal) return;
     var backdrop = document.getElementById('search-backdrop');
     var input = document.getElementById('search-input');
     var resultsList = document.getElementById('search-results-list');
     var initial = document.getElementById('search-initial');
     var empty = document.getElementById('search-empty');
+
+    var searchItems = [];
+    var searchIndexLoaded = false;
+    var searchIndexPromise = null;
+    var searchLang = modal.getAttribute('data-search-lang') || 'en';
+
+    function ensureSearchIndex() {
+      if (searchIndexLoaded) return Promise.resolve(searchItems);
+      if (searchIndexPromise) return searchIndexPromise;
+      searchIndexPromise = fetch('/search/' + encodeURIComponent(searchLang) + '.json')
+        .then(function(res) { return res.ok ? res.json() : []; })
+        .then(function(data) {
+          if (Array.isArray(data)) searchItems = data;
+          searchIndexLoaded = true;
+          return searchItems;
+        })
+        .catch(function() {
+          searchIndexLoaded = true;
+          return searchItems;
+        });
+      return searchIndexPromise;
+    }
 
     var currentResults = [];
     var selectedIndex = -1;
@@ -285,6 +263,7 @@ const searchItems = rawSearchItems.map((item) => ({
       currentResults = [];
       selectedIndex = -1;
       renderResults([], '');
+      ensureSearchIndex();
       input.focus();
       announceToScreenReader('Search dialog opened');
       document.dispatchEvent(new CustomEvent('search:opened'));
@@ -347,6 +326,12 @@ const searchItems = rawSearchItems.map((item) => ({
         currentResults = [];
         selectedIndex = -1;
         renderResults([], '');
+        return;
+      }
+      if (!searchIndexLoaded) {
+        ensureSearchIndex().then(function() {
+          if (input && input.value && input.value.trim()) search(input.value);
+        });
         return;
       }
       var q = query.toLowerCase().trim();

@@ -1,25 +1,29 @@
 ---
 import ToolSymbol from './ToolSymbol.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
 interface Props {
   countrySlug?: string;
   currency?: string;
 }
 
 const { countrySlug = "hong-kong", currency = "HK$" } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 ---
 
 {countrySlug === 'hong-kong' && (
-<div id="tax-savings-widget" class="mt-6 rounded-2xl border border-hairline dark:border-overlay-lighter bg-canvas-soft dark:bg-surface p-5 shadow-sm">
+<div id="tax-savings-widget" data-currency={currency} class="mt-6 rounded-2xl border border-hairline dark:border-overlay-lighter bg-canvas-soft dark:bg-surface p-5 shadow-sm">
   <div class="flex items-center justify-between border-b border-hairline dark:border-overlay-lighter pb-3 mb-4">
     <div class="flex items-center gap-2">
       <ToolSymbol symbol="scale" size="sm" badge={false} />
       <div>
-        <h3 class="text-base font-bold text-ink dark:text-on-primary">Smart Tax Savings Opportunities</h3>
-        <p class="text-xs text-muted dark:text-muted">Select eligible tax reliefs to calculate your instant tax reduction.</p>
+        <h3 class="text-base font-bold text-ink dark:text-on-primary">{t("widget.savings_title")}</h3>
+        <p class="text-xs text-muted dark:text-muted">{t("widget.savings_sub")}</p>
       </div>
     </div>
     <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-canvas-soft dark:bg-surface text-ink dark:text-on-primary">
-      Tax Optimizer
+      {t("widget.savings_badge")}
     </span>
   </div>
 
@@ -28,10 +32,10 @@ const { countrySlug = "hong-kong", currency = "HK$" } = Astro.props;
       <input type="checkbox" class="savings-check mt-1 h-4 w-4 text-ink dark:text-on-primary rounded border-hairline focus:ring-primary" data-amount="60000" data-rate="0.17" />
       <div class="flex-1">
         <div class="flex items-center justify-between font-semibold text-ink dark:text-on-primary">
-          <span>Tax-Deductible Voluntary MPF (TVC) / Annuity</span>
-          <span class="text-ink dark:text-on-primary font-bold">+ {currency} 10,200 Savings</span>
+          <span>MPF / TVC Annuity</span>
+          <span class="text-ink dark:text-on-primary font-bold">+ {currency} 10,200</span>
         </div>
-        <p class="text-xs text-muted mt-0.5">Deduct up to {currency} 60,000 per year for deferred annuity or voluntary MPF.</p>
+        <p class="text-xs text-muted mt-0.5">{currency} 60,000 cap @ 17%</p>
       </div>
     </label>
 
@@ -39,10 +43,10 @@ const { countrySlug = "hong-kong", currency = "HK$" } = Astro.props;
       <input type="checkbox" class="savings-check mt-1 h-4 w-4 text-ink dark:text-on-primary rounded border-hairline focus:ring-primary" data-amount="8000" data-rate="0.17" />
       <div class="flex-1">
         <div class="flex items-center justify-between font-semibold text-ink dark:text-on-primary">
-          <span>Voluntary Health Insurance Scheme (VHIS)</span>
-          <span class="text-ink dark:text-on-primary font-bold">+ {currency} 1,360 Savings</span>
+          <span>VHIS Health Insurance</span>
+          <span class="text-ink dark:text-on-primary font-bold">+ {currency} 1,360</span>
         </div>
-        <p class="text-xs text-muted mt-0.5">Deduct up to {currency} 8,000 per insured person for certified VHIS policies.</p>
+        <p class="text-xs text-muted mt-0.5">{currency} 8,000 cap @ 17%</p>
       </div>
     </label>
 
@@ -50,22 +54,24 @@ const { countrySlug = "hong-kong", currency = "HK$" } = Astro.props;
       <input type="checkbox" class="savings-check mt-1 h-4 w-4 text-ink dark:text-on-primary rounded border-hairline focus:ring-primary" data-amount="100000" data-rate="0.17" />
       <div class="flex-1">
         <div class="flex items-center justify-between font-semibold text-ink dark:text-on-primary">
-          <span>Home Loan Interest Claim</span>
-          <span class="text-ink dark:text-on-primary font-bold">+ {currency} 17,000 Savings</span>
+          <span>Home Loan Interest</span>
+          <span class="text-ink dark:text-on-primary font-bold">+ {currency} 17,000</span>
         </div>
-        <p class="text-xs text-muted mt-0.5">Claim up to {currency} 100,000 per year for mortgage interest paid on your residence.</p>
+        <p class="text-xs text-muted mt-0.5">{currency} 100,000 cap @ 17%</p>
       </div>
     </label>
   </div>
 
   <div id="savings-total-box" class="mt-4 pt-3 border-t border-hairline dark:border-overlay-lighter flex items-center justify-between text-xs sm:text-sm">
-    <span class="font-semibold text-body dark:text-muted">Total Potential Tax Savings:</span>
+    <span class="font-semibold text-body dark:text-muted">{t("widget.savings_total")}</span>
     <span id="savings-total-amount" class="text-base font-extrabold text-ink dark:text-on-primary">{currency} 0</span>
   </div>
 </div>
 
 <script is:inline>
   (function() {
+    const widget = document.getElementById('tax-savings-widget');
+    const currencySym = (widget && widget.getAttribute('data-currency')) || 'HK$';
     const checks = document.querySelectorAll('.savings-check');
     const totalEl = document.getElementById('savings-total-amount');
 
@@ -80,7 +86,7 @@ const { countrySlug = "hong-kong", currency = "HK$" } = Astro.props;
       });
 
       if (totalEl) {
-        totalEl.textContent = 'HK$ ' + Math.round(totalSavings).toLocaleString();
+        totalEl.textContent = currencySym + ' ' + Math.round(totalSavings).toLocaleString();
       }
     }
 

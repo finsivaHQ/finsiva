@@ -52,7 +52,7 @@ const localFaqs = rawFaqs.map((f, idx) => {
   };
 });
 
-const pageTitle = lang === 'en' && seoEntry ? seoEntry.seoTitle : `${localName} | Free Browser Tool | Finsiva`;
+const pageTitle = lang === 'en' && seoEntry ? seoEntry.seoTitle : `${localName} | ${t('biz_ui.free_browser_tool')} | Finsiva`;
 const pageDescription = lang === 'en' && seoEntry ? seoEntry.seoDescription : localDesc;
 
 const relatedTools = businessTools
@@ -71,6 +71,7 @@ const catLabelMap: Record<string, string> = {
   title={pageTitle}
   description={pageDescription}
   canonical={canonicalFull}
+  disableGlobalWebAppSchema={true}
 >
   <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
     <div class="no-print mb-3">
@@ -151,7 +152,7 @@ const catLabelMap: Record<string, string> = {
               href={translatePath(link.href)}
               class="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-canvas px-3 py-1.5 text-xs font-medium text-ink hover:border-primary hover:text-primary transition dark:border-overlay-light dark:bg-canvas-soft dark:text-on-primary"
             >
-              <span>{link.label}</span>
+              <span>{t(link.label) !== link.label ? t(link.label) : link.label}</span>
               <span aria-hidden="true">→</span>
             </a>
           ))}

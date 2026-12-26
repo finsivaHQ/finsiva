@@ -1,6 +1,9 @@
 ---
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
 interface Props {
   country: {
+    slug?: string;
     name: string;
     credits: Array<{ name: string; description: string }>;
     exemptions?: Array<{ name: string; description: string }>;
@@ -8,12 +11,15 @@ interface Props {
 }
 
 const { country } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const cName = country.slug ? (t(`countries.${country.slug.replace(/-/g, '_')}`) !== `countries.${country.slug.replace(/-/g, '_')}` ? t(`countries.${country.slug.replace(/-/g, '_')}`) : country.name) : country.name;
 ---
 
 <section class="country-section" aria-labelledby="credits-heading">
-  <h2 id="credits-heading" class="section-title">Tax Credits in {country.name}</h2>
+  <h2 id="credits-heading" class="section-title">{t("country_ui.tax_credits", { country: cName })}</h2>
   <p class="section-description mb-6">
-    Tax credits directly reduce your tax liability. Here are the major credits available in {country.name}.
+    {t("country_ui.tax_credits_sub", { country: cName })}
   </p>
 
   <div class="credits-grid">
@@ -32,7 +38,7 @@ const { country } = Astro.props;
 
   {country.exemptions && country.exemptions.length > 0 && (
     <div class="mt-8">
-      <h3 class="subsection-title">Exemptions</h3>
+      <h3 class="subsection-title">{t("country_ui.exemptions")}</h3>
       <div class="exemptions-grid">
         {country.exemptions.map(exemption => (
           <div class="exemption-card">
@@ -41,12 +47,6 @@ const { country } = Astro.props;
           </div>
         ))}
       </div>
-    </div>
-  )}
-
-  {country.credits.length === 0 && (
-    <div class="callout callout-warning">
-      <p class="text-sm text-body dark:text-muted">Specific tax credits for this country are limited or not widely available. Please consult a tax professional for details.</p>
     </div>
   )}
 </section>

@@ -336,7 +336,7 @@
   "biz.cpc-calculator.name": "单次点击成本 (CPC) 计算器",
   "biz.compound-interest.name": "复利计算器",
   "biz.simple-interest.name": "单利计算器",
-  "biz.loan-calculator.name": "贷款摊销计算器",
+  "biz.loan-calculator.name": "贷款月供计算器",
   "biz.emi-calculator.name": "等额本息 (EMI) 计算器",
   "biz.mortgage-calculator.name": "房贷计算器",
   "biz.sip-calculator.name": "定投 (SIP) 计算器",

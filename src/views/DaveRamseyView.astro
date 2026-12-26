@@ -5,6 +5,7 @@ import FactCheckedBadge from "../components/FactCheckedBadge.astro";
 import AuthorBioCard from "../components/AuthorBioCard.astro";
 import ToolSymbol from "../components/ToolSymbol.astro";
 import { getLangFromUrl, useTranslatedPath, useTranslations } from "../i18n/utils";
+import { getBaseUrl } from "../utils/routing";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -58,10 +59,11 @@ const faqSchema = {
   }))
 };
 
+const baseUrl = getBaseUrl();
 const webAppSchema = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "Dave Ramsey Retirement Calculator",
+  "name": t("dave.title"),
   "url": canonicalUrl,
   "description": pageDescription,
   "applicationCategory": "FinanceApplication",
@@ -76,8 +78,8 @@ const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": t("common.home"), "item": "https://finsiva.com/" },
-    { "@type": "ListItem", "position": 2, "name": t("common.tools"), "item": "https://finsiva.com/tools/" },
+    { "@type": "ListItem", "position": 1, "name": t("common.home"), "item": `${baseUrl}${translatePath("/")}` },
+    { "@type": "ListItem", "position": 2, "name": t("common.tools"), "item": `${baseUrl}${translatePath("/tools/")}` },
     { "@type": "ListItem", "position": 3, "name": t("dave.title"), "item": canonicalUrl }
   ]
 };
@@ -88,6 +90,7 @@ const breadcrumbSchema = {
   description={pageDescription}
   canonical={canonicalUrl}
   schema={faqSchema}
+  disableGlobalWebAppSchema={true}
 >
   <script type="application/ld+json" set:html={JSON.stringify(webAppSchema)} slot="head" />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} slot="head" />
@@ -780,7 +783,7 @@ const breadcrumbSchema = {
       <!-- Section 6: FAQ Section -->
       <section class="space-y-6 pt-6 border-t border-hairline dark:border-overlay-lighter" aria-labelledby="faq-heading">
         <h2 id="faq-heading" class="text-2xl sm:text-3xl font-bold text-ink dark:text-on-primary">
-          Frequently Asked Questions
+          {t("category.frequently_asked_questions")}
         </h2>
 
         <div class="space-y-4">

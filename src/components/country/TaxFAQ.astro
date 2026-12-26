@@ -1,4 +1,6 @@
 ---
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
 interface Props {
   country: {
     slug?: string;
@@ -8,17 +10,20 @@ interface Props {
 }
 
 const { country } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const cName = country.slug ? (t(`countries.${country.slug.replace(/-/g, '_')}`) !== `countries.${country.slug.replace(/-/g, '_')}` ? t(`countries.${country.slug.replace(/-/g, '_')}`) : country.name) : country.name;
 ---
 
 <section class="country-section" aria-labelledby="faqs-heading">
-  <h2 id="faqs-heading" class="section-title">Frequently Asked Questions</h2>
+  <h2 id="faqs-heading" class="section-title">{t("category.frequently_asked_questions")}</h2>
   <p class="section-description mb-6">
-    Quick answers to common questions about {country.name} taxation, filing requirements, and using our calculators.
+    {t("country_ui.faq_sub", { country: cName })}
   </p>
   <div class="faqs-list">
-    {country.countryFAQs && country.countryFAQs.length > 0 && country.countryFAQs.map((faq, index) => (
+    {country.countryFAQs && country.countryFAQs.length > 0 && country.countryFAQs.map((faq) => (
       <details class="faq-item">
-        <summary class="faq-question" aria-label={`Toggle answer for: ${faq.question}`}>
+        <summary class="faq-question" aria-label={faq.question}>
           <span>{faq.question}</span>
           <svg class="faq-chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
         </summary>
@@ -32,7 +37,7 @@ const { country } = Astro.props;
         href={`/countries/${country.slug}/faqs/`}
         class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-canvas border border-hairline text-ink hover:border-primary hover:text-primary transition shadow-sm dark:bg-surface dark:text-on-primary dark:border-overlay-lighter"
       >
-        <span>Explore All {country.name} Tax Questions &amp; Category FAQs</span>
+        <span>{t("country_ui.explore_all_faqs", { country: cName })}</span>
         <span>→</span>
       </a>
     </div>

@@ -1,6 +1,9 @@
 ---
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
 interface Props {
   country: {
+    slug?: string;
     name: string;
     taxYear?: string;
     currentTaxBrackets: Array<{ label: string; rate: string; threshold: string; notes?: string }>;
@@ -8,38 +11,41 @@ interface Props {
 }
 
 const { country } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const cName = country.slug ? (t(`countries.${country.slug.replace(/-/g, '_')}`) !== `countries.${country.slug.replace(/-/g, '_')}` ? t(`countries.${country.slug.replace(/-/g, '_')}`) : country.name) : country.name;
 ---
 
 <section class="country-section" aria-labelledby="brackets-heading">
-  <h2 id="brackets-heading" class="section-title">Tax Brackets & Rates</h2>
+  <h2 id="brackets-heading" class="section-title">{t("country_ui.brackets_rates")}</h2>
   <p class="section-description mb-6">
-    {country.taxYear || "2026"} income tax brackets for {country.name}. Tax is calculated progressively — higher portions of income are taxed at higher rates.
+    {t("country_ui.brackets_sub", { year: country.taxYear || "2026", country: cName })}
   </p>
 
   <div class="brackets-intro grid grid-cols-1 gap-4 sm:grid-cols-3 mb-8">
     <div class="bracket-info-card">
-      <h4 class="bracket-info-title">Progressive Tax</h4>
-      <p class="bracket-info-text">Higher portions of income are taxed at higher rates. Only the income within each bracket is taxed at that bracket's rate.</p>
+      <h4 class="bracket-info-title">{t("country_ui.progressive_tax")}</h4>
+      <p class="bracket-info-text">{t("country_ui.progressive_tax_desc")}</p>
     </div>
     <div class="bracket-info-card">
-      <h4 class="bracket-info-title">Marginal Rate</h4>
-      <p class="bracket-info-text">The rate applied to your last dollar of income. It determines the tax on your next dollar earned.</p>
+      <h4 class="bracket-info-title">{t("country_ui.marginal_rate")}</h4>
+      <p class="bracket-info-text">{t("country_ui.marginal_rate_desc")}</p>
     </div>
     <div class="bracket-info-card">
-      <h4 class="bracket-info-title">Effective Rate</h4>
-      <p class="bracket-info-text">The average rate across all your income. Total tax divided by total income gives your true tax burden.</p>
+      <h4 class="bracket-info-title">{t("country_ui.effective_rate")}</h4>
+      <p class="bracket-info-text">{t("country_ui.effective_rate_desc")}</p>
     </div>
   </div>
 
   <div class="table-responsive">
-    <table class="tax-table" role="table" aria-label={`Tax brackets and rates for ${country.name}`}>
-      <caption class="visually-hidden">Tax brackets and rates for {country.name}</caption>
+    <table class="tax-table" role="table" aria-label={`${t("country_ui.brackets_rates")} — ${cName}`}>
+      <caption class="visually-hidden">{t("country_ui.brackets_rates")} — {cName}</caption>
       <thead>
         <tr>
-          <th scope="col">Bracket</th>
-          <th scope="col">Rate</th>
-          <th scope="col">Threshold</th>
-          <th scope="col">Notes</th>
+          <th scope="col">{t("country_ui.col_bracket")}</th>
+          <th scope="col">{t("country_ui.col_rate")}</th>
+          <th scope="col">{t("country_ui.col_threshold")}</th>
+          <th scope="col">{t("country_ui.col_notes")}</th>
         </tr>
       </thead>
       <tbody>

@@ -1,4 +1,6 @@
 ---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
 interface Props {
   countryName?: string;
   countryFlag?: string;
@@ -15,10 +17,12 @@ const {
   currency = "HK$",
   topRate = "17% / 15%",
   basicAllowance = "HK$ 132,000",
-  capitalGains = "0% (Exempt)",
-  taxYear = "2025/26"
+  capitalGains = "0%",
+  taxYear = "2026"
 } = Astro.props;
 
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 const isImagePath = countryFlag && (countryFlag.includes('.') || countryFlag.startsWith('/') || countryFlag.startsWith('http'));
 ---
 
@@ -31,33 +35,33 @@ const isImagePath = countryFlag && (countryFlag.includes('.') || countryFlag.sta
         <span class="text-2xl sm:text-3xl shrink-0">{countryFlag}</span>
       )}
       <div class="min-w-0 flex-1">
-        <h3 class="text-lg sm:text-xl font-bold text-ink dark:text-on-primary leading-tight">{countryName} Tax Cheatsheet ({taxYear})</h3>
-        <p class="text-xs text-muted dark:text-muted mt-0.5">Key tax metrics at a glance for residents and expats.</p>
+        <h3 class="text-lg sm:text-xl font-bold text-ink dark:text-on-primary leading-tight">{t("country_ui.cheatsheet_title", { country: countryName, year: taxYear })}</h3>
+        <p class="text-xs text-muted dark:text-muted mt-0.5">{t("country_ui.cheatsheet_sub")}</p>
       </div>
     </div>
     <span class="inline-flex self-start sm:self-auto text-xs font-semibold px-3 py-1 rounded-full bg-primary/10 text-primary dark:text-link shrink-0">
-      Quick Summary
+      {t("country_ui.quick_summary")}
     </span>
   </div>
 
   <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 text-center">
     <div class="rounded-xl bg-canvas-soft p-3 dark:bg-canvas/60 border border-hairline dark:border-overlay-lighter">
-      <span class="text-xs text-muted font-medium block">Top Income Tax Rate</span>
+      <span class="text-xs text-muted font-medium block">{t("country_ui.top_income_rate")}</span>
       <strong class="text-base sm:text-lg font-extrabold text-primary dark:text-on-primary mt-1 block">{topRate}</strong>
     </div>
 
     <div class="rounded-xl bg-canvas-soft p-3 dark:bg-canvas/60 border border-hairline dark:border-overlay-lighter">
-      <span class="text-xs text-muted font-medium block">Basic Personal Allowance</span>
+      <span class="text-xs text-muted font-medium block">{t("country_ui.basic_allowance")}</span>
       <strong class="text-base sm:text-lg font-extrabold text-ink dark:text-on-primary mt-1 block">{basicAllowance}</strong>
     </div>
 
     <div class="rounded-xl bg-canvas-soft p-3 dark:bg-canvas/60 border border-hairline dark:border-overlay-lighter">
-      <span class="text-xs text-muted font-medium block">Capital Gains Tax</span>
+      <span class="text-xs text-muted font-medium block">{t("country_ui.cap_gains_tax")}</span>
       <strong class="text-base sm:text-lg font-extrabold text-ink dark:text-on-primary mt-1 block">{capitalGains}</strong>
     </div>
 
     <div class="rounded-xl bg-canvas-soft p-3 dark:bg-canvas/60 border border-hairline dark:border-overlay-lighter">
-      <span class="text-xs text-muted font-medium block">Currency Code</span>
+      <span class="text-xs text-muted font-medium block">{t("country_ui.currency_code")}</span>
       <strong class="text-base sm:text-lg font-extrabold text-ink dark:text-on-primary mt-1 block">{currency}</strong>
     </div>
   </div>

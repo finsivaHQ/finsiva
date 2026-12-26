@@ -1,4 +1,6 @@
 ---
+import { getLangFromUrl, useTranslatedPath, useTranslations } from '../../i18n/utils';
+
 interface Props {
   country: {
     name: string;
@@ -18,29 +20,51 @@ interface Props {
 }
 
 const { country, getCountryBySlug } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+const cName = t(`countries.${country.slug.replace(/-/g, '_')}`) !== `countries.${country.slug.replace(/-/g, '_')}` ? t(`countries.${country.slug.replace(/-/g, '_')}`) : country.name;
+
+const catKeyMap: Record<string, string> = {
+  "Income Tax": "categories.income_tax",
+  "Payroll Tax": "categories.payroll_tax",
+  "Corporate Tax": "categories.corporate_tax",
+  "Capital Gains Tax": "categories.capital_gains_tax",
+  "GST": "categories.gst",
+  "TDS": "categories.tds",
+  "Salaries Tax": "categories.salaries_tax",
+  "Profits Tax": "categories.profits_tax",
+  "Stamp Duty": "categories.stamp_duty",
+  "VAT": "categories.vat",
+  "SST": "categories.sst",
+  "Sales Tax": "categories.sales_tax",
+  "National Insurance": "categories.national_insurance",
+};
+const localCat = (name: string) => t(catKeyMap[name] || name) || name;
 ---
 
 <section class="country-section" aria-labelledby="related-heading">
-  <h2 id="related-heading" class="section-title">Explore {country.name} Tax</h2>
+  <h2 id="related-heading" class="section-title">{t("country_ui.explore_country_tax", { country: cName })}</h2>
   <div class="related-grid">
     {country.taxCategories.map(cat => (
-      <a href={`/countries/${country.slug}/${cat.slug}/`} class="related-card">
-        <h3 class="related-title">{cat.name}</h3>
+      <a href={translatePath(`/countries/${country.slug}/${cat.slug}/`)} class="related-card">
+        <h3 class="related-title">{localCat(cat.name)}</h3>
         <p class="related-desc">{cat.description}</p>
-        <span class="related-link">View details →</span>
+        <span class="related-link">{t("country_ui.view_details")} →</span>
       </a>
     ))}
     {country.relatedCountries.length > 0 && (
       <div class="related-card related-card--countries">
-        <h3 class="related-title">Related Countries</h3>
+        <h3 class="related-title">{t("country.related_countries")}</h3>
         <div class="related-countries-list">
           {country.relatedCountries.map(slug => {
             const related = getCountryBySlug(slug);
             if (!related) return null;
+            const rName = t(`countries.${slug.replace(/-/g, '_')}`) !== `countries.${slug.replace(/-/g, '_')}` ? t(`countries.${slug.replace(/-/g, '_')}`) : related.name;
             return (
-              <a href={`/countries/${related.slug}/`} class="related-country-link">
-                <img src={related.flag} alt={related.name} width="24" height="18" loading="lazy" />
-                <span>{related.name}</span>
+              <a href={translatePath(`/countries/${slug}/`)} class="related-country-link">
+                <img src={related.flag} alt={rName} width="24" height="18" loading="lazy" />
+                <span>{rName}</span>
               </a>
             );
           })}
@@ -50,13 +74,13 @@ const { country, getCountryBySlug } = Astro.props;
   </div>
 
   <div class="mt-10">
-    <h3 class="subsection-title">Related Calculators</h3>
+    <h3 class="subsection-title">{t("country.popular_calculators")}</h3>
     <div class="calculators-grid">
       {country.popularCalculators.length > 0 && country.popularCalculators.map(calc => (
-        <a href={`/countries/${country.slug}/${calc.category}/${calc.slug}/`} class="calc-card">
-          <span class="calc-category">{calc.category.replace(/-/g, ' ')}</span>
-          <h4 class="calc-title">{calc.name}</h4>
-          <span class="calc-cta">Open calculator →</span>
+        <a href={translatePath(`/countries/${country.slug}/${calc.category}/${calc.slug}/`)} class="calc-card">
+          <span class="calc-category">{t(`categories.${calc.category.replace(/-/g, '_')}`) !== `categories.${calc.category.replace(/-/g, '_')}` ? t(`categories.${calc.category.replace(/-/g, '_')}`) : calc.category.replace(/-/g, ' ')}</span>
+          <h4 class="calc-title">{t(calc.name)}</h4>
+          <span class="calc-cta">{t("country_ui.open_calculator")} →</span>
         </a>
       ))}
     </div>

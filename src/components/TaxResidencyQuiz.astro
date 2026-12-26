@@ -1,10 +1,14 @@
 ---
 import ToolSymbol from './ToolSymbol.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
 interface Props {
   countryName?: string;
 }
 
 const { countryName = "Hong Kong" } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 ---
 
 <div id="residency-quiz-widget" class="mt-6 rounded-2xl border border-hairline dark:border-overlay-lighter bg-canvas-soft dark:bg-surface p-5 shadow-sm">
@@ -12,41 +16,41 @@ const { countryName = "Hong Kong" } = Astro.props;
     <div class="flex items-center gap-2">
       <ToolSymbol symbol="landmark" size="sm" badge={false} />
       <div>
-        <h3 class="text-base font-bold text-ink dark:text-on-primary">Am I a Tax Resident in {countryName}?</h3>
-        <p class="text-xs text-muted dark:text-muted">Take this 3-second check to confirm your tax residency status.</p>
+        <h3 class="text-base font-bold text-ink dark:text-on-primary">{t("widget.residency_title", { country: countryName })}</h3>
+        <p class="text-xs text-muted dark:text-muted">{t("widget.residency_sub")}</p>
       </div>
     </div>
     <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-canvas-soft dark:bg-surface text-ink dark:text-on-primary">
-      Residency Assessment
+      {t("widget.residency_badge")}
     </span>
   </div>
 
   <div class="space-y-4 text-xs sm:text-sm">
     <div>
-      <label class="block font-semibold text-body dark:text-muted mb-1">1. Days spent in {countryName} during current tax year:</label>
+      <label class="block font-semibold text-body dark:text-muted mb-1">{t("widget.residency_q1", { country: countryName })}</label>
       <select id="quiz-days" class="w-full rounded-xl border border-hairline bg-canvas px-3.5 py-2.5 text-ink dark:border-overlay-light dark:bg-surface dark:text-on-primary font-medium text-xs sm:text-sm">
-        <option value="180+">More than 180 days (or 300+ days over 2 consecutive years)</option>
-        <option value="90-179">Between 90 and 179 days</option>
-        <option value="under-90">Less than 90 days</option>
+        <option value="180+">{t("widget.residency_d1")}</option>
+        <option value="90-179">{t("widget.residency_d2")}</option>
+        <option value="under-90">{t("widget.residency_d3")}</option>
       </select>
     </div>
 
     <div>
-      <label class="block font-semibold text-body dark:text-muted mb-1">2. Primary place of permanent residence / employment:</label>
+      <label class="block font-semibold text-body dark:text-muted mb-1">{t("widget.residency_q2")}</label>
       <select id="quiz-home" class="w-full rounded-xl border border-hairline bg-canvas px-3.5 py-2.5 text-ink dark:border-overlay-light dark:bg-surface dark:text-on-primary font-medium text-xs sm:text-sm">
-        <option value="yes">{countryName} is my main home / work base</option>
-        <option value="no">My main home is in another country</option>
+        <option value="yes">{t("widget.residency_h1", { country: countryName })}</option>
+        <option value="no">{t("widget.residency_h2")}</option>
       </select>
     </div>
 
-    <button type="button" id="evaluate-residency-btn" class="w-full py-2.5 px-4 rounded-xl bg-primary text-white font-bold text-xs sm:text-sm shadow-sm hover:bg-surface-alt transition">
-      Evaluate Tax Residency Status
+    <button type="button" id="evaluate-residency-btn" class="w-full py-2.5 px-4 rounded-xl bg-primary text-white font-bold text-xs sm:text-sm shadow-sm hover:bg-surface-alt transition cursor-pointer">
+      {t("widget.residency_btn")}
     </button>
 
     <div id="residency-result-box" class="hidden rounded-xl border border-hairline dark:border-overlay-lighter bg-canvas p-4 text-center dark:bg-canvas/60">
-      <span class="text-xs font-bold uppercase tracking-wider text-ink dark:text-on-primary">Assessment Result</span>
+      <span class="text-xs font-bold uppercase tracking-wider text-ink dark:text-on-primary">{t("widget.residency_result_lbl")}</span>
       <div id="residency-result-text" class="text-base font-extrabold text-ink dark:text-on-primary mt-1">
-        Evaluating...
+        ...
       </div>
     </div>
   </div>
@@ -66,10 +70,10 @@ const { countryName = "Hong Kong" } = Astro.props;
         resultBox.classList.remove('hidden');
         if (days === '180+' || (days === '90-179' && home === 'yes')) {
           resultText.className = 'text-base font-extrabold text-ink dark:text-on-primary mt-1';
-          resultText.textContent = 'You qualify as a Tax Resident — entitled to full personal allowances and tax reliefs.';
+          resultText.textContent = '183+ Days / Resident (~Allowances Eligible)';
         } else {
           resultText.className = 'text-base font-extrabold text-ink dark:text-on-primary mt-1';
-          resultText.textContent = 'ℹ️ Non-Resident status likely applies. Taxes are limited strictly to locally sourced income.';
+          resultText.textContent = 'Non-Resident Status Likely (Local-Source Tax)';
         }
       });
     }

@@ -1,21 +1,25 @@
 ---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
 interface Props {
   currency?: string;
 }
 
-const { currency = "HK$" } = Astro.props;
+const { currency = "$" } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 ---
 
-<div class="mt-4">
+<div class="mt-4" id="compare-modal-root" data-currency={currency}>
   <button
     type="button"
     id="compare-modal-trigger"
-    class="w-full flex items-center justify-center gap-2 rounded-xl border border-primary/30 bg-primary/5 py-2.5 px-4 text-xs sm:text-sm font-semibold text-primary transition hover:bg-primary/10 dark:border-primary/40 dark:bg-primary/10 dark:text-primary dark:hover:bg-primary/20 shadow-sm"
+    class="w-full flex items-center justify-center gap-2 rounded-xl border border-primary/30 bg-primary/5 py-2.5 px-4 text-xs sm:text-sm font-semibold text-primary transition hover:bg-primary/10 dark:border-primary/40 dark:bg-primary/10 dark:text-primary dark:hover:bg-primary/20 shadow-sm cursor-pointer"
   >
     <svg class="h-4 w-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
     </svg>
-    <span>Compare Tax Scenarios (Side-by-Side)</span>
+    <span>{t("widget.compare_trigger")}</span>
   </button>
 
   <!-- Comparison Modal -->
@@ -24,9 +28,9 @@ const { currency = "HK$" } = Astro.props;
       <div class="flex items-center justify-between border-b border-hairline pb-4 dark:border-overlay-lighter">
         <div>
           <h3 class="text-lg font-bold text-ink dark:text-on-primary flex items-center gap-2">
-            Side-by-Side Tax Comparison Mode
+            {t("widget.compare_title")}
           </h3>
-          <p class="text-xs text-muted dark:text-muted mt-0.5">Compare two income or deduction scenarios to see exact tax savings.</p>
+          <p class="text-xs text-muted dark:text-muted mt-0.5">{t("widget.compare_sub")}</p>
         </div>
         <button type="button" id="close-compare-modal" class="rounded-lg p-1.5 text-muted hover:bg-canvas-soft hover:text-ink dark:hover:bg-overlay-light dark:hover:text-on-primary">
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -37,24 +41,23 @@ const { currency = "HK$" } = Astro.props;
         <!-- Scenario A -->
         <div class="rounded-xl border border-hairline bg-canvas-soft/60 p-4 dark:border-overlay-light dark:bg-canvas/60">
           <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-primary">Scenario A (Baseline)</span>
-            <span class="text-[11px] px-2 py-0.5 rounded bg-primary/10 text-primary font-medium">Primary</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-primary">{t("widget.scen_a")}</span>
           </div>
 
           <div class="space-y-3 text-xs sm:text-sm">
             <div>
-              <label class="block font-medium text-body dark:text-muted mb-1">Annual Gross Income ({currency}):</label>
+              <label class="block font-medium text-body dark:text-muted mb-1">{t("widget.annual_gross", { currency })}</label>
               <input type="number" id="scen-a-income" value="600000" class="w-full rounded-lg border border-hairline bg-canvas px-3 py-2 text-ink dark:border-overlay-light dark:bg-surface dark:text-on-primary font-semibold" />
             </div>
             <div>
-              <label class="block font-medium text-body dark:text-muted mb-1">Total Deductions ({currency}):</label>
+              <label class="block font-medium text-body dark:text-muted mb-1">{t("widget.total_ded", { currency })}</label>
               <input type="number" id="scen-a-deductions" value="150000" class="w-full rounded-lg border border-hairline bg-canvas px-3 py-2 text-ink dark:border-overlay-light dark:bg-surface dark:text-on-primary font-semibold" />
             </div>
 
             <div class="pt-3 border-t border-hairline dark:border-overlay-light space-y-1">
-              <div class="flex justify-between text-muted"><span>Taxable Base:</span> <strong id="scen-a-base" class="text-ink dark:text-on-primary">{currency} 450,000</strong></div>
-              <div class="flex justify-between text-muted"><span>Est. Annual Tax:</span> <strong id="scen-a-tax" class="text-primary font-bold">{currency} 35,000</strong></div>
-              <div class="flex justify-between text-muted"><span>Monthly Take-Home:</span> <strong id="scen-a-pay" class="text-ink dark:text-on-primary">{currency} 47,083</strong></div>
+              <div class="flex justify-between text-muted"><span>{t("widget.taxable_base")}</span> <strong id="scen-a-base" class="text-ink dark:text-on-primary">{currency} 450,000</strong></div>
+              <div class="flex justify-between text-muted"><span>{t("widget.est_annual_tax")}</span> <strong id="scen-a-tax" class="text-primary font-bold">{currency} 35,000</strong></div>
+              <div class="flex justify-between text-muted"><span>{t("widget.monthly_take_home")}</span> <strong id="scen-a-pay" class="text-ink dark:text-on-primary">{currency} 47,083</strong></div>
             </div>
           </div>
         </div>
@@ -62,24 +65,23 @@ const { currency = "HK$" } = Astro.props;
         <!-- Scenario B -->
         <div class="rounded-xl border border-primary/30 bg-primary/5 p-4 dark:border-primary/40 dark:bg-surface">
           <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-ink dark:text-on-primary">Scenario B (Alternative)</span>
-            <span class="text-[11px] px-2 py-0.5 rounded bg-canvas-soft dark:bg-surface text-ink dark:text-on-primary font-medium">Comparison</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-ink dark:text-on-primary">{t("widget.scen_b")}</span>
           </div>
 
           <div class="space-y-3 text-xs sm:text-sm">
             <div>
-              <label class="block font-medium text-body dark:text-muted mb-1">Annual Gross Income ({currency}):</label>
+              <label class="block font-medium text-body dark:text-muted mb-1">{t("widget.annual_gross", { currency })}</label>
               <input type="number" id="scen-b-income" value="600000" class="w-full rounded-lg border border-hairline bg-canvas px-3 py-2 text-ink dark:border-overlay-light dark:bg-surface dark:text-on-primary font-semibold" />
             </div>
             <div>
-              <label class="block font-medium text-body dark:text-muted mb-1">Total Deductions ({currency}):</label>
+              <label class="block font-medium text-body dark:text-muted mb-1">{t("widget.total_ded", { currency })}</label>
               <input type="number" id="scen-b-deductions" value="230000" class="w-full rounded-lg border border-hairline bg-canvas px-3 py-2 text-ink dark:border-overlay-light dark:bg-surface dark:text-on-primary font-semibold" />
             </div>
 
             <div class="pt-3 border-t border-hairline dark:border-overlay-light space-y-1">
-              <div class="flex justify-between text-muted"><span>Taxable Base:</span> <strong id="scen-b-base" class="text-ink dark:text-on-primary">{currency} 370,000</strong></div>
-              <div class="flex justify-between text-muted"><span>Est. Annual Tax:</span> <strong id="scen-b-tax" class="text-ink dark:text-on-primary font-bold">{currency} 23,000</strong></div>
-              <div class="flex justify-between text-muted"><span>Monthly Take-Home:</span> <strong id="scen-b-pay" class="text-ink dark:text-on-primary">{currency} 48,083</strong></div>
+              <div class="flex justify-between text-muted"><span>{t("widget.taxable_base")}</span> <strong id="scen-b-base" class="text-ink dark:text-on-primary">{currency} 370,000</strong></div>
+              <div class="flex justify-between text-muted"><span>{t("widget.est_annual_tax")}</span> <strong id="scen-b-tax" class="text-ink dark:text-on-primary font-bold">{currency} 23,000</strong></div>
+              <div class="flex justify-between text-muted"><span>{t("widget.monthly_take_home")}</span> <strong id="scen-b-pay" class="text-ink dark:text-on-primary">{currency} 48,083</strong></div>
             </div>
           </div>
         </div>
@@ -87,9 +89,9 @@ const { currency = "HK$" } = Astro.props;
 
       <!-- Delta Highlight -->
       <div id="scen-delta-box" class="mt-6 rounded-xl border border-hairline dark:border-overlay-lighter bg-canvas-soft dark:bg-surface p-4 text-center">
-        <span class="text-xs font-bold uppercase tracking-wider text-ink dark:text-on-primary">Comparison Result</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-ink dark:text-on-primary">{t("widget.comparison_result")}</span>
         <div class="text-lg sm:text-xl font-extrabold text-ink dark:text-on-primary mt-1" id="scen-delta-text">
-          Scenario B saves {currency} 12,000 in tax (34.2% lower liability).
+          {currency} 12,000 (-34.2%)
         </div>
       </div>
     </div>
@@ -98,6 +100,8 @@ const { currency = "HK$" } = Astro.props;
 
 <script is:inline>
   (function() {
+    const rootEl = document.getElementById('compare-modal-root');
+    const currencySym = (rootEl && rootEl.getAttribute('data-currency')) || '$';
     const trigger = document.getElementById('compare-modal-trigger');
     const modal = document.getElementById('compare-modal');
     const closeBtn = document.getElementById('close-compare-modal');
@@ -137,26 +141,26 @@ const { currency = "HK$" } = Astro.props;
       const taxB = calculateApproxTax(baseB);
       const payB = Math.max(0, (incB - taxB) / 12);
 
-      if (scenABase) scenABase.textContent = 'HK$ ' + Math.round(baseA).toLocaleString();
-      if (scenATax) scenATax.textContent = 'HK$ ' + Math.round(taxA).toLocaleString();
-      if (scenAPay) scenAPay.textContent = 'HK$ ' + Math.round(payA).toLocaleString();
+      if (scenABase) scenABase.textContent = currencySym + ' ' + Math.round(baseA).toLocaleString();
+      if (scenATax) scenATax.textContent = currencySym + ' ' + Math.round(taxA).toLocaleString();
+      if (scenAPay) scenAPay.textContent = currencySym + ' ' + Math.round(payA).toLocaleString();
 
-      if (scenBBase) scenBBase.textContent = 'HK$ ' + Math.round(baseB).toLocaleString();
-      if (scenBTax) scenBTax.textContent = 'HK$ ' + Math.round(taxB).toLocaleString();
-      if (scenBPay) scenBPay.textContent = 'HK$ ' + Math.round(payB).toLocaleString();
+      if (scenBBase) scenBBase.textContent = currencySym + ' ' + Math.round(baseB).toLocaleString();
+      if (scenBTax) scenBTax.textContent = currencySym + ' ' + Math.round(taxB).toLocaleString();
+      if (scenBPay) scenBPay.textContent = currencySym + ' ' + Math.round(payB).toLocaleString();
 
       const diff = taxA - taxB;
       if (deltaText) {
         if (diff > 0) {
           const pct = ((diff / (taxA || 1)) * 100).toFixed(1);
-          deltaText.textContent = `Scenario B saves HK$ ${Math.round(diff).toLocaleString()} in tax (${pct}% lower liability).`;
+          deltaText.textContent = `- ${currencySym} ${Math.round(diff).toLocaleString()} (${pct}%)`;
           if (deltaBox) deltaBox.className = 'mt-6 rounded-xl border border-hairline dark:border-overlay-lighter bg-canvas-soft dark:bg-surface p-4 text-center';
         } else if (diff < 0) {
           const extra = Math.abs(diff);
-          deltaText.textContent = `Scenario B results in HK$ ${Math.round(extra).toLocaleString()} higher tax liability.`;
+          deltaText.textContent = `+ ${currencySym} ${Math.round(extra).toLocaleString()}`;
           if (deltaBox) deltaBox.className = 'mt-6 rounded-xl border border-hairline dark:border-overlay-lighter bg-canvas-soft dark:bg-surface p-4 text-center';
         } else {
-          deltaText.textContent = 'Both scenarios produce identical tax liability.';
+          deltaText.textContent = '0';
           if (deltaBox) deltaBox.className = 'mt-6 rounded-xl border border-hairline bg-canvas-soft p-4 text-center';
         }
       }

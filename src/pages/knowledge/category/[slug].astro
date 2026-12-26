@@ -27,9 +27,16 @@ const allCategories = [...new Set(guides.map(g => g.data.category))].map(c => ({
   count: guides.filter(g => g.data.category === c).length,
 }));
 
-const categoryMeta: Record<string, { overview: string; focusPoints: string[]; tools: Array<{ label: string; href: string }> }> = {
+const categoryMeta: Record<string, { overview: string; deepDive: string; comparisonHeading: string; comparisonRows: Array<{ topic: string; detail: string }>; focusPoints: string[]; tools: Array<{ label: string; href: string }>; faqs: Array<{ q: string; a: string }> }> = {
   "Income Tax": {
     overview: "Personal income and salaries tax forms the backbone of fiscal policy worldwide. Learn how progressive marginal tax slabs, statutory personal allowances, and take-home pay formulas work across major jurisdictions.",
+    deepDive: "Across progressive income tax systems, statutory rates only apply to income slices inside each bracket—meaning crossing into a higher slab never reduces net take-home pay on earlier earnings. Jurisdictions also apply distinct definitions of chargeable income: some offer universal personal allowances (UK £12,570, US Standard Deduction, HK Basic Allowance) before slab calculation begins, while territorial hubs such as Hong Kong and Singapore exclude foreign-sourced personal investment gains and limit rates significantly.",
+    comparisonHeading: "Key Income Tax Mechanics Across Jurisdictions",
+    comparisonRows: [
+      { topic: "Marginal vs. Effective Rate", detail: "Marginal rate applies to your last dollar earned; effective rate equals total income tax divided by gross income." },
+      { topic: "Allowances & Standard Reliefs", detail: "Exempt thresholds protect basic living income from tax before the first bracket activates." },
+      { topic: "Withholding at Source", detail: "PAYE (UK), FBR Sec 149 (Pakistan), W-2 Withholding (US), and PPh 21 TER (Indonesia) collect tax monthly." }
+    ],
     focusPoints: [
       "Comparing progressive slab systems against flat-rate and territorial tax models",
       "Calculating effective tax rate vs. top marginal tax bracket on employment income",
@@ -39,10 +46,21 @@ const categoryMeta: Record<string, { overview: string; focusPoints: string[]; to
       { label: "US Federal Income Tax Calculator", href: "/countries/united-states/income-tax/federal-income-tax/" },
       { label: "Hong Kong Salaries Tax Calculator", href: "/countries/hong-kong/salaries-tax/salaries-tax-calculator/" },
       { label: "India Income Tax Calculator", href: "/countries/india/income-tax/income-tax-calculator/" }
+    ],
+    faqs: [
+      { q: "Does moving into a higher income tax bracket mean all my salary is taxed more?", a: "No. In progressive bracket systems, only the portion of taxable income exceeding each threshold is taxed at that higher marginal tier." },
+      { q: "What is the difference between gross salary and chargeable income?", a: "Gross salary includes all earnings before adjustments, whereas chargeable or taxable income subtracts statutory allowances, retirement contributions, and allowable deductions." }
     ]
   },
   "Tax Planning": {
     overview: "Proactive tax planning structures compensation, retirement contributions, and cross-border timing before the end of the assessment year so you legally minimize total tax drag.",
+    deepDive: "Effective year-end planning focuses on shifting compensation into tax-advantaged vehicles, harvesting unrealized capital losses where permitted, and choosing optimal filing elections. Because statutory caps renew every fiscal year without always rolling over, unclaimed 401(k), MPF, SRS, or Section 80C headroom permanently raises lifetime tax drag. Timing bonus receipts or asset sales cleanly across assessment years prevents unnecessary bracket spikes.",
+    comparisonHeading: "Core Year-Round Tax Optimization Levers",
+    comparisonRows: [
+      { topic: "Pre-Tax Retirement Deferrals", detail: "Lowers taxable base immediately in 401(k) (US), SRS (Singapore), TVC/MPF (HK), and NPS (India)." },
+      { topic: "Standard vs. Itemized Regimes", detail: "Comparing flat exemptions against documented deductible expenses ensures minimum liability." },
+      { topic: "Quarter-End Forecasting", detail: "Mid-year withholding adjustments prevent statutory interest and April underpayment penalties." }
+    ],
     focusPoints: [
       "Maximizing tax-advantaged retirement accounts (401(k), IRA, MPF, SRS, Section 80C)",
       "Choosing between standard deductions and itemized or old-regime tax structures",
@@ -52,10 +70,21 @@ const categoryMeta: Record<string, { overview: string; focusPoints: string[]; to
       { label: "Dave Ramsey Retirement Calculator", href: "/dave-ramsey-retirement-calculator/" },
       { label: "US Retirement Contribution Calculator", href: "/countries/united-states/tax-planning/retirement-contribution-calculator/" },
       { label: "All Tax Calculators (Tools)", href: "/tools/" }
+    ],
+    faqs: [
+      { q: "When is the best time to run an annual tax planning check?", a: "Mid-year (six months before tax year-end) and again 30 days prior to the statutory deadline so retirement contributions and deductions can settle on time." },
+      { q: "How does tax planning differ from tax evasion?", a: "Tax planning uses explicit statutory allowances, exemptions, and deferral rules passed by legislation, whereas evasion conceals taxable income illegally." }
     ]
   },
   "Payroll Taxes": {
     overview: "Payroll and social insurance contributions are withheld at source by employers to fund healthcare, pensions, and social security. Both employee and employer portions impact true compensation costs.",
+    deepDive: "Unlike income tax funded into general revenue budgets, payroll levies earmark contributions toward contributory public pensions, unemployment insurance, and healthcare funds—often up to an annual wage ceiling (such as US Social Security OASDI) or across tiered salary bands (UK National Insurance Class 1, Singapore CPF, Malaysia EPF/SOCSO). Self-employed contractors typically pay both sides via combined self-employment schedules unless operating via an S-Corporation structure.",
+    comparisonHeading: "Employee vs. Self-Employed Payroll Structures",
+    comparisonRows: [
+      { topic: "W-2 / Salaried Employee", detail: "Employer splits statutory payroll matching (e.g., 7.65% employer + 7.65% employee US FICA)." },
+      { topic: "Self-Employed / Contractor", detail: "Covers combined employer + employee contribution (e.g., 15.3% US SE tax) with an above-the-line half deduction." },
+      { topic: "Pre-Tax Benefit Shielding", detail: "Section 125 HSA and health insurance premiums frequently reduce both income tax and FICA bases." }
+    ],
     focusPoints: [
       "US FICA (Social Security 6.2% up to wage cap + Medicare 1.45%) and 15.3% self-employment tax",
       "UK Class 1 National Insurance thresholds and PAYE employer remittance",
@@ -65,10 +94,21 @@ const categoryMeta: Record<string, { overview: string; focusPoints: string[]; to
       { label: "US Payroll Tax Calculator", href: "/countries/united-states/payroll-tax/payroll-tax-calculator/" },
       { label: "US FICA Calculator", href: "/countries/united-states/payroll-tax/fica-calculator/" },
       { label: "UK National Insurance Calculator", href: "/countries/united-kingdom/national-insurance/ni-calculator/" }
+    ],
+    faqs: [
+      { q: "Do traditional 401(k) contributions reduce US Social Security and Medicare taxes?", a: "No. Employee 401(k) deferrals reduce federal and state income tax withholding, but gross wages remain subject to 7.65% FICA payroll taxes." },
+      { q: "What happens when wages exceed the Social Security cap?", a: "Once cumulative annual wages surpass the statutory Social Security wage base, the 6.2% OASDI tax stops for the remainder of the year, while Medicare 1.45% continues (plus 0.9% over $200k)." }
     ]
   },
   "Tax Deductions": {
     overview: "Tax deductions directly lower your chargeable or taxable income before statutory bracket rates are applied—meaning each deductible dollar saves tax at your highest marginal rate.",
+    deepDive: "Not all deductions work identically on a tax return. Above-the-line adjustments (such as HSA deposits, student loan interest, and self-employed retirement deductions) reduce Adjusted Gross Income directly, improving eligibility for credits and phase-out thresholds. Below-the-line itemized deductions (mortgage interest, charitable donations, state/local taxes) only reduce federal tax when their combined sum exceeds the flat statutory standard deduction.",
+    comparisonHeading: "Deduction Value by Marginal Tax Tier",
+    comparisonRows: [
+      { topic: "10%–12% Lower Brackets", detail: "$1,000 in deductible expenses lowers final income tax owed by $100 to $120." },
+      { topic: "22%–24% Mid Brackets", detail: "$1,000 in deductible expenses lowers final income tax owed by $220 to $240." },
+      { topic: "32%–37% Upper Brackets", detail: "$1,000 in deductible expenses yields $320 to $370 in statutory tax savings." }
+    ],
     focusPoints: [
       "Distinguishing above-the-line adjustments from itemized or statutory personal deductions",
       "Documentation rules for home loan interest, charitable gifts, and business expenses",
@@ -78,10 +118,21 @@ const categoryMeta: Record<string, { overview: string; focusPoints: string[]; to
       { label: "US Effective Tax Rate Calculator", href: "/countries/united-states/income-tax/effective-tax-rate/" },
       { label: "Malaysia Tax Reliefs Calculator", href: "/countries/malaysia/tax-reliefs/tax-reliefs-calculator/" },
       { label: "US Self-Employment Tax Calculator", href: "/countries/united-states/payroll-tax/self-employment-tax/" }
+    ],
+    faqs: [
+      { q: "Why should high earners prioritize above-the-line deductions?", a: "Above-the-line deductions reduce Adjusted Gross Income (AGI), simultaneously shielding top-bracket income and protecting eligibility for AGI-capped tax credits." },
+      { q: "Can I claim both itemized expenses and the standard deduction?", a: "No. Taxpayers pick whichever yields the lower taxable income—standard flat deduction or aggregated itemized expenses—except where separate above-the-line rules apply." }
     ]
   },
   "Tax Credits": {
     overview: "Unlike deductions, tax credits reduce your final tax bill dollar-for-dollar. Understanding refundable versus non-refundable credits and income phase-out limits can turn a tax owed balance into a refund.",
+    deepDive: "Because credits apply after tax slabs have already been calculated, a $1,000 tax credit delivers the exact same $1,000 reduction whether a household is in the 12% or 35% bracket. Non-refundable credits (such as Foreign Tax Credits or lifetime learning offsets) can reduce total income tax to $0 without producing cash back, whereas partially or fully refundable credits (like Earned Income Tax Credit or refundable child credits) pay the excess directly as an IRS refund.",
+    comparisonHeading: "Tax Credits vs. Tax Deductions at a Glance",
+    comparisonRows: [
+      { topic: "Mechanism", detail: "Credits subtract directly from computed tax owed; deductions subtract from taxable income." },
+      { topic: "Non-Refundable Credit", detail: "Zeroes out tax liability down to $0; excess amount typically cannot be paid out in cash." },
+      { topic: "Refundable Credit", detail: "Reduces tax past zero, paying remaining excess directly to the taxpayer as a refund." }
+    ],
     focusPoints: [
       "Refundable credits that pay out even when tax liability reaches zero vs. non-refundable offsets",
       "Foreign tax credits (FTCs) under bilateral Double Taxation Avoidance Agreements",
@@ -91,10 +142,21 @@ const categoryMeta: Record<string, { overview: string; focusPoints: string[]; to
       { label: "US Tax Refund Estimator", href: "/countries/united-states/irs-support/irs-refund-status/" },
       { label: "US Federal Income Tax Calculator", href: "/countries/united-states/income-tax/federal-income-tax/" },
       { label: "Browse All Country Calculators", href: "/countries/" }
+    ],
+    faqs: [
+      { q: "Is a $2,000 tax credit always worth more than a $2,000 tax deduction?", a: "Yes. A $2,000 credit saves up to $2,000 directly in tax, whereas a $2,000 deduction only saves $2,000 multiplied by your marginal tax rate (e.g., $440 at 22%)." },
+      { q: "What causes a tax credit phase-out?", a: "Many family and education credits gradually shrink once Modified Adjusted Gross Income (MAGI) exceeds statutory thresholds set by the revenue authority." }
     ]
   },
   "Capital Gains": {
     overview: "Capital gains taxation applies when you realize profits from selling appreciated assets such as stocks, ETFs, real estate, or business equity—often at preferential rates compared to ordinary wage income.",
+    deepDive: "Global revenue systems treat investment gains sharply differently from active wages. Jurisdictions like Hong Kong and Singapore impose 0% tax on non-trading capital gains, whereas the United States, UK, and India distinguish short-term holdings (taxed at higher ordinary/slab or STCG rates) from long-term holdings qualifying for preferential rates (0%/15%/20% LTCG in the US, 12.5% LTCG on listed shares in India, and UK CGT annual allowances). Unrealized paper gains remain untaxed until a sale or taxable disposition settles.",
+    comparisonHeading: "Capital Gains Treatment Comparison",
+    comparisonRows: [
+      { topic: "Short-Term vs. Long-Term", detail: "Holding periods (e.g., >12 months in US/India) unlock steeply discounted long-term rates." },
+      { topic: "0% CGT Jurisdictions", detail: "Hong Kong and Singapore generally exempt passive capital gains unless structured as a business trade." },
+      { topic: "Loss Offsetting", detail: "Realized capital losses offset realized gains first and may reduce ordinary income up to statutory limits." }
+    ],
     focusPoints: [
       "Short-term vs. long-term holding period rules and preferential tax brackets",
       "Cost-basis calculation, indexation or capital improvement adjustments, and tax-loss harvesting",
@@ -104,10 +166,21 @@ const categoryMeta: Record<string, { overview: string; focusPoints: string[]; to
       { label: "US Capital Gains Tax Calculator", href: "/countries/united-states/capital-gains-tax/capital-gains-calculator/" },
       { label: "US Long-Term Capital Gains Calculator", href: "/countries/united-states/capital-gains-tax/ltcg-calculator/" },
       { label: "Pakistan Capital Gains Calculator", href: "/countries/pakistan/property-tax/capital-gain-tax-calculator/" }
+    ],
+    faqs: [
+      { q: "Do I owe capital gains tax if my stock value rises but I do not sell?", a: "No. Standard capital gains tax applies only when an asset is actually sold or exchanged—known as a realized gain." },
+      { q: "What counts toward cost basis when calculating profit?", a: "Cost basis includes your original purchase price plus brokerage commissions, stamp duties, and documented capital improvements on real estate." }
     ]
   },
   "Tax Residency": {
     overview: "Tax residency determines whether a government taxes only your local earnings or your entire worldwide income. Moving across borders requires tracking statutory day-count rules and tie-breaker treaty tests.",
+    deepDive: "Immigration visa status and fiscal tax residency are governed by separate legal statutes. Most countries enforce an objective physical-presence rule (commonly 183 days in a tax year or calendar year, or multi-year weighted formulas like the UK Statutory Residence Test or US Substantial Presence Test). Dual residents protected by a Double Taxation Avoidance Agreement (DTAA) apply OECD tie-breaker tests—examining permanent home, center of vital interests, habitual abode, and nationality—to determine primary taxing rights.",
+    comparisonHeading: "Global Residency & Sourcing Regimes",
+    comparisonRows: [
+      { topic: "Worldwide Taxation", detail: "US (citizenship + resident aliens) and UK residents (post-domicile rules) report global earnings." },
+      { topic: "Territorial / Local Source", detail: "Hong Kong and Singapore tax locally sourced income while generally exempting offshore personal salary." },
+      { topic: "183-Day Threshold", detail: "Working 183+ days typically shifts expats from non-resident flat taxes to resident progressive slabs." }
+    ],
     focusPoints: [
       "The 183-day physical presence threshold and UK Statutory Residence Test (SRT)",
       "Worldwide citizenship taxation (United States) vs. territorial & remittance regimes (HK, SG, MY)",
@@ -117,10 +190,21 @@ const categoryMeta: Record<string, { overview: string; focusPoints: string[]; to
       { label: "Singapore Expat Income Tax Calculator", href: "/countries/singapore/income-tax/income-tax-calculator/" },
       { label: "Browse All Country Hubs", href: "/countries/" },
       { label: "Tax Knowledge Center & Glossary", href: "/knowledge/" }
+    ],
+    faqs: [
+      { q: "Does holding a tourist or work visa automatically determine my tax residency?", a: "Not always. Revenue authorities determine tax residency based on statutory day-counts (such as 183 days), permanent home, or employer domicile rather than visa labels alone." },
+      { q: "What happens if two countries both claim I am a tax resident?", a: "You apply the tie-breaker article inside the bilateral Double Taxation Agreement (DTAA) between both jurisdictions to assign sole treaty residence." }
     ]
   },
   "GST / VAT": {
     overview: "Indirect consumption taxes—including Value-Added Tax (VAT), Goods and Services Tax (GST), and Sales & Service Tax (SST)—are collected at points of sale with input tax credits along supply chains.",
+    deepDive: "Unlike retail-only US state sales tax collected solely from the final buyer, modern VAT and GST systems collect tax incrementally at every production stage while allowing registered businesses to claim Input Tax Credits (ITC) for tax paid on inputs. Because consumer invoices frequently quote tax-inclusive prices, businesses must divide gross receipts by `(1 + taxRate)` rather than subtracting raw percentage points—otherwise net revenue and remitted indirect tax are misstated.",
+    comparisonHeading: "Standard Indirect Tax Rates Across Major Markets",
+    comparisonRows: [
+      { topic: "United Kingdom (VAT)", detail: "20% standard rate, 5% reduced energy/child items, 0% zero-rated food and books." },
+      { topic: "India (GST) & NZ (GST)", detail: "India uses 5%, 12%, 18%, 28% tiers with CGST/SGST/IGST; New Zealand levies a broad 15% GST." },
+      { topic: "Singapore & Malaysia", detail: "Singapore levies 9% GST; Malaysia operates single-stage SST (5%/10% Sales, 6%–8% Service Tax)." }
+    ],
     focusPoints: [
       "Extracting tax-inclusive vs. calculating tax-exclusive invoice totals accurately",
       "Input Tax Credit (ITC) matching and zero-rated vs. exempt supply classification",
@@ -130,14 +214,22 @@ const categoryMeta: Record<string, { overview: string; focusPoints: string[]; to
       { label: "India GST Calculator", href: "/countries/india/gst/gst-calculator/" },
       { label: "UK VAT Calculator", href: "/countries/united-kingdom/vat/vat-calculator/" },
       { label: "Singapore 9% GST Calculator", href: "/countries/singapore/gst/gst-calculator/" }
+    ],
+    faqs: [
+      { q: "How do I reverse-calculate GST or VAT from a tax-inclusive price?", a: "Divide the total tax-inclusive price by (1 + rate). For example, to remove 15% GST from $115, compute $115 / 1.15 = $100 net price and $15 GST." },
+      { q: "What is the difference between zero-rated supplies and exempt supplies?", a: "Zero-rated sales charge 0% tax while allowing businesses to reclaim Input Tax Credits on costs; exempt sales also charge 0% but generally block ITC recovery." }
     ]
   }
 };
 
 const meta = categoryMeta[category] || {
   overview: `Browse Finsiva educational resources covering ${category} rules, examples, and official calculations.`,
+  deepDive: `Review statutory definitions, calculation workflows, and country-specific examples for ${category}.`,
+  comparisonHeading: `${category} Overview`,
+  comparisonRows: [],
   focusPoints: categoryGuides.map(g => g.data.title),
-  tools: [{ label: "Browse All Country Calculators", href: "/countries/" }]
+  tools: [{ label: "Browse All Country Calculators", href: "/countries/" }],
+  faqs: []
 };
 
 const baseUrl = "https://finsiva.com";
@@ -171,7 +263,27 @@ const otherCategories = allCategories.filter(c => c.name !== category);
         ))}
       </div>
 
-      <section class="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2 border-t border-hairline pt-10 dark:border-overlay-light" aria-labelledby="category-focus-heading">
+      <section class="mt-12 rounded-xl border border-hairline bg-surface p-6 sm:p-8 dark:border-overlay-lighter dark:bg-surface">
+        <h2 class="text-2xl font-bold text-ink dark:text-on-primary mb-3">{category} Framework & Methodology</h2>
+        <p class="text-base text-body dark:text-muted leading-relaxed">{meta.deepDive}</p>
+        {meta.comparisonRows.length > 0 && (
+          <div class="mt-6 overflow-x-auto">
+            <h3 class="text-lg font-semibold text-ink dark:text-on-primary mb-3">{meta.comparisonHeading}</h3>
+            <table class="w-full text-left border-collapse text-sm">
+              <tbody>
+                {meta.comparisonRows.map(row => (
+                  <tr class="border-b border-hairline dark:border-overlay-light">
+                    <th class="py-3 pr-4 font-semibold text-ink dark:text-on-primary w-1/3">{row.topic}</th>
+                    <td class="py-3 text-body dark:text-muted">{row.detail}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
+      <section class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-2 border-t border-hairline pt-8 dark:border-overlay-light" aria-labelledby="category-focus-heading">
         <div class="rounded-xl border border-hairline bg-surface p-6 dark:border-overlay-lighter dark:bg-surface">
           <h2 id="category-focus-heading" class="text-xl font-semibold text-ink mb-4 dark:text-on-primary">What You Will Learn in {category}</h2>
           <ul class="space-y-3 text-sm text-body dark:text-muted">
@@ -196,6 +308,29 @@ const otherCategories = allCategories.filter(c => c.name !== category);
           </div>
         </div>
       </section>
+
+      {meta.faqs.length > 0 && (
+        <section class="mt-12 rounded-xl border border-hairline bg-canvas-soft p-6 sm:p-8 dark:border-overlay-lighter dark:bg-surface" aria-labelledby="category-faq-heading">
+          <h2 id="category-faq-heading" class="text-2xl font-semibold text-ink mb-6 dark:text-on-primary">Frequently Asked Questions About {category}</h2>
+          <div class="space-y-4">
+            {meta.faqs.map(faq => (
+              <details class="rounded-lg border border-hairline bg-canvas p-4 dark:border-overlay-light dark:bg-canvas/60">
+                <summary class="cursor-pointer font-semibold text-ink dark:text-on-primary">{faq.q}</summary>
+                <p class="mt-2 text-sm text-body dark:text-muted leading-relaxed">{faq.a}</p>
+              </details>
+            ))}
+          </div>
+          <script type="application/ld+json" set:html={JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": meta.faqs.map(f => ({
+              "@type": "Question",
+              "name": f.q,
+              "acceptedAnswer": { "@type": "Answer", "text": f.a }
+            }))
+          })} />
+        </section>
+      )}
 
       <section class="mt-12 border-t border-hairline pt-10 dark:border-overlay-light" aria-labelledby="other-categories-heading">
         <h2 id="other-categories-heading" class="text-2xl font-semibold text-ink mb-6 dark:text-on-primary">Explore Other Tax Topics</h2>

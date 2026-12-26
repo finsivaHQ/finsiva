@@ -243,7 +243,7 @@
   "home.page_title": "Finsiva | أدوات الضرائب والمالية في متصفحك",
   "home.page_description": "{count} حاسبة ضريبية ومالية محلية عبر {countries} دولة.",
   "home.badge": "Finsiva · 100% محلي",
-  "home.hero_title": "كل ما تحتاجه. مباشرة في متصفحك.",
+  "home.hero_title": "حاسبات الضرائب والتمويل العالمية المجانية — 100% في متصفحك",
   "home.hero_subtitle": "احسب ضريبة الدخل، صافي الراتب، القيمة المضافة، رسوم العقار، والأرباح الرأسمالية محلياً على جهازك دون حساب أو رفع ملفات.",
   "home.browse_tools": "تصفح {count} أداة",
   "home.knowledge_glossary": "المعرفة والمعجم",
@@ -604,5 +604,6 @@
   "dave.per_mo": "/ شهر",
   "dave.per_yr": "/ سنة",
   "dave.per_year": "/ سنة",
-  "dave.at_draw": "بمعدل سحب {rate}%"
+  "dave.at_draw": "بمعدل سحب {rate}%",
+  "biz_ui.free_browser_tool": "أداة متصفح مجانية"
 }

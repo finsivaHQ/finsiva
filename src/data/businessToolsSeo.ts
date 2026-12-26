@@ -23,7 +23,7 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
       { question: 'What details should a valid business invoice include?', answer: 'Include a unique invoice number, issue date, seller and client contact details, itemized descriptions with quantities and unit prices, applicable tax rates, and payment terms.' }
     ],
     crossLinks: [
-      { label: 'Sales Tax Calculator (US)', href: '/countries/united-states/sales-tax/sales-tax-calculator/' },
+      { label: 'Sales Tax Calculator', href: '/tools/sales-tax-calculator/' },
       { label: 'Timesheet to Invoice', href: '/tools/invoice-hours/' }
     ]
   },
@@ -203,7 +203,7 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ],
     crossLinks: [
       { label: 'Salary Converter', href: '/tools/salary-calculator/' },
-      { label: 'US Paycheck Withholding', href: '/countries/united-states/tax-withholding/withholding-calculator/' }
+      { label: 'US Payroll Tax Calculator', href: '/countries/united-states/payroll-tax/payroll-tax-calculator/' }
     ]
   },
   'freelance-rate-calculator': {
@@ -315,7 +315,7 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   'loan-calculator': {
-    seoTitle: 'Loan Amortization Calculator | Extra Payments & Schedule | Finsiva',
+    seoTitle: 'Loan Calculator | Monthly Payment, Interest & Payoff | Finsiva',
     seoDescription: 'Calculate monthly loan payments, lifetime interest, payoff savings from extra monthly principal payments, and full CSV/Excel amortization table.',
     extraFaqs: [
       { question: 'How much interest does adding one extra payment save?', answer: 'Paying extra directly toward principal skips years of future interest compounding—adjust Extra Monthly Payment to quantify exact months saved.' },
@@ -346,7 +346,7 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
       { question: 'What does PITI stand for on a home loan?', answer: 'PITI stands for Principal, Interest, Property Taxes, and Homeowners Insurance—the four core components of a monthly mortgage payment.' }
     ],
     crossLinks: [
-      { label: 'US Property Tax Calculator', href: '/countries/united-states/property-tax/property-tax-calculator/' },
+      { label: 'US Tax Calculators', href: '/countries/united-states/' },
       { label: 'Hong Kong Stamp Duty', href: '/countries/hong-kong/stamp-duty/hk-property-stamp-duty-calculator/' }
     ]
   },
@@ -406,7 +406,7 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
       { question: 'How do you find original price if only sale price is shown?', answer: 'Divide the final pre-tax sale price by (1 - discount %), e.g., $80 paid after 20% off equals $80 / 0.80 = $100 original.' }
     ],
     crossLinks: [
-      { label: 'US Sales Tax Calculator', href: '/countries/united-states/sales-tax/sales-tax-calculator/' },
+      { label: 'Sales Tax Calculator', href: '/tools/sales-tax-calculator/' },
       { label: 'Markup Calculator', href: '/tools/markup-calculator/' }
     ]
   },
@@ -721,7 +721,7 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
       { question: 'Can I combine state and city/county local rates?', answer: 'Yes. Enter the base state rate and any local district/county surcharge to see the exact combined percentage, tax collected, and multi-unit receipt schedule.' }
     ],
     crossLinks: [
-      { label: 'US State Sales Tax Calculator', href: '/countries/united-states/sales-tax/sales-tax-calculator/' },
+      { label: 'US Tax Calculators', href: '/countries/united-states/' },
       { label: 'Price Markup Calculator', href: '/tools/markup-calculator/' },
       { label: 'Discount Calculator', href: '/tools/discount-calculator/' }
     ]

@@ -155,18 +155,64 @@ export function getHreflangAlternates(pathname: string, siteUrl = "https://finsi
   return alternates;
 }
 
-const SSR_PROSE_KEY_RE = /^biz\.[^.]+\.(desc|formula|how_\d+|faq_[qa]\d+)$/;
+const COUNTRY_CALC_NAMES: Set<string> = new Set(
+  countries.flatMap((c) => c.taxCategories.flatMap((cat) => cat.calculators.map((calc) => calc.name)))
+);
+const BIZ_TOOL_NAME_RE = /^biz\.[^.]+\.name$/;
+const BIZ_TOOL_CLIENT_RE = /^(wb|biz_doc|biz_acct|biz_cc|biz_inv|biz_fx|cur)\./;
+const SSR_DOTTED_RE = /^(about|privacy|terms|editorial|methodology|contact|footer|home|countries|country|guide|knowledge|sidebar|header|categories|settings|tools|calculator|cat|faq|disclaimer|error|pages|common|vote|biz_ui)\./;
 
-/** Returns compact localized dictionary for client-side dynamic scripts (tabs, insights, calculations). */
-export function getClientDictionary(lang: UiLocale): Record<string, string> {
+/** Returns route-scoped compact localized dictionary for client-side scripts. */
+export function getClientDictionary(lang: UiLocale, pathname?: string): Record<string, string> {
   const merged = lang === defaultLang ? ui.en : { ...ui.en, ...(ui[lang] || {}) };
-  const compact: Record<string, string> = {};
-  for (const [k, v] of Object.entries(merged)) {
-    if (!SSR_PROSE_KEY_RE.test(k)) {
-      compact[k] = v;
+  const clean = pathname ? stripLocalePrefix(pathname) : "";
+  const parts = clean.split("/").filter(Boolean);
+
+  // Country calculator routes only use wb.* keys in public/scripts/calc-engine.js (~4 KB)
+  if (parts[0] === "countries" && parts.length === 3) {
+    const out: Record<string, string> = {};
+    for (const [k, v] of Object.entries(merged)) {
+      if (k.startsWith("wb.")) out[k] = v;
     }
+    return out;
   }
-  return compact;
+
+  // Homepage and /tools/ index only need recent/favorite tool names + wb.* (~10 KB)
+  if (clean === "/" || clean === "/tools/") {
+    const out: Record<string, string> = {};
+    for (const [k, v] of Object.entries(merged)) {
+      if (k.startsWith("wb.") || BIZ_TOOL_NAME_RE.test(k) || COUNTRY_CALC_NAMES.has(k)) {
+        out[k] = v;
+      }
+    }
+    return out;
+  }
+
+  // Individual /tools/<slug>/ pages need business tool client keys + wb.* (~22 KB)
+  if (parts[0] === "tools" && parts.length >= 2) {
+    const out: Record<string, string> = {};
+    for (const [k, v] of Object.entries(merged)) {
+      if (
+        BIZ_TOOL_CLIENT_RE.test(k) ||
+        (!k.startsWith("biz.") && !SSR_DOTTED_RE.test(k) && !k.includes(".") && k.length <= 75)
+      ) {
+        out[k] = v;
+      }
+    }
+    return out;
+  }
+
+  // Dave Ramsey Retirement Calculator needs dave.* + wb.* (~6 KB)
+  if (clean === "/dave-ramsey-retirement-calculator/") {
+    const out: Record<string, string> = {};
+    for (const [k, v] of Object.entries(merged)) {
+      if (k.startsWith("dave.") || k.startsWith("wb.")) out[k] = v;
+    }
+    return out;
+  }
+
+  // Static pages/blogs/glossary don't execute calculator scripts; [data-i18n] override lazy-loads /i18n/[lang].json if needed
+  return {};
 }
 
 export function getAllLocalizedPathsList(): string[] {

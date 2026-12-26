@@ -15,9 +15,10 @@ interface Props {
   robots?: string;
   howToSchema?: Record<string, unknown>;
   itemListSchema?: Record<string, unknown>;
+  disableGlobalWebAppSchema?: boolean;
 }
 
-const { title, description, breadcrumbs, canonical, schema, image, imageAlt, keywords, robots, howToSchema, itemListSchema } = Astro.props;
+const { title, description, breadcrumbs, canonical, schema, image, imageAlt, keywords, robots, howToSchema, itemListSchema, disableGlobalWebAppSchema } = Astro.props;
 
 const lang = getLangFromUrl(Astro.url);
 const translatePath = useTranslatedPath(lang);
@@ -58,6 +59,7 @@ const breadcrumbSchema = localizedBreadcrumbs && localizedBreadcrumbs.length > 0
   schema={schema}
   howToSchema={howToSchema}
   itemListSchema={itemListSchema}
+  disableGlobalWebAppSchema={disableGlobalWebAppSchema}
 >
   {breadcrumbSchema && (
     <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} slot="head" />

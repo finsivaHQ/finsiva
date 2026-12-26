@@ -1,10 +1,13 @@
 ---
 import ToolSymbol from './ToolSymbol.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
 interface Props {
   currency?: string;
 }
 
-const { currency = "HK$" } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
 ---
 
 <div id="purchasing-power-widget" class="mt-6 rounded-2xl border border-hairline bg-canvas p-5 shadow-sm dark:border-overlay-lighter dark:bg-surface">
@@ -12,38 +15,38 @@ const { currency = "HK$" } = Astro.props;
     <div class="flex items-center gap-2">
       <ToolSymbol symbol="globe" size="sm" badge={false} />
       <div>
-        <h3 class="text-base font-bold text-ink dark:text-on-primary">Global Purchasing Power & Salary Parity</h3>
-        <p class="text-xs text-muted dark:text-muted">Compare your real net take-home salary across top expat destinations.</p>
+        <h3 class="text-base font-bold text-ink dark:text-on-primary">{t("widget.pp_title")}</h3>
+        <p class="text-xs text-muted dark:text-muted">{t("widget.pp_sub")}</p>
       </div>
     </div>
     <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-primary/10 text-primary dark:text-link">
-      Expat Parity
+      {t("widget.pp_badge")}
     </span>
   </div>
 
   <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
     <div class="rounded-xl border border-hairline bg-canvas-soft/60 p-3 dark:border-overlay-light dark:bg-canvas/60">
       <div class="flex items-center justify-between font-bold text-ink dark:text-on-primary mb-1">
-        <span>🇭🇰 Hong Kong</span>
-        <span class="text-xs text-ink dark:text-on-primary font-extrabold">Net ~85%</span>
+        <span>{t("countries.hong_kong")}</span>
+        <span class="text-xs text-ink dark:text-on-primary font-extrabold">~85%</span>
       </div>
-      <p class="text-xs text-muted">Low 15% standard tax, 0% VAT/sales tax, high rental costs.</p>
+      <p class="text-xs text-muted">15% Max / 0% VAT</p>
     </div>
 
     <div class="rounded-xl border border-hairline bg-canvas-soft/60 p-3 dark:border-overlay-light dark:bg-canvas/60">
       <div class="flex items-center justify-between font-bold text-ink dark:text-on-primary mb-1">
-        <span>🇸🇬 Singapore</span>
-        <span class="text-xs text-ink dark:text-on-primary font-extrabold">Net ~82%</span>
+        <span>{t("countries.singapore")}</span>
+        <span class="text-xs text-ink dark:text-on-primary font-extrabold">~82%</span>
       </div>
-      <p class="text-xs text-muted">Low 0-24% progressive tax, 9% GST, balanced cost of living.</p>
+      <p class="text-xs text-muted">0–24% / 9% GST</p>
     </div>
 
     <div class="rounded-xl border border-hairline bg-canvas-soft/60 p-3 dark:border-overlay-light dark:bg-canvas/60">
       <div class="flex items-center justify-between font-bold text-ink dark:text-on-primary mb-1">
-        <span>🇬🇧 United Kingdom</span>
-        <span class="text-xs text-ink dark:text-on-primary font-extrabold">Net ~68%</span>
+        <span>{t("countries.united_kingdom")}</span>
+        <span class="text-xs text-ink dark:text-on-primary font-extrabold">~68%</span>
       </div>
-      <p class="text-xs text-muted">Up to 45% income tax + 10% National Insurance, NHS healthcare included.</p>
+      <p class="text-xs text-muted">Up to 45% + NI</p>
     </div>
   </div>
 </div>

@@ -1,18 +1,24 @@
 ---
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
 interface Props {
   country: {
+    slug?: string;
     name: string;
     whoShouldUse: Array<{ type: string; icon: string; description: string }>;
   };
 }
 
 const { country } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const cName = country.slug ? (t(`countries.${country.slug.replace(/-/g, '_')}`) !== `countries.${country.slug.replace(/-/g, '_')}` ? t(`countries.${country.slug.replace(/-/g, '_')}`) : country.name) : country.name;
 ---
 
 <section class="country-section" aria-labelledby="who-heading">
-  <h2 id="who-heading" class="section-title">Who Should Use This Calculator</h2>
+  <h2 id="who-heading" class="section-title">{t("country_ui.who_should_use")}</h2>
   <p class="section-description mb-6">
-    Our {country.name} tax calculators are designed for a wide range of users. See if they match your situation.
+    {t("country_ui.who_should_use_sub", { country: cName })}
   </p>
   <div class="audience-grid">
     {country.whoShouldUse.map(audience => (

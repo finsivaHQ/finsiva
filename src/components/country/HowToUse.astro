@@ -1,18 +1,24 @@
 ---
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+
 interface Props {
   country: {
+    slug?: string;
     name: string;
     howToUseSteps: Array<{ step: number; title: string; description: string }>;
   };
 }
 
 const { country } = Astro.props;
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const cName = country.slug ? (t(`countries.${country.slug.replace(/-/g, '_')}`) !== `countries.${country.slug.replace(/-/g, '_')}` ? t(`countries.${country.slug.replace(/-/g, '_')}`) : country.name) : country.name;
 ---
 
 <section class="country-section" aria-labelledby="howto-heading">
-  <h2 id="howto-heading" class="section-title">How to Use the {country.name} Tax Calculator</h2>
+  <h2 id="howto-heading" class="section-title">{t("country_ui.how_to_use_calc", { country: cName })}</h2>
   <p class="section-description mb-6">
-    Get an accurate tax estimate in just a few steps. Here is how to use our calculator effectively.
+    {t("country_ui.how_to_use_calc_sub")}
   </p>
   <div class="steps-list">
     {country.howToUseSteps.map(item => (

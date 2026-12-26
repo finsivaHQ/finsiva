@@ -26,6 +26,7 @@ interface Props {
   schema?: Record<string, unknown>;
   howToSchema?: Record<string, unknown>;
   itemListSchema?: Record<string, unknown>;
+  disableGlobalWebAppSchema?: boolean;
 }
 
 const {
@@ -38,7 +39,8 @@ const {
   robots = "index,follow",
   schema,
   howToSchema,
-  itemListSchema
+  itemListSchema,
+  disableGlobalWebAppSchema = false
 } = Astro.props;
 
 const currentLang = getLangFromUrl(Astro.url);
@@ -62,7 +64,7 @@ const htmlLang = htmlLangMap[currentLang] || "en";
 const initialDir = currentLang === "ar" ? "rtl" : "ltr";
 const ogLocale = ogLocaleMap[currentLang] || "en_US";
 const ogImageUrl = image.startsWith("http") ? image : `https://finsiva.com${image.startsWith("/") ? "" : "/"}${image}`;
-const clientDict = getClientDictionary(currentLang);
+const clientDict = getClientDictionary(currentLang, rawPath);
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -257,7 +259,9 @@ const financialProductSchema = {
     <meta name="twitter:image:alt" content={imageAlt} />
     <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(webSiteSchema)} />
-    <script type="application/ld+json" set:html={JSON.stringify(webApplicationSchema)} />
+    {!disableGlobalWebAppSchema && schema?.["@type"] !== "WebApplication" && (
+      <script type="application/ld+json" set:html={JSON.stringify(webApplicationSchema)} />
+    )}
     <script type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(financialProductSchema)} />
     {schema && JSON.stringify(schema) !== '{}' && (
@@ -386,35 +390,41 @@ const financialProductSchema = {
       })();
     </script>
 
-    <!-- Fallback client i18n applicator (updates [data-i18n] nodes dynamically & handles English-only blog pages if stored lang matches) -->
-    <script type="module">
-      import { loadLocales, getDict, detectLanguage } from "/src/i18n/client.ts";
-      import en from "/src/i18n/translations/en.json";
-      import hi from "/src/i18n/translations/hi.json";
-      import es from "/src/i18n/translations/es.json";
-      import fr from "/src/i18n/translations/fr.json";
-      import de from "/src/i18n/translations/de.json";
-      import zh from "/src/i18n/translations/zh.json";
-      import zhTW from "/src/i18n/translations/zh-TW.json";
-      import ja from "/src/i18n/translations/ja.json";
-      import ar from "/src/i18n/translations/ar.json";
-      import pt from "/src/i18n/translations/pt.json";
-      import ru from "/src/i18n/translations/ru.json";
-
-      // Only apply browser localStorage override dynamically on non-prefixed fallback routes or lang-change events
-      const urlLang = window.__FINSIVA_LANG__ || "en";
-      if (urlLang === "en") {
-        const stored = detectLanguage();
-        if (stored && stored !== "en") {
-          loadLocales({ en, hi, es, fr, de, zh, "zh-TW": zhTW, ja, ar, pt, ru });
-          const dict = { ...getDict(stored), ...(window.__FINSIVA_I18N__ || {}) };
-          document.querySelectorAll('[data-i18n]').forEach((el) => {
-            const key = el.getAttribute('data-i18n');
-            if (!key || !dict[key]) return;
-            el.textContent = dict[key];
-          });
-        }
-      }
+    <!-- Fallback client i18n applicator (lazy-loads locale JSON only if non-English preference is active on fallback routes) -->
+    <script is:inline>
+      (function() {
+        var urlLang = window.__FINSIVA_LANG__ || "en";
+        if (urlLang !== "en") return;
+        var stored = "";
+        try {
+          stored = localStorage.getItem("finsiva_lang") || "";
+          if (!stored && typeof navigator !== "undefined") {
+            var nav = (navigator.language || "").toLowerCase();
+            if (nav.indexOf("zh-tw") === 0 || nav.indexOf("zh-hant") === 0) stored = "zh-TW";
+            else {
+              var base = nav.split("-")[0];
+              if (["hi","es","fr","de","zh","ja","ar","pt","ru"].indexOf(base) !== -1) stored = base;
+            }
+          }
+        } catch (e) {}
+        if (!stored || stored === "en") return;
+        var slug = stored === "zh-TW" ? "zh-tw" : stored.toLowerCase();
+        fetch("/i18n/" + encodeURIComponent(slug) + ".json")
+          .then(function(r) { return r.ok ? r.json() : null; })
+          .then(function(loaded) {
+            if (!loaded) return;
+            var merged = {};
+            for (var k in loaded) merged[k] = loaded[k];
+            var cur = window.__FINSIVA_I18N__ || {};
+            for (var k2 in cur) merged[k2] = cur[k2];
+            window.__FINSIVA_I18N__ = merged;
+            document.querySelectorAll("[data-i18n]").forEach(function(el) {
+              var key = el.getAttribute("data-i18n");
+              if (key && merged[key]) el.textContent = merged[key];
+            });
+          })
+          .catch(function() {});
+      })();
     </script>
     <SiteVotePopup />
   </body>

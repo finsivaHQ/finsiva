@@ -243,7 +243,7 @@
   "home.page_title": "Finsiva | 在浏览器中完成所有税务与财务计算",
   "home.page_description": "覆盖 {countries} 个国家/地区的 {count} 款本地浏览器税务计算器。",
   "home.badge": "Finsiva · 100% 本地运行",
-  "home.hero_title": "所需工具，尽在浏览器之中。",
+  "home.hero_title": "免费全球税务与财务计算器 — 100% 本地浏览器运行",
   "home.hero_subtitle": "在设备本地完成所得税、税后工资、GST/VAT、印花税、资本利得与退休规划——无需注册，零上传。",
   "home.browse_tools": "浏览 {count} 款工具",
   "home.knowledge_glossary": "知识与术语表",
@@ -604,5 +604,6 @@
   "dave.per_mo": "/ 月",
   "dave.per_yr": "/ 年",
   "dave.per_year": "/ 年",
-  "dave.at_draw": "按 {rate}% 提取"
+  "dave.at_draw": "按 {rate}% 提取",
+  "biz_ui.free_browser_tool": "免费浏览器工具"
 }
