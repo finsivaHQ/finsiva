@@ -785,5 +785,14 @@
   "Auto Loan Calculator": "Calculadora de Financiamento de Veículo",
   "SIP Investment Calculator": "Calculadora de Investimento SIP",
   "Simple Interest Calculator": "Calculadora de Juros Simples",
-  "US Vehicle & EV Tax": "Imposto sobre Veículos e VEs dos EUA"
+  "US Vehicle & EV Tax": "Imposto sobre Veículos e VEs dos EUA",
+  "footer.tagline": "Nada sai do seu dispositivo.",
+  "footer.feedback_cta": "Enviar feedback",
+  "footer.short_disclaimer": "Apenas para fins informativos — consulte um profissional tributário qualificado para obter orientação.",
+  "home.faq_what_q": "O que é o Finsiva?",
+  "home.faq_what_a": "O Finsiva é um site gratuito com {count} calculadoras e utilitários no navegador para imposto de renda, folha de pagamento, GST/VAT, imposto de selo, ganhos de capital, faturas e planejamento de aposentadoria em {countries} países. Todas as ferramentas são executadas localmente no seu navegador.",
+  "home.faq_free_q": "O Finsiva é gratuito?",
+  "home.faq_free_a": "Sim. Não há plano pago, nem conta, nem limite de uso. Cada calculadora, conversor e guia de referência no Finsiva é totalmente gratuito.",
+  "home.faq_upload_q": "Meus dados são enviados para um servidor?",
+  "home.faq_upload_a": "Não. Seu salário, valores de impostos, faturas e arquivos financeiros são processados no seu próprio dispositivo, dentro da aba do navegador. Nada é enviado ou armazenado em um servidor."
 }

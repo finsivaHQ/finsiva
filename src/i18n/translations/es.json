@@ -785,5 +785,14 @@
   "Auto Loan Calculator": "Calculadora de Préstamo de Auto",
   "SIP Investment Calculator": "Calculadora de Inversión SIP",
   "Simple Interest Calculator": "Calculadora de Interés Simple",
-  "US Vehicle & EV Tax": "Impuestos sobre Vehículos y EV en EE. UU."
+  "US Vehicle & EV Tax": "Impuestos sobre Vehículos y EV en EE. UU.",
+  "footer.tagline": "Nada sale de tu dispositivo.",
+  "footer.feedback_cta": "Enviar comentarios",
+  "footer.short_disclaimer": "Solo con fines informativos — consulta a un profesional fiscal cualificado para obtener asesoramiento.",
+  "home.faq_what_q": "¿Qué es Finsiva?",
+  "home.faq_what_a": "Finsiva es un sitio web gratuito con {count} calculadoras y utilidades basadas en navegador para impuestos sobre la renta, nóminas, GST/VAT, impuestos de timbre, ganancias de capital, facturas y planificación de la jubilación en {countries} países. Cada herramienta se ejecuta localmente en tu navegador.",
+  "home.faq_free_q": "¿Es gratis Finsiva?",
+  "home.faq_free_a": "Sí. No hay planes de pago, ni cuentas, ni límites de uso. Cada calculadora, conversor y guía de referencia en Finsiva es completamente gratis.",
+  "home.faq_upload_q": "¿Se suben mis datos a un servidor?",
+  "home.faq_upload_a": "No. Tu salario, cifras fiscales, facturas y archivos financieros se procesan en tu propio dispositivo dentro de la pestaña del navegador. Nada se envía ni se almacena en un servidor."
 }
