@@ -83,11 +83,17 @@ const breadcrumbSchema = {
     { "@type": "ListItem", "position": 3, "name": t("dave.title"), "item": canonicalUrl }
   ]
 };
+const pageKeywords = lang === "en"
+  ? "Dave Ramsey retirement calculator, Dave Ramsey 15% retirement rule, 12% return retirement calculator, 8% vs 4% withdrawal rate, Baby Step 4 nest egg calculator, Dave Ramsey mutual fund allocation"
+  : `${t("dave.title")}, ${t("cat.retirement")}, Finsiva`;
+const pageImageAlt = `${t("dave.title")} — 15% Rule, 10-12% Returns & 8% vs 4% Withdrawal Comparison on Finsiva`;
 ---
 
 <Layout
   title={pageTitle}
   description={pageDescription}
+  keywords={pageKeywords}
+  imageAlt={pageImageAlt}
   canonical={canonicalUrl}
   schema={faqSchema}
   disableGlobalWebAppSchema={true}

@@ -249,6 +249,9 @@ const financialProductSchema = {
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Finsiva" />
     <meta property="og:locale" content={ogLocale} />
+    {isCoreLocalized && alternates.filter((alt) => alt.locale !== "x-default" && alt.locale !== currentLang).map((alt) => (
+      <meta property="og:locale:alternate" content={ogLocaleMap[alt.locale]} />
+    ))}
     <meta name="twitter:domain" content="finsiva.com" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@finsiva" />

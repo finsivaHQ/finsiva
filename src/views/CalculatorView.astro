@@ -415,7 +415,7 @@ const mergedContent = {
   officialResources: lang === "en" ? (content?.officialResources || defaultContent.officialResources) : defaultContent.officialResources,
   educationalDisclaimer: lang === "en" ? (content?.educationalDisclaimer || defaultContent.educationalDisclaimer) : defaultContent.educationalDisclaimer,
   relatedCountry: lang === "en" ? (content?.relatedCountry || defaultContent.relatedCountry) : defaultContent.relatedCountry,
-  faq: content?.faq || defaultContent.faq,
+  faq: content?.faq || (content as any)?.faqs || defaultContent.faq,
   faqSchema: content?.faqSchema || defaultContent.faqSchema,
   overview: content?.overview || defaultContent.overview,
 };
@@ -453,6 +453,14 @@ const pageTitle = lang === "en"
 const pageDescription = lang === "en"
   ? (customSeo?.description || `Calculate your ${country.name} ${calculator.name.toLowerCase()} for the ${country.taxYear} tax year. ${calculator.description}`)
   : `${calcH1} (${country.taxYear}): ${localCalcDesc}`;
+const pageKeywords = customSeo?.mainKeyword
+  ? (lang === "en"
+      ? [customSeo.mainKeyword, ...(customSeo.supportingKeywords || [])].join(", ")
+      : `${calcH1}, ${localCountryName}, ${localCategoryName}, ${customSeo.mainKeyword}, Finsiva`)
+  : `${calcH1}, ${localCountryName} ${localCategoryName}, ${seoTaxYear} tax calculator, Finsiva`;
+const pageImageAlt = lang === "en" && customSeo?.imageAlt
+  ? customSeo.imageAlt
+  : `${calcH1} (${seoTaxYear}) — ${localCountryName} ${localCategoryName} | Finsiva`;
 const baseCalcPath = `/countries/${country.slug}/${category.slug}/${calculator.slug}/`;
 const calcCanonical = `https://finsiva.com${translatePath(baseCalcPath)}`;
 
@@ -489,6 +497,8 @@ const calcWebAppSchema = {
 <CountryLayout
   title={pageTitle}
   description={pageDescription}
+  keywords={pageKeywords}
+  imageAlt={pageImageAlt}
   canonical={calcCanonical}
   schema={calcWebAppSchema}
   breadcrumbs={[

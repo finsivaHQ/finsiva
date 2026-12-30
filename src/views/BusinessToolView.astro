@@ -10,6 +10,7 @@ import CreditCardValidatorTool from '../components/tools/CreditCardValidatorTool
 import CurrencyConverterTool from '../components/tools/CurrencyConverterTool.astro';
 import { businessTools, getBusinessToolBySlug } from '../data/businessTools';
 import { businessToolsSeo } from '../data/businessToolsSeo';
+import { businessToolsGuides } from '../data/businessToolsGuides';
 import { getBaseUrl } from '../utils/routing';
 import { getLangFromUrl, useTranslatedPath, useTranslations } from '../i18n/utils';
 
@@ -54,6 +55,15 @@ const localFaqs = rawFaqs.map((f, idx) => {
 
 const pageTitle = lang === 'en' && seoEntry ? seoEntry.seoTitle : `${localName} | ${t('biz_ui.free_browser_tool')} | Finsiva`;
 const pageDescription = lang === 'en' && seoEntry ? seoEntry.seoDescription : localDesc;
+const pageKeywords = seoEntry?.mainKeyword
+  ? (lang === 'en'
+      ? [seoEntry.mainKeyword, ...(seoEntry.supportingKeywords || [])].join(', ')
+      : `${localName}, ${seoEntry.mainKeyword}, Finsiva`)
+  : `${localName}, Finsiva`;
+const pageImageAlt = lang === 'en' && seoEntry?.imageAlt
+  ? seoEntry.imageAlt
+  : `${localName} — ${t('biz_ui.free_browser_tool')} | Finsiva`;
+const guideHtml = lang === 'en' ? businessToolsGuides[tool.slug] : undefined;
 
 const relatedTools = businessTools
   .filter((bt) => bt.category === tool.category && bt.slug !== tool.slug)
@@ -70,6 +80,8 @@ const catLabelMap: Record<string, string> = {
 <Layout
   title={pageTitle}
   description={pageDescription}
+  keywords={pageKeywords}
+  imageAlt={pageImageAlt}
   canonical={canonicalFull}
   disableGlobalWebAppSchema={true}
 >
@@ -128,6 +140,15 @@ const catLabelMap: Record<string, string> = {
         <p class="text-xs text-muted">{t('header.local_desc')}</p>
       </section>
     </div>
+
+    {guideHtml && (
+      <article class="no-print mb-10 rounded-xl border border-hairline bg-surface p-6 sm:p-8 dark:border-overlay-lighter">
+        <div
+          class="prose prose-sm sm:prose-base max-w-none text-body dark:text-muted dark:prose-invert space-y-4 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-ink [&_h2]:dark:text-on-primary [&_h2]:mt-6 [&_h2]:mb-3 [&_h2:first-child]:mt-0 [&_h3]:text-base [&_h3]:font-semibold [&_h3]:text-ink [&_h3]:dark:text-on-primary [&_h3]:mt-4 [&_h3]:mb-2 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-1.5"
+          set:html={guideHtml}
+        />
+      </article>
+    )}
 
     {localFaqs.length > 0 && (
       <section class="no-print mb-10 rounded-xl border border-hairline bg-surface p-5 sm:p-6 dark:border-overlay-lighter">

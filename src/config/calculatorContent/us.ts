@@ -212,7 +212,7 @@ export const usContent: Record<string, RichCalculatorContent> = {
       "title": "Worked Interstate Relocation & State Tax Scenarios",
       "html": "<div class=\"space-y-6\"><div class=\"p-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30\"><h4 class=\"text-base font-bold text-slate-900 dark:text-white mb-2\">Scenario A: Relocating from California to Texas ($120,000 Salary)</h4><p class=\"text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3\">In California (Single), state income tax on $120,000 is approximately $7,820.00 (effective rate 6.52%). In Texas, state income tax is $0.00. Relocating saves the taxpayer $7,820.00 in cash annually ($651.67 per month in take-home pay).</p></div><div class=\"p-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30\"><h4 class=\"text-base font-bold text-slate-900 dark:text-white mb-2\">Scenario B: Flat Rate State Resident in Pennsylvania ($80,000 Salary)</h4><p class=\"text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3\">Pennsylvania enforces a flat 3.07% rate with no personal exemption: $80,000 × 3.07% = $2,456.00 annual state tax. Local earned income taxes (EIT) may add an additional 1% to 3.75% depending on municipality (e.g. Philadelphia).</p></div><div class=\"p-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30\"><h4 class=\"text-base font-bold text-slate-900 dark:text-white mb-2\">Scenario C: Remote Worker with Multi-State Income ($150,000 Salary)</h4><p class=\"text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3\">An employee living in New Jersey but working for a New York employer is taxed first by New York on sourced wages. New Jersey grants a resident tax credit for taxes paid to New York, preventing double taxation while ensuring the taxpayer pays whichever state rate is higher.</p></div></div>"
     },
-    "faqs": [
+    "faq": [
       {
         "question": "Which US states have no personal income tax?",
         "answer": "There are eight states with zero personal income tax on earned wages: Alaska, Florida, Nevada, South Dakota, Tennessee, Texas, Washington, and Wyoming. New Hampshire taxes interest and dividend income but not wage earnings (and fully phases out its tax in 2027)."
@@ -306,12 +306,24 @@ export const usContent: Record<string, RichCalculatorContent> = {
     },
     "faq": [
       {
-        "question": "How does the Payroll Tax Calculator calculate tax?",
-        "answer": "It applies official progressive rates and allowances enforced by the Internal Revenue Service (IRS) to your net assessable input."
+        "question": "How much is US payroll tax for employees and employers?",
+        "answer": "Standard FICA payroll tax totals 15.3% of gross wages up to the Social Security wage base limit: 7.65% withheld from the employee (6.2% Social Security + 1.45% Medicare) and a matching 7.65% paid by the employer, plus federal FUTA (0.6% after state credit on the first $7,000) and state SUTA."
       },
       {
-        "question": "Is this updated for the current tax year?",
-        "answer": "Yes, all rates, thresholds, and statutory allowances are updated for the current tax assessment period."
+        "question": "What is the Social Security wage base cap for payroll taxes?",
+        "answer": "The 6.2% Social Security tax applies only up to the annual IRS wage base limit ($176,100 for 2025; projected $181,800 for 2026). Wages above the cap are exempt from Social Security tax, though the 1.45% Medicare tax continues on all wages without a ceiling."
+      },
+      {
+        "question": "When does the 0.9% Additional Medicare Tax apply?",
+        "answer": "Employers must withhold an extra 0.9% Additional Medicare Tax on employee wages exceeding $200,000 in a calendar year, regardless of filing status. Final liability reconciles on Form 8959 based on filing status thresholds ($200,000 Single / $250,000 Married Filing Jointly)."
+      },
+      {
+        "question": "Do 401(k) or HSA contributions reduce payroll taxes?",
+        "answer": "Traditional 401(k) contributions reduce federal income tax withholding, NOT FICA Social Security or Medicare payroll taxes. By contrast, Section 125 cafeteria plan deductions—such as employer-sponsored health insurance premiums, FSAs, and payroll-deducted HSAs—are generally exempt from both income and FICA taxes."
+      },
+      {
+        "question": "What is the difference between payroll tax and federal income tax?",
+        "answer": "Payroll taxes (FICA and FUTA) specifically fund Social Security, Medicare, and unemployment benefits at fixed statutory percentages. Federal income tax is progressive (10% to 37%) based on taxable income after standard or itemized deductions, filing status, and tax credits."
       }
     ],
     "relatedCalculators": {
@@ -364,7 +376,7 @@ export const usContent: Record<string, RichCalculatorContent> = {
       "title": "Worked FICA Payroll Withholding Scenarios",
       "html": "<div class=\"space-y-6\"><div class=\"p-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30\"><h4 class=\"text-base font-bold text-slate-900 dark:text-white mb-2\">Scenario A: Entry-Level Professional ($50,000 W-2 Salary)</h4><p class=\"text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3\">Social Security tax: $50,000 × 6.2% = $3,100.00. Medicare tax: $50,000 × 1.45% = $725.00. Total annual employee FICA withholding: $3,825.00 ($318.75/month). Employer matches $3,825.00. Effective FICA rate: exactly 7.65%.</p></div><div class=\"p-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30\"><h4 class=\"text-base font-bold text-slate-900 dark:text-white mb-2\">Scenario B: Senior Director ($150,000 W-2 Salary)</h4><p class=\"text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3\">Because salary is under the Social Security wage base limit, full salary is taxed: Social Security: $150,000 × 6.2% = $9,300.00. Medicare: $150,000 × 1.45% = $2,175.00. Total annual employee FICA withholding: $11,475.00 ($956.25/month). Effective FICA rate: 7.65%.</p></div><div class=\"p-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30\"><h4 class=\"text-base font-bold text-slate-900 dark:text-white mb-2\">Scenario C: Executive Above Wage Cap ($250,000 W-2 Salary - Single)</h4><p class=\"text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3\">Social Security is capped at the statutory limit ($176,100 in 2025): $176,100 × 6.2% = $10,918.20 max tax. Regular Medicare: $250,000 × 1.45% = $3,625.00. Additional Medicare (wages over $200k): ($250,000 - $200,000) × 0.9% = $450.00. Total employee FICA: $14,993.20. Effective rate falls to 6.00% because the Social Security cap shields earnings over $176,100.</p></div></div>"
     },
-    "faqs": [
+    "faq": [
       {
         "question": "What is FICA tax and what does it pay for?",
         "answer": "FICA stands for Federal Insurance Contributions Act. It is a mandatory US payroll tax deducted from employee wages to fund Social Security (retirement, disability, and survivor benefits) and Medicare (health insurance for Americans aged 65 and older)."
@@ -444,7 +456,7 @@ export const usContent: Record<string, RichCalculatorContent> = {
       "title": "Worked 1099 Self-Employment Tax Scenarios",
       "html": "<div class=\"space-y-6\"><div class=\"p-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30\"><h4 class=\"text-base font-bold text-slate-900 dark:text-white mb-2\">Scenario A: Freelance Graphic Designer ($40,000 Net Profit)</h4><p class=\"text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3\">Net profit subject to SE tax: $40,000 × 92.35% = $36,940.00. Social Security (12.4%): $36,940 × 12.4% = $4,580.56. Medicare (2.9%): $36,940 × 2.9% = $1,071.26. Total self-employment tax: $5,651.82. Above-the-line deduction on Form 1040: $2,825.91. Effective SE tax rate on gross profit: 14.13%.</p></div><div class=\"p-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30\"><h4 class=\"text-base font-bold text-slate-900 dark:text-white mb-2\">Scenario B: Independent IT Consultant ($100,000 Net Profit)</h4><p class=\"text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3\">Taxable base: $100,000 × 92.35% = $92,350.00. Social Security: $92,350 × 12.4% = $11,451.40. Medicare: $92,350 × 2.9% = $2,678.15. Total SE tax: $14,129.55. Above-the-line tax deduction: $7,064.78. Quarterly estimated 1040-ES payment: approx. $3,532.39 per quarter.</p></div><div class=\"p-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30\"><h4 class=\"text-base font-bold text-slate-900 dark:text-white mb-2\">Scenario C: High-Earning Agency Owner ($240,000 Net Profit - Single)</h4><p class=\"text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3\">Taxable base: $240,000 × 92.35% = $221,640.00. Social Security capped at $176,100: $176,100 × 12.4% = $21,836.40 max. Regular Medicare (2.9% on $221,640): $6,427.56. Additional Medicare (0.9% on earnings over $200,000): ($221,640 - $200,000) × 0.9% = $194.76. Total SE tax: $28,458.72. At this income level, electing S-Corporation tax status typically saves $8,000 to $12,000 annually.</p></div></div>"
     },
-    "faqs": [
+    "faq": [
       {
         "question": "What is the 92.35% multiplier rule on Schedule SE?",
         "answer": "Under IRS Code Section 1402(a)(12), self-employed individuals only pay SE tax on 92.35% of their net business profit. This gives self-employed workers parity with W-2 employees, whose employers pay half of FICA taxes with pre-tax business dollars."
@@ -724,12 +736,24 @@ export const usContent: Record<string, RichCalculatorContent> = {
     },
     "faq": [
       {
-        "question": "How does the Capital Gains Tax Calculator calculate tax?",
-        "answer": "It applies official progressive rates and allowances enforced by the Internal Revenue Service (IRS) to your net assessable input."
+        "question": "What is the difference between short-term and long-term capital gains tax?",
+        "answer": "Short-term capital gains apply to assets held for 1 year (365 days) or less and are taxed as ordinary income (10% to 37%). Long-term capital gains apply to assets held longer than 1 year and receive preferential federal tax rates of 0%, 15%, or 20% depending on taxable income."
       },
       {
-        "question": "Is this updated for the current tax year?",
-        "answer": "Yes, all rates, thresholds, and statutory allowances are updated for the current tax assessment period."
+        "question": "How much capital gains tax do you pay if you hold a stock for over a year?",
+        "answer": "Long-term capital gains are taxed at 0% up to $47,025 Single ($94,050 Married Filing Jointly), 15% up to $518,900 Single ($583,750 MFJ), and 20% above those thresholds, plus a 3.8% Net Investment Income Tax (NIIT) when MAGI exceeds $200,000 Single or $250,000 MFJ."
+      },
+      {
+        "question": "Can capital losses offset capital gains and ordinary income?",
+        "answer": "Yes. Capital losses first offset capital gains of the same type (short-term against short-term, long-term against long-term), then net against the other category. Up to $3,000 of excess net capital loss per year ($1,500 if married filing separately) can offset ordinary income, with unused losses carried forward indefinitely."
+      },
+      {
+        "question": "Do I owe capital gains tax when selling my primary home?",
+        "answer": "Under IRS Section 121, homeowners who owned and lived in their primary residence for at least 2 of the last 5 years can exclude up to $250,000 of capital gains ($500,000 for Married Filing Jointly) from federal tax. Gains above the exclusion are taxed at long-term rates."
+      },
+      {
+        "question": "Does cryptocurrency trigger US capital gains tax?",
+        "answer": "Yes. The IRS treats cryptocurrency as property, so selling crypto for cash, swapping one token for another, or spending crypto on goods triggers a reportable capital gain or loss based on fair market value minus cost basis on Form 8949 and Schedule D."
       }
     ],
     "relatedCalculators": {
@@ -782,7 +806,7 @@ export const usContent: Record<string, RichCalculatorContent> = {
       "title": "Worked Long-Term Capital Gains Scenarios",
       "html": "<div class=\"space-y-6\"><div class=\"p-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30\"><h4 class=\"text-base font-bold text-slate-900 dark:text-white mb-2\">Scenario A: Early-Career Investor in 0% Bracket ($35,000 Wage + $10,000 LTCG)</h4><p class=\"text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3\">Single filer earning $35,000 taxable wages realizes $10,000 in long-term stock gains. Combined income: $45,000. Because $45,000 is under the $47,025 0% LTCG threshold, federal capital gains tax is exactly $0.00. The entire $10,000 profit is kept tax-free.</p></div><div class=\"p-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30\"><h4 class=\"text-base font-bold text-slate-900 dark:text-white mb-2\">Scenario B: Middle-Income Stock Sale ($80,000 Wage + $40,000 LTCG)</h4><p class=\"text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3\">Ordinary income ($80,000) already exceeds the 0% threshold. Entire $40,000 capital gain falls in the 15% bracket. Federal tax owed: $40,000 × 15% = $6,000.00. MAGI ($120,000) remains below the $200,000 NIIT threshold, so no 3.8% surtax applies. Net retained gain: $34,000.00.</p></div><div class=\"p-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800/30\"><h4 class=\"text-base font-bold text-slate-900 dark:text-white mb-2\">Scenario C: High-Net-Worth Liquidity Event ($250,000 Wage + $150,000 LTCG)</h4><p class=\"text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-3\">Combined income reaches $400,000. Capital gains rate is 15% on the gain: $150,000 × 15% = $22,500.00. Because MAGI ($400,000) exceeds $200,000 by $200,000, all $150,000 in gains is subject to the 3.8% Net Investment Income Tax: $150,000 × 3.8% = $5,700.00. Total federal capital gains tax: $28,200.00 (18.8% combined effective rate).</p></div></div>"
     },
-    "faqs": [
+    "faq": [
       {
         "question": "What holding period qualifies an investment for long-term capital gains rates?",
         "answer": "To qualify for preferential long-term capital gains tax rates, you must hold the asset for more than one year (at least 366 days) from the date of purchase to the date of sale. Assets held for one year or less are classified as short-term capital gains and taxed as ordinary income (up to 37%)."

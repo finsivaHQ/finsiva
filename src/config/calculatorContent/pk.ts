@@ -40,12 +40,24 @@ export const pkContent: Record<string, RichCalculatorContent> = {
     },
     "faq": [
       {
-        "question": "How does the Income Tax Calculator calculate tax?",
-        "answer": "It applies official progressive rates and allowances enforced by the Federal Board of Revenue (FBR Pakistan) to your net assessable input."
+        "question": "What is the tax-free income limit in Pakistan for 2025-26?",
+        "answer": "Under the FBR Income Tax Ordinance 2001, annual taxable income up to PKR 600,000 (PKR 50,000 per month) is 100% exempt from income tax for both salaried and non-salaried individuals in Pakistan."
       },
       {
-        "question": "Is this updated for the current tax year?",
-        "answer": "Yes, all rates, thresholds, and statutory allowances are updated for the current tax assessment period."
+        "question": "How are Pakistan income tax slabs different for salaried vs business individuals?",
+        "answer": "Salaried individuals (where salary exceeds 75% of taxable income) are taxed under lower progressive slabs ranging from 5% to 35%. Non-salaried business owners and AOPs face steeper slabs starting at 15% and reaching 45% (plus a 10% surcharge above PKR 10 million)."
+      },
+      {
+        "question": "What are the benefits of being an Active Taxpayer (ATL Filer) in Pakistan?",
+        "answer": "Active FBR filers pay dramatically lower withholding taxes on banking, property purchases (Section 236K), property sales (Section 236C), vehicle registration (Section 234), and dividends—often half or a third of the punitive rates charged to non-filers."
+      },
+      {
+        "question": "How do freelancers and IT exporters calculate income tax in Pakistan?",
+        "answer": "Freelancers and software/IT exporters registered with PSEB can qualify for a 0.25% final withholding tax under Section 154A on inward export remittances (1% without PSEB registration), instead of normal progressive business tax slabs."
+      },
+      {
+        "question": "What is the deadline for filing an income tax return on the FBR Iris portal?",
+        "answer": "For individuals and AOPs with a June 30 tax year-end, the statutory FBR Iris income tax return filing deadline is September 30 each year unless officially extended by the Federal Board of Revenue."
       }
     ],
     "relatedCalculators": {
@@ -422,12 +434,24 @@ export const pkContent: Record<string, RichCalculatorContent> = {
     },
     "faq": [
       {
-        "question": "How does the GST Calculator calculate tax?",
-        "answer": "It applies official progressive rates and allowances enforced by the Federal Board of Revenue (FBR Pakistan) to your net assessable input."
+        "question": "What is the current GST / sales tax rate in Pakistan?",
+        "answer": "The standard federal General Sales Tax (GST) rate under the Sales Tax Act 1990 is 18% on taxable supplies of goods. If you supply taxable goods to an unregistered buyer (non-filer), an extra 4% Further Tax also applies."
       },
       {
-        "question": "Is this updated for the current tax year?",
-        "answer": "Yes, all rates, thresholds, and statutory allowances are updated for the current tax assessment period."
+        "question": "How do I calculate GST-inclusive vs GST-exclusive price at 18%?",
+        "answer": "To add 18% GST to a net amount, multiply by 0.18 (gross = net × 1.18). To extract built-in 18% GST from an inclusive invoice total, divide the gross amount by 1.18 to get the net value, then subtract net from gross."
+      },
+      {
+        "question": "Who collects sales tax on services vs goods in Pakistan?",
+        "answer": "Sales tax on goods is administered federally by the FBR, whereas sales tax on services is collected provincially by PRA (Punjab, typically 16%), SRB (Sindh, standard 15%), KPRA (KPK), and BRA (Balochistan), each with reduced rates for IT and restaurants."
+      },
+      {
+        "question": "What is the difference between Input Tax and Output Tax under Pakistan GST?",
+        "answer": "Output tax is the 18% GST you charge customers on sales; Input tax is the GST you paid suppliers on raw materials and purchases. Registered businesses pay FBR only the net difference (Output Tax minus admissible Input Tax) by the 15th/18th of the following month."
+      },
+      {
+        "question": "What is Further Tax on unregistered buyers in Pakistan?",
+        "answer": "Under Section 3(1A) of the Sales Tax Act, supplies made to buyers who are not registered for GST and not on the Active Taxpayers List incur an additional Further Tax alongside the standard 18% GST."
       }
     ],
     "relatedCalculators": {
