@@ -80,7 +80,7 @@ const taxCategories: TaxCategory[] = [
           },
           {
             title: "Company Car Tax & BiK Rates 2025–2028",
-            content: "Benefit-in-Kind (BiK) rates for electric company cars remain low: 2% in 2024/25, 3% in 2025/26, 4% in __KEEP_2027_1__, and 5% in 2027/28. Employees pay tax on taxable benefit (P11D × BiK%) at their marginal tax rate."
+            content: "Benefit-in-Kind (BiK) rates for electric company cars remain low: 2% in 2024/25, 3% in 2025/26, 4% in 2026/27, and 5% in 2027/28. Employees pay tax on taxable benefit (P11D × BiK%) at their marginal tax rate."
           },
           {
             title: "100% First-Year Capital Allowances for Businesses",
@@ -104,7 +104,7 @@ const taxCategories: TaxCategory[] = [
         slug: "electric-car-road-tax-ved-guide",
         title: "Electric Car Road Tax (VED) 2026/2027 Guide",
         description: "Everything you need to know about 1 April 2025 EV VED rates, the £190 standard charge, and £410 luxury surcharge.",
-        url: "__KEEP_2027_0__"
+        url: "/blogs/uk-electric-car-road-tax-ved-2025-2026-guide/"
       },
       {
         slug: "ev-company-car-tax-bik-guide",
@@ -121,7 +121,7 @@ const taxCategories: TaxCategory[] = [
     ],
     faqs: [
       { question: "Do electric cars pay road tax (VED) in the UK?", answer: "Starting 1 April 2025, electric vehicles in the UK are subject to standard VED road tax (£190/year) and the expensive car supplement if the list price exceeds £40,000." },
-      { question: "What is the Benefit-in-Kind (BiK) rate for electric company cars?", answer: "The BiK tax rate for zero-emission electric cars is 2% for 2024/25, 3% for 2025/26, 4% for __KEEP_2027_2__, and 5% for 2027/28." }
+      { question: "What is the Benefit-in-Kind (BiK) rate for electric company cars?", answer: "The BiK tax rate for zero-emission electric cars is 2% for 2024/25, 3% for 2025/26, 4% for 2026/27, and 5% for 2027/28." }
     ]
   }
 ];

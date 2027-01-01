@@ -6,7 +6,6 @@ Disallow: /private/
 Disallow: /temp/
 Disallow: /build/
 Disallow: /cache/
-Disallow: /settings/
 
 User-agent: GPTBot
 Allow: /

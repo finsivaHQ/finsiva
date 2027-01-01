@@ -975,7 +975,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
   },
   "india-income-tax-income-tax-calculator": {
     "title": "Income Tax Calculator India 2027: New vs Old",
-    "description": "Compare India income tax under New vs Old Tax Regime for FY 2025-26 (AY __KEEP_2027_0__). Includes ₹75,000 standard deduction, Section 87A rebate, and 80C/80D.",
+    "description": "Compare India income tax under New vs Old Tax Regime for FY 2025-26 (AY 2026-27). Includes ₹75,000 standard deduction, Section 87A rebate, and 80C/80D.",
     "mainKeyword": "india income tax calculator 2027",
     "supportingKeywords": [
       "new vs old tax regime calculator india fy 2025 26 ay 2027 27",
@@ -985,7 +985,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
       "how much salary is tax free in india under new regime 2027",
       "india income tax surcharge and 4 percent health education cess"
     ],
-    "imageAlt": "India Income Tax Calculator 2027 on Finsiva comparing New vs Old Tax Regime for FY 2025-26 (AY __KEEP_2027_1__) with ₹75,000 standard deduction, Section 87A rebate, and 80C/80D"
+    "imageAlt": "India Income Tax Calculator 2027 on Finsiva comparing New vs Old Tax Regime for FY 2025-26 (AY 2026-27) with ₹75,000 standard deduction, Section 87A rebate, and 80C/80D"
   },
   "india-gst-gst-calculator": {
     "title": "India GST Calculator 2027: 5-28% Add & Remove",

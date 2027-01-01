@@ -49,7 +49,7 @@ const taxCategories: TaxCategory[] = [
       },
       {
         slug: "tax-brackets",
-        url: "__KEEP_2027_0__",
+        url: "/blogs/us-federal-income-tax-brackets-2026-guide/",
         title: "US Tax Brackets 2027: Federal Rates & Income Slabs",
         description: "2027 federal income tax brackets and rates (10% to 37%). Calculate taxable income thresholds for Single, Married Joint, and Head of Household.",
         image: "/images/guides/united-states/tax-brackets.svg",

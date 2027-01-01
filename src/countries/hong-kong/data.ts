@@ -215,7 +215,7 @@ export const hongKong: Country = {
   ],
   relatedCountries: ["singapore", "malaysia", "indonesia"],
   latestUpdates: [
-    { date: "2027-04-01", title: "__KEEP_2027_0__ Tax Rates Released", description: "IRD released updated tax rates and allowances for the new assessment year." },
+    { date: "2027-04-01", title: "2026/27 Tax Rates Released", description: "IRD released updated tax rates and allowances for the new assessment year." },
     { date: "2027-02-26", title: "Two-Tiered Profits Tax Rates Updated", description: "Hong Kong budget confirms continuation of two-tiered profits tax rates for corporations and unincorporated businesses." }
   ],
   countryFAQs,

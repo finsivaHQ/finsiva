@@ -53,7 +53,7 @@ export const countryResourcesMap: Record<string, CountryResourceBundle> = {
       {
         "title": "US Federal Income Tax Brackets 2027: Slabs, Rates & Deductions",
         "description": "Complete 2027 guide to US federal income tax brackets and IRS marginal rates (10% to 37%). Calculate taxable income thresholds for...",
-        "href": "__KEEP_2027_0__"
+        "href": "/blogs/us-federal-income-tax-brackets-2026-guide/"
       },
       {
         "title": "US FICA Tax Guide: Social Security Wage Base, Medicare & W-2 Rates",
@@ -87,7 +87,7 @@ export const countryResourcesMap: Record<string, CountryResourceBundle> = {
       {
         "title": "UK Electric Car Road Tax (VED) 2026/2027: Rates & Rules",
         "description": "Complete guide to UK electric car road tax (VED) changes from 1 April 2025: £190 standard rate, £410 luxury surcharge, Tesla road...",
-        "href": "__KEEP_2027_1__"
+        "href": "/blogs/uk-electric-car-road-tax-ved-2025-2026-guide/"
       },
       {
         "title": "UK Electric Vehicle Tax Guide 2025/26: VED Road Tax, BiK Rates & Rebates",
@@ -105,7 +105,7 @@ export const countryResourcesMap: Record<string, CountryResourceBundle> = {
         "href": "/blogs/uk-expat-tax-guide-foreigners-non-residents-us-expats/"
       },
       {
-        "title": "UK Income Tax Rates __KEEP_2027_23__ & __KEEP_2027_14__: Brackets, Personal Allowance & Take-Home Salary Guide",
+        "title": "UK Income Tax Rates 2025/2026 & 2026/2027: Brackets, Personal Allowance & Take-Home Salary Guide",
         "description": "Comprehensive guide to UK income tax rates, Personal Allowance, PAYE tax codes, National Insurance deductions, £100k tax trap, and...",
         "href": "/blogs/uk-income-tax-rates-brackets-salary-take-home-guide/"
       },
@@ -226,7 +226,7 @@ export const countryResourcesMap: Record<string, CountryResourceBundle> = {
       },
       {
         "title": "New vs Old Tax Regime FY 2025-26: Slabs, 75k Deduction & Break-Even",
-        "description": "Comprehensive comparison between the New and Old Tax Regime for FY 2025-26 (AY __KEEP_2027_15__). Learn revised Section 115BAC slabs,...",
+        "description": "Comprehensive comparison between the New and Old Tax Regime for FY 2025-26 (AY 2026-27). Learn revised Section 115BAC slabs,...",
         "href": "/blogs/india-new-vs-old-tax-regime-fy-2025-26-guide/"
       },
       {
@@ -236,7 +236,7 @@ export const countryResourcesMap: Record<string, CountryResourceBundle> = {
       },
       {
         "title": "TDS Rate Chart FY 2025-26: Section 194C, 194J, 194I & Thresholds",
-        "description": "Complete TDS rate chart for FY 2025-26 (AY __KEEP_2027_16__). Detailed threshold limits and rules for Section 194C (contractors), 194J...",
+        "description": "Complete TDS rate chart for FY 2025-26 (AY 2026-27). Detailed threshold limits and rules for Section 194C (contractors), 194J...",
         "href": "/blogs/india-tds-rate-chart-194c-194j-194i-guide/"
       },
       {
@@ -271,7 +271,7 @@ export const countryResourcesMap: Record<string, CountryResourceBundle> = {
       {
         "title": "Singapore Corporate Tax Guide 2027: 17% Rate, Startup Exemptions & ECI",
         "description": "Complete guide to Singapore corporate income tax. Learn the flat 17% corporate tax rate, Startup Tax Exemption (SOTE), Corporate...",
-        "href": "__KEEP_2027_2__"
+        "href": "/blogs/singapore-corporate-tax-guide-2026/"
       },
       {
         "title": "Singapore Overseas Online Shopping GST & Low Value Goods (LVG) Guide 2027",
@@ -286,7 +286,7 @@ export const countryResourcesMap: Record<string, CountryResourceBundle> = {
       {
         "title": "Singapore GST Rate 2027 Guide: 9% Tax Rate, Rate Hike History & IRAS Rules",
         "description": "Comprehensive 2027 guide to Singapore Goods and Services Tax (GST/VAT). Learn about the 9% rate, historical rate hikes (3% to 9%),...",
-        "href": "__KEEP_2027_3__"
+        "href": "/blogs/singapore-gst-rate-2026-guide/"
       },
       {
         "title": "IRAS myTax Portal Guide 2027: File & Pay Singapore Income Tax",
@@ -301,7 +301,7 @@ export const countryResourcesMap: Record<string, CountryResourceBundle> = {
       {
         "title": "The Complete Guide to Singapore Tax Rates: Income, Corporate, and GST (2027)",
         "description": "Everything you need to know about Singapore tax rates, from income tax Singapore for individuals and expats, to the Singapore...",
-        "href": "__KEEP_2027_4__"
+        "href": "/blogs/singapore-income-tax-rates-brackets-2026/"
       },
       {
         "title": "Singapore Property, Vehicle Expenses & Tourist GST Refund (Changi) Guide 2027",
@@ -420,8 +420,8 @@ export const countryResourcesMap: Record<string, CountryResourceBundle> = {
         "href": "/blogs/hong-kong-rental-reimbursement-scheme-guide/"
       },
       {
-        "title": "Hong Kong Salaries Tax Guide __KEEP_2027_17__: Calculation, Rates, Allowances & Calculator",
-        "description": "Comprehensive Hong Kong salaries tax guide for assessment year __KEEP_2027_18__. Calculate your HK tax liability, progressive rates...",
+        "title": "Hong Kong Salaries Tax Guide 2026/27: Calculation, Rates, Allowances & Calculator",
+        "description": "Comprehensive Hong Kong salaries tax guide for assessment year 2026/27. Calculate your HK tax liability, progressive rates...",
         "href": "/blogs/hong-kong-salaries-tax-guide/"
       },
       {
@@ -430,8 +430,8 @@ export const countryResourcesMap: Record<string, CountryResourceBundle> = {
         "href": "/blogs/hong-kong-stamp-duty-guide/"
       },
       {
-        "title": "Hong Kong Tax Allowances & Deductions Guide __KEEP_2027_19__: Maximize Your Tax Savings",
-        "description": "Complete guide to Hong Kong tax allowances, personal tax reliefs, and allowable deductions for __KEEP_2027_20__. Learn how to claim basic...",
+        "title": "Hong Kong Tax Allowances & Deductions Guide 2026/27: Maximize Your Tax Savings",
+        "description": "Complete guide to Hong Kong tax allowances, personal tax reliefs, and allowable deductions for 2026/27. Learn how to claim basic...",
         "href": "/blogs/hong-kong-tax-allowances-deductions/"
       },
       {
@@ -477,12 +477,12 @@ export const countryResourcesMap: Record<string, CountryResourceBundle> = {
       {
         "title": "Malaysia Corporate Income Tax & SME Tax Rate Guide 2027: 17% vs 24% Rates",
         "description": "Comprehensive 2027 guide to Malaysia corporate income tax. Learn flat 24% CIT, SME 17% preferential rate up to RM 600k, LHDN Form...",
-        "href": "__KEEP_2027_5__"
+        "href": "/blogs/malaysia-company-corporate-sme-tax-rate-2026-guide/"
       },
       {
         "title": "Malaysia Income Tax for Foreigners & Expats 2027: 30% Non-Resident Rate & 182-Day Rule",
         "description": "Complete 2027 guide to Malaysia income tax for foreigners, expats, and non-residents. Learn the 182-day physical presence rule, 30%...",
-        "href": "__KEEP_2027_6__"
+        "href": "/blogs/malaysia-expats-foreigners-non-resident-tax-guide-2026/"
       },
       {
         "title": "Malaysia Foreign Dividend Tax: How to Qualify for Exemption",
@@ -492,7 +492,7 @@ export const countryResourcesMap: Record<string, CountryResourceBundle> = {
       {
         "title": "Malaysia Foreign Source Income (FSI) Tax Guide 2027: Remittance & Overseas Dividends",
         "description": "Comprehensive 2027 guide to Malaysia Foreign-Sourced Income (FSI) taxation. Learn about LHDN remittance rules, 3% gross tax rate,...",
-        "href": "__KEEP_2027_7__"
+        "href": "/blogs/malaysia-foreign-source-income-tax-fsi-2026-guide/"
       },
       {
         "title": "Malaysia Freelancer, Rental Property, Airbnb & Investment Income Tax Guide 2027",
@@ -502,7 +502,7 @@ export const countryResourcesMap: Record<string, CountryResourceBundle> = {
       {
         "title": "Malaysia LHDN MyTax e-Filing Guide 2027: Form BE/B, Deadlines & Tax Reliefs",
         "description": "Complete 2027 guide to LHDNM MyTax e-Filing (hasil.gov.my). Learn Form BE and Form B filing deadlines, 20+ claimable tax reliefs,...",
-        "href": "__KEEP_2027_8__"
+        "href": "/blogs/malaysia-mytax-lhdn-efiling-tax-reliefs-2026-guide/"
       },
       {
         "title": "Malaysia PCB Tax Calculation: Monthly Potongan Cukai Guide",
@@ -512,7 +512,7 @@ export const countryResourcesMap: Record<string, CountryResourceBundle> = {
       {
         "title": "Malaysia Personal Income Tax Guide 2027: Tax Rates, Brackets, PCB & Net Salary",
         "description": "Comprehensive 2027 guide to Malaysia individual income tax. Learn progressive resident tax rates (0% to 30%), chargeable income...",
-        "href": "__KEEP_2027_9__"
+        "href": "/blogs/malaysia-personal-income-tax-rates-brackets-2026-guide/"
       },
       {
         "title": "Malaysia Property Stamp Duty Guide 2027: MOT Tiers, Loan Agreements & First Home Relief",
@@ -527,7 +527,7 @@ export const countryResourcesMap: Record<string, CountryResourceBundle> = {
       {
         "title": "Malaysia Real Property Gains Tax (RPGT) Guide 2027: Rates, Calculation & Foreigner Rules",
         "description": "Comprehensive 2027 guide to Malaysia Real Property Gains Tax (RPGT) under the RPGT Act 1976. Learn RPGT rates for individuals (0%...",
-        "href": "__KEEP_2027_10__"
+        "href": "/blogs/malaysia-rpgt-real-property-gains-tax-2026-guide/"
       },
       {
         "title": "Malaysia 8% Service Tax (SST) Guide: Taxable Services 2027",
@@ -561,7 +561,7 @@ export const countryResourcesMap: Record<string, CountryResourceBundle> = {
       {
         "title": "Indonesia Corporate Income Tax Guide 2027: 22% Rate & SME Discounts",
         "description": "Complete guide to Indonesia corporate income tax (PPh Badan). Learn the 22% corporate tax rate, Article 31E 50% SME tax discount,...",
-        "href": "__KEEP_2027_11__"
+        "href": "/blogs/indonesia-corporate-tax-guide-2026/"
       },
       {
         "title": "Indonesia Digital Nomad Tax: E33G Visa & Remote Worker Guide",
@@ -571,7 +571,7 @@ export const countryResourcesMap: Record<string, CountryResourceBundle> = {
       {
         "title": "Indonesia Income Tax Rates & Brackets 2027: PPh 21 & PTKP Guide",
         "description": "Complete guide to Indonesia personal income tax rates for 2027. Learn progressive tax brackets (5%-35%), PTKP non-taxable...",
-        "href": "__KEEP_2027_12__"
+        "href": "/blogs/indonesia-income-tax-rates-brackets-2026/"
       },
       {
         "title": "Indonesia KITAS Tax: NPWP, PPh 21 & Expat Rules",
@@ -619,8 +619,8 @@ export const countryResourcesMap: Record<string, CountryResourceBundle> = {
         "href": "/blogs/pakistan-corporate-tax-guide/"
       },
       {
-        "title": "Pakistan Income Tax Slabs __KEEP_2027_21__: FBR Salary Tax Rates & Calculator",
-        "description": "Complete guide to FBR Pakistan income tax slabs for __KEEP_2027_22__. Compare salaried and non-salaried tax slabs, calculate your...",
+        "title": "Pakistan Income Tax Slabs 2026-2027: FBR Salary Tax Rates & Calculator",
+        "description": "Complete guide to FBR Pakistan income tax slabs for 2026-2027. Compare salaried and non-salaried tax slabs, calculate your...",
         "href": "/blogs/pakistan-fbr-tax-slabs/"
       },
       {
@@ -731,7 +731,7 @@ export const countryResourcesMap: Record<string, CountryResourceBundle> = {
       {
         "title": "New Zealand Income Tax Rates & Brackets (2026–2027): Complete IRD Tax Guide",
         "description": "Comprehensive guide to New Zealand personal income tax rates, tax brackets (10.5% to 39%), IRD tax codes, marginal vs effective...",
-        "href": "__KEEP_2027_13__"
+        "href": "/blogs/new-zealand-income-tax-rates-brackets-2025-2026/"
       },
       {
         "title": "New Zealand Tax Treaties & Global Tax Comparison: NZ vs. USA, Australia, UK & Canada",

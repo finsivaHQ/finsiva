@@ -82,4 +82,4 @@ No. EVs registered before 1 April 2025 remain permanently exempt from the Expens
 
 ---
 
-Calculate multi-year VED and company car BiK costs with our [UK EV Tax Calculator](/countries/united-kingdom/vehicle-tax/ev-tax-calculator/), or read our full [UK Electric Car Road Tax (VED) Guide](__KEEP_2027_0__).
+Calculate multi-year VED and company car BiK costs with our [UK EV Tax Calculator](/countries/united-kingdom/vehicle-tax/ev-tax-calculator/), or read our full [UK Electric Car Road Tax (VED) Guide](/blogs/uk-electric-car-road-tax-ved-2025-2026-guide/).

@@ -60,6 +60,7 @@ const pageUrl = canonical && !isCoreLocalized
   : `https://finsiva.com${localizedCanonicalPath}`;
 
 const alternates = getHreflangAlternates(rawPath, "https://finsiva.com");
+const isNoIndex = robots.toLowerCase().includes("noindex");
 const htmlLang = htmlLangMap[currentLang] || "en";
 const initialDir = currentLang === "ar" ? "rtl" : "ltr";
 const ogLocale = ogLocaleMap[currentLang] || "en_US";
@@ -233,7 +234,7 @@ const financialProductSchema = {
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <link rel="canonical" href={pageUrl} />
-    {alternates.map((alt) => (
+    {!isNoIndex && alternates.map((alt) => (
       <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
     ))}
     <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
@@ -249,7 +250,7 @@ const financialProductSchema = {
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Finsiva" />
     <meta property="og:locale" content={ogLocale} />
-    {isCoreLocalized && alternates.filter((alt) => alt.locale !== "x-default" && alt.locale !== currentLang).map((alt) => (
+    {!isNoIndex && isCoreLocalized && alternates.filter((alt) => alt.locale !== "x-default" && alt.locale !== currentLang).map((alt) => (
       <meta property="og:locale:alternate" content={ogLocaleMap[alt.locale]} />
     ))}
     <meta name="twitter:domain" content="finsiva.com" />
@@ -262,11 +263,13 @@ const financialProductSchema = {
     <meta name="twitter:image:alt" content={imageAlt} />
     <script type="application/ld+json" set:html={JSON.stringify(organizationSchema)} />
     <script type="application/ld+json" set:html={JSON.stringify(webSiteSchema)} />
-    {!disableGlobalWebAppSchema && schema?.["@type"] !== "WebApplication" && (
+    {!disableGlobalWebAppSchema && !isNoIndex && schema?.["@type"] !== "WebApplication" && (
       <script type="application/ld+json" set:html={JSON.stringify(webApplicationSchema)} />
     )}
     <script type="application/ld+json" set:html={JSON.stringify(webPageSchema)} />
-    <script type="application/ld+json" set:html={JSON.stringify(financialProductSchema)} />
+    {!isNoIndex && (cleanBasePath === "/" || cleanBasePath.startsWith("/countries") || cleanBasePath.startsWith("/tools") || cleanBasePath.includes("dave-ramsey")) && (
+      <script type="application/ld+json" set:html={JSON.stringify(financialProductSchema)} />
+    )}
     {schema && JSON.stringify(schema) !== '{}' && (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     )}

@@ -922,16 +922,16 @@ export const countryFaqHubs: Record<string, CountryFaqHub> = {
     countryName: "Pakistan",
     flag: "🇵🇰",
     currency: "PKR (Rs)",
-    taxYear: "Tax Year __KEEP_2027_0__",
+    taxYear: "Tax Year 2026/2027",
     officialTaxAuthority: "Federal Board of Revenue (FBR)",
     taxAuthorityUrl: "https://www.fbr.gov.pk",
     filingDeadline: "September 30 for salaried individuals, business individuals, and AOPs",
     paymentDeadline: "Advance tax quarterly; balance due before e-filing via IRIS PSID / CPR",
-    metaTitle: "Pakistan Tax FAQs __KEEP_2027_1__: FBR Slabs & ATL Guide",
-    metaDescription: "Official __KEEP_2027_2__ Pakistan Tax FAQs: FBR salary slabs (1%-35%), Active Taxpayer List (ATL), IRIS filing, 18% GST, property tax (236C/236K) & vehicle token tax.",
-    executiveSummary: "Pakistan's direct and indirect federal taxes are administered by the Federal Board of Revenue (FBR) under the Income Tax Ordinance, 2001 and Sales Tax Act, 1990. Under the Finance Act 2027 (Tax Year __KEEP_2027_3__), salaried income up to PKR 600,000 remains 0% tax-free across eight revised progressive slabs up to 35% (above PKR 7,000,000), the 9% high-earner surcharge and Section 7E deemed property tax were abolished, and FBR Active Taxpayer List (ATL) compliance governs lower withholding rates across banking, real estate, and motor vehicles.",
+    metaTitle: "Pakistan Tax FAQs 2026-27: FBR Slabs & ATL Guide",
+    metaDescription: "Official 2026-27 Pakistan Tax FAQs: FBR salary slabs (1%-35%), Active Taxpayer List (ATL), IRIS filing, 18% GST, property tax (236C/236K) & vehicle token tax.",
+    executiveSummary: "Pakistan's direct and indirect federal taxes are administered by the Federal Board of Revenue (FBR) under the Income Tax Ordinance, 2001 and Sales Tax Act, 1990. Under the Finance Act 2027 (Tax Year 2026/2027), salaried income up to PKR 600,000 remains 0% tax-free across eight revised progressive slabs up to 35% (above PKR 7,000,000), the 9% high-earner surcharge and Section 7E deemed property tax were abolished, and FBR Active Taxpayer List (ATL) compliance governs lower withholding rates across banking, real estate, and motor vehicles.",
     residencyRuleSummary: "An individual is a tax resident in Pakistan under Section 82 of the Income Tax Ordinance, 2001 if they are physically present in Pakistan for 183 days or more in a tax year (July 1 to June 30). Tax residents are taxed on worldwide income, whereas non-residents are taxed only on Pakistan-sourced income. Foreign remittances routed through formal banking channels by non-resident overseas Pakistanis remain exempt under Section 111(4).",
-    taxBracketsIntro: "Under the Finance Act 2027 (Tax Year __KEEP_2027_4__), salaried individuals—whose employment salary exceeds 75% of total taxable income—follow eight progressive slabs with lower mid-tier rates (20% and 25%), a raised PKR 7.0M top threshold for the 35% bracket, and removal of the 9% high-earner surcharge:",
+    taxBracketsIntro: "Under the Finance Act 2027 (Tax Year 2026/2027), salaried individuals—whose employment salary exceeds 75% of total taxable income—follow eight progressive slabs with lower mid-tier rates (20% and 25%), a raised PKR 7.0M top threshold for the 35% bracket, and removal of the 9% high-earner surcharge:",
     taxBrackets: [
       { bracket: "Up to PKR 600,000", rate: "0%", notes: "Tax-free basic exemption threshold (PKR 50,000/month)" },
       { bracket: "PKR 600,001 – PKR 1,200,000", rate: "1%", notes: "1% of amount exceeding PKR 600,000 (max PKR 6,000/year)" },
@@ -945,7 +945,7 @@ export const countryFaqHubs: Record<string, CountryFaqHub> = {
     sections: [
       {
         slug: "income-tax",
-        name: "Salary Income Tax & FBR Progressive Slabs (__KEEP_2027_5__)",
+        name: "Salary Income Tax & FBR Progressive Slabs (2026–27)",
         description: "Finance Act 2027 salaried tax slabs, Section 149 monthly PAYE withholding, and Section 154A freelancer IT export rates.",
         calculator: {
           slug: "salary-tax-calculator",
@@ -954,8 +954,8 @@ export const countryFaqHubs: Record<string, CountryFaqHub> = {
         },
         faqs: [
           {
-            question: "What are the updated FBR salary tax slabs in Pakistan for __KEEP_2027_6__?",
-            answer: "Under the Finance Act 2027 (Tax Year __KEEP_2027_7__), Pakistan revised its eight salaried income tax slabs to ease pressure on middle- and upper-middle-income earners while keeping the PKR 600,000 annual exemption intact. Mid-tier brackets were cut from 23% and 30% down to 20% and 25%, the entry threshold for the top 35% bracket moved up from PKR 4.1 million to PKR 7.0 million, and the 9% high-earner surcharge above PKR 10 million was eliminated. These salaried rates apply whenever employment salary accounts for more than 75% of your total taxable income.",
+            question: "What are the updated FBR salary tax slabs in Pakistan for 2026–2027?",
+            answer: "Under the Finance Act 2027 (Tax Year 2026/2027), Pakistan revised its eight salaried income tax slabs to ease pressure on middle- and upper-middle-income earners while keeping the PKR 600,000 annual exemption intact. Mid-tier brackets were cut from 23% and 30% down to 20% and 25%, the entry threshold for the top 35% bracket moved up from PKR 4.1 million to PKR 7.0 million, and the 9% high-earner surcharge above PKR 10 million was eliminated. These salaried rates apply whenever employment salary accounts for more than 75% of your total taxable income.",
             keyPoints: [
               "Tax-free limit: PKR 600,000/year (0%).",
               "PKR 600k–1.2M: 1% | PKR 1.2M–2.2M: 11% | PKR 2.2M–3.2M: 20%.",
@@ -965,7 +965,7 @@ export const countryFaqHubs: Record<string, CountryFaqHub> = {
           },
           {
             question: "How is monthly salary tax calculated under Section 149 in Pakistan?",
-            answer: "Under Section 149 of the Income Tax Ordinance, 2001, employers calculate monthly withholding tax by projecting total taxable annual salary for the fiscal year (July 1 to June 30), subtracting statutory exemptions such as a cash medical allowance up to 10% of basic salary (where hospitalization reimbursement is not provided), applying the FBR progressive slabs, and dividing annual tax by 12. For example, an employee earning PKR 100,000 per month (PKR 1,200,000/year) falls in the 1% slab on the PKR 600,000 excess—paying PKR 6,000 per year or PKR 500 per month. An employee on PKR 250,000/month (PKR 3,000,000/year) owes PKR 276,000/year (PKR 23,000/month) under the __KEEP_2027_8__ slabs.",
+            answer: "Under Section 149 of the Income Tax Ordinance, 2001, employers calculate monthly withholding tax by projecting total taxable annual salary for the fiscal year (July 1 to June 30), subtracting statutory exemptions such as a cash medical allowance up to 10% of basic salary (where hospitalization reimbursement is not provided), applying the FBR progressive slabs, and dividing annual tax by 12. For example, an employee earning PKR 100,000 per month (PKR 1,200,000/year) falls in the 1% slab on the PKR 600,000 excess—paying PKR 6,000 per year or PKR 500 per month. An employee on PKR 250,000/month (PKR 3,000,000/year) owes PKR 276,000/year (PKR 23,000/month) under the 2026–27 slabs.",
             keyPoints: [
               "Salary tax uses projected July 1 – June 30 fiscal-year earnings.",
               "Medical allowance up to 10% of basic salary is exempt (Second Schedule Clause 139).",
@@ -1117,7 +1117,7 @@ export const countryFaqHubs: Record<string, CountryFaqHub> = {
     penaltySummary: "Under Section 182, late filing of an income tax return triggers an automatic penalty (minimum PKR 1,000 for salaried cases or PKR 10,000+ depending on income/tax payable, plus 0.1% per day up to statutory caps) and removes you from the Active Taxpayer List (ATL).",
     residencyBadges: [
       "183-Day Presence Rule (Sec. 82 ITO 2001)",
-      "Finance Act 2027 Slabs (TY __KEEP_2027_9__)",
+      "Finance Act 2027 Slabs (TY 2026/27)",
       "Active Taxpayer List (ATL) Compliance"
     ],
     filingIntro: "Pakistan income tax returns and Wealth Statements (Form 116) are filed electronically through FBR's official IRIS portal (iris.fbr.gov.pk) for the fiscal year ending June 30.",
@@ -1137,7 +1137,7 @@ export const countryFaqHubs: Record<string, CountryFaqHub> = {
         tag: "Glossary Guide"
       },
       {
-        title: "Pakistan Income Tax Slabs __KEEP_2027_10__ Guide",
+        title: "Pakistan Income Tax Slabs 2026–27 Guide",
         href: "/blogs/pakistan-fbr-tax-slabs/",
         description: "Full salaried vs business/AOP slab breakdowns, payroll examples, and Finance Act amendments.",
         tag: "Comprehensive Guide"

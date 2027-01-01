@@ -19,6 +19,10 @@ async function submitIndexNow() {
         } else if (filepath.endsWith('.html')) {
           let relativePath = path.relative(distDir, filepath).replace(/\\/g, '/');
           
+          if (relativePath === '404.html' || /(?:^|\/)(?:404|405|settings)\/(?:index\.html)?$/.test(relativePath)) {
+            continue;
+          }
+
           if (relativePath === 'index.html') {
             urlList.push(`https://${HOST}/`);
             continue;

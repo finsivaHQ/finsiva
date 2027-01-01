@@ -33,7 +33,7 @@ relatedGlossary:
 
 ## Statutory Calculation and PAYE Rules
 
-For the **2026/2027** and **__KEEP_2027_0__** UK tax years (**6 April to 5 April**), PAYE splits your annual [UK Personal Allowance](/knowledge/glossary/uk-personal-allowance/) (**£12,570**) and tax bands evenly across 12 monthly or 52 weekly pay periods:
+For the **2026/2027** and **2026/2027** UK tax years (**6 April to 5 April**), PAYE splits your annual [UK Personal Allowance](/knowledge/glossary/uk-personal-allowance/) (**£12,570**) and tax bands evenly across 12 monthly or 52 weekly pay periods:
 
 - **Cumulative vs. Non-Cumulative Basis:** A cumulative code (such as `1257L`) totals year-to-date earnings from 6 April against pro-rata allowances, automatically refunding overpaid tax after unpaid leave or mid-year starts. An emergency `W1` (Week 1), `M1` (Month 1), or `X` code assesses each pay period in isolation.
 - **Regional Tax Codes:** Because Scotland sets separate bands, HMRC issues `S` codes (`S1257L`) to Scottish taxpayers and `C` codes (`C1257L`) to Welsh taxpayers. Compare rates in our [Scotland vs England Income Tax Guide](/blogs/uk-scotland-vs-england-income-tax-rates-guide/).

@@ -21,7 +21,7 @@ const {
   image = "/og-image.svg",
   author = "Finsiva Financial Editorial Board",
   authorBio = "Verified tax policy research and financial guidance by the Finsiva content team.",
-  lastUpdated = "August 2027",
+  lastUpdated = "January 2027",
   readTime = "10 min read",
   canonical,
   schema
@@ -30,7 +30,7 @@ const {
 const formattedDateModified = (() => {
   if (/^\d{4}-\d{2}-\d{2}$/.test(lastUpdated)) return lastUpdated;
   const parsed = Date.parse(lastUpdated);
-  return isNaN(parsed) ? "2027-08-01" : new Date(parsed).toISOString().split('T')[0];
+  return isNaN(parsed) ? "2027-01-01" : new Date(parsed).toISOString().split('T')[0];
 })();
 
 const authorSchema = {
@@ -77,7 +77,7 @@ const authorSchema = {
         <article class="prose max-w-none">
           <header class="mb-8 text-center flex flex-col items-center">
             {image && (
-              <img src={image} alt={title} class="mb-6 w-full rounded-lg object-cover max-h-80 sm:max-h-96" loading="lazy" />
+              <img src={image} alt={title} width="1200" height="630" class="mb-6 w-full rounded-lg object-cover max-h-80 sm:max-h-96" loading="eager" fetchpriority="high" />
             )}
             <h1 class="text-4xl font-bold text-ink mb-4 dark:text-on-primary text-center">{title}</h1>
             <div class="flex flex-wrap items-center justify-center gap-4 text-sm text-muted dark:text-muted mb-4">

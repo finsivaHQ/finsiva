@@ -7,6 +7,7 @@ const t = useTranslations(currentLang);
 const translatePath = useTranslatedPath(currentLang);
 
 const currentPath = stripLocalePrefix(Astro.url.pathname);
+const switchBasePath = (currentPath === "/404.html" || currentPath === "/404/" || currentPath === "/405/") ? "/" : currentPath;
 const isHome = currentPath === "/";
 const isCountries = currentPath.startsWith("/countries");
 const isTools = currentPath.startsWith("/tools");
@@ -139,7 +140,7 @@ const canUseLocalizedUrls = isLocalizedCorePath(currentPath);
             </div>
             <div class="max-h-60 overflow-y-auto space-y-0.5 text-xs">
               {(Object.entries(languages) as Array<[UiLocale, string]>).map(([locCode, label]) => {
-                const targetUrl = translatePath(currentPath, locCode);
+                const targetUrl = translatePath(switchBasePath, locCode);
                 const isSelected = locCode === currentLang;
                 return (
                   <a

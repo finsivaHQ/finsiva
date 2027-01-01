@@ -127,7 +127,7 @@ const taxCategories: TaxCategory[] = [
         slug: "gst-guide",
         title: "Singapore GST Rate 2027 Guide",
         description: "Understanding the 9% rate hike history, IRAS compliance, and online payment options via myTax Portal.",
-        url: "__KEEP_2027_0__"
+        url: "/blogs/singapore-gst-rate-2026-guide/"
       },
       {
         slug: "low-value-goods-gst-guide",
@@ -243,7 +243,7 @@ export const singapore: Country = {
   gdp: "$397 billion",
   officialLanguage: "English, Malay, Mandarin, Tamil",
   overview: "Singapore is globally recognized for its simple, low-rate, and progressive tax system. Operating under a territorial tax framework, Singapore taxes only income sourced in Singapore while exempting foreign-sourced personal income and capital gains. Resident personal tax rates range from 0% to 24%, while corporate tax is capped at a flat 17% with generous startup partial exemptions. Foreign professionals, expats, and business owners benefit from extensive double-taxation avoidance agreements (DTAs) and attractive personal tax relief schemes.",
-  lastUpdated: "2027-08-20",
+  lastUpdated: "2027-01-01",
   taxYear: "Calendar Year (January 1 – December 31)",
   filingDeadline: "April 15 (paper); April 18 (e-filing)",
   paymentDeadline: "Within 30 days of receiving the Notice of Assessment (NOA)",

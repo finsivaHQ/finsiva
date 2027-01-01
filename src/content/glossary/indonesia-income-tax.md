@@ -18,7 +18,7 @@ faqs:
   - question: "What is the annual SPT Tahunan filing deadline on DJP Online?"
     answer: "Individual taxpayers in Indonesia must submit their annual SPT Tahunan via DJP Online (or Coretax) by March 31 following the calendar tax year, while corporate entities must file SPT 1771 by April 30. Late individual filing carries an administrative fine of IDR 100,000."
 relatedGuides:
-  - "__KEEP_2027_0__"
+  - "/blogs/indonesia-income-tax-rates-brackets-2026/"
   - "/blogs/indonesia-tax-for-expats-foreigners-bali-guide/"
 relatedCalculators:
   - "indonesia-income-tax-income-tax-calculator"
@@ -84,4 +84,4 @@ Individual taxpayers must e-file their annual **SPT Tahunan** by **March 31**, a
 
 ---
 
-Model your take-home salary and PTKP relief with our [Indonesia Income Tax Calculator (PPh 21)](/countries/indonesia/income-tax/income-tax-calculator/), read our [Indonesia Income Tax Rates & Brackets 2027 Guide](__KEEP_2027_1__), or explore the [Indonesia Tax Portal](/countries/indonesia/).
+Model your take-home salary and PTKP relief with our [Indonesia Income Tax Calculator (PPh 21)](/countries/indonesia/income-tax/income-tax-calculator/), read our [Indonesia Income Tax Rates & Brackets 2027 Guide](/blogs/indonesia-income-tax-rates-brackets-2026/), or explore the [Indonesia Tax Portal](/countries/indonesia/).

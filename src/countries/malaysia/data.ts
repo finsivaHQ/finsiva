@@ -10,7 +10,7 @@ const taxCategories: TaxCategory[] = [
       { slug: "income-tax-calculator", name: "Income Tax Calculator", description: "Calculate your Malaysian individual income tax, PCB deductions, and take-home pay under LHDN brackets." }
     ],
     guides: [
-      { slug: "tax-residency-guide", title: "Tax Residency Guide", description: "Understanding Malaysian 182-day physical presence tax residency rules.", url: "__KEEP_2027_0__" },
+      { slug: "tax-residency-guide", title: "Tax Residency Guide", description: "Understanding Malaysian 182-day physical presence tax residency rules.", url: "/blogs/malaysia-expats-foreigners-non-resident-tax-guide-2026/" },
       { slug: "pcb-tax-deduction-guide", title: "Monthly PCB Calculation Guide", description: "Learn how employers calculate Monthly Tax Deductions (PCB) using the computerized formula and Form TP1.", url: "/blogs/malaysia-pcb-tax-deduction-monthly-calculation-guide/" }
     ],
     faqs: [
@@ -46,7 +46,7 @@ const taxCategories: TaxCategory[] = [
       { slug: "tax-filing-calculator", name: "Tax Filing Assistant", description: "Estimate your final tax liability or refund before submitting your LHDN return." }
     ],
     guides: [
-      { slug: "tax-filing-guide", title: "Tax Filing Guide", description: "Complete guide to filing your Form BE or Form B through the LHDN MyTax portal.", url: "__KEEP_2027_1__" }
+      { slug: "tax-filing-guide", title: "Tax Filing Guide", description: "Complete guide to filing your Form BE or Form B through the LHDN MyTax portal.", url: "/blogs/malaysia-mytax-lhdn-efiling-tax-reliefs-2026-guide/" }
     ],
     faqs: [
       { question: "When is the tax filing deadline in Malaysia?", answer: "Form BE (salaried individuals without business income) is due by April 30th (or May 15th via e-Filing). Form B (business income) is due by June 30th (or July 15th via e-Filing)." },
@@ -62,7 +62,7 @@ const taxCategories: TaxCategory[] = [
       { slug: "tax-reliefs-calculator", name: "Tax Reliefs Calculator", description: "Calculate your total eligible tax reliefs and total tax savings under YA 2025 LHDN limits." }
     ],
     guides: [
-      { slug: "tax-reliefs-guide", title: "Tax Reliefs Guide", description: "Comprehensive breakdown of all 20+ LHDN tax relief categories and receipts requirements.", url: "__KEEP_2027_2__" }
+      { slug: "tax-reliefs-guide", title: "Tax Reliefs Guide", description: "Comprehensive breakdown of all 20+ LHDN tax relief categories and receipts requirements.", url: "/blogs/malaysia-mytax-lhdn-efiling-tax-reliefs-2026-guide/" }
     ],
     faqs: [
       { question: "What is the maximum EPF relief allowed by LHDN?", answer: "Taxpayers can claim up to RM 4,000 for mandatory/voluntary EPF contributions and up to RM 3,000 for life insurance premiums." },
@@ -79,7 +79,7 @@ const taxCategories: TaxCategory[] = [
       { slug: "foreign-income-calculator", name: "Foreign Income Tax Calculator", description: "Calculate tax liability on foreign-sourced income remitted to Malaysia." }
     ],
     guides: [
-      { slug: "foreign-income-guide", title: "Foreign Income Guide", description: "Understanding LHDN foreign income remittance tax rules and foreign tax credits.", url: "__KEEP_2027_3__" },
+      { slug: "foreign-income-guide", title: "Foreign Income Guide", description: "Understanding LHDN foreign income remittance tax rules and foreign tax credits.", url: "/blogs/malaysia-foreign-source-income-tax-fsi-2026-guide/" },
       { slug: "foreign-dividend-exemption-guide", title: "Foreign Dividend Exemption Guide", description: "Tax conditions for remitting overseas dividends tax-free under Section 127(3A) and the 15% headline rate test.", url: "/blogs/malaysia-foreign-dividend-income-tax-exemption-guide/" }
     ],
     faqs: [
@@ -110,7 +110,7 @@ const taxCategories: TaxCategory[] = [
       { slug: "business-income-calculator", name: "Business Income Tax Calculator", description: "Calculate corporate and sole-proprietor business income tax." }
     ],
     guides: [
-      { slug: "business-income-guide", title: "Business Income Guide", description: "Understanding business tax deductions, capital allowances, and SME tax incentives in Malaysia.", url: "__KEEP_2027_4__" }
+      { slug: "business-income-guide", title: "Business Income Guide", description: "Understanding business tax deductions, capital allowances, and SME tax incentives in Malaysia.", url: "/blogs/malaysia-company-corporate-sme-tax-rate-2026-guide/" }
     ],
     faqs: [
       { question: "What is the corporate tax rate for SMEs in Malaysia?", answer: "Qualifying Malaysian SMEs enjoy a reduced 17% corporate tax rate on statutory income up to RM 600,000. Statutory income above RM 600,000 is taxed at the standard 24% rate." }

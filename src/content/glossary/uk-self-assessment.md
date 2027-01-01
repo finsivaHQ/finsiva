@@ -31,7 +31,7 @@ relatedGlossary:
 
 ## Statutory Registration Criteria, Allowances, and Payments on Account
 
-Under HMRC rules for **2026/2027** and **__KEEP_2027_0__**, you must register for Self Assessment and file a return if any of the following apply:
+Under HMRC rules for **2026/2027** and **2026/2027**, you must register for Self Assessment and file a return if any of the following apply:
 
 - **Self-Employed Sole Traders & Side Hustles:** Gross trading turnover exceeds the **£1,000 Trading Allowance** (including freelancing, Amazon/eBay/Vinted trading, or Uber/delivery work). Net profits above **£12,570** incur Income Tax plus **Class 4 National Insurance** (**6%** on £12,570–£50,270; **2%** above £50,270), while compulsory Class 2 NI was abolished from April 2024.
 - **Landlords & Investors:** Gross property income exceeds **£1,000** (reported on **SA105**, subject to [Section 24](/knowledge/glossary/uk-section-24-property-tax/)), savings/dividend income exceeds **£10,000**, or you owe Capital Gains Tax above the **£3,000** Annual Exempt Amount. *(Note: HMRC removed the £150,000 PAYE-only filing requirement from 2024/25 onward unless another trigger applies.)*
@@ -57,7 +57,7 @@ Suppose a freelance consultant in England starts trading in **2026/2027** and ea
 2. **Income Tax (20%):** 20% × (£45,000 − £12,570) = **£6,486.00**.
 3. **Class 4 NI (6%):** 6% × £32,430 = **£1,945.80**.
 4. **Total 2026/2027 Liability:** **£8,431.80**.
-5. **Due 31 January 2027:** **£8,431.80** balancing bill **plus £4,215.90** (50% first Payment on Account for __KEEP_2027_1__) = **£12,647.70** total due.
+5. **Due 31 January 2027:** **£8,431.80** balancing bill **plus £4,215.90** (50% first Payment on Account for 2026/27) = **£12,647.70** total due.
 6. **Due 31 July 2027:** Second Payment on Account of **£4,215.90**.
 
 *(You can apply to reduce Payments on Account if profits fall, though underpaying incurs interest.)* See our [UK Self Assessment and Sole Trader Guide](/blogs/uk-self-assessment-sole-trader-dividend-corporate-tax-guide/) and [UK Income Tax Rates Guide](/blogs/uk-income-tax-rates-brackets-salary-take-home-guide/).

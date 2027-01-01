@@ -39,7 +39,7 @@ Under reforms enacted in the October 2024 Autumn Budget, main CGT rates on share
 | :--- | :--- | :--- | :--- |
 | **Shares, Funds, Crypto & Standard Assets** | £3,000 | **18%** *(was 10% pre-30 Oct 2024)* | **24%** *(was 20% pre-30 Oct 2024)* |
 | **Residential Property (Buy-to-Let / Second Homes)** | £3,000 | **18%** | **24%** |
-| **Business Asset Disposal Relief (BADR)** | £3,000 | **14%** *(rising to 18% in __KEEP_2027_0__)* | **14%** *(£1m lifetime limit)* |
+| **Business Asset Disposal Relief (BADR)** | £3,000 | **14%** *(rising to 18% in 2026/27)* | **14%** *(£1m lifetime limit)* |
 | **Most UK Trusts** | £1,500 | **24%** | **24%** |
 
 Assets held inside a **Stocks & Shares ISA** or **SIPP pension**, your **main home** (qualifying for Private Residence Relief), UK gilts, and qualifying Venture Capital Trust (VCT) or SEIS shares remain exempt from CGT and do not consume your £3,000 allowance.

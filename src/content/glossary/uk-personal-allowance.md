@@ -9,7 +9,7 @@ examples:
   - "If you earn an annual salary of £30,000, your first £12,570 is tax-free under your Personal Allowance, leaving £17,430 subject to the 20% Basic Rate of UK Income Tax."
   - "Taxpayers earning over £100,000 experience a reduction in their Personal Allowance by £1 for every £2 of adjusted net income above £100,000, resulting in zero allowance at £125,140."
 faqs:
-  - question: "What is the UK Personal Allowance for __KEEP_2027_3__ and __KEEP_2027_0__?"
+  - question: "What is the UK Personal Allowance for 2025/2026 and 2026/2027?"
     answer: "The standard UK Personal Allowance is £12,570 per tax year across England, Wales, Northern Ireland, and Scotland. It has been frozen at £12,570 under UK legislation until 5 April 2028."
   - question: "Why does the Personal Allowance taper create a 60% marginal tax trap?"
     answer: "Between £100,000 and £125,140 of Adjusted Net Income, HMRC reduces your Personal Allowance by £1 for every £2 earned. Paying 40% Higher Rate tax on the extra income plus 40% on the lost allowance creates a 60% marginal Income Tax rate (62% with 2% National Insurance)."
@@ -28,7 +28,7 @@ relatedGlossary:
 
 ## Definition
 
-The **UK Personal Allowance** is the statutory annual threshold of taxable income an individual can receive completely free of UK Income Tax under Part 3 of the Income Tax Act 2007. Set at **£12,570** for the **2026/2027** and **__KEEP_2027_1__** tax years (and legislatively frozen until **5 April 2028**), it applies uniformly across England, Wales, Northern Ireland, and Scotland—even though the Scottish Parliament sets separate tax bands above it.
+The **UK Personal Allowance** is the statutory annual threshold of taxable income an individual can receive completely free of UK Income Tax under Part 3 of the Income Tax Act 2007. Set at **£12,570** for the **2026/2027** and **2026/2027** tax years (and legislatively frozen until **5 April 2028**), it applies uniformly across England, Wales, Northern Ireland, and Scotland—even though the Scottish Parliament sets separate tax bands above it.
 
 ## Statutory Rules, Tapering, and Related Allowances
 
@@ -68,7 +68,7 @@ Compare an employee in England receiving a pay rise from **£100,000** to **£11
 
 ## Frequently Asked Questions
 
-### What is the UK Personal Allowance for __KEEP_2027_4__ and __KEEP_2027_2__?
+### What is the UK Personal Allowance for 2025/2026 and 2026/2027?
 The standard UK Personal Allowance is **£12,570** per tax year across England, Wales, Northern Ireland, and Scotland, and remains legislatively frozen at that level until **5 April 2028**.
 
 ### Why does the Personal Allowance taper create a 60% marginal tax trap?

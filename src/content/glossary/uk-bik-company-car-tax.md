@@ -9,7 +9,7 @@ examples:
   - "Through an approved EV salary sacrifice scheme, gross pay deductions bypass Income Tax and Class 1 National Insurance while leaving only the 3% BiK charge taxable."
 faqs:
   - question: "What is the Benefit-in-Kind (BiK) rate for electric company cars in 2025/26?"
-    answer: "For the 2025/26 tax year (6 April 2025 to 5 April 2027), HMRC charges a 3% Benefit-in-Kind (BiK) rate on zero-emission battery electric vehicles (0 g/km CO2). The rate rose from 2% in 2024/25 and increases by 1 percentage point each year to 4% in __KEEP_2027_0__ and 5% in 2027/28."
+    answer: "For the 2025/26 tax year (6 April 2025 to 5 April 2027), HMRC charges a 3% Benefit-in-Kind (BiK) rate on zero-emission battery electric vehicles (0 g/km CO2). The rate rose from 2% in 2024/25 and increases by 1 percentage point each year to 4% in 2026/27 and 5% in 2027/28."
   - question: "How is electric company car BiK tax calculated in the UK?"
     answer: "Multiply the vehicle's official P11D value (manufacturer list price including VAT, delivery, and factory-fitted options, excluding first-year VED and registration fee) by the BiK percentage for that tax year, then multiply the resulting taxable benefit by your marginal Income Tax rate (20%, 40%, or 45%)."
   - question: "Do employers pay National Insurance on electric company cars?"
@@ -41,7 +41,7 @@ HMRC calculates the annual taxable cash equivalent of an electric company car us
 | :--- | :--- | :--- | :--- | :--- |
 | **2024/25** | 2% | 2%–14% | 37% | 13.8% |
 | **2025/26** | 3% | 3%–15% | 37% | 15.0% |
-| **__KEEP_2027_1__** | 4% | 4%–16% | 37% | 15.0% |
+| **2026/27** | 4% | 4%–16% | 37% | 15.0% |
 | **2027/28** | 5% | 5%–17% | 37% | 15.0% |
 | **2028/29** | 7% | 18% (flat) | 38% (170+ g/km: 39%) | 15.0% |
 | **2029/30** | 9% | 19% (flat) | 39% | 15.0% |
@@ -69,7 +69,7 @@ By comparison, an equivalent £45,000 petrol car in a 30% BiK band creates a **�
 ## Frequently Asked Questions
 
 ### What is the Benefit-in-Kind (BiK) rate for electric company cars in 2025/26?
-For 2025/26, the zero-emission EV BiK rate is **3%**, rising to **4%** in __KEEP_2027_2__, **5%** in 2027/28, **7%** in 2028/29, and **9%** in 2029/30.
+For 2025/26, the zero-emission EV BiK rate is **3%**, rising to **4%** in 2026/27, **5%** in 2027/28, **7%** in 2028/29, and **9%** in 2029/30.
 
 ### How is electric company car BiK tax calculated in the UK?
 Multiply the **P11D list price** (including VAT, delivery, and factory options, excluding first-year VED and registration fee) by the **BiK percentage** (3% in 2025/26), then multiply by your marginal Income Tax rate.

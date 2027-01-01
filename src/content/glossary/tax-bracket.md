@@ -79,7 +79,7 @@ Even though this taxpayer sits in the **22% marginal bracket**, their **effectiv
 - [Marginal Tax Rate](/knowledge/glossary/marginal-tax-rate/) — The tax rate applied to your next or last dollar earned.
 - [Effective Tax Rate](/knowledge/glossary/effective-tax-rate/) — Your true average tax burden across total taxable income.
 - [Taxable Income](/knowledge/glossary/taxable-income/) — The post-deduction income figure mapped onto tax brackets.
-- [Tax Brackets Explained](/knowledge/tax-brackets-explained/), [Marginal vs. Effective Tax Rate](/knowledge/marginal-vs-effective-tax-rate/), and [US 2027 Federal Tax Brackets Guide](__KEEP_2027_0__).
+- [Tax Brackets Explained](/knowledge/tax-brackets-explained/), [Marginal vs. Effective Tax Rate](/knowledge/marginal-vs-effective-tax-rate/), and [US 2027 Federal Tax Brackets Guide](/blogs/us-federal-income-tax-brackets-2026-guide/).
 
 ## Frequently Asked Questions
 
