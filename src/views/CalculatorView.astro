@@ -586,7 +586,7 @@ const calcWebAppSchema = {
                       {input.type === "select" ? (
                         <select
                           id={input.id}
-                          class="form-select font-semibold py-1.5 text-sm"
+                          class="form-input font-semibold py-1.5 text-sm"
                           data-default-val={starterVal !== undefined ? String(starterVal) : String(input.defaultValue || "")}
                         >
                           {input.options?.map((opt) => (
@@ -605,7 +605,7 @@ const calcWebAppSchema = {
                             class="stepper-btn px-2.5 text-sm font-bold text-muted hover:bg-canvas-soft hover:text-ink dark:hover:bg-surface dark:hover:text-on-primary transition cursor-pointer select-none border-e border-hairline dark:border-overlay-light"
                             data-step-target={input.id}
                             data-step-dir="-1"
-                            aria-label={`${t("biz_ui.decrease_label")} ${localInputLabel}`}
+                            aria-label={t("biz_ui.decrease_label", { label: localInputLabel })}
                           >
                             −
                           </button>
@@ -623,7 +623,7 @@ const calcWebAppSchema = {
                             class="stepper-btn px-2.5 text-sm font-bold text-muted hover:bg-canvas-soft hover:text-ink dark:hover:bg-surface dark:hover:text-on-primary transition cursor-pointer select-none border-s border-hairline dark:border-overlay-light"
                             data-step-target={input.id}
                             data-step-dir="1"
-                            aria-label={`${t("biz_ui.increase_label")} ${localInputLabel}`}
+                            aria-label={t("biz_ui.increase_label", { label: localInputLabel })}
                           >
                             +
                           </button>

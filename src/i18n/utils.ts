@@ -168,8 +168,8 @@ export function getClientDictionary(lang: UiLocale, pathname?: string): Record<s
   const clean = pathname ? stripLocalePrefix(pathname) : "";
   const parts = clean.split("/").filter(Boolean);
 
-  // Country calculator routes only use wb.* keys in public/scripts/calc-engine.js (~4 KB)
-  if (parts[0] === "countries" && parts.length === 3) {
+  // Country category and calculator routes use wb.* keys in public/scripts/calc-engine.js (~4 KB)
+  if (parts[0] === "countries" && parts.length >= 3) {
     const out: Record<string, string> = {};
     for (const [k, v] of Object.entries(merged)) {
       if (k.startsWith("wb.")) out[k] = v;

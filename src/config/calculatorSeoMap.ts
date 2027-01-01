@@ -8,7 +8,7 @@ export interface CalculatorSeoMeta {
 
 export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
   "united-states-income-tax-federal-income-tax": {
-    "title": "US Federal Income Tax Calculator 2026: 10% to 37% Brackets",
+    "title": "US Federal Income Tax Calculator 2026: 10%-37%",
     "description": "Calculate your 2025/2026 US federal income tax liability. See exact marginal tax brackets (10% to 37%), standard deduction amounts, and net take-home pay.",
     "mainKeyword": "us federal income tax calculator 2026",
     "supportingKeywords": [
@@ -22,7 +22,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva US Federal Income Tax Calculator 2026 showing 10% to 37% marginal brackets, standard deduction amounts, and net take-home pay breakdown"
   },
   "united-states-income-tax-state-income-tax": {
-    "title": "US State Income Tax Calculator 2026: All 50 States & D.C.",
+    "title": "US State Income Tax Calculator 2026: All 50 States",
     "description": "Calculate state income taxes across all 50 states and Washington D.C. Compare zero-tax states (TX, FL, WA) against flat and progressive state tax brackets.",
     "mainKeyword": "us state income tax calculator 2026",
     "supportingKeywords": [
@@ -36,7 +36,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva US State Income Tax Calculator 2026 comparing all 50 states and Washington D.C. across zero-tax, flat-rate, and progressive tax brackets"
   },
   "united-states-income-tax-effective-tax-rate": {
-    "title": "Effective Tax Rate Calculator 2026: Marginal vs Average Tax",
+    "title": "US Effective Tax Rate 2026: Marginal vs Average",
     "description": "Calculate your true effective federal tax rate compared to your top marginal bracket. See how standard deductions and tax credits lower your tax burden.",
     "mainKeyword": "us effective tax rate calculator 2026",
     "supportingKeywords": [
@@ -50,7 +50,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva US Effective Tax Rate Calculator 2026 comparing true average tax rate against top marginal brackets after deductions and credits"
   },
   "united-states-income-tax-tax-brackets": {
-    "title": "US Tax Brackets Calculator 2025: IRS Income Slabs & Rates",
+    "title": "US Tax Brackets Calculator 2025: IRS Income Slabs",
     "description": "Explore official 2025 IRS federal tax brackets for Single, Married Joint, and Head of Household. Calculate exact tax owed per progressive bracket.",
     "mainKeyword": "us tax brackets calculator 2025",
     "supportingKeywords": [
@@ -64,21 +64,21 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva US Tax Brackets Calculator 2025 displaying official IRS progressive income slabs and rates for Single, Married Joint, and Head of Household filers"
   },
   "united-states-income-tax-itemized-vs-standard": {
-    "title": "Itemized vs Standard Deduction Calculator 2025: Maximize Savings",
-    "description": "Compare the 2025 IRS standard deduction ($15,000 Single / $30,000 Married) against your itemized mortgage, SALT, and charitable deductions.",
+    "title": "US Itemized vs Standard Deduction Calculator 2025",
+    "description": "Compare the 2025 OBBBA IRS standard deduction ($15,750 Single / $31,500 Married; $16,100 / $32,200 in 2026) against itemized mortgage, SALT, and charitable deductions.",
     "mainKeyword": "us itemized vs standard deduction calculator 2025",
     "supportingKeywords": [
-      "2025 irs standard deduction 15000 single 30000 married",
+      "2025 obbba irs standard deduction 15750 single 31500 married",
       "should i itemize or take the standard deduction 2025",
       "schedule a mortgage interest salt cap and charity calculator",
       "how much itemized deductions do i need to beat standard deduction",
       "salt deduction cap 10000 state and local tax calculator",
       "standard vs itemized tax savings comparison tool"
     ],
-    "imageAlt": "Finsiva US Itemized vs Standard Deduction Calculator 2025 comparing $15,000 Single and $30,000 Married standard deductions against mortgage, SALT, and charity write-offs"
+    "imageAlt": "Finsiva US Itemized vs Standard Deduction Calculator 2025 comparing $15,750 Single and $31,500 Married standard deductions against mortgage, SALT, and charity write-offs"
   },
   "united-states-income-tax-how-to-file": {
-    "title": "IRS Tax Filing Calculator & Estimator 2025: Form 1040 Guide",
+    "title": "US IRS Tax Filing Calculator 2025: Form 1040 Guide",
     "description": "Estimate your federal tax return balance or refund before filing Form 1040. Calculate adjusted gross income, deductions, and tax obligations.",
     "mainKeyword": "irs form 1040 tax filing calculator 2025",
     "supportingKeywords": [
@@ -92,7 +92,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva US IRS Tax Filing Calculator and Form 1040 Estimator 2025 showing adjusted gross income, deductions, and estimated refund or balance due"
   },
   "united-states-payroll-tax-payroll-tax-calculator": {
-    "title": "US Payroll Tax Calculator 2025: FICA & Employer Withholding",
+    "title": "US Payroll Tax Calculator 2025: FICA & Employer",
     "description": "Calculate total US payroll tax contributions: 7.65% employee FICA match, 7.65% employer share, and FUTA unemployment tax liabilities.",
     "mainKeyword": "us payroll tax calculator 2025",
     "supportingKeywords": [
@@ -106,7 +106,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva US Payroll Tax Calculator 2025 detailing the 7.65% employee FICA match, 7.65% employer share, and FUTA unemployment tax liabilities"
   },
   "united-states-payroll-tax-fica-calculator": {
-    "title": "FICA Tax Calculator 2026: Social Security & Medicare Withholding",
+    "title": "US FICA Tax 2026: Social Security & Medicare",
     "description": "Calculate 2026 FICA payroll tax withholdings for W-2 employees and employers. Computes 6.2% Social Security, 1.45% Medicare, and 0.9% Additional Medicare.",
     "mainKeyword": "us fica tax calculator 2026",
     "supportingKeywords": [
@@ -120,7 +120,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva US FICA Tax Calculator 2026 calculating 6.2% Social Security, 1.45% Medicare, and 0.9% Additional Medicare withholdings for W-2 employees and employers"
   },
   "united-states-payroll-tax-self-employment-tax": {
-    "title": "Self-Employment Tax Calculator 2026: 1099 SE Tax & Write-Off",
+    "title": "US Self-Employment Tax Calculator 2026: 1099 SE",
     "description": "Calculate 2026 self-employment tax (Schedule SE) on 1099 income. Computes 15.3% Social Security & Medicare tax, wage base caps, and 50% IRS deduction.",
     "mainKeyword": "us self employment tax calculator 2026",
     "supportingKeywords": [
@@ -134,7 +134,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva US Self-Employment Tax Calculator 2026 computing Schedule SE 15.3% Social Security and Medicare taxes, wage caps, and the 50% IRS deduction on 1099 income"
   },
   "united-states-corporate-tax-corporate-tax-calculator": {
-    "title": "US Corporate Tax Calculator 2026: 21% Flat Federal CIT Rate",
+    "title": "US Corporate Tax Calculator 2026: 21% Flat Rate",
     "description": "Calculate US corporate income tax for C-Corporations at the flat 21% federal rate under IRC Section 11. Compute net corporate liability and after-tax profits.",
     "mainKeyword": "us corporate income tax calculator 2026",
     "supportingKeywords": [
@@ -148,7 +148,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva US Corporate Tax Calculator 2026 computing C-Corporation federal tax at the flat 21% IRC Section 11 rate and after-tax net profit"
   },
   "united-states-corporate-tax-small-business-tax": {
-    "title": "Small Business Tax Calculator 2026: LLC, S-Corp & QBI Deduction",
+    "title": "US Small Business Tax 2026: LLC, S-Corp & QBI",
     "description": "Calculate small business taxes in the US: compare LLC & S-Corp pass-through treatment, 20% Section 199A QBI deduction, and C-Corp 21% flat corporate tax.",
     "mainKeyword": "us small business tax calculator 2026",
     "supportingKeywords": [
@@ -162,7 +162,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva US Small Business Tax Calculator 2026 comparing LLC and S-Corp pass-through taxation, the 20% Section 199A QBI deduction, and the 21% C-Corp rate"
   },
   "united-states-capital-gains-tax-capital-gains-calculator": {
-    "title": "US Capital Gains Tax Calculator 2025: Short vs Long-Term Rates",
+    "title": "US Capital Gains Tax 2025: Short vs Long-Term",
     "description": "Calculate capital gains tax on stocks, crypto, and real estate. Compare short-term ordinary rates vs 0%, 15%, 20% long-term preferential brackets.",
     "mainKeyword": "us capital gains tax calculator 2025",
     "supportingKeywords": [
@@ -176,7 +176,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva US Capital Gains Tax Calculator 2025 comparing short-term ordinary rates against 0%, 15%, and 20% long-term brackets for stocks, crypto, and real estate"
   },
   "united-states-capital-gains-tax-ltcg-calculator": {
-    "title": "Long-Term Capital Gains Tax Calculator 2026: IRS Brackets & NIIT",
+    "title": "US Long-Term Capital Gains Calculator 2026: NIIT",
     "description": "Calculate federal long-term capital gains tax for 2026. Applies 0%, 15%, and 20% IRS brackets, 3.8% Net Investment Income Tax (NIIT), and loss deductions.",
     "mainKeyword": "us long term capital gains tax calculator 2026",
     "supportingKeywords": [
@@ -190,7 +190,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva US Long-Term Capital Gains Tax Calculator 2026 applying 0%, 15%, and 20% IRS brackets, the 3.8% Net Investment Income Tax (NIIT), and capital loss offsets"
   },
   "united-states-estate-tax-estate-tax-calculator": {
-    "title": "US Estate Tax Calculator 2026: Federal Exemption & 40% Slabs",
+    "title": "US Estate Tax Calculator 2026: Exemption & 40%",
     "description": "Calculate federal estate tax under the $13.61M basic exclusion ($27.22M married). Estimate 40% top marginal estate tax and spousal portability under Form 706.",
     "mainKeyword": "us federal estate tax calculator 2026",
     "supportingKeywords": [
@@ -204,7 +204,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva US Federal Estate Tax Calculator 2026 modeling the $13.61M individual and $27.22M married exclusion, 40% top marginal slab, and Form 706 spousal portability"
   },
   "united-states-irs-support-irs-refund-status": {
-    "title": "IRS Refund Status Checker 2026: Direct Deposit Delivery Dates",
+    "title": "US IRS Refund Status Checker 2026: Deposit Dates",
     "description": "Track your 2026 IRS tax refund processing timeline. Estimate direct deposit arrival dates (within 21 days), paper check mailings, and PATH Act holds.",
     "mainKeyword": "irs refund status and deposit date estimator 2026",
     "supportingKeywords": [
@@ -218,7 +218,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva US IRS Refund Status Checker 2026 estimating 21-day direct deposit delivery windows, paper check mailings, and PATH Act hold dates"
   },
   "united-states-irs-support-irs-payment-planner": {
-    "title": "IRS Payment Plan Calculator 2026: Installment Fees & Interest",
+    "title": "US IRS Payment Plan Calculator 2026: Installments",
     "description": "Calculate monthly payments, user setup fees ($0 to $31 online), 0.25% reduced failure-to-pay penalties, and payoff timelines for IRS installment plans.",
     "mainKeyword": "irs payment plan calculator 2026",
     "supportingKeywords": [
@@ -232,7 +232,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva US IRS Payment Plan Calculator 2026 estimating monthly installment amounts, $0 to $31 online setup fees, 0.25% reduced penalties, and payoff timelines"
   },
   "united-states-irs-support-irs-phone-numbers": {
-    "title": "IRS Support & Phone Directory 2025: Contact Numbers & Lines",
+    "title": "US IRS Phone Numbers & Support Directory 2025",
     "description": "Direct IRS phone numbers for individual tax help (1-800-829-1040), business inquiries (1-800-829-4933), transcripts, and taxpayer advocates.",
     "mainKeyword": "irs support phone numbers directory 2025",
     "supportingKeywords": [
@@ -246,7 +246,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva US IRS Support and Phone Directory 2025 listing verified IRS numbers for individual help (1-800-829-1040), business lines (1-800-829-4933), transcripts, and advocates"
   },
   "united-states-tax-planning-tax-savings-estimator": {
-    "title": "Tax Savings Estimator 2026: Standard vs Itemized & Tax Credits",
+    "title": "US Tax Savings Estimator 2026: Itemized & Credits",
     "description": "Calculate maximum federal tax savings: compare $15k Single / $30k Married standard deduction vs Schedule A itemizing, pre-tax shields, and child tax credits.",
     "mainKeyword": "us federal tax savings estimator 2026",
     "supportingKeywords": [
@@ -260,7 +260,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva US Tax Savings Estimator 2026 comparing standard deductions against Schedule A itemizing, pre-tax shields, and Child Tax Credit savings"
   },
   "united-states-tax-planning-retirement-contribution-calculator": {
-    "title": "Retirement Contribution Calculator 2026: 401(k), IRA & HSA Savings",
+    "title": "US Retirement Tax Calculator 2026: 401k, IRA & HSA",
     "description": "Calculate immediate federal tax savings from 401(k) ($23,000 cap), Traditional IRA ($7,000 cap), and HSA contributions based on your marginal tax bracket.",
     "mainKeyword": "us retirement tax savings calculator 2026",
     "supportingKeywords": [
@@ -274,7 +274,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva US Retirement Contribution Calculator 2026 calculating immediate federal tax savings from 401(k) ($23,000 cap), Traditional IRA ($7,000 cap), and HSA contributions"
   },
   "united-states-tax-planning-year-round-tax-planning": {
-    "title": "Year-Round Tax Planning Calculator 2025: Strategic Tax Reductions",
+    "title": "US Year-Round Tax Planning 2025: Tax Reductions",
     "description": "Simulate year-round tax reduction strategies: tax loss harvesting, charitable bunching, retirement contributions, and quarterly payments.",
     "mainKeyword": "us year round tax planning calculator 2025",
     "supportingKeywords": [
@@ -288,7 +288,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva US Year-Round Tax Planning Calculator 2025 simulating tax-loss harvesting, charitable bunching, retirement contributions, and quarterly estimated payments"
   },
   "united-states-sales-tax-sales-tax-calculator": {
-    "title": "US Sales Tax Calculator 2026: Add or Extract State Tax Rates",
+    "title": "US Sales Tax Calculator 2026: State Tax & Reverse",
     "description": "Calculate US sales tax on purchases or remove built-in tax from receipts. Supports California, Texas, New York, Florida, Washington, and more.",
     "mainKeyword": "us sales tax calculator 2026",
     "supportingKeywords": [
@@ -302,7 +302,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva United States Sales Tax Calculator 2026 showing state-by-state tax rate breakdown and reverse receipt extraction"
   },
   "united-states-property-tax-property-tax-calculator": {
-    "title": "US Property Tax Calculator 2026: Assessed Value & Annual Tax",
+    "title": "US Property Tax Calculator 2026: Assessed Value",
     "description": "Estimate annual US real estate property tax from home market value, local millage/effective rate, and county assessment ratio.",
     "mainKeyword": "us property tax calculator 2026",
     "supportingKeywords": [
@@ -316,7 +316,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva United States Property Tax Calculator 2026 displaying assessed home value, local millage rate, and annual tax estimate"
   },
   "united-states-tax-credits-child-tax-credit": {
-    "title": "Child Tax Credit Calculator 2026: $2,000 Credit & Phase-Outs",
+    "title": "US Child Tax Credit Calculator 2026: Phase-Outs",
     "description": "Calculate your IRS Child Tax Credit ($2,000 per child under 17), MAGI phase-out reductions ($200k/$400k), and refundable ACTC up to $1,700.",
     "mainKeyword": "child tax credit calculator 2026",
     "supportingKeywords": [
@@ -330,7 +330,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva United States Child Tax Credit Calculator 2026 illustrating $2,000 per-child credit, MAGI phase-out thresholds, and refundable ACTC"
   },
   "united-states-tax-credits-eitc": {
-    "title": "EITC Calculator 2026: Earned Income Tax Credit & Eligibility",
+    "title": "US EITC Calculator 2026: Earned Income Credit",
     "description": "Estimate your 2025/2026 Earned Income Tax Credit based on earned income, qualifying children (0 to 3+), and the $11,600 investment income cap.",
     "mainKeyword": "eitc calculator 2026",
     "supportingKeywords": [
@@ -344,21 +344,21 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva United States EITC Calculator 2026 showing Earned Income Tax Credit tiers by qualifying children and investment income cap"
   },
   "united-states-tax-deductions-standard-deduction": {
-    "title": "IRS Standard Deduction Calculator 2026: Single, MFJ & HoH",
-    "description": "Check your exact 2025/2026 IRS standard deduction ($15,000 Single, $30,000 Married Joint, $22,500 HoH) including extra age 65+ and blind allowances.",
+    "title": "US IRS Standard Deduction 2026: Single, MFJ & HoH",
+    "description": "Check your exact 2025/2026 IRS standard deduction ($15,750 Single, $31,500 Married Joint in 2025; $16,100 / $32,200 in 2026) including age 65+ and blind allowances.",
     "mainKeyword": "irs standard deduction calculator 2026",
     "supportingKeywords": [
       "2025 2026 standard deduction amounts single mfj head of household",
       "additional standard deduction for age 65 and older or blind",
       "standard deduction vs itemized deductions break even calculator",
-      "irs standard deduction 15000 single 30000 married filing jointly",
+      "irs standard deduction 15750 single 31500 married filing jointly",
       "how much extra standard deduction do seniors over 65 get",
       "when is it better to itemize instead of taking the standard deduction"
     ],
     "imageAlt": "Finsiva United States IRS Standard Deduction Calculator 2026 comparing Single, Married Filing Jointly, HoH, and age 65+ or blind allowances"
   },
   "united-states-irs-filing-refunds-refund-calculator": {
-    "title": "US Tax Refund Calculator 2026: Estimate Federal Refund or Due",
+    "title": "US Tax Refund Calculator 2026: Refund or Balance",
     "description": "Estimate your federal IRS tax refund or balance due based on annual income, W-2 tax withheld, filing status, and refundable tax credits.",
     "mainKeyword": "us tax refund calculator 2026",
     "supportingKeywords": [
@@ -372,7 +372,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva United States Tax Refund Calculator 2026 estimating federal IRS refund or balance due from W-2 withholding and tax credits"
   },
   "united-states-tax-withholding-withholding-calculator": {
-    "title": "Paycheck Tax Withholding Calculator 2026: W-4 Per-Paycheck",
+    "title": "US W-4 Paycheck Tax Withholding Calculator 2026",
     "description": "Calculate federal income tax withheld per weekly, bi-weekly, semi-monthly, or monthly paycheck under IRS Publication 15-T and W-4 dependent rules.",
     "mainKeyword": "paycheck tax withholding calculator 2026",
     "supportingKeywords": [
@@ -386,7 +386,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva United States Paycheck Tax Withholding Calculator 2026 modeling W-4 adjustments and IRS Publication 15-T per-paycheck withholding"
   },
   "hong-kong-salaries-tax-salaries-tax-calculator": {
-    "title": "Hong Kong Salaries Tax Calculator 2026 | Progressive & Standard Rates",
+    "title": "Hong Kong Salaries Tax Calculator 2026: 2%-17%",
     "description": "Calculate Hong Kong Salaries Tax with 2026 IRD progressive slabs (2%-17%) vs 15% standard rate cap, MPF deductions, and statutory allowances.",
     "mainKeyword": "hong kong salaries tax calculator 2026",
     "supportingKeywords": [
@@ -400,7 +400,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva Hong Kong Salaries Tax Calculator 2026 comparing IRD progressive slabs (2%-17%), 15% standard rate cap, and MPF deductions"
   },
   "hong-kong-salaries-tax-salary-tax-computation": {
-    "title": "Hong Kong Salaries Tax Computation 2026 | Official IRD Formula",
+    "title": "Hong Kong Salaries Tax Computation 2026: Formula",
     "description": "Step-by-step Hong Kong Salaries Tax computation breakdown comparing progressive bands against the standard rate ceiling under Cap. 112.",
     "mainKeyword": "hong kong salaries tax computation 2026",
     "supportingKeywords": [
@@ -414,7 +414,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva Hong Kong Salaries Tax Computation 2026 showing step-by-step IRD Cap. 112 progressive band and standard rate ceiling formulas"
   },
   "hong-kong-salaries-tax-hk-net-salary-calculator": {
-    "title": "Hong Kong Net Salary Calculator 2026 | Take-Home Pay & MPF",
+    "title": "Hong Kong Net Salary Calculator 2026: MPF & Tax",
     "description": "Calculate your exact Hong Kong net take-home pay after mandatory MPF contributions (5% up to HK$1,500/mo) and IRD provisional salaries tax.",
     "mainKeyword": "hong kong net salary calculator 2026",
     "supportingKeywords": [
@@ -428,7 +428,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva Hong Kong Net Salary Calculator 2026 breaking down monthly take-home pay, 5% MPF cap, and IRD salaries tax deductions"
   },
   "hong-kong-salaries-tax-hong-kong-tax-calculator-for-expats": {
-    "title": "Hong Kong Expat Tax Calculator 2026: Salaries Tax & 60-Day Rules",
+    "title": "Hong Kong Expat Tax Calculator 2026: 60-Day Rule",
     "description": "Model Hong Kong expat taxes for foreign employees. Compare progressive vs 15% standard rate, rental reimbursement scheme savings, and travel apportionments.",
     "mainKeyword": "hong kong expat tax calculator 2026",
     "supportingKeywords": [
@@ -442,7 +442,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva Hong Kong Expat Tax Calculator 2026 modeling 60-day exemptions, rental reimbursement tax savings, and travel time apportionment"
   },
   "hong-kong-salaries-tax-hong-kong-income-tax-for-foreigners-calculator": {
-    "title": "Hong Kong Tax Calculator for Foreigners & Expats 2026 | IRD Guide",
+    "title": "Hong Kong Tax Calculator for Foreigners 2026: IRD",
     "description": "Calculate HK tax liability for expatriates and foreign workers under territorial source rules, 60-day exemption, and housing benefits.",
     "mainKeyword": "hong kong income tax calculator for foreigners 2026",
     "supportingKeywords": [
@@ -456,8 +456,8 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva Hong Kong Income Tax Calculator for Foreigners 2026 detailing territorial source rules, 60-day exemptions, and housing benefits"
   },
   "hong-kong-profits-tax-profits-tax-calculator": {
-    "title": "Hong Kong Profits Tax Calculator 2026: Two-Tiered Rates & IRD Slabs",
-    "description": "Calculate Hong Kong profits tax for 2025/26 under statutory two-tiered rates (8.25% & 16.5%). Estimate assessable profits, allowable deductions, and offshore exemptions.",
+    "title": "Hong Kong Profits Tax Calculator 2026: Two-Tiered",
+    "description": "Calculate Hong Kong 2025/26 profits tax under two-tiered rates (8.25% & 16.5%). Estimate assessable profits and deductions.",
     "mainKeyword": "hong kong profits tax calculator 2026",
     "supportingKeywords": [
       "hong kong two tiered profits tax rates 8.25% and 16.5% slabs",
@@ -470,7 +470,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva Hong Kong Profits Tax Calculator 2026 showing two-tiered 8.25% and 16.5% IRD slabs, allowable deductions, and offshore relief"
   },
   "hong-kong-profits-tax-hk-corporate-tax-calculator": {
-    "title": "HK Corporate Tax Calculator 2026: Corporation Profits & Concessions",
+    "title": "HK Corporate Tax Calculator 2026: 8.25% & 16.5%",
     "description": "Accurate Hong Kong corporate tax calculator for limited companies. Compute statutory two-tiered 8.25%/16.5% CIT, capital allowances, and provisional tax.",
     "mainKeyword": "hong kong corporate tax calculator 2026",
     "supportingKeywords": [
@@ -484,7 +484,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva Hong Kong Corporate Tax Calculator 2026 computing two-tiered 8.25%/16.5% CIT, capital allowances, and provisional tax"
   },
   "hong-kong-profits-tax-profit-tax-computation": {
-    "title": "Hong Kong Profits Tax Computation 2026 | Two-Tiered Regime",
+    "title": "Hong Kong Profits Tax Computation 2026: Two-Tier",
     "description": "Accurate HK profits tax computation for corporations (8.25%/16.5%) and unincorporated firms (7.5%/15%) under Inland Revenue Ordinance.",
     "mainKeyword": "hong kong profits tax computation 2026",
     "supportingKeywords": [
@@ -498,7 +498,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva Hong Kong Profits Tax Computation 2026 comparing corporate (8.25%/16.5%) and unincorporated (7.5%/15%) Inland Revenue Ordinance schedules"
   },
   "hong-kong-stamp-duty-hk-property-stamp-duty-calculator": {
-    "title": "Hong Kong Property Stamp Duty Calculator 2026 (IRD Scale 2)",
+    "title": "Hong Kong Property Stamp Duty Calculator 2026",
     "description": "Calculate Hong Kong property stamp duty (IRD Scale 2 AVD) for 2025/2026: HK$100 up to HK$4M, 0% BSD/SSD, marginal relief, and 6.5% luxury rates over HK$100M.",
     "mainKeyword": "hong kong property stamp duty calculator 2026",
     "supportingKeywords": [
@@ -512,7 +512,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva Hong Kong Property Stamp Duty Calculator 2026 featuring IRD Scale 2 AVD slabs, HK$100 threshold up to HK$4M, and marginal relief"
   },
   "hong-kong-stamp-duty-stamp-duty-calculator": {
-    "title": "Hong Kong General & Stock Stamp Duty Calculator (Cap. 117)",
+    "title": "Hong Kong Stamp Duty Calculator: Stock & Cap. 117",
     "description": "Calculate general Hong Kong Cap. 117 stamp duty and 0.10% stock transfer contract notes, plus links to residential property and lease calculators.",
     "mainKeyword": "hong kong stamp duty calculator 2026",
     "supportingKeywords": [
@@ -526,7 +526,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva Hong Kong General and Stock Stamp Duty Calculator 2026 covering Cap. 117 fixed duties and 0.10% stock transfer contract notes"
   },
   "hong-kong-stamp-duty-rental-stamp-duty-calculator": {
-    "title": "Hong Kong Rental Stamp Duty Calculator 2026: Tenancy Lease Rates",
+    "title": "Hong Kong Rental Lease Stamp Duty Calculator 2026",
     "description": "Calculate HK tenancy agreement stamp duty under Cap. 117. Fast calculation for 1-year, 2-year, and 3-year leases with duplicate counterpart stamping rules.",
     "mainKeyword": "hong kong rental stamp duty calculator 2026",
     "supportingKeywords": [
@@ -540,7 +540,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva Hong Kong Rental Stamp Duty Calculator 2026 computing Cap. 117 lease rates for 1-year to 3+ year tenancies and counterpart fees"
   },
   "hong-kong-stamp-duty-first-registration-tax-calculator": {
-    "title": "Hong Kong First Registration Tax (FRT) Calculator: Car Tax & EV 2026",
+    "title": "Hong Kong First Registration Tax Calculator 2026",
     "description": "Calculate vehicle First Registration Tax (FRT 40% to 115%) in Hong Kong. Factors in the latest EV One-for-One Replacement Scheme concession up to HK$172,500.",
     "mainKeyword": "hong kong first registration tax calculator 2026",
     "supportingKeywords": [
@@ -554,7 +554,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva Hong Kong First Registration Tax Calculator 2026 displaying 40%-115% vehicle tax brackets and EV One-for-One concession up to HK$172,500"
   },
   "hong-kong-property-tax-property-tax-calculator": {
-    "title": "Hong Kong Property Tax Calculator 2026: 15% NAV & Rental Deductions",
+    "title": "Hong Kong Property Tax Calculator 2026: 15% NAV",
     "description": "Compute Hong Kong property tax on rental income. Apply the statutory 20% repairs allowance, municipal rates deduction, and Personal Assessment tax relief.",
     "mainKeyword": "hong kong property tax calculator 2026",
     "supportingKeywords": [
@@ -568,7 +568,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Finsiva Hong Kong Property Tax Calculator 2026 computing 15% tax on Net Assessable Value with 20% repairs allowance and rates deductions"
   },
   "hong-kong-property-tax-hk-rental-tax-deduction-calculator": {
-    "title": "HK Domestic Rental Tax Deduction Calculator: Up to HK$100,000 (2026)",
+    "title": "HK Domestic Rental Tax Deduction Calculator 2026",
     "description": "Calculate salaries tax savings under the Hong Kong domestic rental deduction scheme (Section 26RV). Save up to HK$17,000 annually with stamped residential leases.",
     "mainKeyword": "hong kong domestic rental tax deduction calculator 2026",
     "supportingKeywords": [
@@ -582,7 +582,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Hong Kong Domestic Rental Tax Deduction Calculator on Finsiva showing Section 26RV salaries tax savings up to HK$100,000 and stamped lease eligibility"
   },
   "pakistan-income-tax-income-tax-calculator": {
-    "title": "Pakistan Income Tax Calculator 2024-25: FBR Slabs & Rates",
+    "title": "Pakistan Income Tax Calculator 2024-25: FBR Slabs",
     "description": "Calculate annual income tax in Pakistan under current FBR progressive slabs (0% to 35%). Tax-free threshold of PKR 600,000 included.",
     "mainKeyword": "pakistan income tax calculator 2024-25 fbr",
     "supportingKeywords": [
@@ -596,7 +596,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Pakistan Income Tax Calculator 2024-25 on Finsiva displaying FBR progressive tax slabs from 0% to 35% and the PKR 600,000 tax-free threshold"
   },
   "pakistan-income-tax-salary-tax-calculator": {
-    "title": "Pakistan Salary Tax Calculator 2025-26: Monthly FBR Slabs",
+    "title": "Pakistan Salary Tax Calculator 2025-26: FBR Slabs",
     "description": "Calculate monthly income tax on salary in Pakistan under updated FBR tax slabs (0% to 35%). Check take-home pay, Section 149 withholding, and ATL benefits.",
     "mainKeyword": "pakistan salary tax calculator 2025-26",
     "supportingKeywords": [
@@ -610,7 +610,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Pakistan Salary Tax Calculator 2025-26 on Finsiva showing monthly FBR salaried slabs, net take-home pay, and Section 149 withholding breakdown"
   },
   "pakistan-income-tax-business-income-tax-calculator": {
-    "title": "Pakistan Business Tax Calculator 2026: Non-Salaried & AOP Slabs",
+    "title": "Pakistan Business Tax Calculator 2026: AOP Slabs",
     "description": "Calculate income tax for sole proprietorships, AOPs, and small businesses in Pakistan under the 2025/26 non-salaried tax slabs (15% to 45%).",
     "mainKeyword": "pakistan business income tax calculator 2026",
     "supportingKeywords": [
@@ -624,7 +624,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Pakistan Business Income Tax Calculator 2026 on Finsiva comparing non-salaried sole proprietorship and AOP progressive tax slabs from 15% to 45%"
   },
   "pakistan-income-tax-capital-gain-tax-calculator": {
-    "title": "Pakistan Securities Capital Gain Tax Calculator 2026: Sec. 37A PSX",
+    "title": "Pakistan PSX Capital Gain Tax Calculator 2026",
     "description": "Calculate capital gains tax on PSX shares, mutual funds, and securities under Section 37A. Estimate NCCPL withholding tax for filers and non-filers.",
     "mainKeyword": "pakistan securities capital gain tax calculator 2026",
     "supportingKeywords": [
@@ -638,7 +638,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Pakistan Securities Capital Gain Tax Calculator 2026 on Finsiva estimating Section 37A PSX share and mutual fund CGT for filers and non-filers"
   },
   "pakistan-sales-tax-sales-tax-calculator": {
-    "title": "Pakistan Sales Tax & GST Calculator 2026: 18% FBR GST Rate",
+    "title": "Pakistan Sales Tax & GST Calculator 2026: 18% FBR",
     "description": "Calculate 18% FBR sales tax and 3% Further Tax in Pakistan. Compute inclusive and exclusive GST invoice amounts with instant visual breakdown.",
     "mainKeyword": "pakistan sales tax calculator 2026",
     "supportingKeywords": [
@@ -652,7 +652,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Pakistan Sales Tax Calculator 2026 on Finsiva computing 18% FBR sales tax and 3% Further Tax with inclusive and exclusive invoice breakdowns"
   },
   "pakistan-sales-tax-gst-calculator": {
-    "title": "Pakistan GST Calculator: 18% Inclusive & Exclusive Invoices",
+    "title": "Pakistan GST Calculator: 18% Inclusive & Exclusive",
     "description": "Instant 18% GST calculator for Pakistani transactions. Calculate sales tax on goods, taxable value, and gross invoice amounts.",
     "mainKeyword": "pakistan gst calculator 18 percent",
     "supportingKeywords": [
@@ -666,7 +666,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Pakistan 18% GST Calculator on Finsiva showing instant inclusive and exclusive invoice tax calculation, net value, and gross total"
   },
   "pakistan-property-tax-property-tax-calculator": {
-    "title": "Pakistan Property Tax Calculator 2026: Provincial ARV & Slabs",
+    "title": "Pakistan Property Tax Calculator 2026: ARV Slabs",
     "description": "Calculate provincial property tax across Punjab, Sindh, KPK, and Islamabad. Compute Annual Rental Value (ARV), residential exemptions, and rebate discounts.",
     "mainKeyword": "pakistan property tax calculator 2026",
     "supportingKeywords": [
@@ -680,7 +680,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Pakistan Property Tax Calculator 2026 on Finsiva calculating provincial Annual Rental Value (ARV), residential exemptions, and rebates across Punjab, Sindh, KPK, and ICT"
   },
   "pakistan-property-tax-capital-gain-tax-calculator": {
-    "title": "Pakistan Property Capital Gain Tax Calculator 2026: Sec. 37 Slabs",
+    "title": "Pakistan Property Capital Gain Tax Calculator 2026",
     "description": "Calculate capital gains tax on property in Pakistan under Section 37. Estimate FBR filer vs non-filer CGT rates for open plots, houses, and flats.",
     "mainKeyword": "pakistan property capital gain tax calculator 2026",
     "supportingKeywords": [
@@ -694,7 +694,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Pakistan Property Capital Gain Tax Calculator 2026 on Finsiva comparing Section 37 FBR filer and non-filer CGT rates for plots, houses, and flats"
   },
   "pakistan-property-tax-token-tax-calculator": {
-    "title": "Pakistan Property Transfer & Token Tax Calculator 2026: 236K/236C",
+    "title": "Pakistan Property Transfer Tax Calculator 2026",
     "description": "Calculate property registration fees, provincial stamp duty, TMA taxes, and Section 236K/236C advance withholding taxes for filers and non-filers.",
     "mainKeyword": "pakistan property transfer tax calculator 2026",
     "supportingKeywords": [
@@ -708,7 +708,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Pakistan Property Transfer and Token Tax Calculator 2026 on Finsiva detailing Section 236K/236C withholding taxes, stamp duty, and TMA fees for filers and non-filers"
   },
   "pakistan-property-tax-rental-income-tax-calculator": {
-    "title": "Pakistan Rental Income Tax Calculator 2026: Sec. 15 FBR Slabs",
+    "title": "Pakistan Rental Income Tax Calculator 2026: Sec 15",
     "description": "Compute tax on rental property income in Pakistan under Section 15. Apply the 1/5th repair deduction, local property taxes, and progressive rental slabs.",
     "mainKeyword": "pakistan rental income tax calculator 2026",
     "supportingKeywords": [
@@ -722,7 +722,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Pakistan Rental Income Tax Calculator 2026 on Finsiva calculating Section 15 FBR rental slabs with the 1/5th repair allowance and local tax deductions"
   },
   "pakistan-vehicle-tax-vehicle-tax-calculator": {
-    "title": "Pakistan Vehicle Token Tax Calculator 2026: Rates by CC",
+    "title": "Pakistan Vehicle Token Tax Calculator 2026: By CC",
     "description": "Calculate annual vehicle token tax in Pakistan for Punjab, Sindh, KPK, and ICT. Check rates by engine capacity (CC), lifetime tokens, and filer exemptions.",
     "mainKeyword": "pakistan vehicle token tax calculator 2026",
     "supportingKeywords": [
@@ -736,7 +736,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Pakistan Vehicle Token Tax Calculator 2026 on Finsiva showing annual and lifetime road tax rates by engine CC across Punjab, Sindh, KPK, and ICT"
   },
   "pakistan-vehicle-tax-sindh-vehicle-tax-calculator": {
-    "title": "Sindh Vehicle Tax Calculator 2026: Karachi Token & Transfer Fees",
+    "title": "Sindh Vehicle Token Tax Calculator 2026: Karachi",
     "description": "Calculate Sindh vehicle token tax, lifetime token rates, and transfer fees. Includes Section 234 federal withholding tax for filers and non-filers.",
     "mainKeyword": "sindh vehicle token tax calculator 2026",
     "supportingKeywords": [
@@ -750,7 +750,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Sindh Vehicle Tax Calculator 2026 on Finsiva estimating Karachi excise token tax, lifetime rates, transfer fees, and Section 234 withholding"
   },
   "pakistan-vehicle-tax-islamabad-vehicle-tax-calculator": {
-    "title": "Islamabad Vehicle Tax Calculator 2026: ICT Token & Sec. 234 WHT",
+    "title": "Islamabad Vehicle Token Tax Calculator 2026: ICT",
     "description": "Estimate Islamabad vehicle token tax and registration fees. Calculate ICT Excise road tax and Section 234 income tax withholding for filers & non-filers.",
     "mainKeyword": "islamabad vehicle token tax calculator 2026",
     "supportingKeywords": [
@@ -764,7 +764,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Islamabad Vehicle Tax Calculator 2026 on Finsiva calculating ICT Excise token tax, vehicle registration fees, and Section 234 withholding for filers and non-filers"
   },
   "singapore-income-tax-income-tax-calculator": {
-    "title": "Singapore Income Tax & Expat Calculator 2026: IRAS Rates",
+    "title": "Singapore Income Tax Calculator 2026: IRAS & Expat",
     "description": "Calculate Singapore personal income tax under IRAS progressive brackets (0% to 24%). Compare tax reliefs, deductions, and expat tax obligations.",
     "mainKeyword": "singapore income tax calculator 2026",
     "supportingKeywords": [
@@ -778,7 +778,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Singapore Income Tax and Expat Calculator 2026 on Finsiva showing IRAS progressive tax brackets from 0% to 24%, reliefs, and resident vs expat comparison"
   },
   "singapore-corporate-tax-income-tax-calculator": {
-    "title": "Singapore Corporate Tax Calculator 2026: 17% CIT, SUTE & Rebates",
+    "title": "Singapore Corporate Tax Calculator 2026: 17% SUTE",
     "description": "Estimate Singapore corporate income tax with the headline 17% rate, Start-Up Tax Exemption (SUTE), Partial Tax Exemption (PTE), and 50% CIT rebate cap.",
     "mainKeyword": "singapore corporate tax calculator 2026",
     "supportingKeywords": [
@@ -792,7 +792,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Singapore Corporate Tax Calculator 2026 on Finsiva modeling the 17% headline CIT rate, Start-Up Tax Exemption (SUTE), Partial Tax Exemption (PTE), and CIT rebate"
   },
   "singapore-gst-gst-calculator": {
-    "title": "Singapore GST Calculator 2026: 9% Inclusive & Exclusive",
+    "title": "Singapore GST Calculator 2026: 9% Reverse & Add",
     "description": "Calculate 9% Singapore Goods and Services Tax (GST). Compute GST-inclusive prices, net amounts, and IRAS input/output tax credits.",
     "mainKeyword": "singapore gst calculator 2026",
     "supportingKeywords": [
@@ -806,7 +806,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Singapore 9% GST Calculator 2026 on Finsiva calculating inclusive and exclusive SGD amounts, net value, and IRAS input/output tax credits"
   },
   "singapore-stamp-duty-stamp-duty-calculator": {
-    "title": "Singapore Stamp Duty Calculator 2026: BSD & ABSD Rates (IRAS)",
+    "title": "Singapore Stamp Duty Calculator 2026: BSD & ABSD",
     "description": "Calculate Singapore property stamp duty: Buyer's Stamp Duty (BSD up to 6%), Additional Buyer's Stamp Duty (ABSD from 0% to 60%), and total acquisition outlay.",
     "mainKeyword": "singapore stamp duty calculator 2026",
     "supportingKeywords": [
@@ -820,7 +820,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Singapore Stamp Duty Calculator 2026 on Finsiva displaying IRAS Buyer's Stamp Duty (BSD) tiers up to 6%, ABSD rates up to 60%, and total acquisition cost"
   },
   "malaysia-income-tax-income-tax-calculator": {
-    "title": "Malaysia Income Tax Calculator 2026 | LHDN Resident Slabs & Rates",
+    "title": "Malaysia Income Tax Calculator 2026: LHDN Slabs",
     "description": "Calculate Malaysia personal income tax under LHDN 2026 brackets (0% to 30%), RM 9,000 personal relief, low-income rebates, and PCB withholding.",
     "mainKeyword": "malaysia income tax calculator 2026",
     "supportingKeywords": [
@@ -834,7 +834,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Malaysia Income Tax Calculator 2026 on Finsiva showing LHDN progressive resident brackets from 0% to 30%, RM 9,000 personal relief, tax rebates, and PCB withholding"
   },
   "malaysia-sst-sst-calculator": {
-    "title": "Malaysia SST Calculator 2026 | 8% Service Tax & 5%/10% Sales Tax",
+    "title": "Malaysia SST Calculator 2026: 8% Service & Sales",
     "description": "Calculate Malaysian Sales and Service Tax (SST) with expanded 8% service tax, 6% F&B/telecom rate, and 5%/10% sales tax (inclusive & exclusive).",
     "mainKeyword": "malaysia sst calculator 2026",
     "supportingKeywords": [
@@ -848,7 +848,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Malaysia SST Calculator 2026 on Finsiva calculating 8% service tax, 6% F&B and telecom rate, and 5% or 10% sales tax for inclusive and exclusive invoices"
   },
   "malaysia-tax-filing-tax-filing-calculator": {
-    "title": "Malaysia Tax Filing Calculator 2026 | Form BE & MyTax Estimator",
+    "title": "Malaysia Tax Filing Calculator 2026: LHDN Form BE",
     "description": "Estimate your annual tax liability and prepare for official LHDN MyTax e-Filing (Form BE/B) with resident reliefs and refund projections.",
     "mainKeyword": "malaysia tax filing calculator 2026",
     "supportingKeywords": [
@@ -862,7 +862,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Malaysia Tax Filing Calculator 2026 on Finsiva showing LHDN MyTax Form BE and Form B income tax liability, resident reliefs, and refund estimate"
   },
   "malaysia-tax-reliefs-tax-reliefs-calculator": {
-    "title": "Malaysia Tax Reliefs Calculator 2026 | Maximize LHDN Deductions",
+    "title": "Malaysia Tax Reliefs Calculator 2026: LHDN Guide",
     "description": "Calculate total allowable Malaysian tax reliefs—EPF (RM4k), life insurance (RM3k), medical (RM10k), and lifestyle—to maximize annual tax savings.",
     "mainKeyword": "malaysia tax reliefs calculator 2026",
     "supportingKeywords": [
@@ -876,7 +876,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Malaysia Tax Reliefs Calculator 2026 on Finsiva illustrating LHDN deductions for EPF RM4,000, life insurance RM3,000, medical RM10,000, and lifestyle reliefs"
   },
   "malaysia-foreign-income-foreign-income-calculator": {
-    "title": "Malaysia Foreign Income Tax Calculator 2026 | FSI Exemption Guide",
+    "title": "Malaysia Foreign Income Tax Calculator 2026: FSI",
     "description": "Calculate tax on foreign-source income (FSI) remitted into Malaysia with 100% foreign dividend exemption through 2026 and DTA tax credits.",
     "mainKeyword": "malaysia foreign income tax calculator 2026",
     "supportingKeywords": [
@@ -890,7 +890,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Malaysia Foreign Income Tax Calculator 2026 on Finsiva showing foreign-source income FSI remittance tax, 100% foreign dividend exemption, and DTA credits"
   },
   "malaysia-rental-income-rental-income-calculator": {
-    "title": "Malaysia Rental Income Tax Calculator 2026 | Sec 4(d) Deductions",
+    "title": "Malaysia Rental Income Tax Calculator 2026: Sec 4d",
     "description": "Calculate net taxable rental income under Section 4(d) with allowable deductions for mortgage interest, cukai pintu, quit rent, and repairs.",
     "mainKeyword": "malaysia rental income tax calculator 2026",
     "supportingKeywords": [
@@ -904,7 +904,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Malaysia Rental Income Tax Calculator 2026 on Finsiva displaying Section 4(d) net rental tax with mortgage interest, cukai pintu, quit rent, and repair deductions"
   },
   "malaysia-business-income-business-income-calculator": {
-    "title": "Malaysia Business Income Tax Calculator 2026 | Sole Prop & SME Rates",
+    "title": "Malaysia Business Income Tax Calculator 2026: SME",
     "description": "Calculate business income tax for Malaysian sole proprietorships (Form B) and SMEs (Form C) with 15%/17%/24% preferential corporate tax tiers.",
     "mainKeyword": "malaysia business income tax calculator 2026",
     "supportingKeywords": [
@@ -918,7 +918,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Malaysia Business Income Tax Calculator 2026 on Finsiva comparing sole proprietorship Form B progressive rates and SME Form C 15%, 17%, and 24% corporate tiers"
   },
   "united-kingdom-income-tax-income-tax-calculator": {
-    "title": "UK Income Tax Calculator 2026: PAYE Salary, HMRC Slabs & Take-Home Pay",
+    "title": "UK Income Tax Calculator 2026: PAYE & Take-Home",
     "description": "Calculate UK PAYE income tax, take-home pay, and National Insurance for 2026. Includes £12,570 Personal Allowance, 20%/40%/45% HMRC slabs, and £100k taper.",
     "mainKeyword": "uk income tax calculator 2026",
     "supportingKeywords": [
@@ -932,7 +932,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "UK Income Tax Calculator 2026 on Finsiva breaking down PAYE take-home pay, £12,570 Personal Allowance, 20%/40%/45% HMRC tax bands, and the £100k taper"
   },
   "united-kingdom-national-insurance-ni-calculator": {
-    "title": "UK National Insurance Calculator 2026: Class 1 & Class 4 HMRC Rates",
+    "title": "UK National Insurance Calculator 2026: Class 1 & 4",
     "description": "Calculate UK National Insurance contributions for employees (Class 1) and self-employed (Class 4). Accurate HMRC rates: 8% main rate, 2% upper rate, and thresholds.",
     "mainKeyword": "uk national insurance calculator 2026",
     "supportingKeywords": [
@@ -946,7 +946,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "UK National Insurance Calculator 2026 on Finsiva calculating Class 1 employee and Class 4 self-employed HMRC contributions at 8% main and 2% upper rates"
   },
   "united-kingdom-vat-vat-calculator": {
-    "title": "UK VAT Calculator 2026: 20% Add, Remove & Reverse Extraction",
+    "title": "UK VAT Calculator 2026: 20% Add, Remove & Reverse",
     "description": "Calculate UK VAT quickly with standard 20% and reduced 5% rates. Add VAT to net prices or reverse-calculate VAT inclusive amounts under HMRC rules.",
     "mainKeyword": "uk vat calculator 2026",
     "supportingKeywords": [
@@ -960,7 +960,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "UK VAT Calculator 2026 on Finsiva showing 20% standard and 5% reduced VAT addition and reverse extraction under HMRC pricing rules"
   },
   "united-kingdom-vehicle-tax-ev-tax-calculator": {
-    "title": "UK EV Company Car Tax Calculator 2026: HMRC BiK Rates & VED Surcharge",
+    "title": "UK EV Company Car Tax Calculator 2026: BiK & VED",
     "description": "Calculate UK electric vehicle company car tax, 3% BiK rate, employer Class 1A NI, and post-April 2025 VED road tax plus £40k luxury supplement.",
     "mainKeyword": "uk ev company car tax calculator 2026",
     "supportingKeywords": [
@@ -974,7 +974,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "UK EV Company Car Tax Calculator 2026 on Finsiva displaying the 3% HMRC BiK rate, employer Class 1A NI, post-April 2025 VED road tax, and £40k luxury supplement"
   },
   "india-income-tax-income-tax-calculator": {
-    "title": "Income Tax Calculator India 2026: New vs Old Regime FY 2025-26",
+    "title": "Income Tax Calculator India 2026: New vs Old",
     "description": "Compare India income tax under New vs Old Tax Regime for FY 2025-26 (AY 2026-27). Includes ₹75,000 standard deduction, Section 87A rebate, and 80C/80D.",
     "mainKeyword": "india income tax calculator 2026",
     "supportingKeywords": [
@@ -988,7 +988,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "India Income Tax Calculator 2026 on Finsiva comparing New vs Old Tax Regime for FY 2025-26 (AY 2026-27) with ₹75,000 standard deduction, Section 87A rebate, and 80C/80D"
   },
   "india-gst-gst-calculator": {
-    "title": "India GST Calculator 2026: 5%, 12%, 18%, 28% Add & Remove",
+    "title": "India GST Calculator 2026: 5-28% Add & Remove",
     "description": "Calculate India Goods and Services Tax (GST) for 5%, 12%, 18%, and 28% slabs. Compute CGST, SGST, IGST, and reverse-calculate GST from inclusive MRP prices.",
     "mainKeyword": "india gst calculator 2026",
     "supportingKeywords": [
@@ -1002,7 +1002,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "India GST Calculator 2026 on Finsiva computing 5%, 12%, 18%, and 28% CGST, SGST, and IGST splits plus reverse GST extraction from inclusive MRP prices"
   },
   "india-tds-tds-calculator": {
-    "title": "India TDS Calculator 2026: Section 194C, 194J & 194I Rates",
+    "title": "India TDS Calculator 2026: 194C, 194J, 194I Rates",
     "description": "Calculate TDS in India under Section 194J (10%), 194C (2%), and 194I (10%). Includes PAN vs Non-PAN (Section 206AA 20%) rates and net payment amounts.",
     "mainKeyword": "india tds calculator 2026",
     "supportingKeywords": [
@@ -1016,7 +1016,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "India TDS Calculator 2026 on Finsiva calculating tax deducted at source under Sections 194J, 194C, 194I, and Section 206AA 20% non-PAN rates"
   },
   "indonesia-income-tax-income-tax-calculator": {
-    "title": "Indonesia PPh 21 Calculator 2026: PTKP & Progressive Slabs",
+    "title": "Indonesia PPh 21 Calculator 2026: PTKP & Slabs",
     "description": "Calculate Indonesia PPh 21 income tax under UU HPP. Computes PTKP status (TK/0 to K/3), 5% to 35% progressive brackets, and net take-home pay in IDR.",
     "mainKeyword": "indonesia income tax calculator 2026",
     "supportingKeywords": [
@@ -1030,7 +1030,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Indonesia PPh 21 Income Tax Calculator 2026 on Finsiva showing UU HPP 5% to 35% progressive tax brackets, PTKP status from TK/0 to K/3, and net IDR salary"
   },
   "indonesia-vat-vat-calculator": {
-    "title": "Indonesia VAT Calculator 2026: PPN 11% Add & Remove",
+    "title": "Indonesia VAT Calculator 2026: PPN 11% Add/Remove",
     "description": "Calculate Indonesia VAT (PPN 11%) easily. Add PPN to net invoice amounts or extract PPN from inclusive totals under DJP tax rules in Indonesian Rupiah.",
     "mainKeyword": "indonesia vat calculator 2026",
     "supportingKeywords": [
@@ -1044,7 +1044,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Indonesia VAT Calculator 2026 on Finsiva calculating PPN 11% addition and reverse extraction under DJP tax rules in Indonesian Rupiah"
   },
   "new-zealand-income-tax-income-tax-calculator": {
-    "title": "NZ Income Tax Calculator 2026: PAYE Salary, IRD Slabs & ACC Levy",
+    "title": "NZ Income Tax Calculator 2026: PAYE, IRD & ACC",
     "description": "Calculate New Zealand PAYE income tax, ACC Earner's Levy (1.60%), and take-home pay under updated IRD brackets (10.5% to 39%). Accurate net salary breakdown.",
     "mainKeyword": "new zealand income tax calculator 2026",
     "supportingKeywords": [
@@ -1058,7 +1058,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "New Zealand Income Tax Calculator 2026 on Finsiva breaking down PAYE net salary, updated 10.5% to 39% IRD tax brackets, and the 1.60% ACC Earner's Levy"
   },
   "new-zealand-gst-gst-calculator": {
-    "title": "NZ GST Calculator 2026: 15% Inclusive & Exclusive Reverse Extraction",
+    "title": "NZ GST Calculator 2026: 15% Inclusive/Exclusive",
     "description": "Calculate New Zealand 15% Goods and Services Tax (GST). Add 15% to net quotes or reverse-extract built-in GST using the 3/23 statutory tax fraction under IRD rules.",
     "mainKeyword": "new zealand gst calculator 2026",
     "supportingKeywords": [
@@ -1072,7 +1072,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "New Zealand GST Calculator 2026 on Finsiva showing 15% inclusive and exclusive GST calculations and 3/23 statutory tax fraction extraction under IRD rules"
   },
   "philippines-income-tax-income-tax-calculator": {
-    "title": "Philippines Income Tax Calculator 2026: BIR TRAIN Law Brackets & 2316",
+    "title": "Philippines Income Tax Calculator 2026: BIR TRAIN",
     "description": "Calculate Philippine individual income tax under TRAIN Law (RA 10963): ₱250k tax-free threshold, 15% to 35% progressive brackets, and net take-home salary.",
     "mainKeyword": "philippines income tax calculator 2026",
     "supportingKeywords": [
@@ -1086,7 +1086,7 @@ export const calculatorSeoMap: Record<string, CalculatorSeoMeta> = {
     "imageAlt": "Philippines Income Tax Calculator 2026 on Finsiva displaying BIR TRAIN Law (RA 10963) ₱250k tax-free threshold, 15% to 35% brackets, and Form 2316 net pay"
   },
   "philippines-vat-vat-calculator": {
-    "title": "Philippines VAT Calculator 2026: 12% Inclusive & Exclusive BIR Invoices",
+    "title": "Philippines VAT Calculator 2026: 12% Incl/Excl BIR",
     "description": "Calculate 12% Value-Added Tax (VAT) in the Philippines. Add 12% to net service fees or reverse-calculate built-in VAT from inclusive receipts under BIR regulations.",
     "mainKeyword": "philippines vat calculator 2026",
     "supportingKeywords": [

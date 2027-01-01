@@ -12,10 +12,10 @@ const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
 
 const pageTitle = lang === "en"
-  ? "Dave Ramsey Retirement Calculator: 15% Rule & Nest Egg Tool (2026)"
+  ? "Dave Ramsey Retirement Calculator: 15% Rule | Finsiva"
   : `${t("dave.title")} (2026) | Finsiva`;
 const pageDescription = lang === "en"
-  ? "Calculate your retirement nest egg with our free Dave Ramsey Retirement Calculator. Model the 15% rule, test 10-12% returns, compare 8% vs 4% withdrawals, and toggle realistic 7% mode."
+  ? "Model Dave Ramsey's 15% retirement rule, test 10%–12% returns vs realistic 7% growth, and compare 8% vs 4% withdrawals free in your browser."
   : t("dave.subtitle");
 const canonicalUrl = `https://finsiva.com${translatePath("/dave-ramsey-retirement-calculator/")}`;
 

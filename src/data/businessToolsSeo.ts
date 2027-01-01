@@ -10,6 +10,7 @@ export interface ToolCrossLink {
 
 export interface BusinessToolSeoEntry {
   seoTitle: string;
+  seoH1?: string;
   seoDescription: string;
   mainKeyword: string;
   supportingKeywords: string[];
@@ -573,19 +574,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "profit-margin": {
-    "seoTitle": "Profit Margin Calculator: Gross Margin & Markup | Finsiva",
-    "seoDescription": "Free profit margin calculator for gross margin %, net unit profit, and markup conversion, or solve selling price locally in your browser with privacy.",
-    "mainKeyword": "profit margin calculator",
+    "seoTitle": "Gross Profit Margin & Markup Calculator | Finsiva",
+    "seoH1": "Gross Profit Margin & Markup Calculator",
+    "seoDescription": "Calculate gross profit margin %, unit profit, and markup % from cost and selling price—or solve retail pricing for a target margin. Runs locally in your browser.",
+    "mainKeyword": "gross profit margin and markup calculator",
     "supportingKeywords": [
-      "gross profit margin formula",
-      "profit margin vs markup calculator",
-      "calculate selling price from target margin",
-      "how to find profit margin from cost and revenue",
-      "retail gross margin percentage calculator",
-      "unit profit and markup converter",
-      "how much should i charge for a 40 percent margin"
+      "how to calculate gross profit margin and markup manually",
+      "how to calculate selling price from target gross margin",
+      "difference between gross profit margin and markup percentage",
+      "how much should i charge for a 40 percent gross margin",
+      "how to include shipping and fees in gross profit margin",
+      "why does adding 40 percent markup give less than 40 percent margin",
+      "how marketplace referral fees and discounts shrink gross margin"
     ],
-    "imageAlt": "Profit Margin Calculator displaying gross margin percentage, unit profit, equivalent markup, and target-margin retail price solver",
+    "imageAlt": "Gross Profit Margin & Markup Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "Can gross margin ever exceed 100%?",
@@ -624,19 +626,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "markup-calculator": {
-    "seoTitle": "Markup Calculator: Selling Price & Margin | Finsiva",
-    "seoDescription": "Free markup calculator to set retail selling price, price multiplier, unit profit, and gross margin % from cost—computed privately in your browser.",
-    "mainKeyword": "markup calculator",
+    "seoTitle": "Retail Markup to Margin Calculator | Finsiva",
+    "seoH1": "Retail Markup & Margin Calculator",
+    "seoDescription": "Convert cost-plus retail markup percentage into selling price and gross margin %. Compare keystone pricing and wholesale markups privately in your browser.",
+    "mainKeyword": "retail markup to margin calculator",
     "supportingKeywords": [
-      "retail markup percentage calculator",
-      "how to calculate selling price from cost and markup",
-      "markup to margin conversion formula",
-      "cost plus pricing multiplier calculator",
-      "keystone pricing markup calculator",
-      "what is a 30 percent markup on cost",
-      "wholesale to retail markup calculator"
+      "how to calculate selling price from wholesale cost and markup",
+      "markup to gross margin conversion formula with examples",
+      "retail markup percentage vs gross margin percentage chart",
+      "what is keystone pricing 100 percent markup in retail",
+      "how to calculate markup on burdened labor and materials",
+      "why free shipping and charm pricing lower your retail markup",
+      "how to convert 75 percent markup into gross profit margin"
     ],
-    "imageAlt": "Markup Calculator computing retail selling price, price multiplier, unit profit, and resulting gross margin percentage from wholesale cost",
+    "imageAlt": "Retail Markup & Margin Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "What is a typical retail markup percentage?",
@@ -675,19 +678,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "break-even-calculator": {
-    "seoTitle": "Break-Even Point Calculator: Units & Revenue | Finsiva",
-    "seoDescription": "Free break-even point calculator for sales units, revenue threshold, contribution margin, and target profit—processed locally in your browser.",
-    "mainKeyword": "break-even point calculator",
+    "seoTitle": "Break-Even Point Calculator With Target Profit | Finsiva",
+    "seoH1": "Break-Even Point & Target Profit Calculator",
+    "seoDescription": "Calculate break-even units, contribution margin, and required sales revenue—including monthly target profit goals—for startups and retail. 100% private.",
+    "mainKeyword": "break even point calculator with target profit",
     "supportingKeywords": [
-      "break even analysis units and revenue",
-      "contribution margin per unit calculator",
-      "how to calculate break even point with target profit",
-      "fixed vs variable cost break even formula",
-      "break even sales volume calculator",
-      "break even point in dollars formula",
-      "startup monthly break even calculator"
+      "how to calculate break even point in units and dollars with target profit",
+      "contribution margin per unit and ratio formula for break even",
+      "fixed overhead vs variable unit costs for break even analysis",
+      "how many units do i need to sell to hit monthly profit goal",
+      "what is a healthy margin of safety percentage above break even",
+      "how to lower break even point price increase vs cost cutting",
+      "why break even analysis fails with mixed skus or step fixed costs"
     ],
-    "imageAlt": "Break-Even Point Calculator showing fixed costs, variable unit cost, contribution margin, break-even units, and revenue threshold",
+    "imageAlt": "Break-Even Point & Target Profit Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "What is contribution margin per unit?",
@@ -726,19 +730,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "revenue-calculator": {
-    "seoTitle": "Revenue Growth Calculator: MRR & ARR Forecast | Finsiva",
-    "seoDescription": "Free revenue growth calculator to project compounding MRR, annualized ARR, and cumulative cash over 1–60 months privately inside your browser.",
-    "mainKeyword": "revenue growth calculator",
+    "seoTitle": "SaaS MRR & ARR Revenue Growth Calculator | Finsiva",
+    "seoH1": "MRR & ARR Revenue Growth Calculator",
+    "seoDescription": "Model compound monthly recurring revenue (MRR), annual recurring revenue (ARR), and 60-month SaaS growth projections locally in your browser.",
+    "mainKeyword": "saas mrr and arr revenue growth calculator",
     "supportingKeywords": [
-      "mrr and arr growth calculator",
-      "monthly recurring revenue forecast calculator",
-      "compound monthly revenue growth formula",
-      "calculate arr from mrr and growth rate",
-      "saas revenue projection 60 months",
-      "cumulative revenue vs arr calculator",
-      "month over month revenue compounding model"
+      "how to calculate compound saas mrr and arr growth manually",
+      "cumulative saas revenue formula from starting mrr and growth rate",
+      "difference between ending arr run rate and cumulative cash revenue",
+      "60 month saas mrr and arr revenue projection model",
+      "how to calculate net mrr growth rate including expansion and churn",
+      "why constant monthly growth rate forecasts break over 36 to 60 months",
+      "how to count upfront annual contracts in monthly recurring revenue"
     ],
-    "imageAlt": "Revenue Growth Calculator charting 1 to 60 month compounding MRR, annualized ARR run-rate, and cumulative revenue totals",
+    "imageAlt": "MRR & ARR Revenue Growth Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "Does MRR growth compound monthly?",
@@ -777,19 +782,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "commission-calculator": {
-    "seoTitle": "Sales Commission Calculator: Base & Split Pay | Finsiva",
-    "seoDescription": "Calculate sales commission, base plus commission pay, and brokerage splits with effective rates. Runs 100% locally in your browser so pay data stays private.",
-    "mainKeyword": "sales commission calculator",
+    "seoTitle": "Base Plus Sales Commission Calculator | Finsiva",
+    "seoH1": "Base + Sales Commission & Split Calculator",
+    "seoDescription": "Calculate total OTE pay combining base salary, commission rate on sales, and real estate brokerage splits with effective commission %. Free & private.",
+    "mainKeyword": "base plus sales commission calculator",
     "supportingKeywords": [
-      "base plus commission pay calculator",
-      "real estate brokerage split calculator",
-      "how to calculate effective commission rate",
-      "gross vs net sales commission formula",
-      "saas sales ote commission calculator",
-      "draw against commission payout example",
-      "commission percentage on total sales"
+      "how to calculate base plus sales commission and effective rate",
+      "how to calculate real estate commission after 70 30 brokerage split",
+      "gross sales commission vs net payout after brokerage fee split",
+      "saas account executive base salary plus commission pay mix calculator",
+      "how to compare sales ote offers at 70 100 and 120 percent quota",
+      "how does a recoverable draw against sales commission affect my paycheck",
+      "why percentage point splits and clawbacks reduce commission take home pay"
     ],
-    "imageAlt": "Sales Commission Calculator showing total sales volume, commission percentage, fee split deduction, base salary, and net payout breakdown.",
+    "imageAlt": "Base + Sales Commission & Split Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "How is an effective commission rate different from a gross rate?",
@@ -828,19 +834,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "freelance-rate-calculator": {
-    "seoTitle": "Freelance Rate Calculator: Hourly & Day Rates | Finsiva",
-    "seoDescription": "Use our freelance rate calculator to convert your take-home goal, taxes, expenses, and PTO into hourly and day rates. Private browser-local calculation.",
-    "mainKeyword": "freelance rate calculator",
+    "seoTitle": "Freelance Rate Calculator With Taxes & PTO | Finsiva",
+    "seoH1": "Freelance Hourly & Day Rate Calculator",
+    "seoDescription": "Calculate your minimum viable freelance hourly and day rate factoring in self-employment taxes, overhead expenses, paid time off, and non-billable hours.",
+    "mainKeyword": "freelance hourly rate calculator with taxes and pto",
     "supportingKeywords": [
-      "how to calculate freelance hourly rate",
-      "freelance day rate calculator",
-      "consulting rate formula with taxes and pto",
-      "1099 contractor billing rate calculator",
-      "billable vs non billable hours freelancer",
-      "minimum viable freelance hourly rate",
-      "annual income goal to hourly rate"
+      "how to calculate freelance hourly rate with taxes and pto",
+      "1099 contractor hourly rate formula vs w2 salary",
+      "freelance day rate calculator from annual income goal",
+      "how many billable hours per year should freelancers budget",
+      "minimum viable freelance consulting rate for beginners",
+      "freelance hourly rate vs project retainer pricing",
+      "why freelance hourly rate calculations fall short of take home pay"
     ],
-    "imageAlt": "Freelance Rate Calculator displaying target annual net income, overhead expenses, tax reserve percentage, billable weekly hours, and equivalent hourly and day rates.",
+    "imageAlt": "Freelance Hourly & Day Rate Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "Should freelancers add self-employment tax to their rate reserve?",
@@ -879,19 +886,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "salary-calculator": {
-    "seoTitle": "Hourly to Salary Calculator & Pay Converter | Finsiva",
-    "seoDescription": "Free hourly to salary calculator converting gross pay across hourly, daily, bi-weekly, monthly, and annual schedules. Local browser math keeps pay data private.",
-    "mainKeyword": "hourly to salary calculator",
+    "seoTitle": "Hourly to Annual Salary Calculator (2080 Hrs) | Finsiva",
+    "seoH1": "Hourly to Annual Salary Converter",
+    "seoDescription": "Convert hourly wage to annual, monthly, biweekly, and semi-monthly salary—adjusted for weekly hours and unpaid time off. Runs 100% locally in your browser.",
+    "mainKeyword": "hourly to annual salary calculator 2080 hours",
     "supportingKeywords": [
-      "annual salary to hourly converter",
-      "biweekly vs semi monthly pay calculator",
-      "2080 hours a year salary breakdown",
-      "convert monthly pay to hourly rate",
-      "part time hours salary converter",
-      "unpaid time off adjusted hourly rate",
-      "gross pay frequency conversion chart"
+      "how to convert hourly wage to annual salary using 2080 hours",
+      "biweekly vs semi monthly paycheck salary calculator",
+      "hourly to salary converter with unpaid time off weeks",
+      "how to calculate part time hourly rate from annual salary",
+      "48 dollars an hour is how much a year after unpaid holidays",
+      "w2 hourly pay vs 1099 contractor rate equivalent",
+      "why 2000 hours vs 2080 hours changes your annual salary math"
     ],
-    "imageAlt": "Hourly to Annual Salary Converter showing gross pay conversions across hourly, daily, weekly, bi-weekly, semi-monthly, monthly, and annual periods.",
+    "imageAlt": "Hourly to Annual Salary Converter on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "What is the quick mental shortcut from hourly to annual salary?",
@@ -930,19 +938,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "roi-calculator": {
-    "seoTitle": "ROI Calculator: Simple & Annualized Return | Finsiva",
-    "seoDescription": "Free ROI calculator for total return on investment, net profit, growth multiple, and annualized CAGR percentage. Runs locally in your browser for full privacy.",
-    "mainKeyword": "roi calculator",
+    "seoTitle": "Annualized ROI & CAGR Return Calculator | Finsiva",
+    "seoH1": "ROI & Annualized Return (CAGR) Calculator",
+    "seoDescription": "Calculate simple ROI, net investment profit, growth multiple, and annualized CAGR return across exact holding periods. Private browser-based math.",
+    "mainKeyword": "annualized roi and cagr return calculator",
     "supportingKeywords": [
-      "return on investment formula with example",
-      "annualized roi vs simple roi calculator",
-      "how to calculate cagr return percentage",
-      "net profit and growth multiple calculator",
-      "real estate and stock roi calculator",
-      "marketing campaign roi formula",
-      "positive vs negative return on investment"
+      "how to calculate annualized roi and cagr formula",
+      "simple roi vs annualized roi comparison with example",
+      "how to calculate growth multiple and net investment profit",
+      "cash on cash roi vs all cash real estate leverage",
+      "capital equipment upgrade vs long term asset roi calculation",
+      "how to include extra capital infusions in roi formula",
+      "why short term annualized roi numbers look distorted"
     ],
-    "imageAlt": "ROI Calculator displaying initial investment amount, final returned value, holding duration in years, total ROI percentage, net gain, and annualized return.",
+    "imageAlt": "ROI & Annualized Return (CAGR) Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "Can ROI be negative?",
@@ -981,19 +990,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "conversion-rate": {
-    "seoTitle": "Conversion Rate Calculator: CVR, CPA & ROAS | Finsiva",
-    "seoDescription": "Free conversion rate calculator for landing page CVR percentage, CPA, revenue per visitor (RPV), and ad ROAS. Browser-local math keeps campaign metrics private.",
-    "mainKeyword": "conversion rate calculator",
+    "seoTitle": "Conversion Rate, CPA & ROAS Calculator | Finsiva",
+    "seoH1": "Conversion Rate, CPA & ROAS Calculator",
+    "seoDescription": "Calculate website conversion rate (CVR), cost per acquisition (CPA), revenue per visitor (RPV), and return on ad spend (ROAS) in one local dashboard.",
+    "mainKeyword": "conversion rate cpa and roas calculator",
     "supportingKeywords": [
-      "how to calculate website conversion rate",
-      "cpa and roas marketing calculator",
-      "revenue per visitor rpv formula",
-      "ecommerce cvr benchmark calculator",
-      "landing page lead conversion rate",
-      "cost per acquisition vs roas",
-      "ad spend efficiency calculator"
+      "how to calculate conversion rate cpa rpv and roas",
+      "how revenue per visitor sets break even cpc bid ceiling",
+      "roas vs contribution margin profitability calculator",
+      "how improving landing page cvr lowers cpa and boosts roas",
+      "paid search vs cold social conversion rate benchmarking",
+      "ad clicks vs analytics sessions conversion rate discrepancy",
+      "why high conversion rate can still produce negative ad roas"
     ],
-    "imageAlt": "Conversion Rate Calculator showing visitor count, completed conversions, revenue, ad spend, CVR percentage, CPA, RPV, and ROAS multiple.",
+    "imageAlt": "Conversion Rate, CPA & ROAS Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "What separates ROAS from ROI?",
@@ -1032,19 +1042,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "ctr-calculator": {
-    "seoTitle": "CTR Calculator: Click-Through Rate & Clicks per 1k | Finsiva",
-    "seoDescription": "Free CTR calculator to find click-through rate (%) and clicks per 1,000 impressions from ad or email data. Runs locally in your browser with full privacy.",
-    "mainKeyword": "ctr calculator",
+    "seoTitle": "CTR Calculator: Click-Through Rate & Clicks | Finsiva",
+    "seoH1": "Ad Click-Through Rate (CTR) Calculator",
+    "seoDescription": "Calculate ad and email click-through rate (CTR %), clicks per 1,000 impressions, and campaign engagement benchmarks locally with zero tracking.",
+    "mainKeyword": "ad click through rate ctr calculator",
     "supportingKeywords": [
-      "click through rate calculator",
-      "how to calculate ctr",
-      "ctr formula impressions and clicks",
-      "clicks per 1000 impressions",
-      "email click through rate calculator",
-      "google ads vs display ctr benchmark",
-      "ctr vs conversion rate difference"
+      "how to calculate ad click through rate ctr formula",
+      "how to convert ctr percentage to clicks per 1000 impressions",
+      "paid search vs display ad ctr benchmark comparison",
+      "email click through rate vs click to open rate ctor",
+      "how higher expected ctr lowers google ads quality score cpc",
+      "served vs viewable impressions ctr tracking discrepancy",
+      "why high ad ctr causes high bounce rate and wasted budget"
     ],
-    "imageAlt": "Finsiva CTR Calculator displaying click-through rate percentage and clicks per 1,000 impressions from campaign clicks and impression inputs.",
+    "imageAlt": "Ad Click-Through Rate (CTR) Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "What is a good CTR for search vs display ads?",
@@ -1083,19 +1094,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "cpm-calculator": {
-    "seoTitle": "CPM Calculator: Cost Per 1,000 Impressions & Reach | Finsiva",
-    "seoDescription": "Free CPM calculator to compute cost per 1,000 impressions, unit impression cost, and reach from ad spend. Private browser-local math with zero data upload.",
-    "mainKeyword": "cpm calculator",
+    "seoTitle": "CPM Cost Per 1,000 Impressions Calculator | Finsiva",
+    "seoH1": "CPM & Ad Impressions Cost Calculator",
+    "seoDescription": "Calculate CPM (cost per 1,000 impressions), total ad spend, or projected campaign reach for display, YouTube, and social ads privately in your browser.",
+    "mainKeyword": "cpm cost per 1000 impressions calculator",
     "supportingKeywords": [
-      "cost per mille calculator",
-      "cost per 1000 impressions formula",
-      "how to calculate cpm from ad spend",
-      "calculate impressions from budget and cpm",
-      "cpm vs cpc advertising",
-      "viewable cpm vcpm meaning",
-      "display and youtube ad cpm calculator"
+      "how to calculate cpm cost per 1000 impressions manually",
+      "cpm formula from total ad spend and impressions",
+      "how to calculate total impressions from ad budget and cpm",
+      "youtube and display ad cpm vs cpc cost comparison",
+      "viewable cpm vcpm vs served cpm cost calculation",
+      "why is my campaign cpm high in q4 auctions",
+      "how to calculate effective cpc from cpm and ctr"
     ],
-    "imageAlt": "Finsiva CPM Calculator showing Cost Per Mille, per-impression unit cost, and total ad impressions calculated from campaign budget.",
+    "imageAlt": "CPM & Ad Impressions Cost Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "Why do advertisers track CPM instead of only CPC?",
@@ -1134,19 +1146,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "cpc-calculator": {
-    "seoTitle": "CPC Calculator: Cost Per Click & Implied CPA | Finsiva",
-    "seoDescription": "Calculate Cost Per Click (CPC), expected conversions, and implied CPA from ad spend and conversion rate. Runs privately in your browser with instant results.",
-    "mainKeyword": "cpc calculator",
+    "seoTitle": "CPC & Implied CPA Ad Bid Calculator | Finsiva",
+    "seoH1": "Cost Per Click (CPC) & Max Bid Calculator",
+    "seoDescription": "Calculate actual cost per click (CPC), break-even max CPC bid, and implied cost per acquisition (CPA) from campaign clicks and conversion rates.",
+    "mainKeyword": "cost per click cpc and implied cpa calculator",
     "supportingKeywords": [
-      "cost per click calculator",
-      "cpc and cpa calculator",
-      "how to calculate cost per click",
-      "maximum cpc bid formula",
-      "implied cost per acquisition",
-      "google ads cpc vs cpa",
-      "break even cpc from conversion rate"
+      "how to calculate cost per click and implied cpa",
+      "break even max cpc bid formula from conversion rate",
+      "how to estimate cost per acquisition from cpc and cvr",
+      "manual cpc with bid caps vs automated target cpa",
+      "google search ads cpc vs implied cpa benchmark",
+      "why is my implied cpa higher than target profit margin",
+      "how landing page conversion rate lowers effective cpc"
     ],
-    "imageAlt": "Finsiva CPC Calculator displaying Cost Per Click, projected conversion count, and implied Cost Per Acquisition from budget and conversion rate.",
+    "imageAlt": "Cost Per Click (CPC) & Max Bid Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "What is a sustainable maximum CPC bid?",
@@ -1185,19 +1198,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "compound-interest": {
-    "seoTitle": "Compound Interest Calculator: Monthly Deposits | Finsiva",
-    "seoDescription": "Free compound interest calculator with recurring deposits, daily or monthly compounding, and growth schedule. Runs privately in your browser locally.",
-    "mainKeyword": "compound interest calculator",
+    "seoTitle": "Compound Interest Calculator With Deposits | Finsiva",
+    "seoH1": "Compound Interest & Monthly Deposit Calculator",
+    "seoDescription": "Model compound interest growth with monthly deposits, daily/monthly/annual compounding, APY effective yield, and year-by-year balance schedules locally.",
+    "mainKeyword": "compound interest calculator with monthly deposits",
     "supportingKeywords": [
-      "compound interest with monthly contributions",
-      "compound interest formula with deposits",
-      "daily vs monthly compounding calculator",
-      "investment growth schedule calculator",
-      "effective annual yield apy formula",
-      "how to calculate compound interest",
-      "lump sum vs recurring investment growth"
+      "how to calculate compound interest with monthly deposits",
+      "compound interest formula with recurring monthly contributions",
+      "daily vs monthly vs annual compounding apy comparison",
+      "when does compound interest exceed total principal contributed",
+      "beginning of month vs end of month deposit compounding",
+      "how inflation and expense ratios reduce compound interest",
+      "lump sum vs monthly dollar cost averaging growth schedule"
     ],
-    "imageAlt": "Finsiva Compound Interest Calculator displaying principal versus interest growth chart, compounding frequency controls, and year-by-year schedule.",
+    "imageAlt": "Compound Interest & Monthly Deposit Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "Why does starting 10 years earlier matter so much in compounding?",
@@ -1236,19 +1250,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "simple-interest": {
-    "seoTitle": "Simple Interest Calculator: Days, Months & Years | Finsiva",
-    "seoDescription": "Free simple interest calculator to compute non-compounding interest and maturity value for years, months, or days. Private browser-local math, zero uploads.",
-    "mainKeyword": "simple interest calculator",
+    "seoTitle": "Simple Interest Calculator (Days, Months, Yrs) | Finsiva",
+    "seoH1": "Simple Interest Calculator (Days, Months & Years)",
+    "seoDescription": "Calculate exact simple interest (I = P × r × t) and maturity value across days, months, or years for promissory notes and short-term loans. 100% private.",
+    "mainKeyword": "simple interest calculator days months years",
     "supportingKeywords": [
-      "simple interest formula i = prt",
-      "how to calculate simple interest",
-      "simple interest calculator days months years",
-      "simple interest vs compound interest",
-      "maturity value simple interest",
-      "365 day simple interest calculation",
-      "promissory note interest calculator"
+      "how to calculate simple interest in days months and years",
+      "simple interest formula i = prt solved for principal rate time",
+      "360 day vs 365 day simple interest loan calculation",
+      "simple interest vs compound interest over 10 years",
+      "how to calculate maturity value on a promissory note",
+      "simple interest vs precomputed rule of 78s auto loan",
+      "how to avoid month and day unit mismatch in simple interest"
     ],
-    "imageAlt": "Finsiva Simple Interest Calculator showing non-compounding interest, total maturity value, and principal-to-interest breakdown across years, months, or days.",
+    "imageAlt": "Simple Interest Calculator (Days, Months & Years) on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "When is simple interest cheaper than compound interest?",
@@ -1287,19 +1302,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "loan-calculator": {
-    "seoTitle": "Loan Amortization Calculator With Extra Payments | Finsiva",
-    "seoDescription": "Free loan amortization calculator with extra monthly payments, APR interest breakdown, and CSV export. Runs 100% locally in your browser for privacy.",
-    "mainKeyword": "loan amortization calculator",
+    "seoTitle": "Loan Calculator With Extra Principal Payments | Finsiva",
+    "seoH1": "Loan Amortization & Extra Payment Calculator",
+    "seoDescription": "Calculate monthly installment payments, total interest cost, and payoff months saved by adding extra monthly principal payments. Export CSV schedule.",
+    "mainKeyword": "loan amortization calculator with extra principal",
     "supportingKeywords": [
-      "monthly loan payment calculator",
-      "extra principal payment loan calculator",
-      "how to calculate loan amortization schedule",
-      "apr vs interest rate on installment loan",
-      "reducing balance loan interest formula",
-      "how extra monthly payments shorten loan term",
-      "csv loan amortization table"
+      "how to calculate loan amortization with extra principal payments",
+      "reducing balance loan monthly payment formula",
+      "how much interest does 100 extra a month save on a loan",
+      "shorter loan term vs extra monthly principal payments",
+      "why is my extra loan payment marked paid ahead",
+      "loan interest rate vs apr with origination fee",
+      "how to calculate refinancing breakeven months on a loan"
     ],
-    "imageAlt": "Finsiva Loan Amortization Calculator showing monthly payment, total interest, extra principal payoff savings, and amortization table",
+    "imageAlt": "Loan Amortization & Extra Payment Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "How much interest does adding one extra payment save?",
@@ -1338,19 +1354,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "emi-calculator": {
-    "seoTitle": "EMI Calculator for Home, Car & Personal Loans | Finsiva",
-    "seoDescription": "Free EMI calculator for home, car, and personal loans with reducing-balance schedules across 14 currencies. Runs privately inside your browser.",
-    "mainKeyword": "emi calculator",
+    "seoTitle": "Reducing Balance EMI Calculator (Home & Car) | Finsiva",
+    "seoH1": "Reducing Balance Loan EMI Calculator",
+    "seoDescription": "Calculate monthly reducing-balance EMI, principal-to-interest ratio, and total loan cost for home, car, and personal loans across global currencies.",
+    "mainKeyword": "reducing balance emi calculator home car loan",
     "supportingKeywords": [
-      "equated monthly installment formula",
-      "reducing balance vs flat rate emi",
-      "home loan emi calculator inr",
-      "car loan monthly installment schedule",
-      "how banks calculate monthly emi",
-      "pkr loan emi calculator",
-      "emi principal to interest ratio"
+      "how to calculate reducing balance emi manually",
+      "reducing balance vs flat rate loan emi comparison",
+      "home loan emi schedule principal vs interest ratio",
+      "car loan emi calculator 5 year vs 10 year tenure",
+      "why does my emi interest stay high in year one",
+      "prepayment reduce tenure vs lower emi which saves more",
+      "foir eligibility limit for home and car loan emi"
     ],
-    "imageAlt": "Finsiva EMI Calculator displaying equated monthly installment, principal versus interest ratio bar, and multi-currency amortization schedule",
+    "imageAlt": "Reducing Balance Loan EMI Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "Does EMI change if interest rates stay fixed?",
@@ -1389,19 +1406,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "mortgage-calculator": {
-    "seoTitle": "Mortgage Calculator With PITI, PMI & Taxes | Finsiva",
-    "seoDescription": "Free PITI mortgage calculator with property tax, home insurance, HOA fees, and automatic PMI estimates. Runs 100% locally in your browser for privacy.",
-    "mainKeyword": "mortgage calculator",
+    "seoTitle": "Mortgage Calculator With PMI, HOA & Taxes | Finsiva",
+    "seoH1": "Mortgage Payment Calculator (PITI, PMI & HOA)",
+    "seoDescription": "Calculate true monthly house payment including PITI principal & interest, property taxes, homeowners insurance, PMI, and HOA dues locally in your browser.",
+    "mainKeyword": "mortgage calculator with pmi hoa and property tax",
     "supportingKeywords": [
-      "piti mortgage payment calculator",
-      "house payment calculator with pmi and hoa",
-      "how to calculate monthly mortgage escrow",
-      "20 percent down payment pmi removal",
-      "15 year vs 30 year mortgage comparison",
-      "annual mortgage amortization schedule",
-      "property tax and home insurance estimator"
+      "how to calculate piti mortgage payment with pmi and hoa",
+      "10 percent down vs 20 percent down mortgage cost comparison",
+      "15 year vs 30 year fixed mortgage total interest",
+      "when can you remove private mortgage insurance at 80 ltv",
+      "why did my monthly mortgage escrow payment increase after closing",
+      "conventional pmi vs fha mip monthly cost difference",
+      "how much extra principal payment shortens a 30 year mortgage"
     ],
-    "imageAlt": "Finsiva PITI Mortgage Calculator displaying Principal and Interest, Property Tax, Home Insurance, HOA, PMI, and annual amortization",
+    "imageAlt": "Mortgage Payment Calculator (PITI, PMI & HOA) on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "How does a 20% down payment lower monthly cost?",
@@ -1440,19 +1458,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "sip-calculator": {
-    "seoTitle": "SIP Calculator With Annual Step-Up & Returns | Finsiva",
-    "seoDescription": "Free SIP calculator to project mutual fund future corpus, total deposits, wealth gained, and annual step-up compounding. 100% browser-local privacy.",
-    "mainKeyword": "sip calculator",
+    "seoTitle": "Step-Up SIP Calculator With Annual Increase | Finsiva",
+    "seoH1": "Mutual Fund & Step-Up SIP Calculator",
+    "seoDescription": "Project mutual fund SIP wealth with optional annual step-up percentage increases, comparing total invested capital against compounded gains locally.",
+    "mainKeyword": "step up sip calculator with annual increase",
     "supportingKeywords": [
-      "step up sip calculator",
-      "mutual fund sip return calculator",
-      "how monthly sip compounding works",
-      "rupee cost averaging sip benefits",
-      "10 percent annual step up sip growth",
-      "sip vs lump sum mutual fund returns",
-      "inflation adjusted sip corpus projection"
+      "how to calculate step up sip returns with annual increase",
+      "flat sip vs 10 percent annual step up sip comparison",
+      "why does sip compounding accelerate in the final five years",
+      "sip vs lump sum mutual fund investment which performs better",
+      "how expense ratio reduces net mutual fund sip returns",
+      "inflation adjusted step up sip target corpus planning",
+      "how to protect sip corpus from sequence of returns risk"
     ],
-    "imageAlt": "Finsiva SIP Calculator showing projected future corpus, invested principal, wealth gained, and annual step-up growth chart",
+    "imageAlt": "Mutual Fund & Step-Up SIP Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "Are SIP returns guaranteed like a bank fixed deposit?",
@@ -1491,19 +1510,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "cagr-calculator": {
-    "seoTitle": "CAGR Calculator & Annualized Growth Formula | Finsiva",
-    "seoDescription": "Free CAGR calculator for smoothed compound annual growth rate, cumulative return, and growth multiple. Runs 100% locally in your browser for privacy.",
-    "mainKeyword": "cagr calculator",
+    "seoTitle": "CAGR vs Average Annual Return Calculator | Finsiva",
+    "seoH1": "CAGR & Compound Annual Growth Calculator",
+    "seoDescription": "Calculate Compound Annual Growth Rate (CAGR), total return multiple, and geometric growth across fractional or multi-year holding periods privately.",
+    "mainKeyword": "cagr vs average annual return calculator",
     "supportingKeywords": [
-      "compound annual growth rate formula",
-      "cagr vs average annual return",
-      "how to calculate cagr over 5 years",
-      "cagr for fractional holding periods",
-      "investment growth multiple calculator",
-      "business revenue cagr calculation",
-      "volatility drag vs geometric return"
+      "how to calculate cagr manually over 5 years",
+      "cagr vs arithmetic average annual return volatility drag",
+      "how to calculate real inflation adjusted cagr using fisher equation",
+      "cagr calculator for fractional years and partial holding periods",
+      "why cagr fails when you add monthly sip contributions",
+      "when to use cagr vs xirr for portfolio performance",
+      "how to fix off by one year errors in cagr calculations"
     ],
-    "imageAlt": "Finsiva CAGR Calculator displaying annualized compound growth rate, cumulative return percentage, growth multiple, and implied annual trajectory",
+    "imageAlt": "CAGR & Compound Annual Growth Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "What are the limitations of CAGR?",
@@ -1542,19 +1562,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "inflation-calculator": {
-    "seoTitle": "Inflation Calculator: Future Cost & Buying Power | Finsiva",
-    "seoDescription": "Free inflation calculator to project future living costs, purchasing power erosion, and real vs nominal value over time. Runs privately in your browser.",
-    "mainKeyword": "inflation calculator",
+    "seoTitle": "Purchasing Power & Future Inflation Calculator | Finsiva",
+    "seoH1": "Inflation & Future Purchasing Power Calculator",
+    "seoDescription": "Calculate how compound inflation erodes cash purchasing power over time and what future income is needed to match today’s real buying power.",
+    "mainKeyword": "future purchasing power inflation calculator",
     "supportingKeywords": [
-      "purchasing power erosion calculator",
-      "future cost inflation formula",
-      "real vs nominal value calculator",
-      "compound inflation rate over time",
-      "what will money be worth in 20 years",
-      "cpi inflation vs personal inflation rate",
-      "calculate inflation adjusted value"
+      "how to calculate future purchasing power with compound inflation",
+      "what will 50000 dollars be worth in 15 and 30 years",
+      "real purchasing power vs future equivalent cost formula",
+      "why simple inflation multiplication underestimates future prices",
+      "headline cpi inflation vs personal retirement expense inflation",
+      "how to calculate blended multi year inflation rate after price spikes",
+      "how inflation affects fixed rate mortgages vs idle cash savings"
     ],
-    "imageAlt": "Finsiva Inflation Calculator showing future equivalent cost and real purchasing power erosion over time",
+    "imageAlt": "Inflation & Future Purchasing Power Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "Why check both future cost and purchasing power?",
@@ -1593,19 +1614,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "rule-of-72": {
-    "seoTitle": "Rule of 72 Calculator: Doubling Time & Exact Math | Finsiva",
-    "seoDescription": "Free Rule of 72 calculator comparing mental investment doubling time against exact logarithmic compounding and 4x/8x milestones. Runs locally in your browser.",
-    "mainKeyword": "rule of 72 calculator",
+    "seoTitle": "Rule of 72 Doubling Time Calculator & Chart | Finsiva",
+    "seoH1": "Rule of 72 Doubling Time & Exact Log Calculator",
+    "seoDescription": "Estimate how many years it takes to double your investment using the Rule of 72 compared against exact logarithmic compounding (4x and 8x milestones).",
+    "mainKeyword": "rule of 72 doubling time vs exact math",
     "supportingKeywords": [
-      "investment doubling time calculator",
-      "how long to double my money formula",
-      "rule of 72 vs exact logarithmic compounding",
-      "required return rate to double money",
-      "rule of 72 vs rule of 70 vs rule of 69.3",
-      "4x and 8x compounding milestones",
-      "compound interest doubling time formula"
+      "how to calculate rule of 72 doubling time formula",
+      "rule of 72 vs exact logarithmic compounding formula",
+      "how to calculate 4x and 8x compounding milestones",
+      "rule of 72 vs rule of 70 vs rule of 69.3 accuracy",
+      "when does rule of 72 lose accuracy on high or low rates",
+      "how to solve for required return rate to double money",
+      "rule of 72 credit card debt doubling time vs savings"
     ],
-    "imageAlt": "Finsiva Rule of 72 Calculator comparing estimated investment doubling years against exact logarithmic compounding",
+    "imageAlt": "Rule of 72 Doubling Time & Exact Log Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "Can you use Rule of 72 for inflation as well as investments?",
@@ -1644,19 +1666,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "discount-calculator": {
-    "seoTitle": "Discount Calculator: Stacked Sale Price & Tax | Finsiva",
-    "seoDescription": "Free discount calculator for net sale price, stacked double-discount percentages, and final checkout total with sales tax or VAT. Runs locally in your browser.",
-    "mainKeyword": "discount calculator",
+    "seoTitle": "Stacked Discount & Sale Price Tax Calculator | Finsiva",
+    "seoH1": "Stacked Discount & Sale Price Calculator",
+    "seoDescription": "Calculate final checkout price with stacked double discounts (e.g., 25% off + extra 15% coupon) plus sales tax, or reverse-find original list price.",
+    "mainKeyword": "stacked double discount calculator with sales tax",
     "supportingKeywords": [
-      "sale price calculator with tax",
-      "stacked discount percentage calculator",
-      "double discount effective rate formula",
-      "reverse original price from sale price",
-      "coupon before or after sales tax",
-      "percent off checkout total calculator",
-      "retail markdown savings calculator"
+      "how to calculate stacked double discount percentage formula",
+      "is sales tax calculated before or after a coupon discount",
+      "percent off plus extra percent off effective discount math",
+      "how to reverse calculate original price from sale price",
+      "flat dollar voucher vs extra percentage off which saves more",
+      "bogo 50 off effective discount percentage calculation",
+      "how to calculate retail markdown savings with vat inclusive price"
     ],
-    "imageAlt": "Finsiva Discount and Sale Price Calculator showing original price, stacked discount percentages, sales tax, and final checkout total",
+    "imageAlt": "Stacked Discount & Sale Price Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "How is sales tax applied alongside store coupons?",
@@ -1695,19 +1718,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "unit-price": {
-    "seoTitle": "Unit Price Calculator: Compare Cost per 100g / ml | Finsiva",
-    "seoDescription": "Free unit price calculator to compare package sizes per 100g, 100ml, oz, or piece and spot genuine bulk grocery savings. Runs locally in your browser.",
-    "mainKeyword": "unit price calculator",
+    "seoTitle": "Grocery Unit Price Per 100g / Oz Calculator | Finsiva",
+    "seoH1": "Grocery Unit Price Comparison Calculator",
+    "seoDescription": "Compare grocery and bulk package prices per 100g, 100ml, ounce, or unit to spot shrinkflation and find the lowest true cost per unit instantly.",
+    "mainKeyword": "grocery unit price per 100g oz calculator",
     "supportingKeywords": [
-      "price per 100g comparison calculator",
-      "grocery unit cost comparison tool",
-      "compare cost per ounce vs gram",
-      "bulk buy vs regular pack savings",
-      "price per 100ml liquid calculator",
-      "shrinkflation unit price checker",
-      "best value package size calculator"
+      "how to calculate grocery price per 100g or per ounce",
+      "bulk warehouse pack vs promotional twin pack cost per unit",
+      "how to spot shrinkflation using unit price comparison",
+      "fluid ounce vs weight ounce grocery unit price difference",
+      "how to convert kg and liters to compare price per 100g",
+      "comparing drained weight unit price on canned goods",
+      "price per 100ml vs price per load detergent comparison"
     ],
-    "imageAlt": "Finsiva Unit Price Comparison Calculator showing Option A versus Option B cost per 100 units and percentage savings",
+    "imageAlt": "Grocery Unit Price Comparison Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "Are larger bulk packages always cheaper per unit?",
@@ -1746,19 +1770,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "tip-calculator": {
-    "seoTitle": "Tip Calculator: Split Bill & Gratuity with Tax | Finsiva",
-    "seoDescription": "Free tip calculator to compute gratuity on pre-tax subtotals, add sales tax, and split group restaurant bills evenly. Runs privately in your browser.",
-    "mainKeyword": "tip calculator",
+    "seoTitle": "Pre-Tax Tip & Group Split Bill Calculator | Finsiva",
+    "seoH1": "Pre-Tax Tip & Split Bill Calculator",
+    "seoDescription": "Calculate restaurant tips on pre-tax or post-tax subtotals and split the check evenly across friends with exact per-person totals. Runs locally.",
+    "mainKeyword": "pre tax tip and split bill calculator",
     "supportingKeywords": [
-      "split bill calculator with tax",
-      "calculate restaurant tip before tax",
-      "group dining check splitter per person",
-      "gratuity percentage calculator",
-      "tipping etiquette pre-tax subtotal",
-      "split restaurant bill evenly with tip",
-      "auto gratuity check calculator"
+      "should you calculate restaurant tip before or after sales tax",
+      "how to split a restaurant bill evenly with pre tax tip",
+      "how to split a check fairly when only some people order drinks",
+      "why do pos tip buttons cost more than pre tax gratuity",
+      "how to calculate tip on gift card or discounted meal subtotal",
+      "avoiding double tipping on automatic group gratuity service charge",
+      "restaurant tipping etiquette for takeout delivery and international travel"
     ],
-    "imageAlt": "Finsiva Tip and Split Bill Calculator displaying pre-tax subtotal, gratuity percentage, sales tax, grand total, and per-person share",
+    "imageAlt": "Pre-Tax Tip & Split Bill Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "What is a standard restaurant tip percentage?",
@@ -1797,19 +1822,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "working-days": {
-    "seoTitle": "Business Days Calculator: Weekends & Holidays | Finsiva",
-    "seoDescription": "Free business days calculator to count working days, weekends, and work weeks between two dates minus holidays—runs 100% locally in your browser.",
-    "mainKeyword": "business days calculator",
+    "seoTitle": "Business Days Calculator (Exclude Holidays) | Finsiva",
+    "seoH1": "Business & Working Days Counter",
+    "seoDescription": "Count exact working days, weekends, and work weeks between two dates while excluding custom public holidays for payroll, SLAs, and Net 30 terms.",
+    "mainKeyword": "business days calculator excluding weekends holidays",
     "supportingKeywords": [
-      "working days calculator between two dates",
-      "exclude weekends and holidays day counter",
-      "how many business days between two dates",
-      "weekday calculator for payroll and slas",
-      "net 30 business days vs calendar days",
-      "work weeks calculator from start to end date",
-      "inclusive vs exclusive date range calculator"
+      "how to count business days between two dates excluding holidays",
+      "inclusive vs exclusive business day counting for pto and slas",
+      "net 30 calendar days vs business days invoice due date",
+      "how to calculate billable working days and work weeks for payroll",
+      "what happens when a public holiday falls on a weekend",
+      "counting business days across international bank holiday calendars",
+      "how many 8 hour billable hours in a working days range"
     ],
-    "imageAlt": "Finsiva Business & Working Days Calculator showing weekday count, weekend days, total calendar days, and work week totals between two dates.",
+    "imageAlt": "Business & Working Days Counter on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "How are public holidays handled in the day count?",
@@ -1848,19 +1874,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "zakat-calculator": {
-    "seoTitle": "Zakat Calculator (2.5%): Gold, Silver & Nisab | Finsiva",
-    "seoDescription": "Free 2.5% Zakat calculator for cash, gold, silver, stocks, and inventory minus short-term debts—with Nisab check calculated locally in your browser.",
-    "mainKeyword": "zakat calculator",
+    "seoTitle": "Zakat Calculator (2.5%): Gold, Cash & Stocks | Finsiva",
+    "seoH1": "Zakat al-Mal & Nisab Threshold Calculator",
+    "seoDescription": "Calculate 2.5% annual Zakat on cash, savings, gold, silver, stocks, and business inventory after short-term debts using gold or silver Nisab standards.",
+    "mainKeyword": "zakat calculator on gold silver cash and stocks",
     "supportingKeywords": [
-      "how to calculate zakat on gold silver and cash",
-      "zakat nisab threshold calculator",
-      "2.5 percent zakat on savings and stocks",
-      "zakat on business inventory and receivables",
-      "gold vs silver nisab standard for zakat",
-      "short term debt deduction zakat formula",
-      "annual zakat al mal calculator online"
+      "how to calculate zakat on gold silver cash and stocks",
+      "zakat nisab threshold calculator gold vs silver standard",
+      "how to calculate zakat on stocks and 401k retirement accounts",
+      "can i deduct mortgage and credit card debt from zakat",
+      "how to value 18k and 22k gold jewelry for zakat",
+      "zakat on business inventory and accounts receivable formula",
+      "lunar hawl year vs solar calendar 2.577 percent zakat rate"
     ],
-    "imageAlt": "Finsiva 2.5% Zakat Calculator displaying inputs for cash, gold, silver, investments, business inventory, short-term debts, and Nisab threshold.",
+    "imageAlt": "Zakat al-Mal & Nisab Threshold Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "Are primary residences or personal cars subject to Zakat?",
@@ -2664,19 +2691,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "credit-card-validator": {
-    "seoTitle": "Credit Card Validator — Luhn & BIN Checker | Finsiva",
-    "seoDescription": "Free credit card validator with Luhn mod-10 checksum and BIN lookup. Identify Visa, Mastercard, Amex, RuPay, or generate QA test cards locally in-browser.",
-    "mainKeyword": "credit card validator",
+    "seoTitle": "Luhn Credit Card & BIN Prefix Validator | Finsiva",
+    "seoH1": "Luhn Credit Card & BIN Prefix Validator",
+    "seoDescription": "Validate credit card number syntax offline using the Luhn Mod-10 checksum and ISO/IEC 7812 BIN/IIN network rules—nothing leaves your browser.",
+    "mainKeyword": "luhn credit card number and bin checker",
     "supportingKeywords": [
-      "luhn algorithm credit card checker",
-      "bin prefix card network lookup",
-      "mod 10 checksum validator online",
-      "credit card number format checker",
-      "generate luhn valid test card numbers",
-      "how to calculate luhn check digit",
-      "iin bin issuer network identification"
+      "how to check credit card number with luhn mod 10 algorithm",
+      "how to identify card network from 6 to 8 digit bin prefix",
+      "how to calculate luhn check digit for test card numbers",
+      "luhn checksum validation vs live bank authorization difference",
+      "why does a valid luhn card number fail checkout validation",
+      "visa mastercard amex pan length and cvv format comparison",
+      "offline credit card syntax checker for qa staging tests"
     ],
-    "imageAlt": "Finsiva Credit Card Validator displaying Luhn Mod-10 checksum verification, BIN network detection, and synthetic QA test card generation",
+    "imageAlt": "Luhn Credit Card & BIN Prefix Validator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "Does a valid Luhn check confirm a card has funds or is active?",
@@ -2715,19 +2743,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "currency-calculator": {
-    "seoTitle": "Currency Converter Calculator — Live FX & Markup | Finsiva",
-    "seoDescription": "Free currency converter calculator with live mid-market FX rates, inverse quotes, and bank spread markup adjustments—cached locally for fast offline use.",
-    "mainKeyword": "currency converter calculator",
+    "seoTitle": "Currency Converter With Bank Fee Markup | Finsiva",
+    "seoH1": "Currency Converter & Bank Markup Calculator",
+    "seoDescription": "Convert 30+ global currencies while factoring in real bank FX spread markups and foreign transaction fees to see your true net payout.",
+    "mainKeyword": "currency converter with bank spread fee markup",
     "supportingKeywords": [
-      "live currency exchange rate calculator",
-      "mid market fx rate vs bank spread",
-      "currency conversion with bank fee markup",
-      "multi currency cross rate calculator",
-      "how to calculate real exchange rate payout",
-      "foreign exchange spread fee calculator",
-      "offline cached currency converter"
+      "how to calculate currency exchange payout with bank spread markup",
+      "mid market exchange rate vs retail bank fx spread difference",
+      "percentage fx spread vs flat international wire transfer fee",
+      "why is dynamic currency conversion at foreign atms more expensive",
+      "how to avoid weekend fx spread markup on multi currency cards",
+      "cross rate triangulation formula for eur gbp and usd invoices",
+      "offline cached currency exchange calculator for international travel"
     ],
-    "imageAlt": "Finsiva Currency Converter Calculator showing mid-market exchange rates, bank FX spread deduction, inverse quote, and 12-currency comparison",
+    "imageAlt": "Currency Converter & Bank Markup Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "Why does the converter include a Bank FX Markup field?",
@@ -2821,19 +2850,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "split-bill-calculator": {
-    "seoTitle": "Split Bill Calculator: Tax, Tip & Custom Shares | Finsiva",
-    "seoDescription": "Use our free split bill calculator to divide restaurant checks, sales tax, and tips evenly or by custom share—100% private in your browser.",
-    "mainKeyword": "split bill calculator",
+    "seoTitle": "Weighted Split Bill Calculator With Tax & Tip | Finsiva",
+    "seoH1": "Even & Weighted Split Bill Calculator",
+    "seoDescription": "Split dinner bills evenly or by custom primary-payer share with pre-tax tip calculation, sales tax, and exact cent rounding. 100% browser-local.",
+    "mainKeyword": "uneven weighted split bill calculator with tax",
     "supportingKeywords": [
-      "split restaurant bill with tax and tip",
-      "group dinner bill splitter",
-      "how to split a bill unevenly",
-      "tip on pre-tax or after-tax bill",
-      "weighted bill split calculator",
-      "calculate tip and split check",
-      "fair restaurant bill divider"
+      "how to split a restaurant bill unevenly with tax and tip",
+      "weighted split bill formula for host covering extra drinks",
+      "should you calculate restaurant tip pre tax or after tax",
+      "how to split a check when some friends pay cash and others card",
+      "avoid double tipping on automatic large party gratuity charges",
+      "how to calculate tip and split bill on discounted happy hour items",
+      "fair group dinner bill splitter with exact cent rounding"
     ],
-    "imageAlt": "Finsiva Split Bill Calculator interface showing restaurant subtotal, sales tax, tip percentage, and per-guest share breakdown",
+    "imageAlt": "Even & Weighted Split Bill Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "Should you tip on pre-tax subtotal or after-tax total?",
@@ -2872,19 +2902,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "paypal-fee-calculator": {
-    "seoTitle": "PayPal Fee Calculator: Domestic, FX & Reverse | Finsiva",
-    "seoDescription": "Free PayPal fee calculator for Checkout, Card, Pay Later, QR, and cross-border rates—plus reverse net billing computed locally in your browser.",
-    "mainKeyword": "paypal fee calculator",
+    "seoTitle": "PayPal Reverse Fee Calculator (Net Payout) | Finsiva",
+    "seoH1": "PayPal Seller & Reverse Fee Calculator",
+    "seoDescription": "Calculate PayPal Goods & Services, Checkout, card, and international fees—or reverse-calculate the exact gross invoice needed to keep your target net payout.",
+    "mainKeyword": "paypal reverse fee calculator goods services",
     "supportingKeywords": [
-      "paypal reverse fee calculator",
-      "paypal invoice fee calculator",
-      "how much does paypal charge for goods and services",
-      "paypal international transaction fee",
-      "calculate paypal checkout fees",
-      "how to pass paypal fees to buyer",
-      "paypal qr code vs card fee"
+      "how to reverse calculate paypal goods and services fee for net payout",
+      "paypal checkout 3.49 percent plus 49 cents fee formula",
+      "why naive paypal markup formula leaves sellers short on net payout",
+      "paypal checkout vs standard online card vs qr code merchant fees",
+      "how to calculate paypal international cross border and fx spread fee",
+      "does paypal refund the 49 cent fixed transaction fee on returns",
+      "how to record gross vs net paypal fees for 1099-k bookkeeping"
     ],
-    "imageAlt": "Finsiva PayPal Fee Calculator showing forward payout deductions, reverse gross billing amount, and US merchant fee tiers",
+    "imageAlt": "PayPal Seller & Reverse Fee Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "How do I calculate what to charge a client to receive an exact net payout?",
@@ -2927,19 +2958,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "401k-calculator": {
-    "seoTitle": "401k Calculator: 2026 IRS Limits & Employer Match | Finsiva",
-    "seoDescription": "Free 401k calculator with employer match, compounding returns, and 2025/2026 IRS & SECURE 2.0 catch-up caps—calculated privately in your browser.",
-    "mainKeyword": "401k calculator",
+    "seoTitle": "401k Calculator With Match & Catch-Up (2026) | Finsiva",
+    "seoH1": "401(k) Match & SECURE 2.0 Catch-Up Calculator",
+    "seoDescription": "Project 401(k) retirement balance with tiered employer match, 2026 IRS deferral caps, and SECURE 2.0 age 50+ / 60–63 catch-up contributions locally.",
+    "mainKeyword": "401k calculator with employer match and catch up",
     "supportingKeywords": [
-      "401k retirement calculator with employer match",
-      "2026 401k contribution limits",
-      "secure 2.0 age 60 to 63 catch up",
-      "how much will my 401k be worth at retirement",
-      "401k tax savings calculator",
-      "employer 401k match formula",
-      "401k compounding growth projection"
+      "how to calculate 401k employer match formula",
+      "secure 2.0 age 60 to 63 super catch up 401k limit 2026",
+      "how much will my 401k be worth at retirement with match",
+      "pre tax vs roth 401k catch up contribution rules",
+      "why did my employer 401k match stop after maxing out early",
+      "2026 irs 401k elective deferral limit age 50 plus",
+      "how employer vesting schedule affects 401k balance"
     ],
-    "imageAlt": "Finsiva 401(k) Calculator displaying projected retirement balance, employer match growth, tax savings, and IRS deferral caps",
+    "imageAlt": "401(k) Match & SECURE 2.0 Catch-Up Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "What are the 2025 and 2026 IRS 401(k) contribution limits?",
@@ -2982,19 +3014,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "sales-tax-calculator": {
-    "seoTitle": "Sales Tax Calculator: Forward & Reverse Receipt | Finsiva",
-    "seoDescription": "Free sales tax calculator to add combined state and local rates or reverse-calculate pre-tax net price from receipts—100% private in your browser.",
-    "mainKeyword": "sales tax calculator",
+    "seoTitle": "Reverse Sales Tax Calculator From Receipt | Finsiva",
+    "seoH1": "Forward & Reverse Sales Tax Calculator",
+    "seoDescription": "Add state and local sales tax to net prices or reverse-extract built-in sales tax from gross receipts to reconcile point-of-sale totals cleanly.",
+    "mainKeyword": "reverse sales tax calculator from gross receipt",
     "supportingKeywords": [
-      "reverse sales tax calculator",
-      "how to calculate sales tax backwards",
-      "tax inclusive to tax exclusive calculator",
-      "state and local sales tax calculator",
-      "remove sales tax from total receipt",
-      "sales tax formula from gross total",
-      "combined state county sales tax"
+      "how to calculate sales tax backwards from total receipt",
+      "reverse sales tax formula divide by 1 plus tax rate",
+      "tax inclusive vs tax exclusive sales tax calculation",
+      "how to back out combined state and local sales tax",
+      "invoice level vs per unit sales tax rounding difference",
+      "why multiplying gross total by sales tax rate overpays tax",
+      "how to separate exempt items before reverse sales tax"
     ],
-    "imageAlt": "Finsiva Sales Tax Calculator showing forward tax addition, reverse pre-tax receipt extraction, and state plus local rate inputs",
+    "imageAlt": "Forward & Reverse Sales Tax Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "How do I remove sales tax from a tax-inclusive total price?",
@@ -3037,19 +3070,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "amortization-calculator": {
-    "seoTitle": "Amortization Calculator: Extra Payments & Table | Finsiva",
-    "seoDescription": "Free loan amortization calculator with extra monthly and annual principal payments, interest saved, and CSV/Excel export—private in your browser.",
-    "mainKeyword": "amortization calculator",
+    "seoTitle": "Amortization Schedule With Extra Payments | Finsiva",
+    "seoH1": "Extra Payment Amortization Schedule Calculator",
+    "seoDescription": "Generate monthly and annual loan amortization schedules showing exact interest saved and months cut off your loan via extra monthly principal payments.",
+    "mainKeyword": "amortization schedule calculator with extra monthly payments",
     "supportingKeywords": [
-      "loan amortization schedule with extra payments",
-      "mortgage amortization calculator",
-      "how extra principal payments reduce loan term",
-      "monthly vs annual amortization table",
-      "amortization formula monthly payment",
-      "export amortization schedule to excel",
-      "calculate loan interest saved"
+      "loan amortization formula for fixed monthly payment",
+      "how extra monthly principal payments shorten loan term",
+      "annual vs month by month amortization schedule table",
+      "extra principal payments vs refinancing mortgage interest savings",
+      "how to calculate total interest saved with extra payments",
+      "how to export loan amortization schedule to excel csv",
+      "why extra mortgage payments do not lower escrow or pmi immediately"
     ],
-    "imageAlt": "Finsiva Amortization Calculator displaying loan payoff timeline, total interest saved from extra principal, and monthly schedule export",
+    "imageAlt": "Extra Payment Amortization Schedule Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "How much interest do extra monthly principal payments save?",
@@ -3092,19 +3126,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "retirement-calculator": {
-    "seoTitle": "Retirement Calculator: Real Income & Nest Egg | Finsiva",
-    "seoDescription": "Use our free retirement calculator to forecast inflation-adjusted savings and 4% safe monthly income—computed 100% locally in your browser for privacy.",
-    "mainKeyword": "retirement calculator",
+    "seoTitle": "Inflation-Adjusted Retirement Calculator (4%) | Finsiva",
+    "seoH1": "Inflation-Adjusted Retirement & 4% Rule Calculator",
+    "seoDescription": "Calculate projected retirement nest egg in today’s real purchasing power and test 4% safe withdrawal income after inflation and compounding.",
+    "mainKeyword": "inflation adjusted retirement calculator 4 percent rule",
     "supportingKeywords": [
-      "inflation adjusted retirement calculator",
-      "retirement savings calculator with monthly contributions",
-      "4 percent rule retirement income calculator",
-      "how much do I need to retire comfortably",
-      "today's purchasing power retirement projection",
-      "safe withdrawal rate retirement planner",
-      "real vs nominal retirement return calculator"
+      "how to calculate retirement savings in today's purchasing power",
+      "4 percent rule vs 3.5 percent safe withdrawal rate",
+      "inflation adjusted monthly retirement income formula",
+      "how much do i need to retire comfortably at 65",
+      "how sequence of returns risk affects early retirement withdrawals",
+      "including employer 401k match in retirement savings projection",
+      "why nominal retirement projections overestimate future lifestyle"
     ],
-    "imageAlt": "Finsiva Retirement Calculator showing inflation-adjusted nest egg projection, today's purchasing power, and sustainable monthly withdrawal income",
+    "imageAlt": "Inflation-Adjusted Retirement & 4% Rule Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "Why show both nominal balance and today’s purchasing power?",
@@ -3147,19 +3182,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "payment-calculator": {
-    "seoTitle": "Payment Calculator: Monthly Amount & Payoff | Finsiva",
-    "seoDescription": "Free dual-mode payment calculator to solve monthly loan payments or exact payoff time for a fixed budget—runs 100% locally in your browser.",
-    "mainKeyword": "payment calculator",
+    "seoTitle": "Loan Payoff Time Calculator by Monthly Budget | Finsiva",
+    "seoH1": "Loan Payment & Fixed Budget Payoff Calculator",
+    "seoDescription": "Solve either required monthly loan payment for a target term or exact months until debt-free using a fixed monthly budget. Free & private.",
+    "mainKeyword": "fixed monthly budget loan payoff time calculator",
     "supportingKeywords": [
-      "loan payment calculator",
-      "monthly payment and payoff time calculator",
-      "fixed monthly budget loan payoff calculator",
-      "how long to pay off debt with fixed payment",
-      "amortization payment calculator with apr",
-      "principal and interest installment formula",
-      "calculate loan payoff months from budget"
+      "how to calculate loan payoff months from fixed monthly payment",
+      "fixed term payment formula vs fixed budget payoff formula",
+      "how long to pay off 24000 loan at 600 per month",
+      "contractual shorter loan term vs voluntary extra monthly payments",
+      "what happens when monthly payment is below accrued interest",
+      "how financed origination fees change loan payment calculation",
+      "why principal reduction speeds up near end of loan"
     ],
-    "imageAlt": "Finsiva dual-mode Payment Calculator showing fixed-term monthly payment solver, fixed-budget payoff timeline, and annual amortization table",
+    "imageAlt": "Loan Payment & Fixed Budget Payoff Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "What happens if my chosen monthly payment is lower than monthly interest?",
@@ -3202,19 +3238,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "investment-calculator": {
-    "seoTitle": "Investment Calculator: Compounding & Real Value | Finsiva",
-    "seoDescription": "Forecast portfolio growth with our investment calculator using periodic contributions, compound returns, and inflation adjustment—100% locally in your browser.",
-    "mainKeyword": "investment calculator",
+    "seoTitle": "Inflation-Adjusted Investment Growth Calculator | Finsiva",
+    "seoH1": "Compound Investment & Real Value Calculator",
+    "seoDescription": "Model compound investment growth with monthly or quarterly deposits and compare nominal ending balance against inflation-adjusted real purchasing power.",
+    "mainKeyword": "inflation adjusted investment growth calculator monthly",
     "supportingKeywords": [
-      "compound investment growth calculator",
-      "investment calculator with monthly contributions",
-      "inflation adjusted investment return calculator",
-      "quarterly vs monthly contribution compounding",
-      "portfolio return multiple calculator",
-      "how much will my investment grow in 20 years",
-      "real purchasing power investment forecast"
+      "how to calculate inflation adjusted compound investment growth manually",
+      "monthly vs quarterly vs annual contribution compounding difference",
+      "inflation adjusted return multiple calculator 20 year portfolio",
+      "how much will 500 a month grow in 20 years adjusted for inflation",
+      "real purchasing power vs nominal portfolio value explained",
+      "why does high inflation shrink long term compound investment returns",
+      "investment growth projection without management fees and tax drag"
     ],
-    "imageAlt": "Finsiva Investment Calculator displaying nominal portfolio growth, return multiple, recurring contribution schedules, and real purchasing power",
+    "imageAlt": "Compound Investment & Real Value Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "How does contribution frequency affect long-term wealth?",
@@ -3257,19 +3294,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "savings-calculator": {
-    "seoTitle": "Savings Calculator: APY Growth & Goal Solver | Finsiva",
-    "seoDescription": "Free savings calculator with daily, monthly, and annual compounding plus a target goal monthly deposit solver—100% private inside your browser.",
-    "mainKeyword": "savings calculator",
+    "seoTitle": "Savings Goal Monthly Deposit & APY Calculator | Finsiva",
+    "seoH1": "High-Yield Savings Goal & APY Calculator",
+    "seoDescription": "Solve the exact monthly deposit needed to reach a down payment or emergency fund goal, or project high-yield APY interest with daily/monthly compounding.",
+    "mainKeyword": "high yield savings goal monthly deposit calculator",
     "supportingKeywords": [
-      "high yield savings calculator",
-      "savings goal monthly deposit calculator",
-      "daily vs monthly compounding savings calculator",
-      "apy compound interest savings calculator",
-      "how much to save each month for a goal",
-      "future balance savings account calculator",
-      "target savings timeline solver"
+      "how to calculate monthly deposit needed for savings goal manually",
+      "high yield savings account daily vs monthly compounding difference",
+      "how much to save monthly for a 50000 down payment in 4 years",
+      "effective monthly rate formula from nominal apy interest rate",
+      "apr vs apy input mistake in compound savings calculators",
+      "future balance vs target goal savings account projection",
+      "why variable hysa rates and 1099 int taxes reduce net savings growth"
     ],
-    "imageAlt": "Finsiva Savings Calculator showing future balance projection, daily and monthly compounding schedules, and target savings monthly deposit solver",
+    "imageAlt": "High-Yield Savings Goal & APY Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "How does Target Goal Solver mode work?",
@@ -3312,19 +3350,20 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "auto-loan-calculator": {
-    "seoTitle": "Auto Loan Calculator: Payment, Tax & Trade-In | Finsiva",
-    "seoDescription": "Free auto loan calculator with trade-in credit, dealer fees, state sales tax rules, and total interest—computed 100% locally in your browser.",
-    "mainKeyword": "auto loan calculator",
+    "seoTitle": "Out-the-Door Auto Loan & Trade-In Calculator | Finsiva",
+    "seoH1": "Out-the-Door Auto Loan & Trade-In Calculator",
+    "seoDescription": "Calculate monthly car payments factoring in vehicle price, down payment, trade-in value, trade-in sales tax credit, dealer fees, and loan term.",
+    "mainKeyword": "out the door auto loan calculator with trade in",
     "supportingKeywords": [
-      "car payment calculator with tax and trade in",
-      "out the door auto loan calculator",
-      "trade in sales tax credit car calculator",
-      "auto loan interest and payoff calculator",
-      "36 vs 60 vs 72 month car loan calculator",
-      "vehicle financing calculator with dealer fees",
-      "how to calculate monthly car loan payment"
+      "how to calculate out the door car loan principal with trade in",
+      "state trade in sales tax credit vs full price vehicle tax rules",
+      "48 month vs 72 month auto loan total interest comparison",
+      "monthly car payment calculator with dealer doc fees and down payment",
+      "how 72 and 84 month auto loans create negative equity upside down",
+      "cash rebate vs low dealer apr financing comparison for car buyers",
+      "why dealership add ons and doc fee padding inflate financed principal"
     ],
-    "imageAlt": "Finsiva Auto Loan Calculator displaying monthly car payment, out-the-door financed principal, state trade-in sales tax treatment, and payoff table",
+    "imageAlt": "Out-the-Door Auto Loan & Trade-In Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
         "question": "Does a trade-in reduce vehicle sales tax?",

@@ -55,6 +55,7 @@ const localFaqs = rawFaqs.map((f, idx) => {
 
 const pageTitle = lang === 'en' && seoEntry ? seoEntry.seoTitle : `${localName} | ${t('biz_ui.free_browser_tool')} | Finsiva`;
 const pageDescription = lang === 'en' && seoEntry ? seoEntry.seoDescription : localDesc;
+const pageH1 = lang === 'en' && seoEntry?.seoH1 ? seoEntry.seoH1 : localName;
 const pageKeywords = seoEntry?.mainKeyword
   ? (lang === 'en'
       ? [seoEntry.mainKeyword, ...(seoEntry.supportingKeywords || [])].join(', ')
@@ -107,7 +108,7 @@ const catLabelMap: Record<string, string> = {
           <span class="text-[11px] font-medium text-muted">{t('biz_ui.local_free')}</span>
         </div>
         <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-ink dark:text-on-primary">
-          {localName}
+          {pageH1}
         </h1>
         <p class="mt-1 text-sm text-body dark:text-muted max-w-3xl">{localDesc}</p>
       </div>
@@ -156,7 +157,12 @@ const catLabelMap: Record<string, string> = {
         <div class="space-y-4">
           {localFaqs.map((faq) => (
             <details class="group border-b border-hairline last:border-0 pb-3 dark:border-overlay-light">
-              <summary class="cursor-pointer font-semibold text-sm text-ink dark:text-on-primary">{faq.question}</summary>
+              <summary class="flex items-center justify-between gap-3 cursor-pointer list-none font-semibold text-sm text-ink dark:text-on-primary">
+                <span>{faq.question}</span>
+                <svg class="h-4 w-4 shrink-0 text-muted transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </summary>
               <p class="mt-2 text-sm text-body dark:text-muted leading-relaxed">{faq.answer}</p>
             </details>
           ))}

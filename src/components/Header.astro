@@ -32,20 +32,16 @@ const canUseLocalizedUrls = isLocalizedCorePath(currentPath);
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="flex h-16 items-center justify-between">
       <div class="flex items-center gap-4">
-        <a href={translatePath("/")} class="flex md:hidden items-center gap-2 font-bold text-ink dark:text-on-primary" aria-label="Finsiva Home">
+        <a href={translatePath("/")} class="flex md:hidden items-center gap-2 font-bold text-ink dark:text-on-primary shrink-0" aria-label="Finsiva Home">
           <img src="/logo.png?v=7" alt="Finsiva logo" class="h-8 w-8 object-contain" loading="lazy" />
           <span class="text-base font-extrabold tracking-tight text-ink dark:text-on-primary" translate="no">Finsiva</span>
-          <span class="inline-flex items-center gap-1 rounded-full border border-hairline bg-canvas-soft px-2 py-0.5 text-[10px] font-bold text-muted dark:border-overlay-light dark:bg-surface dark:text-muted">
-            <span class="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true"></span>
-            <span>{t("common.local")}</span>
-          </span>
         </a>
         <nav class="hidden md:flex items-center gap-1" aria-label={t("nav.main_navigation")}>
-          <a href={translatePath("/")} class={`nav-link rounded-pill px-3.5 py-2 text-sm font-bold tracking-wide transition ${isHome ? "nav-link-active" : "text-ink dark:text-on-primary"}`} aria-current={isHome ? "page" : undefined}>
+          <a href={translatePath("/")} class={`nav-link rounded-pill px-2.5 lg:px-3.5 py-2 text-sm font-bold tracking-wide transition ${isHome ? "nav-link-active" : "text-ink dark:text-on-primary"}`} aria-current={isHome ? "page" : undefined}>
             <span>{t("common.home")}</span>
           </a>
           <div class="relative group">
-            <a href={translatePath("/countries/")} id="country-picker-btn" class={`nav-link rounded-pill px-3.5 py-2 text-sm font-bold tracking-wide transition inline-flex items-center gap-1 ${isCountries ? "nav-link-active" : "text-ink dark:text-on-primary"}`} aria-current={isCountries ? "page" : undefined} aria-expanded="false" aria-haspopup="true">
+            <a href={translatePath("/countries/")} id="country-picker-btn" class={`nav-link rounded-pill px-2.5 lg:px-3.5 py-2 text-sm font-bold tracking-wide transition inline-flex items-center gap-1 ${isCountries ? "nav-link-active" : "text-ink dark:text-on-primary"}`} aria-current={isCountries ? "page" : undefined} aria-expanded="false" aria-haspopup="true">
               <span>{t("common.countries")}</span>
               <svg class="h-3 w-3 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </a>
@@ -69,7 +65,7 @@ const canUseLocalizedUrls = isLocalizedCorePath(currentPath);
 
           <a
             href={translatePath("/tools/")}
-            class={`nav-link rounded-pill px-3.5 py-2 text-sm font-bold tracking-wide transition ${isTools ? "nav-link-active" : "text-ink dark:text-on-primary"}`}
+            class={`nav-link rounded-pill px-2.5 lg:px-3.5 py-2 text-sm font-bold tracking-wide transition ${isTools ? "nav-link-active" : "text-ink dark:text-on-primary"}`}
             aria-current={isTools ? "page" : undefined}
           >
             <span>{t("common.tools")}</span>
@@ -123,12 +119,12 @@ const canUseLocalizedUrls = isLocalizedCorePath(currentPath);
           <button
             type="button"
             id="lang-btn"
-            class="inline-flex items-center gap-1 rounded-full border border-hairline bg-canvas-soft/80 px-2.5 py-1.5 text-xs font-bold text-ink hover:border-brand-amber transition cursor-pointer dark:border-overlay-light dark:bg-surface dark:text-on-primary"
+            class="inline-flex items-center gap-1 whitespace-nowrap shrink-0 rounded-full border border-hairline bg-canvas-soft/80 px-2.5 py-1.5 text-xs font-bold text-ink hover:border-brand-amber transition cursor-pointer dark:border-overlay-light dark:bg-surface dark:text-on-primary"
             aria-expanded="false"
             aria-haspopup="true"
             aria-label={t("common.select_language")}
           >
-            <span class="hidden sm:inline text-muted font-medium">{t("header.language_prefix")}</span>
+            <span class="hidden xl:inline text-muted font-medium">{t("header.language_prefix")}</span>
             <span id="lang-label">{shortLangLabelMap[currentLang]}</span>
             <svg id="lang-chevron" class="h-3 w-3 text-muted transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </button>
