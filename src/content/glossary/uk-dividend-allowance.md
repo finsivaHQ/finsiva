@@ -10,7 +10,7 @@ examples:
   - "A limited company director taking a £12,570 salary and £38,000 in dividends pays £0 on the first £500, 8.75% on £37,200 within the Basic Rate band, and 33.75% on the final £300 (£3,356.25 total dividend tax)."
 faqs:
   - question: "How much is the UK Dividend Allowance in 2025/26?"
-    answer: "For the 2025/26 tax year (6 April 2025 to 5 April 2026), the UK Dividend Allowance is £500 per person. It was reduced from £2,000 in 2022/23 and £1,000 in 2023/24."
+    answer: "For the 2025/26 tax year (6 April 2025 to 5 April 2027), the UK Dividend Allowance is £500 per person. It was reduced from £2,000 in 2022/23 and £1,000 in 2023/24."
   - question: "What are the UK dividend tax rates above £500?"
     answer: "Dividends above the £500 allowance (and outside any remaining Personal Allowance) are taxed at 8.75% for Basic Rate taxpayers, 33.75% for Higher Rate taxpayers, and 39.35% for Additional Rate taxpayers."
   - question: "Does the £500 Dividend Allowance use up my Basic Rate tax band?"

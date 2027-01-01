@@ -110,7 +110,7 @@ export const taxRules: TaxRule[] = [
           { value: "2024", label: "2024" },
           { value: "2025", label: "2025" },
           { value: "2026", label: "2026" },
-        ],
+        { value: "2027", label: "2027" }],
       },
     ],
     outputs: [
@@ -849,7 +849,7 @@ export const taxRules: TaxRule[] = [
           { value: "2024", label: "2024" },
           { value: "2025", label: "2025" },
           { value: "2026", label: "2026" },
-        ],
+        { value: "2027", label: "2027" }],
       },
     ],
     outputs: [
@@ -1235,7 +1235,7 @@ export const taxRules: TaxRule[] = [
           { value: "2024", label: "2024" },
           { value: "2025", label: "2025" },
           { value: "2026", label: "2026" },
-        ],
+        { value: "2027", label: "2027" }],
       },
     ],
     outputs: [
@@ -1303,7 +1303,7 @@ export const taxRules: TaxRule[] = [
           { value: "2024", label: "2024" },
           { value: "2025", label: "2025" },
           { value: "2026", label: "2026" },
-        ],
+        { value: "2027", label: "2027" }],
       },
     ],
     outputs: [
@@ -1366,7 +1366,7 @@ export const taxRules: TaxRule[] = [
           { value: "2024", label: "2024" },
           { value: "2025", label: "2025" },
           { value: "2026", label: "2026" },
-        ],
+        { value: "2027", label: "2027" }],
       },
     ],
     outputs: [
@@ -1467,7 +1467,7 @@ export const taxRules: TaxRule[] = [
           { value: "2024", label: "2024" },
           { value: "2025", label: "2025" },
           { value: "2026", label: "2026" },
-        ],
+        { value: "2027", label: "2027" }],
       },
     ],
     outputs: [
@@ -2082,8 +2082,8 @@ export const taxRules: TaxRule[] = [
     inputs: [
       { id: "annualIncome", label: "Annual Income", type: "number", required: true, placeholder: "Enter your annual income", validation: { min: 0, step: 1000 }},
       { id: "taxYear", label: "Tax Year", type: "select", required: true, defaultValue: "2025", options: [
-        { value: "2025", label: "2025" }, { value: "2026", label: "2026" }
-      ]}
+        { value: "2025", label: "2025" }, { value: "2026", label: "2026" },
+      { value: "2027", label: "2027" }]}
     ],
     outputs: [
       { id: "incomeTax", label: "Income Tax", format: "currency", description: "Total tax liability" },
@@ -2427,7 +2427,7 @@ export const taxRules: TaxRule[] = [
     categorySlug: "stamp-duty",
     calculatorSlug: "hk-property-stamp-duty-calculator",
     name: "Hong Kong Property Stamp Duty Calculator",
-    description: "Calculate Hong Kong property stamp duty under IRD Scale 2 AVD (HK$100 up to HK$4M, 0% BSD/SSD, and 2026 luxury rates).",
+    description: "Calculate Hong Kong property stamp duty under IRD Scale 2 AVD (HK$100 up to HK$4M, 0% BSD/SSD, and 2027 luxury rates).",
     inputs: [
       { id: "propertyPrice", label: "Property Price (HKD)", type: "number", required: true, placeholder: "Enter property price", validation: { min: 0, step: 1000 } },
       { id: "buyerType", label: "Buyer Type", type: "select", required: true, defaultValue: "citizen", options: [ { value: "citizen", label: "Hong Kong Citizen / PR" }, { value: "non_pr", label: "Non-PR Individual" }, { value: "company", label: "Company" } ] },
@@ -2442,7 +2442,7 @@ export const taxRules: TaxRule[] = [
       { id: "hk_stamp_prop", name: "Property Stamp Duty (IRD Scale 2 AVD)", formula: "Flat HK$100 up to HK$4M; 1.5%–4.25% up to HK$100M; 6.5% residential above HK$100M (marginal relief applies)", description: "Cap. 117 Scale 2 rates for residential and commercial properties (0% BSD/SSD)" }
     ],
     examples: [
-      { title: "HK$5,000,000 Residential Property (Scale 2 AVD, 2026)", inputs: { propertyPrice: 5000000, buyerType: "citizen", propertyType: "residential" }, outputs: { stampDuty: 112500, effectiveRate: 2.25, totalCost: 5112500 }, explanation: "Under IRD Scale 2 AVD, HK$5,000,000 sits in the HK$4,935,481–HK$6,000,000 band at 2.25% = HK$112,500 stamp duty." }
+      { title: "HK$5,000,000 Residential Property (Scale 2 AVD, 2027)", inputs: { propertyPrice: 5000000, buyerType: "citizen", propertyType: "residential" }, outputs: { stampDuty: 112500, effectiveRate: 2.25, totalCost: 5112500 }, explanation: "Under IRD Scale 2 AVD, HK$5,000,000 sits in the HK$4,935,481–HK$6,000,000 band at 2.25% = HK$112,500 stamp duty." }
     ]
   },
   // Hong Kong - Rental Stamp Duty Calculator
@@ -2996,8 +2996,8 @@ export const taxRules: TaxRule[] = [
       { id: "taxYear", label: "Tax Year", type: "select", required: true, defaultValue: "2025", options: [
         { value: "2024", label: "2024" },
         { value: "2025", label: "2025" },
-        { value: "2026", label: "2026" }
-      ]}
+        { value: "2026", label: "2026" },
+      { value: "2027", label: "2027" }]}
     ],
     outputs: [
       { id: "standardDeduction", label: "Standard Deduction", format: "currency", description: "Your standard deduction amount" }

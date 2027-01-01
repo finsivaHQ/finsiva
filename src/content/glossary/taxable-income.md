@@ -13,7 +13,7 @@ faqs:
   - question: "Is taxable income the same as Adjusted Gross Income (AGI)?"
     answer: "No. AGI is an intermediate figure calculated by subtracting above-the-line adjustments (such as HSA contributions, traditional IRA deductions, and half of self-employment tax) from gross income. Taxable income is always equal to or lower than AGI because standard or itemized deductions are subtracted afterward."
   - question: "Should I take the standard deduction or itemize deductions?"
-    answer: "You should choose whichever option produces the larger deduction. For 2026, most US filers take the standard deduction ($15,000 Single / $30,000 Married Filing Jointly) unless combined eligible expenses—mortgage interest, SALT up to $10,000, and charitable gifts—exceed that flat threshold."
+    answer: "You should choose whichever option produces the larger deduction. For 2027, most US filers take the standard deduction ($15,000 Single / $30,000 Married Filing Jointly) unless combined eligible expenses—mortgage interest, SALT up to $10,000, and charitable gifts—exceed that flat threshold."
   - question: "What types of income are excluded from taxable income?"
     answer: "Common non-taxable inflows include qualified Roth IRA or Roth 401(k) distributions, municipal bond interest (generally federally exempt), life insurance death benefits, qualifying inheritances and gifts, and up to $250,000 ($500,000 joint) of primary home-sale capital gains under IRC Section 121."
 relatedGuides:
@@ -40,7 +40,7 @@ In the United States (IRS Form 1040), taxable income is computed in three sequen
 2. Taxable Income = AGI - Max(Standard Deduction, Itemized Deductions) - QBI Deduction
 ```
 
-Following the 2017 Tax Cuts and Jobs Act (TCJA), federal personal exemptions were suspended in favor of a larger **standard deduction** ($15,000 Single, $30,000 Married Filing Jointly, $22,500 Head of Household for 2026) and the Section 199A **Qualified Business Income (QBI)** deduction of up to 20% for eligible pass-through owners.
+Following the 2017 Tax Cuts and Jobs Act (TCJA), federal personal exemptions were suspended in favor of a larger **standard deduction** ($15,000 Single, $30,000 Married Filing Jointly, $22,500 Head of Household for 2027) and the Section 199A **Qualified Business Income (QBI)** deduction of up to 20% for eligible pass-through owners.
 
 Other major jurisdictions follow parallel logic under different labels:
 - **United Kingdom:** Total income minus allowable reliefs and the **£12,570 Personal Allowance** (tapered by £1 for every £2 over £100,000 adjusted net income).
@@ -52,13 +52,13 @@ Other major jurisdictions follow parallel logic under different labels:
 | Deduction Category | Where Claimed (US) | Key Limits / Rules | Impact on AGI? |
 | :--- | :--- | :--- | :--- |
 | **Above-the-Line Adjustments** | Form 1040 Schedule 1 | HSA, Traditional IRA, student loan interest (up to $2,500), 50% SE tax | Yes — lowers AGI directly |
-| **Standard Deduction** | Form 1040 Line 12 | $15,000 Single / $30,000 MFJ (2026); no receipts required | No — subtracted after AGI |
+| **Standard Deduction** | Form 1040 Line 12 | $15,000 Single / $30,000 MFJ (2027); no receipts required | No — subtracted after AGI |
 | **Itemized Deductions** | Form 1040 Schedule A | Mortgage interest, charity, medical >7.5% AGI, SALT capped at $10,000 | No — subtracted after AGI |
 | **QBI Deduction (Sec. 199A)** | Form 8995 / 8995-A | Up to 20% of qualified pass-through business income | No — subtracted after AGI |
 
 ## Worked Numerical Example: Gross Income to Taxable Income
 
-Assume a Single filer in 2026 earns **$108,000** in W-2 wages plus **$2,000** in taxable bank interest:
+Assume a Single filer in 2027 earns **$108,000** in W-2 wages plus **$2,000** in taxable bank interest:
 
 1. **Gross Income:** `$108,000 + $2,000 = $110,000`
 2. **Above-the-Line Adjustments:** The filer contributes **$4,000** to a deductible Traditional IRA, **$3,000** to a Health Savings Account (HSA), and pays **$1,000** in eligible student loan interest (`$8,000` total).

@@ -52,12 +52,12 @@ For individuals, pre-tax deductions include traditional 401(k) deferrals, Health
 
 ## Worked Numerical Example: Employee vs. Small Business
 
-### 1. Individual Take-Home Pay (US Single Filer, 2026)
+### 1. Individual Take-Home Pay (US Single Filer, 2027)
 
 Assume an analyst in a zero-income-tax state earns **$85,000** gross salary, contributes 6% (**$5,100**) to a traditional 401(k), and pays **$2,400** in pre-tax Section 125 medical premiums:
 
-1. **Taxable Income:** Gross pay minus 401(k) and Section 125 premiums leaves **$77,500** AGI. Subtracting the 2026 single standard deduction (**$15,000**) yields **$62,500** taxable income.
-2. **Federal Income Tax:** Applying 2026 brackets (10% on $11,925 = $1,192.50; 12% on $36,550 = $4,386.00; 22% on $14,025 = $3,085.50) totals **$8,664.00**.
+1. **Taxable Income:** Gross pay minus 401(k) and Section 125 premiums leaves **$77,500** AGI. Subtracting the 2027 single standard deduction (**$15,000**) yields **$62,500** taxable income.
+2. **Federal Income Tax:** Applying 2027 brackets (10% on $11,925 = $1,192.50; 12% on $36,550 = $4,386.00; 22% on $14,025 = $3,085.50) totals **$8,664.00**.
 3. **FICA Payroll Tax:** Section 125 premiums lower FICA wages to **$82,600** (401(k) contributions remain subject to FICA). At 7.65%, FICA equals **$6,318.90**.
 4. **Net Take-Home Pay:** `$85,000 - $5,100 - $2,400 - $8,664.00 - $6,318.90 = $62,517.10` (**$5,209.76/month**).
 

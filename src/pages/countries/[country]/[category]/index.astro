@@ -49,7 +49,7 @@ const itemListSchema = category.calculators && category.calculators.length > 0 ?
     "url": `https://finsiva.com/countries/${country.slug}/${category.slug}/${calc.slug}/`
   }))
 } : undefined;
-const seoTaxYear = /\b202[4-9]\b/.test(country.taxYear) ? country.taxYear : "2026";
+const seoTaxYear = /\b202[4-9]\b/.test(country.taxYear) ? country.taxYear : "2027";
 const catH1 = category.name.toLowerCase().includes(country.name.toLowerCase()) ? category.name : `${country.name} ${category.name}`;
 ---
 

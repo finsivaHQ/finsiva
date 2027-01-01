@@ -57,7 +57,7 @@ export const idContent: Record<string, any> = {
     },
     "suggestedArticles": {
       "title": "Authoritative Indonesian Tax Guides",
-      "html": "<p>Read comprehensive guides on taxation in Indonesia: <a href=\"/blogs/indonesia-income-tax-rates-brackets-2026/\" class=\"text-primary font-semibold hover:underline\">Indonesia PPh 21 Slabs & Brackets 2026 Guide</a>, <a href=\"/blogs/indonesia-tax-for-expats-foreigners-bali-guide/\" class=\"text-primary font-semibold hover:underline\">Bali Expat & Foreigner Tax Complete Guide</a>, and <a href=\"/blogs/indonesia-183-day-tax-residency-worldwide-income-guide/\" class=\"text-primary font-semibold hover:underline\">Indonesia 183-Day Tax Residency & Worldwide Income Guide</a>.</p>"
+      "html": "<p>Read comprehensive guides on taxation in Indonesia: <a href=\"__KEEP_2027_0__\" class=\"text-primary font-semibold hover:underline\">Indonesia PPh 21 Slabs & Brackets 2027 Guide</a>, <a href=\"/blogs/indonesia-tax-for-expats-foreigners-bali-guide/\" class=\"text-primary font-semibold hover:underline\">Bali Expat & Foreigner Tax Complete Guide</a>, and <a href=\"/blogs/indonesia-183-day-tax-residency-worldwide-income-guide/\" class=\"text-primary font-semibold hover:underline\">Indonesia 183-Day Tax Residency & Worldwide Income Guide</a>.</p>"
     },
     "officialResources": {
       "title": "Official Indonesian Tax Authority Resources",
@@ -137,7 +137,7 @@ export const idContent: Record<string, any> = {
     },
     "suggestedArticles": {
       "title": "Authoritative Indonesian Business Guides",
-      "html": "<p>Deepen your Indonesian business and tax knowledge: <a href=\"/blogs/indonesia-corporate-tax-guide-2026/\" class=\"text-primary font-semibold hover:underline\">Indonesia Corporate Tax Complete Guide</a>, <a href=\"/blogs/indonesia-income-tax-rates-brackets-2026/\" class=\"text-primary font-semibold hover:underline\">Indonesia PPh 21 Slabs & Brackets Guide</a>, and <a href=\"/blogs/indonesia-tax-for-expats-foreigners-bali-guide/\" class=\"text-primary font-semibold hover:underline\">Bali Expat & Foreigner Tax Guide</a>.</p>"
+      "html": "<p>Deepen your Indonesian business and tax knowledge: <a href=\"__KEEP_2027_1__\" class=\"text-primary font-semibold hover:underline\">Indonesia Corporate Tax Complete Guide</a>, <a href=\"__KEEP_2027_2__\" class=\"text-primary font-semibold hover:underline\">Indonesia PPh 21 Slabs & Brackets Guide</a>, and <a href=\"/blogs/indonesia-tax-for-expats-foreigners-bali-guide/\" class=\"text-primary font-semibold hover:underline\">Bali Expat & Foreigner Tax Guide</a>.</p>"
     },
     "officialResources": {
       "title": "Official Indonesian VAT Guidance",

@@ -14,7 +14,7 @@ const { comparison } = Astro.params;
 
 const dataMap: Record<string, any> = {
   "hong-kong-vs-singapore": {
-    title: "Hong Kong vs Singapore Tax Comparison 2026/27: Rates, Capital Gains & Expat Rules",
+    title: "Hong Kong vs Singapore Tax Comparison __KEEP_2027_0__: Rates, Capital Gains & Expat Rules",
     description: "Comprehensive side-by-side tax comparison between Hong Kong and Singapore for expats, business owners, and remote workers. Compare income tax rates (17% vs 24%), 0% capital gains, territorial tax rules, and MPF vs CPF.",
     countryA: { name: "Hong Kong", flag: "🇭🇰", currency: "HK$" },
     countryB: { name: "Singapore", flag: "🇸🇬", currency: "S$" },
@@ -61,7 +61,7 @@ const dataMap: Record<string, any> = {
     ]
   },
   "united-states-vs-united-kingdom": {
-    title: "US vs UK Tax Comparison for Expats & Dual Citizens 2026/27",
+    title: "US vs UK Tax Comparison for Expats & Dual Citizens __KEEP_2027_1__",
     description: "Compare US federal and state income taxes vs UK Income Tax & National Insurance. Detailed guide on citizenship taxation, IRS FEIE, FTC credits, UK Statutory Residence Test, and pension treatment.",
     countryA: { name: "United States", flag: "🇺🇸", currency: "USD" },
     countryB: { name: "United Kingdom", flag: "🇬🇧", currency: "GBP" },
@@ -108,7 +108,7 @@ const dataMap: Record<string, any> = {
     ]
   },
   "india-vs-singapore-nri-tax": {
-    title: "India vs Singapore Tax Comparison for NRIs 2026/27",
+    title: "India vs Singapore Tax Comparison for NRIs __KEEP_2027_2__",
     description: "Detailed guide comparing Indian NRI tax rules under New vs Old Tax Regimes against Singapore tax residency advantages. Learn about DTAA tax credits, remittance rules, capital gains, and NRE/NRO accounts.",
     countryA: { name: "India", flag: "🇮🇳", currency: "₹" },
     countryB: { name: "Singapore", flag: "🇸🇬", currency: "S$" },
@@ -154,7 +154,7 @@ const dataMap: Record<string, any> = {
     ]
   },
   "malaysia-vs-indonesia": {
-    title: "Malaysia vs Indonesia Tax Comparison for Expats & Nomads 2026",
+    title: "Malaysia vs Indonesia Tax Comparison for Expats & Nomads 2027",
     description: "Detailed side-by-side tax comparison between Malaysia and Indonesia. Compare progressive personal tax rates (30% vs 35%), 183-day residency rules, FSI foreign income, PPh 21, and Bali digital nomad rules.",
     countryA: { name: "Malaysia", flag: "🇲🇾", currency: "MYR" },
     countryB: { name: "Indonesia", flag: "🇮🇩", currency: "IDR" },
@@ -165,7 +165,7 @@ const dataMap: Record<string, any> = {
       { feature: "Standard Corporate Tax Rate", countryA: "24% (15%-17% for Qualifying SMEs)", countryB: "22% (0.5% Final for Micro-SMEs)" },
       { feature: "Capital Gains Tax on Equities", countryA: "0% on Listed Equities", countryB: "0.1% Final Withholding on IDX Shares" },
       { feature: "Consumption Tax (SST vs VAT)", countryA: "SST (6%/8% Services, 5-10% Sales)", countryB: "VAT / PPN (11% – 12% Standard Rate)" },
-      { feature: "Foreign Sourced Income (FSI)", countryA: "Exempt for Individuals until end of 2026", countryB: "Worldwide Tax (4-Year Exemption for Experts)" },
+      { feature: "Foreign Sourced Income (FSI)", countryA: "Exempt for Individuals until end of 2027", countryB: "Worldwide Tax (4-Year Exemption for Experts)" },
       { feature: "Digital Nomad / Remote Worker Pass", countryA: "DE Rantau Nomad Pass (3-4% Tax)", countryB: "Remote Worker Visa E33G / KITAS" }
     ],
     sections: [
@@ -175,7 +175,7 @@ const dataMap: Record<string, any> = {
       },
       {
         title: "Foreign-Sourced Income (FSI) Exemption Frameworks",
-        content: "Malaysia traditionally maintained a strict territorial tax system. Although foreign source income remitted by residents became nominally taxable in 2022, Malaysia's Ministry of Finance issued statutory tax exemption orders for individuals until December 31, 2026, provided the income was taxed abroad. Indonesia levies worldwide tax on residents, but under the Job Creation Law (Undang-Undang Cipta Kerja), foreign specialists residing in Indonesia are exempt from Indonesian tax on foreign-sourced income for their first 4 consecutive tax years."
+        content: "Malaysia traditionally maintained a strict territorial tax system. Although foreign source income remitted by residents became nominally taxable in 2022, Malaysia's Ministry of Finance issued statutory tax exemption orders for individuals until December 31, 2027, provided the income was taxed abroad. Indonesia levies worldwide tax on residents, but under the Job Creation Law (Undang-Undang Cipta Kerja), foreign specialists residing in Indonesia are exempt from Indonesian tax on foreign-sourced income for their first 4 consecutive tax years."
       },
       {
         title: "Retirement & Social Security Deductions (EPF vs. BPJS)",
@@ -189,7 +189,7 @@ const dataMap: Record<string, any> = {
     faqs: [
       { q: "Which country has lower taxes for expats: Malaysia or Indonesia?", a: "For mid-to-high salaries, Malaysia generally offers lower overall effective tax rates due to higher bracket thresholds and generous personal reliefs (RM 9,000 self allowance plus medical and lifestyle reliefs). Non-residents, however, pay 30% in Malaysia vs 20% in Indonesia." },
       { q: "Do digital nomads pay tax in Bali under an E33G visa?", a: "Holders of the Indonesian E33G remote worker visa are not permitted to work for Indonesian clients. Their remote earnings sourced outside Indonesia are generally not subject to local Indonesian income tax during their temporary stay." },
-      { q: "Does Malaysia tax foreign investment dividends remitted from Indonesia or overseas?", a: "Under current Malaysian statutory exemptions valid until December 2026, foreign dividend income received by individuals in Malaysia is exempt from Malaysian personal income tax if it has been subject to tax in the country of origin." }
+      { q: "Does Malaysia tax foreign investment dividends remitted from Indonesia or overseas?", a: "Under current Malaysian statutory exemptions valid until December 2027, foreign dividend income received by individuals in Malaysia is exempt from Malaysian personal income tax if it has been subject to tax in the country of origin." }
     ],
     calculatorsA: [
       { name: "Malaysia Income Tax Calculator", url: "/countries/malaysia/income-tax/income-tax-calculator/" },
@@ -234,7 +234,7 @@ const faqSchema = {
 
       <!-- Header -->
       <div class="mb-10 text-center flex flex-col items-center">
-        <span class="inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary mb-3">2026/27 Expat Tax Analysis</span>
+        <span class="inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary mb-3">__KEEP_2027_3__ Expat Tax Analysis</span>
         <h1 class="text-3xl font-extrabold tracking-tight text-ink sm:text-4xl dark:text-on-primary leading-tight text-center">
           {data.title}
         </h1>
@@ -247,7 +247,7 @@ const faqSchema = {
       <div class="my-8 overflow-hidden rounded-2xl border border-hairline bg-canvas shadow-sm dark:border-overlay-lighter dark:bg-surface">
         <div class="bg-canvas-soft px-6 py-4 dark:bg-canvas/60 border-b border-hairline dark:border-overlay-lighter flex items-center justify-between">
           <h2 class="text-lg font-bold text-ink dark:text-on-primary">Side-by-Side Tax Comparison Matrix</h2>
-          <span class="text-xs text-muted">2026/27 Provisions</span>
+          <span class="text-xs text-muted">__KEEP_2027_4__ Provisions</span>
         </div>
 
         <div class="overflow-x-auto">

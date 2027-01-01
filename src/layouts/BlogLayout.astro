@@ -21,7 +21,7 @@ const {
   image = "/og-image.svg",
   author = "Finsiva Financial Editorial Board",
   authorBio = "Verified tax policy research and financial guidance by the Finsiva content team.",
-  lastUpdated = "August 2026",
+  lastUpdated = "August 2027",
   readTime = "10 min read",
   canonical,
   schema
@@ -30,7 +30,7 @@ const {
 const formattedDateModified = (() => {
   if (/^\d{4}-\d{2}-\d{2}$/.test(lastUpdated)) return lastUpdated;
   const parsed = Date.parse(lastUpdated);
-  return isNaN(parsed) ? "2026-08-01" : new Date(parsed).toISOString().split('T')[0];
+  return isNaN(parsed) ? "2027-08-01" : new Date(parsed).toISOString().split('T')[0];
 })();
 
 const authorSchema = {

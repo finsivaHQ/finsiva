@@ -45,7 +45,7 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
       },
       {
         "question": "How should I number my invoices for bookkeeping and tax audits?",
-        "answer": "Adopt a sequential, gap-free numbering convention such as INV-2026-001 or CLIENT-042 rather than reusing dates alone. Sequential identifiers prevent duplicate payments in accounts payable departments, make reconciliation effortless across CSV or Excel exports, and satisfy audit-trail rules required by tax authorities."
+        "answer": "Adopt a sequential, gap-free numbering convention such as INV-2027-001 or CLIENT-042 rather than reusing dates alone. Sequential identifiers prevent duplicate payments in accounts payable departments, make reconciliation effortless across CSV or Excel exports, and satisfy audit-trail rules required by tax authorities."
       },
       {
         "question": "Does sales tax or VAT apply before or after an invoice discount?",
@@ -296,7 +296,7 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
       },
       {
         "question": "What should a billing period include on a contractor timesheet invoice?",
-        "answer": "Your billing period field should clearly state the exact start and end dates covering the logged work, such as Oct 1 to Oct 15, 2026 or Week 42. Pair this with a unique invoice number and payment terms like Net 15 so client accounts payable teams can verify payroll cycles immediately."
+        "answer": "Your billing period field should clearly state the exact start and end dates covering the logged work, such as Oct 1 to Oct 15, 2027 or Week 42. Pair this with a unique invoice number and payment terms like Net 15 so client accounts payable teams can verify payroll cycles immediately."
       },
       {
         "question": "How should retainer deposits be deducted on an hourly invoice?",
@@ -355,7 +355,7 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
       },
       {
         "question": "How should PO numbers be formatted for clean bookkeeping?",
-        "answer": "Use a sequential, non-repeating format that embeds the year or department code, such as PO-2026-0412 or OPS-1089. Avoid reusing canceled numbers; instead, mark voided orders clearly in your procurement log. Consistent numbering lets finance teams reconcile open commitments, accrued liabilities, and incoming vendor bills effortlessly."
+        "answer": "Use a sequential, non-repeating format that embeds the year or department code, such as PO-2027-0412 or OPS-1089. Avoid reusing canceled numbers; instead, mark voided orders clearly in your procurement log. Consistent numbering lets finance teams reconcile open commitments, accrued liabilities, and incoming vendor bills effortlessly."
       }
     ],
     "crossLinks": [
@@ -2958,24 +2958,24 @@ export const businessToolsSeo: Record<string, BusinessToolSeoEntry> = {
     ]
   },
   "401k-calculator": {
-    "seoTitle": "401k Calculator With Match & Catch-Up (2026) | Finsiva",
+    "seoTitle": "401k Calculator With Match & Catch-Up (2027) | Finsiva",
     "seoH1": "401(k) Match & SECURE 2.0 Catch-Up Calculator",
-    "seoDescription": "Project 401(k) retirement balance with tiered employer match, 2026 IRS deferral caps, and SECURE 2.0 age 50+ / 60–63 catch-up contributions locally.",
+    "seoDescription": "Project 401(k) retirement balance with tiered employer match, 2027 IRS deferral caps, and SECURE 2.0 age 50+ / 60–63 catch-up contributions locally.",
     "mainKeyword": "401k calculator with employer match and catch up",
     "supportingKeywords": [
       "how to calculate 401k employer match formula",
-      "secure 2.0 age 60 to 63 super catch up 401k limit 2026",
+      "secure 2.0 age 60 to 63 super catch up 401k limit 2027",
       "how much will my 401k be worth at retirement with match",
       "pre tax vs roth 401k catch up contribution rules",
       "why did my employer 401k match stop after maxing out early",
-      "2026 irs 401k elective deferral limit age 50 plus",
+      "2027 irs 401k elective deferral limit age 50 plus",
       "how employer vesting schedule affects 401k balance"
     ],
     "imageAlt": "401(k) Match & SECURE 2.0 Catch-Up Calculator on Finsiva showing interactive inputs, step-by-step formulas, and printable breakdown",
     "extraFaqs": [
       {
-        "question": "What are the 2025 and 2026 IRS 401(k) contribution limits?",
-        "answer": "Employee elective deferrals are capped at $23,500 in 2025 and $24,500 in 2026. Workers aged 50+ receive catch-up space ($7,500 in 2025; $8,000 in 2026), while ages 60 to 63 qualify for an enhanced $11,250 SECURE 2.0 super catch-up."
+        "question": "What are the 2025 and 2027 IRS 401(k) contribution limits?",
+        "answer": "Employee elective deferrals are capped at $23,500 in 2025 and $24,500 in 2027. Workers aged 50+ receive catch-up space ($7,500 in 2025; $8,000 in 2027), while ages 60 to 63 qualify for an enhanced $11,250 SECURE 2.0 super catch-up."
       },
       {
         "question": "Do employer matching contributions count toward the individual IRS deferral cap?",

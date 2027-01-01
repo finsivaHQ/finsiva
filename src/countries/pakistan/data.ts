@@ -126,8 +126,8 @@ const importantDates: ImportantDate[] = [
   { date: "2025-09-30", title: "Individual Tax Filing Deadline", description: "Deadline for individuals to file income tax returns." },
   { date: "2025-06-30", title: "Advance Tax Installment 1", description: "First installment of advance tax due." },
   { date: "2025-09-30", title: "Advance Tax Installment 2", description: "Second installment of advance tax due." },
-  { date: "2026-01-30", title: "Advance Tax Installment 3", description: "Third installment of advance tax due." },
-  { date: "2026-05-31", title: "Advance Tax Installment 4", description: "Final installment of advance tax due." }
+  { date: "2027-01-30", title: "Advance Tax Installment 3", description: "Third installment of advance tax due." },
+  { date: "2027-05-31", title: "Advance Tax Installment 4", description: "Final installment of advance tax due." }
 ];
 
 const countryFAQs: CountryFAQ[] = [

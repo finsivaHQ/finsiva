@@ -62,11 +62,11 @@ export interface BusinessToolDef {
 }
 
 const SAMPLE_CSV = `Date,Description,Amount,Balance
-2026-10-01,STRIPE PAYOUT SETTLEMENT,2450.00,14850.00
-2026-10-03,AWS CLOUD SERVICES,-142.80,14707.20
-2026-10-05,OFFICE SUPPLIES CO,-89.50,14617.70
-2026-10-10,CLIENT RETAINER DEPOSIT,3200.00,17817.70
-2026-10-14,ADOBE CREATIVE CLOUD,-59.99,17757.71`;
+2027-10-01,STRIPE PAYOUT SETTLEMENT,2450.00,14850.00
+2027-10-03,AWS CLOUD SERVICES,-142.80,14707.20
+2027-10-05,OFFICE SUPPLIES CO,-89.50,14617.70
+2027-10-10,CLIENT RETAINER DEPOSIT,3200.00,17817.70
+2027-10-14,ADOBE CREATIVE CLOUD,-59.99,17757.71`;
 
 const SAMPLE_OFX = `OFXHEADER:100
 DATA:OFXSGML
@@ -74,33 +74,33 @@ VERSION:102
 SECURITY:NONE
 ENCODING:UTF-8
 <OFX>
-<SIGNONMSGSRSV1><SONRS><STATUS><CODE>0<SEVERITY>INFO</STATUS><DTSERVER>20261015120000<LANGUAGE>ENG<FI><ORG>Finsiva Sample Bank<FID>1001</FI></SONRS></SIGNONMSGSRSV1>
+<SIGNONMSGSRSV1><SONRS><STATUS><CODE>0<SEVERITY>INFO</STATUS><DTSERVER>20271015120000<LANGUAGE>ENG<FI><ORG>Finsiva Sample Bank<FID>1001</FI></SONRS></SIGNONMSGSRSV1>
 <BANKMSGSRSV1><STMTTRNRS><TRNUID>1001<STMTRS><CURDEF>USD<BANKACCTFROM><BANKID>021000021<ACCTID>88421009<ACCTTYPE>CHECKING</BANKACCTFROM>
-<BANKTRANLIST><DTSTART>20261001<DTEND>20261015
-<STMTTRN><TRNTYPE>CREDIT<DTPOSTED>20261001<TRNAMT>2450.00<FITID>TXN1001<NAME>STRIPE PAYOUT<MEMO>Merchant settlement</STMTTRN>
-<STMTTRN><TRNTYPE>DEBIT<DTPOSTED>20261003<TRNAMT>-142.80<FITID>TXN1002<NAME>AWS CLOUD SERVICES<MEMO>Monthly hosting</STMTTRN>
-<STMTTRN><TRNTYPE>DEBIT<DTPOSTED>20261005<TRNAMT>-89.50<FITID>TXN1003<NAME>OFFICE SUPPLIES CO<MEMO>Paper & toner</STMTTRN>
-<STMTTRN><TRNTYPE>CREDIT<DTPOSTED>20261010<TRNAMT>3200.00<FITID>TXN1004<NAME>CLIENT RETAINER<MEMO>Invoice #INV-204</STMTTRN>
-</BANKTRANLIST><LEDGERBAL><BALAMT>5417.70<DTASOF>20261015</LEDGERBAL></STMTRS></STMTTRNRS></BANKMSGSRSV1>
+<BANKTRANLIST><DTSTART>20271001<DTEND>20271015
+<STMTTRN><TRNTYPE>CREDIT<DTPOSTED>20271001<TRNAMT>2450.00<FITID>TXN1001<NAME>STRIPE PAYOUT<MEMO>Merchant settlement</STMTTRN>
+<STMTTRN><TRNTYPE>DEBIT<DTPOSTED>20271003<TRNAMT>-142.80<FITID>TXN1002<NAME>AWS CLOUD SERVICES<MEMO>Monthly hosting</STMTTRN>
+<STMTTRN><TRNTYPE>DEBIT<DTPOSTED>20271005<TRNAMT>-89.50<FITID>TXN1003<NAME>OFFICE SUPPLIES CO<MEMO>Paper & toner</STMTTRN>
+<STMTTRN><TRNTYPE>CREDIT<DTPOSTED>20271010<TRNAMT>3200.00<FITID>TXN1004<NAME>CLIENT RETAINER<MEMO>Invoice #INV-204</STMTTRN>
+</BANKTRANLIST><LEDGERBAL><BALAMT>5417.70<DTASOF>20271015</LEDGERBAL></STMTRS></STMTTRNRS></BANKMSGSRSV1>
 </OFX>`;
 
 const SAMPLE_QIF = `!Type:Bank
-D10/01/2026
+D10/01/2027
 T2450.00
 PSTRIPE PAYOUT
 MOnline merchant settlement
 ^
-D10/03/2026
+D10/03/2027
 T-142.80
 PAWS CLOUD SERVICES
 MHosting infrastructure
 ^
-D10/05/2026
+D10/05/2027
 T-89.50
 POFFICE SUPPLIES CO
 N1042
 ^
-D10/10/2026
+D10/10/2027
 T3200.00
 PCLIENT RETAINER
 MInvoice #INV-204
@@ -109,21 +109,21 @@ MInvoice #INV-204
 const SAMPLE_IIF = `!TRNS\tTRNSTYPE\tDATE\tACCNT\tNAME\tAMOUNT\tDOCNUM\tMEMO
 !SPL\tTRNSTYPE\tDATE\tACCNT\tNAME\tAMOUNT\tMEMO
 !ENDTRNS
-TRNS\tDEPOSIT\t10/01/2026\tChecking\tStripe Payout\t2450.00\tDEP-101\tMerchant settlement
-SPL\tDEPOSIT\t10/01/2026\tSales Income\tStripe Payout\t-2450.00\tMerchant settlement
+TRNS\tDEPOSIT\t10/01/2027\tChecking\tStripe Payout\t2450.00\tDEP-101\tMerchant settlement
+SPL\tDEPOSIT\t10/01/2027\tSales Income\tStripe Payout\t-2450.00\tMerchant settlement
 ENDTRNS
-TRNS\tCHECK\t10/03/2026\tChecking\tAWS Cloud\t-142.80\t1041\tCloud hosting
-SPL\tCHECK\t10/03/2026\tHosting Expense\tAWS Cloud\t142.80\tCloud hosting
+TRNS\tCHECK\t10/03/2027\tChecking\tAWS Cloud\t-142.80\t1041\tCloud hosting
+SPL\tCHECK\t10/03/2027\tHosting Expense\tAWS Cloud\t142.80\tCloud hosting
 ENDTRNS
-TRNS\tCHECK\t10/05/2026\tChecking\tOffice Supplies Co\t-89.50\t1042\tStationery
-SPL\tCHECK\t10/05/2026\tOffice Expense\tOffice Supplies Co\t89.50\tStationery
+TRNS\tCHECK\t10/05/2027\tChecking\tOffice Supplies Co\t-89.50\t1042\tStationery
+SPL\tCHECK\t10/05/2027\tOffice Expense\tOffice Supplies Co\t89.50\tStationery
 ENDTRNS`;
 
-const SAMPLE_STMT_TEXT = `2026-10-01 STRIPE PAYOUT SETTLEMENT 2,450.00 14,850.00
-2026-10-03 AWS CLOUD DEBIT -142.80 14,707.20
-2026-10-05 OFFICE SUPPLIES PAYMENT -89.50 14,617.70
-2026-10-10 CLIENT RETAINER DEPOSIT 3,200.00 17,817.70
-2026-10-14 SOFTWARE SUBSCRIPTION FEE -59.99 17,757.71`;
+const SAMPLE_STMT_TEXT = `2027-10-01 STRIPE PAYOUT SETTLEMENT 2,450.00 14,850.00
+2027-10-03 AWS CLOUD DEBIT -142.80 14,707.20
+2027-10-05 OFFICE SUPPLIES PAYMENT -89.50 14,617.70
+2027-10-10 CLIENT RETAINER DEPOSIT 3,200.00 17,817.70
+2027-10-14 SOFTWARE SUBSCRIPTION FEE -59.99 17,757.71`;
 
 export const businessTools: BusinessToolDef[] = [
   // ==========================================================
@@ -257,7 +257,7 @@ export const businessTools: BusinessToolDef[] = [
     supportsCurrency: true,
     docConfig: {
       docTitle: 'EXPENSE REPORT',
-      docPrefix: 'EXP-2026-10',
+      docPrefix: 'EXP-2027-10',
       partyFromLabel: 'Employee / Claimant',
       partyToLabel: 'Company / Approver',
       defaultFromName: 'Alex Morgan · Product Team',
@@ -295,7 +295,7 @@ export const businessTools: BusinessToolDef[] = [
       showPrices: true,
       isTimesheet: true,
       extraFieldLabel: 'Billing Period',
-      extraFieldDefault: 'Oct 1 - Oct 15, 2026',
+      extraFieldDefault: 'Oct 1 - Oct 15, 2027',
     },
     formulaSummary: 'Line Total = Logged Hours x Hourly Rate; Total = Sum(Line Totals) - Discount + Tax.',
     howToUse: [
@@ -1094,8 +1094,8 @@ export const businessTools: BusinessToolDef[] = [
     kind: 'calculator',
     supportsCurrency: false,
     inputs: [
-      { id: 'startDate', label: 'Start Date', type: 'date', defaultValue: '2026-10-01' },
-      { id: 'endDate', label: 'End Date', type: 'date', defaultValue: '2026-10-31' },
+      { id: 'startDate', label: 'Start Date', type: 'date', defaultValue: '2027-10-01' },
+      { id: 'endDate', label: 'End Date', type: 'date', defaultValue: '2027-10-31' },
       {
         id: 'inclusive',
         label: 'Include End Date?',
@@ -1518,7 +1518,7 @@ export const businessTools: BusinessToolDef[] = [
     kind: 'calculator',
     supportsCurrency: false,
     inputs: [
-      { id: 'invoiceDate', label: 'Invoice Issue Date', type: 'date', defaultValue: '2026-12-01' },
+      { id: 'invoiceDate', label: 'Invoice Issue Date', type: 'date', defaultValue: '2027-12-01' },
       {
         id: 'terms',
         label: 'Payment Terms',
@@ -1665,7 +1665,7 @@ export const businessTools: BusinessToolDef[] = [
   {
     slug: '401k-calculator',
     name: '401(k) Calculator',
-    description: 'Project 401(k) retirement savings with employer matching, compounding returns, pre-tax federal savings, and automatic 2025/2026 IRS catch-up caps.',
+    description: 'Project 401(k) retirement savings with employer matching, compounding returns, pre-tax federal savings, and automatic 2026/2027 IRS catch-up caps.',
     category: 'personal-finance',
     kind: 'calculator',
     supportsCurrency: true,
@@ -1682,9 +1682,9 @@ export const businessTools: BusinessToolDef[] = [
         id: 'taxYear',
         label: 'IRS Deferral Limit Schedule',
         type: 'select',
-        defaultValue: '2026',
+        defaultValue: '2027',
         options: [
-          { value: '2026', label: '2026 IRS Limit ($24,500 base + catch-up)' },
+          { value: '2027', label: '2027 IRS Limit ($24,500 base + catch-up)' },
           { value: '2025', label: '2025 IRS Limit ($23,500 base + catch-up)' },
         ],
       },

@@ -66,7 +66,7 @@ const taxCategories: TaxCategory[] = [
     description: "Tax on property transactions and certain legal documents in Hong Kong.",
     overview: "Stamp duty is payable on property transactions and certain documents. Scale 2 rates apply: flat HK$100 for properties up to HK$4M, then progressive rates up to 4.25%.",
     calculators: [
-      { slug: "hk-property-stamp-duty-calculator", name: "Hong Kong Property Stamp Duty Calculator", description: "Calculate Hong Kong property stamp duty under IRD Scale 2 AVD (HK$100 up to HK$4M, 0% BSD/SSD, marginal relief, and 2026 luxury rates).", isPopular: true },
+      { slug: "hk-property-stamp-duty-calculator", name: "Hong Kong Property Stamp Duty Calculator", description: "Calculate Hong Kong property stamp duty under IRD Scale 2 AVD (HK$100 up to HK$4M, 0% BSD/SSD, marginal relief, and 2027 luxury rates).", isPopular: true },
       { slug: "stamp-duty-calculator", name: "Stamp Duty Calculator", description: "Estimate stamp duty for Hong Kong property purchases." },
       { slug: "rental-stamp-duty-calculator", name: "Rental Stamp Duty Calculator", description: "Calculate stamp duty on rental agreements and leases in Hong Kong." },
       { slug: "first-registration-tax-calculator", name: "First Registration Tax Calculator", description: "Calculate first registration tax for Hong Kong vehicles." }
@@ -135,11 +135,11 @@ const officialResources: OfficialResource[] = [
 ];
 
 const importantDates: ImportantDate[] = [
-  { date: "2026-04-01", title: "Tax Year Start", description: "Hong Kong tax year runs from April 1 to March 31." },
-  { date: "2026-04-15", title: "Salaries Tax Filing Deadline", description: "Deadline for filing salaries tax returns (paper filing)." },
-  { date: "2026-04-15", title: "Provisional Tax Deadline", description: "First installment of provisional salaries tax due." },
-  { date: "2026-07-15", title: "Second Provisional Tax Installment", description: "Second installment of provisional salaries tax due." },
-  { date: "2026-11-15", title: "Third Provisional Tax Installment", description: "Third installment of provisional salaries tax due." }
+  { date: "2027-04-01", title: "Tax Year Start", description: "Hong Kong tax year runs from April 1 to March 31." },
+  { date: "2027-04-15", title: "Salaries Tax Filing Deadline", description: "Deadline for filing salaries tax returns (paper filing)." },
+  { date: "2027-04-15", title: "Provisional Tax Deadline", description: "First installment of provisional salaries tax due." },
+  { date: "2027-07-15", title: "Second Provisional Tax Installment", description: "Second installment of provisional salaries tax due." },
+  { date: "2027-11-15", title: "Third Provisional Tax Installment", description: "Third installment of provisional salaries tax due." }
 ];
 
 const countryFAQs: CountryFAQ[] = [
@@ -215,8 +215,8 @@ export const hongKong: Country = {
   ],
   relatedCountries: ["singapore", "malaysia", "indonesia"],
   latestUpdates: [
-    { date: "2026-04-01", title: "2026/27 Tax Rates Released", description: "IRD released updated tax rates and allowances for the new assessment year." },
-    { date: "2026-02-26", title: "Two-Tiered Profits Tax Rates Updated", description: "Hong Kong budget confirms continuation of two-tiered profits tax rates for corporations and unincorporated businesses." }
+    { date: "2027-04-01", title: "__KEEP_2027_0__ Tax Rates Released", description: "IRD released updated tax rates and allowances for the new assessment year." },
+    { date: "2027-02-26", title: "Two-Tiered Profits Tax Rates Updated", description: "Hong Kong budget confirms continuation of two-tiered profits tax rates for corporations and unincorporated businesses." }
   ],
   countryFAQs,
   taxSystemSummary: "Hong Kong operates a territorial tax system with low tax rates. Only income sourced in Hong Kong is taxable. Salaries tax uses progressive rates from 2% to 17% or a standard rate of 15%, whichever is lower. There is no capital gains tax, no VAT, and no sales tax.",
@@ -236,6 +236,6 @@ export const hongKong: Country = {
     { step: 5, title: "Plan Ahead", description: "Use the results to plan your MPF contributions, charitable donations, and other tax-saving strategies for the next year." }
   ],
   educationalDisclaimer: "The tax information and calculators on this page are for educational and informational purposes only. They do not constitute professional tax advice. Tax laws are subject to change. Always consult a qualified tax professional for advice specific to your situation.",
-  dataSources: ["Inland Revenue Department (IRD) Hong Kong", "Hong Kong Budget 2026", "IRD Tax Circulars and Guidelines"],
+  dataSources: ["Inland Revenue Department (IRD) Hong Kong", "Hong Kong Budget 2027", "IRD Tax Circulars and Guidelines"],
   calculationMethodology: "Tax calculations follow the Hong Kong Inland Revenue Ordinance and IRD guidelines. Progressive rates and standard rate are applied as per the current assessment year. MPF contribution deductions are based on the MPF Schemes Ordinance. Allowances and deductions are applied as per the Salaries Tax Ordinance."
 };

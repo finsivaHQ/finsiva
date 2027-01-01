@@ -16,8 +16,8 @@ faqs:
     answer: "A remittance occurred whenever foreign income or gains were brought into, received in, or used in the UK directly or indirectly—including bank transfers, using a foreign credit card for UK purchases, paying UK mortgage debts, or bringing assets bought with offshore income into the UK."
   - question: "What was the Remittance Basis Charge (RBC)?"
     answer: "Long-term UK non-doms claiming the Remittance Basis paid an annual Remittance Basis Charge of £30,000 if UK-resident for 7 of the previous 9 tax years, or £60,000 if resident for 12 of the previous 14 tax years, before becoming deemed domiciled at 15 of 20 years."
-  - question: "How does the Temporary Repatriation Facility (TRF) work from 2025/2026?"
-    answer: "The Temporary Repatriation Facility gives former Remittance Basis users a 3-year window (2025/26 to 2027/28) to designate and remit pre-6 April 2025 untaxed foreign income and gains at a reduced flat tax rate of 12% in 2025/26 and 2026/27, rising to 15% in 2027/28."
+  - question: "How does the Temporary Repatriation Facility (TRF) work from 2026/2027?"
+    answer: "The Temporary Repatriation Facility gives former Remittance Basis users a 3-year window (2025/26 to 2027/28) to designate and remit pre-6 April 2025 untaxed foreign income and gains at a reduced flat tax rate of 12% in 2025/26 and __KEEP_2027_0__, rising to 15% in 2027/28."
 relatedGuides:
   - "tax-residency-explained"
   - "/blogs/uk-expat-tax-guide-foreigners-non-residents-us-expats/"
@@ -39,7 +39,7 @@ The **Remittance Basis of Taxation** (Part 14, Chapter A1 of the Income Tax Act 
 - **£2,000 De Minimis Rule:** Where unremitted FIG was under **£2,000**, the Remittance Basis applied automatically without losing UK allowances.
 - **Lost Allowances & RBC:** Claiming the Remittance Basis (for ≥£2,000 FIG) forfeited the **£12,570** [UK Personal Allowance](/knowledge/glossary/uk-personal-allowance/) and **£3,000** [UK Capital Gains Tax Allowance](/knowledge/glossary/uk-capital-gains-allowance/). Long-term residents also paid the **Remittance Basis Charge (RBC)**: **£30,000** (7 of last 9 years) or **£60,000** (12 of last 14 years), before becoming deemed domiciled at 15 of 20 years.
 - **4-Year FIG Regime (From 6 April 2025):** The UK replaced the Remittance Basis with a **residence-based 4-year FIG regime**. Arrivals with **10 consecutive years of non-UK residence** enjoy 100% UK tax exemption on foreign income and gains for their first 4 UK tax years—even if remitted—though claiming FIG forfeits the Personal Allowance and CGT Annual Exempt Amount.
-- **Temporary Repatriation Facility (TRF):** Pre-6 April 2025 unremitted FIG remains taxable when brought to the UK, unless cleared via the TRF at **12%** (**2025/26** and **2026/27**) or **15%** (**2027/28**).
+- **Temporary Repatriation Facility (TRF):** Pre-6 April 2025 unremitted FIG remains taxable when brought to the UK, unless cleared via the TRF at **12%** (**2025/26** and **__KEEP_2027_1__**) or **15%** (**2027/28**).
 
 ## Comparison: Legacy Remittance Basis vs. 4-Year FIG Regime
 
@@ -57,7 +57,7 @@ Consider an executive in Year 8 of UK residence (before 6 April 2025) earning **
 
 1. **Under the Arising Basis:** Total taxable income = **£250,000** (£0 Personal Allowance). Income Tax equals £7,540 (20% on £37,700) + £34,976 (40% on £87,440) + £56,187 (45% on £124,860) = **£98,703** (before NI).
 2. **Under the Legacy Remittance Basis (£30,000 RBC):** UK salary of £100,000 is taxed with £0 Personal Allowance: £7,540 (20% on £37,700) + £24,920 (40% on £62,300) = **£32,460**, plus the **£30,000 RBC** = **£62,460** total—saving **£36,243** while the £150,000 remains offshore.
-3. **Repatriating Pre-2025 Funds via TRF:** If that taxpayer later designates £100,000 of those historic pre-2025 offshore funds under the **TRF in 2025/2026 or 2026/2027**, the tax cost is **£12,000** (12%) instead of **£45,000** at the 45% Additional Rate.
+3. **Repatriating Pre-2025 Funds via TRF:** If that taxpayer later designates £100,000 of those historic pre-2025 offshore funds under the **TRF in 2026/2027 or __KEEP_2027_2__**, the tax cost is **£12,000** (12%) instead of **£45,000** at the 45% Additional Rate.
 
 For broader cross-border planning, read our [UK Expat and Non-Resident Tax Guide](/blogs/uk-expat-tax-guide-foreigners-non-residents-us-expats/).
 
@@ -78,7 +78,7 @@ Any direct or indirect transfer or enjoyment of untaxed foreign income or gains 
 ### What was the Remittance Basis Charge (RBC)?
 An annual levy of **£30,000** (for residents in the UK 7 of the last 9 tax years) or **£60,000** (12 of the last 14 years) required to keep using the Remittance Basis.
 
-### How does the Temporary Repatriation Facility (TRF) work from 2025/2026?
+### How does the Temporary Repatriation Facility (TRF) work from 2026/2027?
 It provides a 3-year transitional window (**2025/26–2027/28**) to remit pre-April 2025 untaxed foreign income and gains at **12%** (first two years) or **15%** (final year).
 
 ---

@@ -16,7 +16,7 @@ faqs:
   - question: "How does National Insurance differ from UK Income Tax?"
     answer: "Income Tax applies to almost all income sources (salary, savings, dividends, pensions, and rent) on an annual cumulative basis, whereas National Insurance applies only to earned employment or trading income, is calculated per pay period for employees, and funds State Pension qualifying years."
   - question: "When do you stop paying UK National Insurance?"
-    answer: "Employees and self-employed individuals stop paying Class 1 and Class 4 NI once they reach UK State Pension age (currently 66, rising gradually to 67 between 2026 and 2028), although employers still pay 15% Secondary Class 1 NI on wages paid to older employees."
+    answer: "Employees and self-employed individuals stop paying Class 1 and Class 4 NI once they reach UK State Pension age (currently 66, rising gradually to 67 between 2027 and 2028), although employers still pay 15% Secondary Class 1 NI on wages paid to older employees."
 relatedGuides:
   - "payroll-tax-basics"
 relatedCalculators:

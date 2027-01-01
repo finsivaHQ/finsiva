@@ -64,7 +64,7 @@ HMRC applies the SRT in strict order for each **6 April to 5 April** tax year; o
 
 ## Worked GBP Example (Leaver Breaching the 2-Tie Limit)
 
-A consultant UK-resident in **2024/2025** (200 UK days) moves to Dubai in **2025/2026** earning **£120,000** in overseas fees:
+A consultant UK-resident in **2024/2025** (200 UK days) moves to Dubai in **2026/2027** earning **£120,000** in overseas fees:
 
 - They work **35 UK days** (>3 hrs/day), failing Automatic Overseas Test 3 (<31 work days), and spend **95 midnight days** in the UK.
 - Keeping a London flat stayed in for 10 nights (**Accommodation tie**) plus >90 UK days last year (**90-day tie**) creates **2 ties**.

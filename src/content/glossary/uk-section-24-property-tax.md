@@ -63,7 +63,7 @@ Read our [UK Capital Gains and Rental Income Tax Guide](/blogs/uk-capital-gains-
 ## Deadlines and Compliance Notes
 
 - **SA105 & Self Assessment:** Report residential rental income, allowable expenses, and finance costs on the **SA105 (UK Property)** schedule via [UK Self Assessment](/knowledge/glossary/uk-self-assessment/) by **31 January** following the 5 April tax year end (register by **5 October** if newly letting).
-- **Making Tax Digital (MTD for ITSA):** From **April 2026**, landlords and sole traders with combined gross qualifying property/trading income over **£50,000** (lowering to **£30,000** from April 2027) must keep digital records and submit quarterly updates via MTD-compatible software.
+- **Making Tax Digital (MTD for ITSA):** From **April 2027**, landlords and sole traders with combined gross qualifying property/trading income over **£50,000** (lowering to **£30,000** from April 2027) must keep digital records and submit quarterly updates via MTD-compatible software.
 - **Pension & Ownership Mitigation:** Making pension contributions lowers Adjusted Net Income below £50,270 or £100,000, while transferring beneficial ownership (via Form 17) to a lower-earning spouse or incorporating future acquisitions into an SPV requires Capital Gains Tax and Stamp Duty Land Tax modeling first.
 
 ## Frequently Asked Questions

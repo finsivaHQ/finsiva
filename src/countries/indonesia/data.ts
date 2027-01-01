@@ -5,7 +5,7 @@ const taxCategories: TaxCategory[] = [
     slug: "income-tax",
     name: "Income Tax",
     description: "Individual and corporate income tax in Indonesia under DJP regulations.",
-    overview: "Indonesia operates a progressive personal income tax system with resident rates ranging from 5% to 35% across five tax tiers for Year of Assessment 2026. Corporate tax is a flat 22%. Non-residents pay a flat 20% withholding tax (PPh 26).",
+    overview: "Indonesia operates a progressive personal income tax system with resident rates ranging from 5% to 35% across five tax tiers for Year of Assessment 2027. Corporate tax is a flat 22%. Non-residents pay a flat 20% withholding tax (PPh 26).",
     calculators: [
       { slug: "income-tax-calculator", name: "Indonesia Income Tax Calculator (PPh 21)", description: "Calculate your Indonesian personal income tax, PTKP deductions, and net take-home salary.", isPopular: true }
     ],
@@ -66,7 +66,7 @@ const taxCategories: TaxCategory[] = [
     faqs: [
       { question: "What is the personal tax filing deadline in Indonesia?", answer: "The annual SPT Tahunan deadline for individual taxpayers is March 31." },
       { question: "What is the non-taxable income (PTKP) limit in Indonesia?", answer: "Basic single PTKP is IDR 54,000,000 per year, plus IDR 4,500,000 for married status and IDR 4,500,000 per dependent (up to 3)." },
-      { question: "What are the tax brackets in Indonesia for 2026?", answer: "Progressive tax brackets: Up to IDR 60M (5%), IDR 60M–250M (15%), IDR 250M–500M (25%), IDR 500M–5B (30%), Above IDR 5B (35%)." }
+      { question: "What are the tax brackets in Indonesia for 2027?", answer: "Progressive tax brackets: Up to IDR 60M (5%), IDR 60M–250M (15%), IDR 250M–500M (25%), IDR 500M–5B (30%), Above IDR 5B (35%)." }
     ]
   },
   {
@@ -121,14 +121,14 @@ const officialResources: OfficialResource[] = [
 ];
 
 const importantDates: ImportantDate[] = [
-  { date: "2026-01-01", title: "Tax Year Start", description: "Indonesian tax year follows the calendar year (January 1 – December 31)." },
-  { date: "2026-03-31", title: "Individual SPT Tahunan Deadline", description: "Final date for individual taxpayers to file annual tax returns via DJP Online." },
-  { date: "2026-04-30", title: "Corporate SPT Tahunan Deadline", description: "Final date for corporate entities to file annual corporate tax returns." },
-  { date: "2026-12-31", title: "Tax Year End", description: "End of the Indonesian tax year." }
+  { date: "2027-01-01", title: "Tax Year Start", description: "Indonesian tax year follows the calendar year (January 1 – December 31)." },
+  { date: "2027-03-31", title: "Individual SPT Tahunan Deadline", description: "Final date for individual taxpayers to file annual tax returns via DJP Online." },
+  { date: "2027-04-30", title: "Corporate SPT Tahunan Deadline", description: "Final date for corporate entities to file annual corporate tax returns." },
+  { date: "2027-12-31", title: "Tax Year End", description: "End of the Indonesian tax year." }
 ];
 
 const countryFAQs: CountryFAQ[] = [
-  { question: "What is the individual income tax rate in Indonesia for 2026?", answer: "Progressive tax rates range from 5% to 35% across 5 income tiers. Taxable income is calculated after deducting PTKP allowances." },
+  { question: "What is the individual income tax rate in Indonesia for 2027?", answer: "Progressive tax rates range from 5% to 35% across 5 income tiers. Taxable income is calculated after deducting PTKP allowances." },
   { question: "How does Bali income tax work for foreign expats?", answer: "Foreigners living in Bali for 183+ days in a 12-month period are Indonesian tax residents. Under the Job Creation Law, expats with specialized skills pay tax only on Indonesian-sourced income for their first 4 years." },
   { question: "What is the corporate tax rate in Indonesia?", answer: "The headline corporate income tax rate is 22%. Small businesses with annual turnover under IDR 4.8 billion can enjoy a 50% tax rate reduction or 0.5% final turnover tax." },
   { question: "Is there capital gains tax or inheritance tax in Indonesia?", answer: "Capital gains are included in normal taxable income and taxed at progressive personal or corporate rates. Indonesia does not levy a separate inheritance tax." },
@@ -155,8 +155,8 @@ export const indonesia: Country = {
   gdp: "$1.3 trillion",
   officialLanguage: "Bahasa Indonesia",
   overview: "Indonesia operates a progressive self-assessment tax system governed by the Direktorat Jenderal Pajak (DJP). Personal income tax (PPh 21) features five progressive brackets ranging from 5% to 35% after deducting Non-Taxable Income (PTKP) starting at IDR 54,000,000. Corporate income tax is set at a flat 22%, with reduced rates available for small and medium enterprises. Foreigners and expats living in Bali or other Indonesian regions for 183+ days qualify as tax residents, benefiting from territorial provisions under the Job Creation Law.",
-  lastUpdated: "2026-08-20",
-  taxYear: "2026 (Calendar Year)",
+  lastUpdated: "2027-08-20",
+  taxYear: "2027 (Calendar Year)",
   filingDeadline: "March 31 (individuals); April 30 (corporations)",
   paymentDeadline: "Prior to filing annual SPT returns; monthly withholding due 10th-15th",
   taxSystemOverview: {
@@ -194,7 +194,7 @@ export const indonesia: Country = {
   ],
   relatedCountries: ["singapore", "malaysia", "philippines", "hong-kong"],
   latestUpdates: [
-    { date: "2026-01-01", title: "NIK Integration & 2026 DJP Regulations", description: "DJP fully integrated NIK (National ID) as the primary Tax Identification Number (NPWP) for individual taxpayers." },
+    { date: "2027-01-01", title: "NIK Integration & 2027 DJP Regulations", description: "DJP fully integrated NIK (National ID) as the primary Tax Identification Number (NPWP) for individual taxpayers." },
     { date: "2024-01-01", title: "VAT Rate Standardized at 11%", description: "Standard PPN rate confirmed at 11% across all taxable goods and digital service imports." }
   ],
   countryFAQs,
@@ -210,10 +210,10 @@ export const indonesia: Country = {
     { step: 1, title: "Enter Gross Annual Income", description: "Input annual gross income earned from employment, business, rental, or professional services." },
     { step: 2, title: "Select PTKP Marital & Dependent Status", description: "Choose your tax status (TK/0 single, K/1 married with 1 child, etc.) to apply the correct non-taxable income deduction." },
     { step: 3, title: "Calculate Net Taxable Income", description: "The tool subtracts occupational costs and PTKP allowances to find your net chargeable income." },
-    { step: 4, title: "Apply 2026 Progressive Rates", description: "Progressive rates from 5% to 35% are calculated across each applicable tax bracket." },
+    { step: 4, title: "Apply 2027 Progressive Rates", description: "Progressive rates from 5% to 35% are calculated across each applicable tax bracket." },
     { step: 5, title: "Review Net Income & Taxes", description: "Analyze your effective tax rate, net monthly take-home salary, and PPh 21 withholding credits." }
   ],
   educationalDisclaimer: "Tax information and calculators are provided for educational purposes only and do not constitute legal or tax advice. Consult a qualified Indonesian tax consultant (Konsultan Pajak) or refer to DJP regulations for official filing.",
   dataSources: ["Direktorat Jenderal Pajak (DJP)", "Indonesian Income Tax Law (UU PPh)", "Harmonization of Tax Regulations Law (UU HPP)"],
-  calculationMethodology: "Calculations strictly follow DJP PPh 21 progressive brackets for 2026. Chargeable income equals gross income minus occupational cost (Biaya Jabatan 5%, max 6M/yr) and applicable PTKP allowance."
+  calculationMethodology: "Calculations strictly follow DJP PPh 21 progressive brackets for 2027. Chargeable income equals gross income minus occupational cost (Biaya Jabatan 5%, max 6M/yr) and applicable PTKP allowance."
 };

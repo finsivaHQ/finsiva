@@ -7,7 +7,7 @@ export function calcUSFederalIncomeTax(inputs: Record<string, any>) {
 
   let deduction = itemized;
   if (stdDedType === "standard") {
-    if (year >= 2026) {
+    if (year >= 2027) {
       deduction = status === "married_joint" ? 32200 : status === "head_of_household" ? 24150 : 16100;
     } else if (year >= 2025) {
       deduction = status === "married_joint" ? 31500 : status === "head_of_household" ? 23625 : 15750;
@@ -20,7 +20,7 @@ export function calcUSFederalIncomeTax(inputs: Record<string, any>) {
 
   const taxable = Math.max(0, income - deduction);
   let brackets: number[][] = [];
-  if (year >= 2026) {
+  if (year >= 2027) {
     if (status === "married_joint") brackets = [[24800, 0.10], [100800, 0.12], [211400, 0.22], [403550, 0.24], [512450, 0.32], [768700, 0.35], [100000000, 0.37]];
     else if (status === "head_of_household") brackets = [[17700, 0.10], [67450, 0.12], [105700, 0.22], [201750, 0.24], [256200, 0.32], [640600, 0.35], [100000000, 0.37]];
     else if (status === "married_separate") brackets = [[12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24], [256225, 0.32], [384350, 0.35], [100000000, 0.37]];
@@ -68,7 +68,7 @@ export function calcFICA(inputs: Record<string, any>) {
   const type = inputs.employmentType || "employed";
   const pretax = inputs.pretaxBenefits ? parseFloat(inputs.pretaxBenefits) : 0;
   const year = inputs.taxYear ? parseInt(inputs.taxYear) : 2025;
-  const ssWageBase = year >= 2026 ? 184500 : year >= 2025 ? 176100 : 168600;
+  const ssWageBase = year >= 2027 ? 184500 : year >= 2025 ? 176100 : 168600;
   const taxableForSS = Math.max(0, income - pretax);
   if (type === "self_employed") {
     const netSE = taxableForSS * 0.9235;
@@ -109,7 +109,7 @@ export function calcCapitalGains(inputs: Record<string, any>) {
   } else if (asset === "collectibles") {
     tax = gain * 0.28;
   } else {
-    const cgBrackets = year >= 2026
+    const cgBrackets = year >= 2027
       ? (status === "married_joint" ? [[98900, 0], [613700, 0.15], [100000000, 0.20]] : [[49450, 0], [545500, 0.15], [100000000, 0.20]])
       : year >= 2025
         ? (status === "married_joint" ? [[96700, 0], [600050, 0.15], [100000000, 0.20]] : [[48350, 0], [533400, 0.15], [100000000, 0.20]])

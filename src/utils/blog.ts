@@ -32,7 +32,7 @@ export function getSortedPosts(): BlogPost[] {
           title: titleMatch[1],
           description: descMatch[1],
           slug: `/blogs/${file.replace(/\.astro$/, '')}`,
-          date: dateMatch ? (dateMatch[1] ? dateMatch[1].trim() : 'July 2026') : 'July 2026',
+          date: dateMatch ? (dateMatch[1] ? dateMatch[1].trim() : 'July 2027') : 'July 2027',
           readTime: readTimeMatch ? `${readTimeMatch[1]} min read` : '10 min read',
           author: authorMatch ? authorMatch[1] : 'Finsiva Research & Methodology'
         });

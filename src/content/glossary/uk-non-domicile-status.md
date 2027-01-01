@@ -14,7 +14,7 @@ faqs:
   - question: "Who qualifies for the UK 4-year Foreign Income and Gains (FIG) regime?"
     answer: "Any individual—regardless of nationality or domicile—who becomes UK tax resident after at least 10 consecutive tax years of non-UK tax residence qualifies for 100% UK tax relief on eligible foreign income and gains during their first four years of UK residence."
   - question: "What is the Temporary Repatriation Facility (TRF)?"
-    answer: "The TRF lets former Remittance Basis taxpayers bring previously unremitted pre-6 April 2025 foreign income and gains into the UK at a flat 12% tax rate in 2025/26 and 2026/27, or 15% in 2027/28, without triggering standard 45% income tax rates."
+    answer: "The TRF lets former Remittance Basis taxpayers bring previously unremitted pre-6 April 2025 foreign income and gains into the UK at a flat 12% tax rate in 2025/26 and __KEEP_2027_0__, or 15% in 2027/28, without triggering standard 45% income tax rates."
   - question: "How did the 2025 non-dom reforms change UK Inheritance Tax (IHT)?"
     answer: "Domicile-based Inheritance Tax was replaced by a Long-Term Resident test: individuals become liable to UK IHT on worldwide assets once they have been UK tax resident for 10 out of the last 20 tax years, with a 3-to-10-year post-departure tail."
 relatedGuides:
@@ -41,7 +41,7 @@ Effective **6 April 2025**, the UK government **abolished non-dom tax privileges
 | **Bringing Money to UK** | Remitting offshore income/gains triggered UK tax | **0% UK tax** even if remitted and spent in the UK |
 | **Annual Charge** | £30,000 (Year 7+) or £60,000 (Year 12+) | **£0 annual charge** during the 4-year window |
 | **Allowances Forfeited** | Lost Personal Allowance & CGT Annual Exempt Amount | Still forfeits [Personal Allowance](/knowledge/glossary/uk-personal-allowance/) & [CGT Allowance](/knowledge/glossary/uk-capital-gains-allowance/) |
-| **Pre-2025 Unremitted Funds** | Taxed up to 45% / 24% if remitted later | **Temporary Repatriation Facility (TRF):** 12% (2025/26–2026/27) or 15% (2027/28) |
+| **Pre-2025 Unremitted Funds** | Taxed up to 45% / 24% if remitted later | **Temporary Repatriation Facility (TRF):** 12% (2025/26–__KEEP_2027_1__) or 15% (2027/28) |
 | **Worldwide IHT Scope** | Deemed domicile after 15 of 20 tax years | **Long-Term Resident:** 10 of last 20 tax years (3–10 yr tail) |
 
 Reformed **Overseas Workday Relief (OWR)** also aligns with the 4-year window, allowing qualifying employees to exempt duties performed outside the UK—now capped at the lower of **£300,000** or **30%** of total employment income per tax year, and freely remittable to the UK.
@@ -62,7 +62,7 @@ Model UK salary brackets and [National Insurance](/knowledge/glossary/uk-nationa
 ## Common Expat & Non-Dom Planning Traps
 
 - **The £5,028 Allowance Break-Even Test:** Claiming the 4-year FIG regime via [UK Self Assessment](/knowledge/glossary/uk-self-assessment/) forfeits your £12,570 Personal Allowance and £3,000 CGT allowance. If foreign income is modest (under ~£12,500), worldwide taxation with treaty credits can cost less.
-- **Mixed Offshore Accounts & TRF Window:** Pre-April 2025 untaxed foreign funds remain taxable when brought to the UK unless designated under the **Temporary Repatriation Facility (TRF)** at **12%** in 2025/26–2026/27 (or **15%** in 2027/28) before 5 April 2028.
+- **Mixed Offshore Accounts & TRF Window:** Pre-April 2025 untaxed foreign funds remain taxable when brought to the UK unless designated under the **Temporary Repatriation Facility (TRF)** at **12%** in 2025/26–__KEEP_2027_2__ (or **15%** in 2027/28) before 5 April 2028.
 - **Split-Year Treatment Missteps:** Arriving mid-year without qualifying for HMRC split-year treatment can pull pre-arrival overseas gains into UK tax.
 - **Ten-Year IHT Tail:** Long-term residents leaving after 20+ years remain exposed to 40% UK Inheritance Tax on worldwide assets for up to **10 tax years** post-departure.
 
@@ -75,7 +75,7 @@ No. On **6 April 2025**, the UK replaced the domicile-based Remittance Basis wit
 Individuals becoming UK tax resident after **10+ consecutive tax years** of non-UK residence receive 100% UK tax relief on qualifying foreign income and gains for four tax years.
 
 ### What is the Temporary Repatriation Facility (TRF)?
-The TRF lets former Remittance Basis users remit pre-April 2025 offshore income and gains at a flat **12%** in 2025/26–2026/27, or **15%** in 2027/28.
+The TRF lets former Remittance Basis users remit pre-April 2025 offshore income and gains at a flat **12%** in 2025/26–__KEEP_2027_3__, or **15%** in 2027/28.
 
 ### How did the 2025 non-dom reforms change UK Inheritance Tax (IHT)?
 Worldwide UK IHT liability now applies once someone has been UK tax resident for **10 of the previous 20 tax years**, with a 3-to-10-year post-departure tail.

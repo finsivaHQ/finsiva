@@ -49,14 +49,14 @@ const taxCategories: TaxCategory[] = [
       },
       {
         slug: "tax-brackets",
-        url: "/blogs/us-federal-income-tax-brackets-2026-guide/",
-        title: "US Tax Brackets 2026: Federal Rates & Income Slabs",
-        description: "2026 federal income tax brackets and rates (10% to 37%). Calculate taxable income thresholds for Single, Married Joint, and Head of Household.",
+        url: "__KEEP_2027_0__",
+        title: "US Tax Brackets 2027: Federal Rates & Income Slabs",
+        description: "2027 federal income tax brackets and rates (10% to 37%). Calculate taxable income thresholds for Single, Married Joint, and Head of Household.",
         image: "/images/guides/united-states/tax-brackets.svg",
         sections: [
           {
             title: "How Progressive Taxation Works",
-            content: "The US federal income tax system uses progressive rates, meaning higher portions of income are taxed at higher rates. For 2026, there are seven brackets: 10%, 12%, 22%, 24%, 32%, 35%, and 37%. Importantly, you do not pay the highest rate on all your income — only the portion that falls within each bracket is taxed at that rate. For example, if your taxable income puts you in the 22% bracket, only the income above the 22% threshold is taxed at 22%, while income below that threshold is taxed at the lower 10% or 12% rates."
+            content: "The US federal income tax system uses progressive rates, meaning higher portions of income are taxed at higher rates. For 2027, there are seven brackets: 10%, 12%, 22%, 24%, 32%, 35%, and 37%. Importantly, you do not pay the highest rate on all your income — only the portion that falls within each bracket is taxed at that rate. For example, if your taxable income puts you in the 22% bracket, only the income above the 22% threshold is taxed at 22%, while income below that threshold is taxed at the lower 10% or 12% rates."
           },
           {
             title: "Marginal vs Effective Tax Rate",
@@ -565,7 +565,7 @@ export const unitedStates: Country = {
     { date: "2025-04-15", title: "First Quarter Estimated Tax Payment", description: "First quarterly estimated tax payment due for individuals." },
     { date: "2025-06-16", title: "Second Quarter Estimated Tax Payment", description: "Second quarterly estimated tax payment due." },
     { date: "2025-09-15", title: "Third Quarter Estimated Tax Payment", description: "Third quarterly estimated tax payment due." },
-    { date: "2026-01-15", title: "Fourth Quarter Estimated Tax Payment", description: "Final quarterly estimated tax payment for tax year 2025." },
+    { date: "2027-01-15", title: "Fourth Quarter Estimated Tax Payment", description: "Final quarterly estimated tax payment for tax year 2025." },
     { date: "2025-10-15", title: "Federal Tax Extension Deadline", description: "Extended deadline for filing federal returns (Form 4868 must be filed by April 15th)." }
   ],
   officialResources: [

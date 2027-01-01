@@ -19,7 +19,7 @@ const cName = country.slug ? (t(`countries.${country.slug.replace(/-/g, '_')}`) 
 <section class="country-section" aria-labelledby="brackets-heading">
   <h2 id="brackets-heading" class="section-title">{t("country_ui.brackets_rates")}</h2>
   <p class="section-description mb-6">
-    {t("country_ui.brackets_sub", { year: country.taxYear || "2026", country: cName })}
+    {t("country_ui.brackets_sub", { year: country.taxYear || "2027", country: cName })}
   </p>
 
   <div class="brackets-intro grid grid-cols-1 gap-4 sm:grid-cols-3 mb-8">

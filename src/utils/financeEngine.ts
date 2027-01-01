@@ -936,7 +936,7 @@ export function evaluateFinanceTool(
     }
 
     case 'payment-due-date-calculator': {
-      const isoStart = String(rawInputs.invoiceDate || '2026-12-01');
+      const isoStart = String(rawInputs.invoiceDate || '2027-12-01');
       const terms = String(rawInputs.terms || 'net30');
       const customDays = Math.min(365, Math.max(0, Math.round(pos(rawInputs.customDays, 30))));
       const discountDays = Math.min(90, Math.max(0, Math.round(pos(rawInputs.earlyDiscountDays, 10))));
@@ -945,7 +945,7 @@ export function evaluateFinanceTool(
       const parseIsoUtc = (iso: string): Date => {
         const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
         if (m) return new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
-        return new Date(Date.UTC(2026, 11, 1));
+        return new Date(Date.UTC(2027, 11, 1));
       };
       const addDaysUtc = (d: Date, days: number): Date =>
         new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + days));
@@ -1170,7 +1170,7 @@ export function evaluateFinanceTool(
       const matchRatePct = pos(rawInputs.employerMatchPct, 100);
       const matchCapPct = pos(rawInputs.employerMatchCapPct, 4);
       const annualReturn = pos(rawInputs.annualReturn, 7.5);
-      const taxYear = String(rawInputs.taxYear || '2026');
+      const taxYear = String(rawInputs.taxYear || '2027');
       const marginalTax = Math.min(50, pos(rawInputs.marginalTax, 22));
 
       const baseLimit = taxYear === '2025' ? 23500 : 24500;

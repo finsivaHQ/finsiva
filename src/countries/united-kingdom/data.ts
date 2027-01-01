@@ -17,7 +17,7 @@ const taxCategories: TaxCategory[] = [
       { slug: "uk-self-assessment-freelancer-dividend-tax-guide", title: "UK Self Assessment & Freelancer Guide", description: "Tax guide for sole traders, freelancers, company directors, and dividend tax.", url: "/blogs/uk-self-assessment-sole-trader-dividend-corporate-tax-guide/" }
     ],
     faqs: [
-      { question: "What is the UK Personal Allowance for 2025/2026?", answer: "The standard UK Personal Allowance is £12,570 (frozen through April 2028), meaning the first £12,570 of taxable income is taxed at 0%. It tapers by £1 for every £2 earned above £100,000 and reaches £0 at £125,140." },
+      { question: "What is the UK Personal Allowance for 2026/2027?", answer: "The standard UK Personal Allowance is £12,570 (frozen through April 2028), meaning the first £12,570 of taxable income is taxed at 0%. It tapers by £1 for every £2 earned above £100,000 and reaches £0 at £125,140." },
       { question: "Why is income between £100,000 and £125,140 taxed at an effective 60% rate?", answer: "On income between £100,000 and £125,140, you pay 40% Higher Rate Income Tax plus lose £1 of your £12,570 tax-free Personal Allowance for every £2 earned (adding another 20% effective tax). Workplace pension salary sacrifice or SIPP contributions can reduce adjusted net income back below £100,000." },
       { question: "Do Scotland and England have different UK income tax bands?", answer: "Yes. England, Wales, and Northern Ireland use three main bands (20%, 40%, 45%). Scotland sets devolved non-savings income tax rates across six bands (19% Starter, 20% Basic, 21% Intermediate, 42% Higher, 45% Advanced, and 48% Top above £125,140)." },
       { question: "What is the difference between PAYE and UK Self Assessment?", answer: "PAYE (Pay As You Earn) deducts Income Tax and National Insurance automatically from employee payslips using HMRC tax codes (such as 1257L). Self Assessment (SA100) is required for self-employed sole traders earning over £1,000, company directors with untaxed dividends, landlords, and taxpayers with untaxed foreign or investment income." },
@@ -80,7 +80,7 @@ const taxCategories: TaxCategory[] = [
           },
           {
             title: "Company Car Tax & BiK Rates 2025–2028",
-            content: "Benefit-in-Kind (BiK) rates for electric company cars remain low: 2% in 2024/25, 3% in 2025/26, 4% in 2026/27, and 5% in 2027/28. Employees pay tax on taxable benefit (P11D × BiK%) at their marginal tax rate."
+            content: "Benefit-in-Kind (BiK) rates for electric company cars remain low: 2% in 2024/25, 3% in 2025/26, 4% in __KEEP_2027_1__, and 5% in 2027/28. Employees pay tax on taxable benefit (P11D × BiK%) at their marginal tax rate."
           },
           {
             title: "100% First-Year Capital Allowances for Businesses",
@@ -102,9 +102,9 @@ const taxCategories: TaxCategory[] = [
       },
       {
         slug: "electric-car-road-tax-ved-guide",
-        title: "Electric Car Road Tax (VED) 2025/2026 Guide",
+        title: "Electric Car Road Tax (VED) 2026/2027 Guide",
         description: "Everything you need to know about 1 April 2025 EV VED rates, the £190 standard charge, and £410 luxury surcharge.",
-        url: "/blogs/uk-electric-car-road-tax-ved-2025-2026-guide/"
+        url: "__KEEP_2027_0__"
       },
       {
         slug: "ev-company-car-tax-bik-guide",
@@ -121,7 +121,7 @@ const taxCategories: TaxCategory[] = [
     ],
     faqs: [
       { question: "Do electric cars pay road tax (VED) in the UK?", answer: "Starting 1 April 2025, electric vehicles in the UK are subject to standard VED road tax (£190/year) and the expensive car supplement if the list price exceeds £40,000." },
-      { question: "What is the Benefit-in-Kind (BiK) rate for electric company cars?", answer: "The BiK tax rate for zero-emission electric cars is 2% for 2024/25, 3% for 2025/26, 4% for 2026/27, and 5% for 2027/28." }
+      { question: "What is the Benefit-in-Kind (BiK) rate for electric company cars?", answer: "The BiK tax rate for zero-emission electric cars is 2% for 2024/25, 3% for 2025/26, 4% for __KEEP_2027_2__, and 5% for 2027/28." }
     ]
   }
 ];

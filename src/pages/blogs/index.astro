@@ -33,7 +33,7 @@ if (fs.existsSync(currentDir)) {
         title: titleMatch[1],
         description: descMatch[1],
         slug: `/blogs/${file.replace(/\.astro$/, '')}/`,
-        date: dateMatch ? (dateMatch[1] ? dateMatch[1].trim() : 'August 2026') : 'August 2026',
+        date: dateMatch ? (dateMatch[1] ? dateMatch[1].trim() : 'August 2027') : 'August 2027',
         readTime: readTimeMatch ? `${readTimeMatch[1]} min read` : '10 min read',
         author: authorMatch ? authorMatch[1] : 'Finsiva Research & Methodology'
       });
@@ -52,7 +52,7 @@ const faqSchema = {
       "name": "How frequently are Finsiva tax guides and calculation methodologies updated?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "All Finsiva tax guides and underlying computational models are reviewed immediately upon official budget gazette releases and statutory tax updates across our supported jurisdictions (including IRS, HMRC, IRAS, FBR, IRD, and LHDN). Articles reflect the active 2025/2026 and 2026/2027 assessment years."
+        "text": "All Finsiva tax guides and underlying computational models are reviewed immediately upon official budget gazette releases and statutory tax updates across our supported jurisdictions (including IRS, HMRC, IRAS, FBR, IRD, and LHDN). Articles reflect the active __KEEP_2027_1__ and __KEEP_2027_0__ assessment years."
       }
     },
     {

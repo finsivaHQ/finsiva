@@ -5,7 +5,7 @@ const taxCategories: TaxCategory[] = [
     slug: "income-tax",
     name: "Income Tax",
     description: "Individual and progressive personal income tax in Singapore for residents and non-residents.",
-    overview: "Singapore operates a progressive personal income tax system with resident rates ranging from 0% to 24% for Year of Assessment 2026. Non-residents are taxed at flat rates of 15% (for employment income) or 24% (for other income).",
+    overview: "Singapore operates a progressive personal income tax system with resident rates ranging from 0% to 24% for Year of Assessment 2027. Non-residents are taxed at flat rates of 15% (for employment income) or 24% (for other income).",
     calculators: [
       { slug: "income-tax-calculator", name: "Income Tax Calculator", description: "Calculate your Singapore personal income tax, effective rate, and net salary after tax.", isPopular: true }
     ],
@@ -29,7 +29,7 @@ const taxCategories: TaxCategory[] = [
           { step: 1, title: "Determine Assessable Income", description: "Calculate total salary, bonuses, allowances, and director fees received in the tax year." },
           { step: 2, title: "Deduct Allowable Expenses", description: "Subtract employment expenses directly incurred in producing your income." },
           { step: 3, title: "Apply Personal Reliefs", description: "Deduct eligible reliefs including Earned Income Relief, CPF top-ups, SRS, and parent relief (capped at S$80,000 total)." },
-          { step: 4, title: "Compute Tax Payable", description: "Apply YA 2026 progressive tax rates to Chargeable Income and subtract government tax rebates." }
+          { step: 4, title: "Compute Tax Payable", description: "Apply YA 2027 progressive tax rates to Chargeable Income and subtract government tax rebates." }
         ],
         tips: [
           "Max out your SRS (Supplementary Retirement Scheme) contributions to reduce taxable income by up to S$15,300 for citizens/PRs and S$35,700 for foreigners.",
@@ -125,9 +125,9 @@ const taxCategories: TaxCategory[] = [
     guides: [
       {
         slug: "gst-guide",
-        title: "Singapore GST Rate 2026 Guide",
+        title: "Singapore GST Rate 2027 Guide",
         description: "Understanding the 9% rate hike history, IRAS compliance, and online payment options via myTax Portal.",
-        url: "/blogs/singapore-gst-rate-2026-guide/"
+        url: "__KEEP_2027_0__"
       },
       {
         slug: "low-value-goods-gst-guide",
@@ -195,7 +195,7 @@ const majorDeductions: TaxDeduction[] = [
 ];
 
 const credits: TaxCredit[] = [
-  { name: "Personal Income Tax Rebate", description: "Annual government tax rebates (e.g., 50% rebate capped at S$200 for YA 2024 / YA 2025/2026 adjustments)." },
+  { name: "Personal Income Tax Rebate", description: "Annual government tax rebates (e.g., 50% rebate capped at S$200 for YA 2024 / YA 2026/2027 adjustments)." },
   { name: "Corporate Income Tax (CIT) Rebate", description: "Corporate tax rebate (50% capped at S$40,000 with cash payout components for qualifying active companies)." },
   { name: "Foreign Tax Credit (FTC)", description: "Double taxation relief for income earned overseas and remitted into Singapore from DTA partner jurisdictions." }
 ];
@@ -208,15 +208,15 @@ const officialResources: OfficialResource[] = [
 ];
 
 const importantDates: ImportantDate[] = [
-  { date: "2026-03-01", title: "myTax Portal Opens", description: "E-filing period opens for individual income tax returns for Year of Assessment 2026." },
-  { date: "2026-04-15", title: "Paper Filing Deadline", description: "Final date to submit physical paper tax forms to IRAS." },
-  { date: "2026-04-18", title: "E-Filing Deadline", description: "Final date to submit individual income tax returns online via myTax Portal." },
-  { date: "2026-05-31", title: "Notice of Assessment (NOA) Issued", description: "IRAS begins issuing tax bills (NOA) for the current Assessment Year." },
-  { date: "2026-11-30", title: "Corporate Form C-S/C Filing Deadline", description: "E-filing deadline for corporate income tax returns for companies." }
+  { date: "2027-03-01", title: "myTax Portal Opens", description: "E-filing period opens for individual income tax returns for Year of Assessment 2027." },
+  { date: "2027-04-15", title: "Paper Filing Deadline", description: "Final date to submit physical paper tax forms to IRAS." },
+  { date: "2027-04-18", title: "E-Filing Deadline", description: "Final date to submit individual income tax returns online via myTax Portal." },
+  { date: "2027-05-31", title: "Notice of Assessment (NOA) Issued", description: "IRAS begins issuing tax bills (NOA) for the current Assessment Year." },
+  { date: "2027-11-30", title: "Corporate Form C-S/C Filing Deadline", description: "E-filing deadline for corporate income tax returns for companies." }
 ];
 
 const countryFAQs: CountryFAQ[] = [
-  { question: "What is the personal income tax rate in Singapore for 2026?", answer: "Tax residents pay progressive rates from 0% to 24%. Non-residents pay a flat 15% on employment income (or progressive resident rates if higher) and 24% on other income." },
+  { question: "What is the personal income tax rate in Singapore for 2027?", answer: "Tax residents pay progressive rates from 0% to 24%. Non-residents pay a flat 15% on employment income (or progressive resident rates if higher) and 24% on other income." },
   { question: "How does the 183-day rule work for Singapore tax residency?", answer: "Foreigners who work or stay in Singapore for 183 days or more in a calendar year are considered tax residents and can claim personal tax reliefs." },
   { question: "Does Singapore tax capital gains or foreign dividends?", answer: "No. Singapore does not levy capital gains tax on investments or property flips. Foreign-sourced dividends and income remitted by individuals are generally exempt from tax." },
   { question: "What is the maximum personal tax relief cap in Singapore?", answer: "The total personal income tax relief you can claim is capped at S$80,000 per Year of Assessment." },
@@ -243,7 +243,7 @@ export const singapore: Country = {
   gdp: "$397 billion",
   officialLanguage: "English, Malay, Mandarin, Tamil",
   overview: "Singapore is globally recognized for its simple, low-rate, and progressive tax system. Operating under a territorial tax framework, Singapore taxes only income sourced in Singapore while exempting foreign-sourced personal income and capital gains. Resident personal tax rates range from 0% to 24%, while corporate tax is capped at a flat 17% with generous startup partial exemptions. Foreign professionals, expats, and business owners benefit from extensive double-taxation avoidance agreements (DTAs) and attractive personal tax relief schemes.",
-  lastUpdated: "2026-08-20",
+  lastUpdated: "2027-08-20",
   taxYear: "Calendar Year (January 1 – December 31)",
   filingDeadline: "April 15 (paper); April 18 (e-filing)",
   paymentDeadline: "Within 30 days of receiving the Notice of Assessment (NOA)",
@@ -283,7 +283,7 @@ export const singapore: Country = {
   ],
   relatedCountries: ["hong-kong", "malaysia", "indonesia", "philippines"],
   latestUpdates: [
-    { date: "2026-01-01", title: "Year of Assessment 2026 Tax Rates & Relief Rules", description: "IRAS confirmed current progressive tax brackets up to 24% top rate for income exceeding S$1,000,000 and reinforced the S$80,000 personal relief cap." },
+    { date: "2027-01-01", title: "Year of Assessment 2027 Tax Rates & Relief Rules", description: "IRAS confirmed current progressive tax brackets up to 24% top rate for income exceeding S$1,000,000 and reinforced the S$80,000 personal relief cap." },
     { date: "2024-01-01", title: "GST Rate Standardized at 9%", description: "Singapore GST rate reached 9% following the two-step budget adjustment." }
   ],
   countryFAQs,
@@ -299,11 +299,11 @@ export const singapore: Country = {
   howToUseSteps: [
     { step: 1, title: "Enter Employment & Trade Income", description: "Input gross annual salary, bonus, director fees, commissions, and net trade income earned during the tax year." },
     { step: 2, title: "Claim Personal Reliefs & SRS", description: "Enter eligible personal reliefs (Earned Income, CPF, SRS top-ups, Parent, Spouse, Child, Course fees) up to the S$80,000 maximum cap." },
-    { step: 3, title: "Apply YA 2026 Progressive Rates", description: "The calculator computes your exact Chargeable Income and applies the resident progressive tax brackets (0% to 24%)." },
+    { step: 3, title: "Apply YA 2027 Progressive Rates", description: "The calculator computes your exact Chargeable Income and applies the resident progressive tax brackets (0% to 24%)." },
     { step: 4, title: "Deduct Tax Rebates", description: "Subtract annual government personal income tax rebates to calculate your final tax payable." },
     { step: 5, title: "Analyze Effective Tax Rate", description: "Review your effective tax rate, net monthly take-home salary, and explore additional SRS or CPF top-up savings." }
   ],
   educationalDisclaimer: "The tax information and calculators on this page are provided for educational and informational purposes only and do not constitute legal or tax advice. Tax laws change frequently. Refer to IRAS or consult a certified tax professional for official tax planning.",
-  dataSources: ["Inland Revenue Authority of Singapore (IRAS)", "Singapore Income Tax Act 1947", "Singapore Budget 2024 / 2025 / 2026 Guidelines"],
-  calculationMethodology: "Calculations strictly follow the IRAS progressive income tax schedule for Year of Assessment 2026. Chargeable income equals gross income minus allowable expenses and total personal tax reliefs (capped at S$80,000). Tax liability is calculated per bracket and reduced by statutory tax rebates."
+  dataSources: ["Inland Revenue Authority of Singapore (IRAS)", "Singapore Income Tax Act 1947", "Singapore Budget 2024 / 2026 / 2027 Guidelines"],
+  calculationMethodology: "Calculations strictly follow the IRAS progressive income tax schedule for Year of Assessment 2027. Chargeable income equals gross income minus allowable expenses and total personal tax reliefs (capped at S$80,000). Tax liability is calculated per bracket and reduced by statutory tax rebates."
 };

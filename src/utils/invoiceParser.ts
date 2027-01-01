@@ -26,9 +26,9 @@ export const SAMPLE_INVOICE_TEXT = `NORTHSTAR DIGITAL SYSTEMS LLC
 EIN: 84-2910482 | billing@northstardigital.example
 TAX INVOICE
 
-Invoice Number: INV-2026-0842
-Issue Date: 2026-11-15
-Due Date: 2026-12-15
+Invoice Number: INV-2027-0842
+Issue Date: 2027-11-15
+Due Date: 2027-12-15
 Payment Terms: Net 30
 Bill To: Apex Retail Holdings Inc.
 

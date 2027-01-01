@@ -1,7 +1,7 @@
 ---
 term: "Indonesia Income Tax (PPh 21 & Corporate PPh)"
 seoTitle: "Indonesia Income Tax (PPh 21 & Corporate): Rates | Finsiva"
-seoDescription: "Understand Indonesia income tax (PPh 21 & corporate PPh) under DJP rules: 2026 progressive brackets, PTKP thresholds, TER payroll withholding, and DJP Online."
+seoDescription: "Understand Indonesia income tax (PPh 21 & corporate PPh) under DJP rules: 2027 progressive brackets, PTKP thresholds, TER payroll withholding, and DJP Online."
 category: "Income Tax"
 definition: "Indonesia income tax (Pajak Penghasilan - PPh) is administered by the Direktorat Jenderal Pajak (DJP) under UU PPh and UU HPP. Resident individuals pay progressive PPh 21 rates from 5% to 35% after deducting Non-Taxable Income (PTKP starting at IDR 54,000,000), while companies pay a 22% headline corporate PPh rate."
 examples:
@@ -18,7 +18,7 @@ faqs:
   - question: "What is the annual SPT Tahunan filing deadline on DJP Online?"
     answer: "Individual taxpayers in Indonesia must submit their annual SPT Tahunan via DJP Online (or Coretax) by March 31 following the calendar tax year, while corporate entities must file SPT 1771 by April 30. Late individual filing carries an administrative fine of IDR 100,000."
 relatedGuides:
-  - "/blogs/indonesia-income-tax-rates-brackets-2026/"
+  - "__KEEP_2027_0__"
   - "/blogs/indonesia-tax-for-expats-foreigners-bali-guide/"
 relatedCalculators:
   - "indonesia-income-tax-income-tax-calculator"
@@ -40,7 +40,7 @@ DJP classifies taxpayers into **Domestic Tax Subjects (SPDN)** and **Foreign Tax
 - **Biaya Jabatan & PTKP Relief:** Salaried employees deduct occupational expenses (**Biaya Jabatan** at 5%, capped at **IDR 6,000,000/year**), JHT/pension contributions, and **PTKP** (**IDR 54,000,000** for `TK/0`, plus **IDR 4,500,000** for marriage and each dependent up to 3, max **IDR 72,000,000** for `K/3`).
 - **Corporate PPh & Non-Resident PPh 26:** Resident PT companies pay **22%** on net profits. Companies under IDR 50B turnover get a **50% Article 31E discount** (effective **11%**) on profits tied to the first IDR 4.8B of revenue, while qualifying MSMEs may use the **0.5%** final turnover tax. Non-residents face **20% PPh 26** withholding unless reduced by treaty.
 
-## Indonesia Income Tax Rates Comparison (2026)
+## Indonesia Income Tax Rates Comparison (2027)
 
 | Taxpayer Category | Statutory Basis | Taxable Threshold / Tier | Rate |
 | :--- | :--- | :--- | :--- |
@@ -56,7 +56,7 @@ Learn how progressive tiers apply to marginal income slices in our [Tax Bracket 
 
 ## Worked Numeric Example (PPh 21 Resident Employee)
 
-Suppose a single resident employee (**TK/0**) earns **IDR 180,000,000** gross annual salary in 2026:
+Suppose a single resident employee (**TK/0**) earns **IDR 180,000,000** gross annual salary in 2027:
 
 1. **Deduct Biaya Jabatan:** 5% × IDR 180M = IDR 9M, capped at **IDR 6,000,000/year** (net income **IDR 174,000,000**).
 2. **Deduct PTKP (TK/0):** IDR 174,000,000 − IDR 54,000,000 = **IDR 120,000,000** Taxable Income (**PKP**).
@@ -84,4 +84,4 @@ Individual taxpayers must e-file their annual **SPT Tahunan** by **March 31**, a
 
 ---
 
-Model your take-home salary and PTKP relief with our [Indonesia Income Tax Calculator (PPh 21)](/countries/indonesia/income-tax/income-tax-calculator/), read our [Indonesia Income Tax Rates & Brackets 2026 Guide](/blogs/indonesia-income-tax-rates-brackets-2026/), or explore the [Indonesia Tax Portal](/countries/indonesia/).
+Model your take-home salary and PTKP relief with our [Indonesia Income Tax Calculator (PPh 21)](/countries/indonesia/income-tax/income-tax-calculator/), read our [Indonesia Income Tax Rates & Brackets 2027 Guide](__KEEP_2027_1__), or explore the [Indonesia Tax Portal](/countries/indonesia/).

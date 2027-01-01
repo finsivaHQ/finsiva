@@ -41,7 +41,7 @@ Standard:    Net Income = Gross Income - Deductions (no personal allowances)
              Tax = 15% on first HK$5,000,000 + 16% on excess
 ```
 
-### Progressive Salaries Tax Brackets (2026/27)
+### Progressive Salaries Tax Brackets (__KEEP_2027_0__)
 
 - **First HK$50,000:** 2% (HK$1,000)
 - **HK$50,001 – HK$100,000:** 6% (HK$3,000)
@@ -62,7 +62,7 @@ Under **Profits Tax**, corporations pay **8.25%** on the first **HK$2,000,000** 
 
 ## Worked Numerical Example: Mid-Income vs. High-Income Employee
 
-Compare two single Hong Kong employees in **2026/27**, each claiming the **HK$132,000** Basic Allowance and maximum **HK$18,000** mandatory MPF deduction:
+Compare two single Hong Kong employees in **__KEEP_2027_1__**, each claiming the **HK$132,000** Basic Allowance and maximum **HK$18,000** mandatory MPF deduction:
 
 ### Employee A: Gross Salary of HK$500,000
 1. **Net Income:** `HK$500,000 - HK$18,000 (MPF) = HK$482,000`

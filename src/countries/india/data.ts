@@ -121,7 +121,7 @@ export const india: Country = {
   officialLanguage: "Hindi and English (official languages); 22 scheduled languages recognised",
   overview: "India has one of the world's largest and most complex tax systems. The Income Tax Act of 1961 governs direct taxes, while the Goods and Services Tax (GST) Act unifies indirect taxation. India uses a self-assessment system where taxpayers calculate and declare their own tax liability. The tax year runs from April 1 to March 31, with returns due July 31 for individuals. India offers two tax regimes: the old regime with deductions and exemptions, and the new regime with lower slab rates but limited deductions.",
   lastUpdated: "2025-06-15",
-  taxYear: "FY 2025-26 (AY 2026-27)",
+  taxYear: "FY 2025-26 (AY __KEEP_2027_0__)",
   filingDeadline: "July 31, 2025 (individuals); September 30, 2025 (businesses)",
   paymentDeadline: "Advance tax installments due on June 15, September 15, December 15, and March 15",
   taxSystemOverview: {

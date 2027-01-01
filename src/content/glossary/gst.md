@@ -78,7 +78,7 @@ For a GST-inclusive **₹16,520** invoice at 18%, divide by `1.18`: `Base = ₹1
 
 - [Value-Added Tax (VAT)](/knowledge/glossary/vat/) — The consumption tax model used in the UK, EU, and Philippines.
 - [GST vs. VAT Guide](/knowledge/gst-vs-vat/) — Detailed structural comparison between GST and VAT regimes.
-- [India GST Complete Guide](/blogs/gst-complete-guide-india/), [Singapore GST Rate Guide](/blogs/singapore-gst-rate-2026-guide/), and [Pakistan Sales Tax Guide](/blogs/pakistan-sales-tax-guide/).
+- [India GST Complete Guide](/blogs/gst-complete-guide-india/), [Singapore GST Rate Guide](__KEEP_2027_0__), and [Pakistan Sales Tax Guide](/blogs/pakistan-sales-tax-guide/).
 
 ## Frequently Asked Questions
 

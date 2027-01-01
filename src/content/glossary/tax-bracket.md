@@ -5,7 +5,7 @@ seoDescription: "Learn how progressive tax brackets work, why moving into a high
 category: "Income Tax"
 definition: "A tax bracket is a range of taxable income taxed at a specific statutory rate in a progressive tax system. Each bracket has a lower and upper threshold, and only income falling inside that slice is taxed at that bracket's rate."
 examples:
-  - "Under 2026 US federal brackets for a Single filer, a taxpayer with $80,000 in taxable income sits in the 22% bracket, paying 10% on the first $11,925, 12% on the next $36,550, and 22% only on the final $31,525."
+  - "Under 2027 US federal brackets for a Single filer, a taxpayer with $80,000 in taxable income sits in the 22% bracket, paying 10% on the first $11,925, 12% on the next $36,550, and 22% only on the final $31,525."
   - "In Hong Kong, Salaries Tax progressive brackets step through 2%, 6%, 10%, 14%, and 17% in HK$50,000 increments on net chargeable income."
 faqs:
   - question: "Does moving into a higher tax bracket tax all of my income at the higher rate?"
@@ -42,7 +42,7 @@ Because each tier only taxes the slice of income inside its upper and lower boun
 
 To prevent inflation from silently pushing households into higher real tax burdens—known as **bracket creep**—governments adjust bracket thresholds periodically. Under Internal Revenue Code Section 1(f), the IRS updates US federal brackets annually using Chained CPI inflation indexing.
 
-## 2026 US Federal Progressive Tax Brackets Compared
+## 2027 US Federal Progressive Tax Brackets Compared
 
 | Marginal Rate | Single Filers (Taxable Income) | Married Filing Jointly (Taxable Income) | Head of Household (Taxable Income) |
 | :--- | :--- | :--- | :--- |
@@ -54,11 +54,11 @@ To prevent inflation from silently pushing households into higher real tax burde
 | **35%** | $250,526 – $626,350 | $501,051 – $751,600 | $250,501 – $626,350 |
 | **37%** | Over $626,350 | Over $751,600 | Over $626,350 |
 
-*(Note: Brackets apply to taxable income after subtracting the 2026 standard deduction of $15,000 for Single filers, $30,000 for Married Filing Jointly, or $22,500 for Head of Household.)*
+*(Note: Brackets apply to taxable income after subtracting the 2027 standard deduction of $15,000 for Single filers, $30,000 for Married Filing Jointly, or $22,500 for Head of Household.)*
 
 ## Worked Numerical Example: Calculating Tax Across Brackets
 
-Suppose a Single filer earns **$95,000** in gross salary in 2026 and claims the **$15,000** standard deduction, leaving **$80,000** in taxable income:
+Suppose a Single filer earns **$95,000** in gross salary in 2027 and claims the **$15,000** standard deduction, leaving **$80,000** in taxable income:
 
 1. **10% Bracket (`$0` to `$11,925`):** `$11,925 × 10% = $1,192.50`
 2. **12% Bracket (`$11,926` to `$48,475` — slice of `$36,550`):** `$36,550 × 12% = $4,386.00`
@@ -79,7 +79,7 @@ Even though this taxpayer sits in the **22% marginal bracket**, their **effectiv
 - [Marginal Tax Rate](/knowledge/glossary/marginal-tax-rate/) — The tax rate applied to your next or last dollar earned.
 - [Effective Tax Rate](/knowledge/glossary/effective-tax-rate/) — Your true average tax burden across total taxable income.
 - [Taxable Income](/knowledge/glossary/taxable-income/) — The post-deduction income figure mapped onto tax brackets.
-- [Tax Brackets Explained](/knowledge/tax-brackets-explained/), [Marginal vs. Effective Tax Rate](/knowledge/marginal-vs-effective-tax-rate/), and [US 2026 Federal Tax Brackets Guide](/blogs/us-federal-income-tax-brackets-2026-guide/).
+- [Tax Brackets Explained](/knowledge/tax-brackets-explained/), [Marginal vs. Effective Tax Rate](/knowledge/marginal-vs-effective-tax-rate/), and [US 2027 Federal Tax Brackets Guide](__KEEP_2027_0__).
 
 ## Frequently Asked Questions
 
